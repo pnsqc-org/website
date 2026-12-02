@@ -1,34 +1,155 @@
-
+# Pilot branch and access restrictions are configured in Pages CMS/GitHub, not here.
+# See docs/pages-cms-pilot.md before inviting editors.
 settings:
+  config: false
   content:
     merge: true
 
 media:
-  input: src/images
-  output: /images
+  - name: images
+    label: Images
+    input: src/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif]
+  - name: documents
+    label: Documents
+    input: src/docs
+    output: /docs
+    extensions: [pdf, docx, pptx]
 
 content:
   - name: site-settings
     label: Website Settings
     type: file
     path: site.config.json
+    format: json
+    operations: false
     fields:
       - name: siteName
         label: Website Name
         type: string
+        required: true
+        description: Website identity used by generated social metadata.
 
       - name: defaultDescription
         label: Website Description
         type: text
+        required: true
+        description: Fallback description for pages without their own description.
 
       - name: defaultOgImage
         label: Social Media Preview Image
         type: image
+        required: true
+        description: Fallback social preview image. Individual pages can override this.
+        options:
+          media: images
 
       - name: defaultOgImageAlt
         label: Image Alternative Text
         type: string
+        required: true
+        description: Describe the selected preview image for people who cannot see it.
 
       - name: twitterSite
         label: Social Media Account
         type: string
+        required: true
+        description: Public account handle, including the leading @.
+        pattern:
+          regex: '^@[A-Za-z0-9_]{1,15}$'
+          message: Enter an account handle such as @PNSQC.
+
+  - name: author-bios
+    label: Speakers and author biographies
+    type: collection
+    path: content/bios
+    format: json
+    subfolders: true
+    operations: false
+    view:
+      primary: name
+      fields: [name, slug]
+      search: [name, bio]
+      sort: [name]
+      default: { sort: name, order: asc }
+    fields:
+      - name: slug
+        label: Permanent identifier
+        type: string
+        readonly: true
+        required: true
+        description: Used by archive links. Ask the website team about identity changes.
+      - name: name
+        label: Full name
+        type: string
+        required: true
+        pattern:
+          regex: '^[\s\S]*\S[\s\S]*$'
+          message: Enter a name containing more than spaces.
+      - name: bio
+        label: Biography
+        type: rich-text
+        required: true
+        description: Use paragraphs, emphasis and links. If blank, add a biography before saving. Contact the website team to remove a biography.
+        options:
+          format: markdown
+          media: false
+
+  - name: archive-2025-presentations
+    label: Historical archives - 2025 technical presentations
+    type: collection
+    path: content/2025
+    format: json
+    subfolders: true
+    operations: false
+    view:
+      primary: title
+      fields: [title, presentationType]
+      search: [title, abstract]
+      sort: [title]
+      default: { sort: title, order: asc }
+    fields:
+      - name: slug
+        label: Permanent identifier
+        type: string
+        readonly: true
+        required: true
+      - name: title
+        label: Presentation title
+        type: string
+        required: true
+        pattern:
+          regex: '^[\s\S]*\S[\s\S]*$'
+          message: Enter a title containing more than spaces.
+      - name: abstract
+        label: Abstract
+        type: rich-text
+        required: true
+        description: Preserve the historical meaning. Use paragraphs, emphasis and links.
+        options:
+          format: markdown
+          media: false
+      - name: presentationType
+        label: Presentation type
+        type: select
+        readonly: true
+        required: true
+        default: paper
+        options:
+          values:
+            - value: paper
+              label: Technical paper
+      - name: speakerSlugs
+        label: Authors
+        type: reference
+        readonly: true
+        required: true
+        description: Relationships are maintained by the website team in both directions.
+        options:
+          collection: author-bios
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: name,slug
+          multiple: true
+          min: 1

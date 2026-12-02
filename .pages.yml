@@ -1,0 +1,34 @@
+
+settings:
+  content:
+    merge: true
+
+media:
+  input: src/images
+  output: /images
+
+content:
+  - name: site-settings
+    label: Website Settings
+    type: file
+    path: site.config.json
+    fields:
+      - name: siteName
+        label: Website Name
+        type: string
+
+      - name: defaultDescription
+        label: Website Description
+        type: text
+
+      - name: defaultOgImage
+        label: Social Media Preview Image
+        type: image
+
+      - name: defaultOgImageAlt
+        label: Image Alternative Text
+        type: string
+
+      - name: twitterSite
+        label: Social Media Account
+        type: string

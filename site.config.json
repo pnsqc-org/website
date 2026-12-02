@@ -1,12 +1,12 @@
 {
   "baseUrl": "https://pnsqc.org",
-  "siteName": "PNSQC — Pacific NW Software Quality Conference",
-  "defaultDescription": "PNSQC is a nonprofit software quality conference built by the community, for the community. Join practitioners in the Pacific Northwest for talks, workshops, and networking.",
-  "defaultOgImage": "/images/events/conference/2025/group_photo.jpg",
-  "defaultOgImageAlt": "PNSQC attendees gathered together at the Pacific Northwest Software Quality Conference.",
   "locale": "en_US",
   "defaultRobots": "index,follow,max-image-preview:large",
   "themeColor": "#1c1814",
-  "twitterSite": "@PNSQC",
-  "googleTagId": "G-B2LBKMJQWB"
+  "googleTagId": "G-B2LBKMJQWB",
+  "siteName": "PNSQC — Pacific NW Software Quality Conference",
+  "defaultDescription": "PNSQC is a nonprofit software quality conference built by the community, for the community. Join practitioners in the Pacific Northwest for talks, workshops, and networking.",
+  "defaultOgImage": "/images/events/conference/2025/group_photo.jpg",
+  "defaultOgImageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference.",
+  "twitterSite": "@PNSQC"
 }

@@ -18,6 +18,23 @@ media:
     extensions: [pdf, docx, pptx]
 
 content:
+  - name: website-navigation
+    label: Website Navigation
+    type: file
+    path: navigation.json
+    format: json
+    operations: false
+    fields:
+      - name: items
+        label: Main menu
+        component: navigation-level-one
+        description: Add, remove or reorder items here. Save on pages-cms-pilot and ask the coordinator to review the preview.
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}'
+
   - name: site-settings
     label: Website Settings
     type: file
@@ -153,3 +170,192 @@ content:
           search: name,slug
           multiple: true
           min: 1
+
+# Three finite levels; no recursive component references.
+components:
+  navigation-level-one:
+    type: object
+    fields:
+      - name: id
+        type: uuid
+        label: Permanent identifier
+        description: Generated automatically. Keep this identifier when renaming or reordering.
+        options:
+          editable: false
+          generate: false
+      - name: label
+        type: string
+        label: Menu label
+        required: true
+        pattern:
+          regex: '^[^<>\r\n]*[^<>\s][^<>\r\n]*$'
+          message: Enter a plain-text label without HTML.
+      - name: type
+        type: select
+        label: Item type
+        required: true
+        default: link
+        options:
+          values:
+            - { value: link, label: Link }
+            - { value: dropdown, label: Dropdown }
+            - { value: cta, label: Call to action }
+      - name: href
+        type: string
+        label: Destination URL
+        description: Required for links and calls to action. Use /about/ for this website or https:// for another website. Optional on dropdowns.
+        pattern:
+          regex: '^(?:/(?!/).*|https?://.+)?$'
+          message: Use a site path starting with / or a full http(s) URL.
+      - name: visible
+        type: boolean
+        label: Show this item
+        default: true
+        description: Turning this off also hides all children. Hidden items must still contain valid data.
+      - name: external
+        type: boolean
+        label: External link
+        default: false
+        description: Turn on for http(s) URLs. Leave off for paths on this website.
+      - name: newTab
+        type: boolean
+        label: Open in a new tab
+        default: false
+      - name: style
+        type: select
+        label: Call-to-action style
+        default: gold
+        description: Used only when the item type is Call to action.
+        options:
+          values:
+            - value: gold
+              label: Gold
+      - name: children
+        label: Child menu items
+        component: navigation-level-two
+        description: Only dropdowns can have children. Reorder within this list; cross-parent moves require recreating the item or help from the website team.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}'
+  navigation-level-two:
+    type: object
+    fields:
+      - name: id
+        type: uuid
+        label: Permanent identifier
+        description: Generated automatically. Keep this identifier when renaming or reordering.
+        options:
+          editable: false
+          generate: false
+      - name: label
+        type: string
+        label: Menu label
+        required: true
+        pattern:
+          regex: '^[^<>\r\n]*[^<>\s][^<>\r\n]*$'
+          message: Enter a plain-text label without HTML.
+      - name: type
+        type: select
+        label: Item type
+        required: true
+        default: link
+        options:
+          values:
+            - { value: link, label: Link }
+            - { value: dropdown, label: Dropdown }
+            - { value: cta, label: Call to action }
+      - name: href
+        type: string
+        label: Destination URL
+        description: Required for links and calls to action. Use /about/ for this website or https:// for another website. Optional on dropdowns.
+        pattern:
+          regex: '^(?:/(?!/).*|https?://.+)?$'
+          message: Use a site path starting with / or a full http(s) URL.
+      - name: visible
+        type: boolean
+        label: Show this item
+        default: true
+        description: Turning this off also hides all children. Hidden items must still contain valid data.
+      - name: external
+        type: boolean
+        label: External link
+        default: false
+        description: Turn on for http(s) URLs. Leave off for paths on this website.
+      - name: newTab
+        type: boolean
+        label: Open in a new tab
+        default: false
+      - name: style
+        type: select
+        label: Call-to-action style
+        default: gold
+        description: Used only when the item type is Call to action.
+        options:
+          values:
+            - value: gold
+              label: Gold
+      - name: children
+        label: Child menu items
+        component: navigation-level-three
+        description: Only dropdowns can have children. Reorder within this list; cross-parent moves require recreating the item or help from the website team.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}'
+  navigation-level-three:
+    type: object
+    fields:
+      - name: id
+        type: uuid
+        label: Permanent identifier
+        description: Generated automatically. Keep this identifier when renaming or reordering.
+        options:
+          editable: false
+          generate: false
+      - name: label
+        type: string
+        label: Menu label
+        required: true
+        pattern:
+          regex: '^[^<>\r\n]*[^<>\s][^<>\r\n]*$'
+          message: Enter a plain-text label without HTML.
+      - name: type
+        type: select
+        label: Item type
+        required: true
+        default: link
+        options:
+          values:
+            - { value: link, label: Link }
+            - { value: cta, label: Call to action }
+      - name: href
+        type: string
+        label: Destination URL
+        description: Required for links and calls to action. Use /about/ for this website or https:// for another website. Optional on dropdowns.
+        pattern:
+          regex: '^(?:/(?!/).*|https?://.+)?$'
+          message: Use a site path starting with / or a full http(s) URL.
+      - name: visible
+        type: boolean
+        label: Show this item
+        default: true
+        description: Turning this off also hides all children. Hidden items must still contain valid data.
+      - name: external
+        type: boolean
+        label: External link
+        default: false
+        description: Turn on for http(s) URLs. Leave off for paths on this website.
+      - name: newTab
+        type: boolean
+        label: Open in a new tab
+        default: false
+      - name: style
+        type: select
+        label: Call-to-action style
+        default: gold
+        description: Used only when the item type is Call to action.
+        options:
+          values:
+            - value: gold
+              label: Gold

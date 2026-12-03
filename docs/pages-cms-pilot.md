@@ -1,9 +1,11 @@
 # PNSQC Pages CMS pilot
 
-The pilot exposes existing website copy defaults, author biographies, 2025 paper
-titles and abstracts, and media. It changes only `.pages.yml` and documentation.
-HTML, JavaScript, CSS, content schemas, dependencies, build configuration and
-deployment settings remain unchanged. The working branch is `pages-cms-pilot`.
+The pilot exposes website copy defaults, author biographies, 2025 paper titles and
+abstracts, media, and website navigation. Navigation is generated at build time
+from the root `navigation.json`; desktop and mobile share the same content.
+The working branch is `pages-cms-pilot`. The approved navigation extension changes
+the header, build and interaction code; deployment settings and dependencies remain
+unchanged. Archive data and its schema remain unchanged.
 
 The configuration is ready for hosted validation, not a declaration that production
 access is protected. Complete the hosted acceptance checks below before onboarding
@@ -11,7 +13,7 @@ volunteers. See the [volunteer guide](pages-cms-volunteer-guide.md).
 
 ## Repository inventory
 
-Inventory reviewed on December 2, 2026. Paths below are relative to the repository.
+Inventory reviewed on December 2, 2026; navigation added December 3, 2026. Paths below are relative to the repository.
 Category 1 means existing structured content or media; category 2 requires a small
 content extraction and renderer change; category 3 requires integration or broader
 architecture work. Category 1 does not mean every field is suitable for editors.
@@ -202,9 +204,10 @@ temporary pilot edits and reviewed reverts; never test by changing production.
 Static configuration cannot certify CMS round trips, role enforcement, mobile
 usability or production protection. These hosted checks are release gates.
 
-### Local validation results
+### Initial pilot validation results
 
-Completed for this configuration/documentation change on December 2, 2026:
+Completed for the initial configuration/documentation change on December 2, 2026
+(before the navigation extension):
 
 - `npm run lint` and `npm run format`: passed.
 - `npm.cmd test`: 15 test files and 101 tests passed. The sandbox could not write
@@ -222,6 +225,204 @@ Completed for this configuration/documentation change on December 2, 2026:
 
 Hosted acceptance cases have not been executed. No commits, pushes, role changes,
 GitHub Actions, branch-rule changes or deployments were performed by this task.
+
+## Structured website navigation
+
+### Data and rendering
+
+`navigation.json` is the single source for header links and menu hierarchy. It is
+at the repository root beside `site.config.json`, outside the archive-only
+`content/` directory. `scripts/navigation.mjs` validates it and renders desktop
+and mobile HTML into placeholders in `src/_partials/header.html`. `build.mjs`
+does this before assembling output, so invalid data stops the build before it
+changes `dist/`. Browsers do not fetch navigation JSON.
+
+The original header is preserved in `tests/fixtures/navigation/header-before.html`
+as an independent regression fixture, not an editable content source. All 43 menu
+items (including dropdown containers) retain their original order, labels and
+destinations. The logo and theme controls remain implementation-owned. About
+retains its destination and children; mobile keeps its separate expansion button.
+Blog retains its new-tab behavior and `noopener noreferrer`. Registration keeps
+the original desktop/mobile typography and layout. Presentation compatibility for
+existing IDs, including narrow Archive/Program menus, lives in the renderer and
+does not depend on editable labels.
+
+| Property   | Type and rules                                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`    | Root array; ordering is display order; at least one item must be visible.                                                             |
+| `id`       | Unique stable string. Initial IDs are UUIDs; the CMS generates IDs for new items. No manual ID changes are offered.                   |
+| `label`    | Required nonblank plain text; markup and control characters are rejected.                                                             |
+| `type`     | `link`, `dropdown` or `cta`.                                                                                                          |
+| `href`     | Required for links and CTAs; optional for dropdowns. Root-relative site path or absolute HTTP(S) URL.                                 |
+| `visible`  | Boolean; omitted means true. False hides the entire branch.                                                                           |
+| `external` | Boolean; true for absolute HTTP(S) URLs, false/omitted for site paths.                                                                |
+| `newTab`   | Boolean; false by default. True generates `_blank` and `noopener noreferrer`.                                                         |
+| `style`    | Only `gold` is supported. Required for CTAs; ignored for other types so changing an item's type does not discard its style selection. |
+| `children` | Optional array. Only dropdowns may have nonempty children. Maximum depth is three.                                                    |
+
+Example items using real site destinations (IDs below are illustrative; editors
+use the automatic ID field):
+
+```json
+{
+  "items": [
+    {
+      "id": "example-home",
+      "label": "Home",
+      "type": "link",
+      "href": "/",
+      "visible": true
+    },
+    {
+      "id": "example-about",
+      "label": "About",
+      "type": "dropdown",
+      "href": "/about/",
+      "children": [
+        {
+          "id": "example-governance",
+          "label": "Governance",
+          "type": "dropdown",
+          "children": [
+            {
+              "id": "example-conduct",
+              "label": "Code of Conduct",
+              "type": "link",
+              "href": "/about/governance/code-of-conduct/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-register",
+      "label": "Register Now",
+      "type": "cta",
+      "href": "/register/",
+      "style": "gold"
+    }
+  ]
+}
+```
+
+Internal URLs must resolve to a source page, asset, or supported `_redirects`
+mapping. Static HTML fragments must exist in the destination file. Existing
+`/cfp` spelling is preserved. Dynamic fragments created only by JavaScript are
+not supported by this validator; add a static destination or involve a maintainer.
+External URLs are syntax-checked but are not fetched or checked for availability.
+Protocol-relative URLs, credentials in URLs, private template paths, traversal,
+ambiguous encodings, unsafe schemes and HTML injection are rejected. Text and
+attributes are escaped during rendering as a second layer of protection.
+
+The visibility rule does not exempt hidden content from structural/security
+validation. A visible dropdown needs a visible child; a hidden dropdown still
+needs a structurally valid child. Unsupported properties and invalid booleans
+also fail validation. Errors include a list position, label and correction, such
+as `navigation.json: items[1] (2026 Conference): dropdowns need at least one child.`
+Fix the record and save again; do not bypass the failed build.
+
+### CMS editor and limitations
+
+Website Navigation is a single-file editor with three finite object/list
+components. Level three has no child list or dropdown type. Components share
+field conventions but do not recursively refer to themselves; recursive
+self-reference is not established by the current documentation.
+[Components](https://pagescms.org/docs/configuration/components/) and
+[object fields](https://pagescms.org/docs/configuration/fields/object/).
+
+Lists support additions, removal and reordering. Cross-parent dragging is not
+claimed: recreate an item under the desired parent, then remove the original,
+or ask a maintainer to move the JSON object while retaining its ID. Do not copy a
+UUID into a new item. ID generation in nested lists, duplicate-item behavior,
+deletion and reordering round trips must be verified in the hosted editor.
+The UUID field disables manual typing and regeneration; no custom plugin is used.
+[List fields](https://pagescms.org/docs/configuration/fields/) and
+[UUID behavior](https://pagescms.org/docs/configuration/fields/uuid/).
+
+CMS fields offer basic required/pattern validation. Cross-field rules, URL
+existence, depth and ID uniqueness are enforced by the build, not promised as
+immediate CMS field errors. `operations: false` protects the navigation file
+itself from deletion; it does not disable editing its item lists. Global merging
+remains enabled for the existing partial-schema editors. All navigation fields
+are exposed, and array removal/reordering must be checked against the saved JSON
+to ensure no removed entries reappear or IDs attach to a different item.
+
+Grant View/Edit for `website-navigation` only to authorized navigation editors on
+the designated branch. Existing custom roles may need an administrator to add
+this resource; this implementation does not alter roles, permissions or rules.
+The normal review and preview workflow above still applies. A CMS save creates a
+branch commit; actual Cloudflare preview branch inclusion remains a hosted check.
+
+### Interaction and accessibility
+
+`src/js/navigation.js` discovers rendered controls rather than binding a fixed
+menu list. Pointer hover, mobile expansion and viewport-aware flyout placement
+are retained. Toggle buttons support Enter; Space and ArrowDown open a menu and
+focus its first child, ArrowUp focuses its last child, and Home/End select the
+first/last item. ArrowRight opens submenus; ArrowLeft closes desktop submenus.
+Escape closes the nearest open menu and returns focus to its trigger. Tab retains
+normal document navigation. A linked desktop dropdown still navigates on Enter;
+Space/ArrowDown opens its children instead. Every toggle exposes expansion state
+and its controlled panel. Active highlighting remains unchanged: the existing
+`.is-active` CSS remains, but no new active-page policy is introduced.
+
+Menu visibility changes immediately so focus can enter synchronously; opacity
+retains the fade. No `role="menu"` is imposed on ordinary website navigation.
+Tailwind explicitly scans the build renderer so added items do not require CSS
+or JavaScript edits. Desktop hover/focus CSS remains available when JavaScript
+is unavailable; mobile expansion still requires JavaScript, as before.
+
+### Navigation acceptance and recovery
+
+Run `npm test`, `npm run lint`, `npm run format`, `npm run build`, and
+`npm run audit:a11y -- --skip-build` for a navigation change. The existing staged
+HTML-only hook does not select a full audit for JSON-only changes; maintainers
+must run the full audit explicitly. CMS commits still do not run local hooks,
+and no GitHub Actions workflow has been added.
+
+The new tests compare content and hierarchy with the original header fixture,
+exercise edits and moves, and reject invalid/security-sensitive data. DOM tests
+cover interaction, theme switching, scrolling and flyout placement. The browser
+check `node scripts/check-navigation.mjs` compares screenshots with the baseline
+captured before refactoring and audits open menus. Its 18 before/after screenshots
+and reports live in ignored `.cache/navigation/`; they are local review artifacts.
+The baseline command is `node scripts/check-navigation.mjs --baseline`, run only
+against the original built header before refactoring, not against the new output.
+Fresh clones do not contain these screenshots; the committed HTML fixture remains
+available for semantic regression tests.
+
+Hosted acceptance must additionally verify a new UUID at all three levels,
+add/remove/reorder/hide operations, an external new-tab link, a linked dropdown,
+and a gold CTA. Compare saved JSON before and after each operation, including
+unchanged sibling IDs. Verify failed builds do not replace a working preview.
+Check `/`, `/conference/2026/keynotes-invited-speakers/`, `/about/contact/` and
+`/innovation-day/` in the preview; exercise desktop and mobile menus in both
+themes, keyboard-only access, theme switching and the route-specific logo.
+
+To recover an accidental change, a maintainer reverts the affected content commit
+through a reviewed PR and reruns validation/build/audit. Do not reset shared history
+or manually edit generated output. No commit, push, merge, deployment or production
+infrastructure change is part of this implementation.
+
+### Navigation validation results
+
+Local validation on December 3, 2026 confirms the original 43 items and their
+hierarchy, labels, ordering and link behavior. All 18 screenshots match the
+pre-refactor baseline exactly (three viewport sizes, two themes, closed menus and
+open Program/Governance submenus). The production build includes navigation and
+its behavior script on all 36 HTML pages. Lint, formatting and regression tests
+pass (17 test files, 144 tests). The full-site axe audit reports zero violations across 72 page/theme
+combinations.
+
+The additional open-menu audit identifies a pre-existing contrast failure in the
+mobile/tablet light-theme Register Now CTA: 2.74:1 instead of 4.5:1. Its text color
+is unchanged from the baseline. A separate approval question is pending for using
+the existing desktop CTA text color on mobile; no such visual change is applied
+without that decision. This is the only remaining local accessibility finding.
+Hosted CMS saves, role enforcement and Cloudflare previews remain unverified.
+
+The working branch was one commit behind its tracked remote at implementation
+time; that pending commit changes only a biography. It was not merged or altered.
 
 ## Priorities and future visual editing
 

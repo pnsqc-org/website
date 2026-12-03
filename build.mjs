@@ -14,6 +14,7 @@ import { createRequire } from 'module';
 import path, { join, relative } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { marked } from 'marked';
+import { loadNavigation, renderNavigation } from './scripts/navigation.mjs';
 
 const require = createRequire(import.meta.url);
 const programData = require('./src/js/program-data.js');
@@ -215,7 +216,7 @@ function escAttr(s) {
 
 // ── Inject partials ─────────────────────────────────────────────────
 
-function injectPartials(html, filePath, baseDir) {
+function injectPartials(html, filePath, baseDir, navigation) {
   const partials = [
     { tag: 'header', label: 'HEADER', file: 'src/_partials/header.html' },
     { tag: 'footer', label: 'FOOTER', file: 'src/_partials/footer.html' },
@@ -234,7 +235,9 @@ function injectPartials(html, filePath, baseDir) {
       const headerLogo = getHeaderLogoForPage(filePath, baseDir);
       partialContent = partialContent
         .replaceAll(HEADER_LOGO_SRC_PLACEHOLDER, headerLogo.src)
-        .replaceAll(HEADER_LOGO_ALT_PLACEHOLDER, headerLogo.alt);
+        .replaceAll(HEADER_LOGO_ALT_PLACEHOLDER, headerLogo.alt)
+        .replace('<!-- DESKTOP_NAVIGATION -->', () => navigation.desktop)
+        .replace('<!-- MOBILE_NAVIGATION -->', () => navigation.mobile);
     }
 
     // Match from the marker comment through the closing tag
@@ -909,6 +912,8 @@ function assembleDist() {
 // ── Main ────────────────────────────────────────────────────────────
 
 async function main() {
+  // Fail before touching dist/ when editorial navigation is invalid.
+  const navigation = renderNavigation(loadNavigation());
   // Step 1: Copy src/ to dist/
   console.log('\nbuild.mjs -> assembling dist/\n');
   assembleDist();
@@ -927,7 +932,7 @@ async function main() {
     const meta = parseMeta(html);
     const relFile = relative(DIST, file);
 
-    html = injectPartials(html, file, DIST);
+    html = injectPartials(html, file, DIST, navigation);
     html = wrapPrimaryContentInMain(html);
     html = injectHead(html, meta, config, file, DIST); // Pass DIST as baseDir
     html = injectGoogleTag(html, config);

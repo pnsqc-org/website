@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '../../scripts/navigation.mjs';
 
 @theme {
   /* PNSQC Brand Colors - warm, community-focused palette */
@@ -217,6 +218,30 @@ html {
   letter-spacing: 0.01em;
   background-color: transparent;
   transition: color 0.2s ease;
+}
+
+/* Menus share pointer and keyboard state; Escape must close a hovered menu too. */
+[data-dropdown-menu],
+[data-submenu-menu] {
+  /* Visibility must change synchronously before keyboard focus enters the menu. */
+  transition-property: opacity;
+}
+
+[data-nav-open='true'] > [data-dropdown-menu],
+[data-nav-open='true'] > [data-submenu-menu] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Retain desktop hover navigation if JavaScript is unavailable. */
+#main-header:not([data-nav-ready])
+  [data-dropdown-root]:is(:hover, :focus-within)
+  > [data-dropdown-menu],
+#main-header:not([data-nav-ready])
+  [data-submenu-root]:is(:hover, :focus-within)
+  > [data-submenu-menu] {
+  visibility: visible;
+  opacity: 1;
 }
 
 .header-nav-item-desktop {

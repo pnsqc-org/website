@@ -1,7 +1,7 @@
 # PNSQC volunteer content editing
 
 Use Pages CMS to correct existing biographies, 2025 presentation text and website
-social-preview defaults, or to upload images and documents. Your coordinator must
+social-preview defaults, edit website navigation, or upload images and documents. Your coordinator must
 finish access setup before you start. Current conference schedules and speakers
 are maintained in MeetingHand; ask the coordinator for those changes.
 
@@ -34,3 +34,47 @@ New biographies/presentations, deleting records, changing relationships and chan
 existing media filenames require the website team. If you make a mistake, tell the
 coordinator the entry name and approximate save time. They can restore it through
 GitHub history and a reviewed revert. Do not attempt to repair it by deleting files.
+
+## Edit website navigation
+
+Choose **Website Navigation** on `pages-cms-pilot`. Navigation changes affect
+every page, so keep each save small and ask the coordinator to review it.
+
+- **Rename or change a link:** expand the item and edit Menu label or Destination
+  URL. Use a site path such as `/about/contact/`, or a full address such as
+  `https://newsletter.pnsqc.org`. Keep the Permanent identifier unchanged.
+- **Add an item:** use the list's add control. Choose Link, Dropdown or Call to
+  action, and enter its label. A new identifier should appear automatically; ask
+  the coordinator if it does not. Links and calls to action require a destination.
+- **Create a dropdown:** choose Dropdown and add Child menu items. A dropdown can
+  also have a destination, as About does. A child dropdown creates the third level;
+  that final level cannot contain more dropdowns.
+- **Reorder:** use the list's reorder controls. The saved order is the website order.
+  Moving between different parents is not a verified drag operation. Recreate the
+  item under the new parent and remove the old one, or ask the coordinator to move
+  it while retaining its identifier. Move a large submenu with the coordinator.
+- **Hide temporarily:** turn off Show this item. Its children are hidden too.
+  Hidden entries must still be valid. Hide the parent if all of its children are
+  hidden; do not leave a visible dropdown with nothing to show.
+- **Remove:** remove the item from its list. Removing a dropdown also removes its
+  children. This removes navigation links, not the destination pages.
+- **External links:** turn on External link for an `http://` or `https://` address.
+  Open in a new tab is a separate option. Leave External link off for site paths.
+- **Calls to action:** choose Call to action and the Gold style. Other items ignore
+  the style field. Do not paste HTML, scripts or CSS into any field.
+
+Save and tell the coordinator what changed. Some errors appear immediately in the
+editor; others are found when the preview builds. Errors identify the item, for
+example “dropdowns need at least one child” or “internal destination does not
+exist.” Correct the item and save again. If a build fails, the previous preview may
+still be visible, so confirm that the coordinator's preview is for your latest save.
+
+Before requesting approval, check the preview on a desktop and phone. Open each
+changed menu, follow its links, switch themes, and try the keyboard. Tab reaches
+controls; Enter activates links/buttons; ArrowDown opens a dropdown; Escape closes
+it and returns focus. About has a separate expansion button on mobile.
+
+Saving on the pilot branch does not publish to production. The coordinator runs
+checks and arranges a reviewed merge. If you make a mistake, send the item name
+and save time; the website team can restore the earlier version through GitHub.
+Do not delete the navigation file or regenerate permanent identifiers to recover.

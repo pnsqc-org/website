@@ -7,7 +7,9 @@
       "href": "/",
       "visible": true,
       "external": false,
-      "newTab": false
+      "newTab": false,
+      "style": "gold",
+      "children": []
     },
     {
       "id": "8cbf0000-0000-4000-8000-000000000002",
@@ -16,15 +18,18 @@
       "visible": true,
       "external": false,
       "newTab": false,
+      "style": "gold",
       "children": [
         {
           "id": "8cbf0000-0000-4000-8000-000000000003",
           "label": "Register",
           "type": "link",
           "href": "/register/",
-          "visible": true,
+          "visible": false,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000004",
@@ -33,7 +38,9 @@
           "href": "/conference/2026/sponsors/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000005",
@@ -42,6 +49,7 @@
           "visible": true,
           "external": false,
           "newTab": false,
+          "style": "gold",
           "children": [
             {
               "id": "8cbf0000-0000-4000-8000-000000000006",
@@ -50,7 +58,8 @@
               "href": "/conference/2026/at-a-glance/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000007",
@@ -59,7 +68,8 @@
               "href": "/conference/2026/keynotes-invited-speakers/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000008",
@@ -68,7 +78,8 @@
               "href": "/conference/2026/workshops/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000009",
@@ -77,7 +88,8 @@
               "href": "/conference/2026/paper-presenters/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000010",
@@ -86,7 +98,8 @@
               "href": "/conference/2026/tracks/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             }
           ]
         },
@@ -97,6 +110,7 @@
           "visible": true,
           "external": false,
           "newTab": false,
+          "style": "gold",
           "children": [
             {
               "id": "8cbf0000-0000-4000-8000-000000000012",
@@ -105,7 +119,8 @@
               "href": "/cfp",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000013",
@@ -114,7 +129,8 @@
               "href": "/conference/2026/poster/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000014",
@@ -123,7 +139,8 @@
               "href": "/conference/2026/author-resources/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             }
           ]
         }
@@ -136,7 +153,9 @@
       "href": "/#recent-events",
       "visible": true,
       "external": false,
-      "newTab": false
+      "newTab": false,
+      "style": "gold",
+      "children": []
     },
     {
       "id": "8cbf0000-0000-4000-8000-000000000016",
@@ -145,7 +164,9 @@
       "href": "https://newsletter.pnsqc.org",
       "visible": true,
       "external": true,
-      "newTab": true
+      "newTab": true,
+      "style": "gold",
+      "children": []
     },
     {
       "id": "8cbf0000-0000-4000-8000-000000000017",
@@ -154,6 +175,7 @@
       "visible": true,
       "external": false,
       "newTab": false,
+      "style": "gold",
       "children": [
         {
           "id": "8cbf0000-0000-4000-8000-000000000018",
@@ -162,7 +184,9 @@
           "href": "/volunteer/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000019",
@@ -171,7 +195,9 @@
           "href": "/become-a-sponsor/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         }
       ]
     },
@@ -182,6 +208,7 @@
       "visible": true,
       "external": false,
       "newTab": false,
+      "style": "gold",
       "children": [
         {
           "id": "8cbf0000-0000-4000-8000-000000000021",
@@ -190,7 +217,9 @@
           "href": "/innovation-day/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000022",
@@ -199,7 +228,9 @@
           "href": "/innovation-day/2026-speakers/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000023",
@@ -208,7 +239,9 @@
           "href": "/innovation-day/sponsors/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000024",
@@ -217,7 +250,9 @@
           "href": "/innovation-day/donations/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000025",
@@ -226,7 +261,9 @@
           "href": "/innovation-day/student-committee-and-ambassadors/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         }
       ]
     },
@@ -237,6 +274,7 @@
       "visible": true,
       "external": false,
       "newTab": false,
+      "style": "gold",
       "children": [
         {
           "id": "8cbf0000-0000-4000-8000-000000000027",
@@ -245,6 +283,7 @@
           "visible": true,
           "external": false,
           "newTab": false,
+          "style": "gold",
           "children": [
             {
               "id": "8cbf0000-0000-4000-8000-000000000028",
@@ -253,7 +292,8 @@
               "href": "/archive/2025/paper-presenters/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             }
           ]
         },
@@ -264,7 +304,9 @@
           "href": "/archive/proceedings/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         }
       ]
     },
@@ -276,6 +318,7 @@
       "visible": true,
       "external": false,
       "newTab": false,
+      "style": "gold",
       "children": [
         {
           "id": "8cbf0000-0000-4000-8000-000000000031",
@@ -284,7 +327,9 @@
           "href": "/about/board_organization/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000032",
@@ -293,6 +338,7 @@
           "visible": true,
           "external": false,
           "newTab": false,
+          "style": "gold",
           "children": [
             {
               "id": "8cbf0000-0000-4000-8000-000000000033",
@@ -301,7 +347,8 @@
               "href": "/about/governance/code-of-conduct/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000034",
@@ -310,7 +357,8 @@
               "href": "/about/governance/cancellation-policy/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000035",
@@ -319,7 +367,8 @@
               "href": "/about/governance/generative-ai-policy/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000036",
@@ -328,7 +377,8 @@
               "href": "/about/governance/conflict-of-interest-policy/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000037",
@@ -337,7 +387,8 @@
               "href": "/about/governance/document-retention-policy/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000038",
@@ -346,7 +397,8 @@
               "href": "/about/governance/privacy-compliance-policy/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000039",
@@ -355,7 +407,8 @@
               "href": "/about/governance/whistle-blower-policy/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             },
             {
               "id": "8cbf0000-0000-4000-8000-000000000040",
@@ -364,7 +417,8 @@
               "href": "/about/governance/financial-policy/",
               "visible": true,
               "external": false,
-              "newTab": false
+              "newTab": false,
+              "style": "gold"
             }
           ]
         },
@@ -375,7 +429,9 @@
           "href": "/about/donate/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000042",
@@ -384,7 +440,9 @@
           "href": "/about/contact/",
           "visible": true,
           "external": false,
-          "newTab": false
+          "newTab": false,
+          "style": "gold",
+          "children": []
         }
       ]
     },
@@ -396,7 +454,8 @@
       "visible": true,
       "external": false,
       "newTab": false,
-      "style": "gold"
+      "style": "gold",
+      "children": []
     }
   ]
 }

@@ -4,10 +4,16 @@ import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
 import {
   escapeHtml,
-  loadNavigation,
-  renderNavigation,
-  validateNavigation,
+  loadNavigation as loadNavigationSource,
+  renderNavigation as renderNavigationSource,
+  validateNavigation as validateNavigationSource,
 } from '../../scripts/navigation.mjs';
+import { prepareHomepage } from '../../scripts/homepage.mjs';
+
+const options = { renderedPages: prepareHomepage().renderedPages };
+const loadNavigation = () => loadNavigationSource(undefined, options);
+const renderNavigation = (data) => renderNavigationSource(data, options);
+const validateNavigation = (data) => validateNavigationSource(data, options);
 
 const original = readFileSync(
   new URL('../fixtures/navigation/header-before.html', import.meta.url),

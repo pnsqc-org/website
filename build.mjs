@@ -15,6 +15,8 @@ import path, { join, relative } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { marked } from 'marked';
 import { loadNavigation, renderNavigation } from './scripts/navigation.mjs';
+import { prepareHomepage } from './scripts/homepage.mjs';
+import { renderConferenceReferences } from './scripts/conference.mjs';
 
 const require = createRequire(import.meta.url);
 const programData = require('./src/js/program-data.js');
@@ -913,7 +915,12 @@ function assembleDist() {
 
 async function main() {
   // Fail before touching dist/ when editorial navigation is invalid.
-  const navigation = renderNavigation(loadNavigation());
+  const homepage = prepareHomepage();
+  const navigationOptions = { renderedPages: homepage.renderedPages };
+  const navigation = renderNavigation(
+    loadNavigation(undefined, navigationOptions),
+    navigationOptions,
+  );
   // Step 1: Copy src/ to dist/
   console.log('\nbuild.mjs -> assembling dist/\n');
   assembleDist();
@@ -929,10 +936,12 @@ async function main() {
 
   for (const file of files) {
     let html = readFileSync(file, 'utf8');
+    html = html.replace('<!-- HOMEPAGE_CONTENT -->', () => homepage.html);
     const meta = parseMeta(html);
     const relFile = relative(DIST, file);
 
     html = injectPartials(html, file, DIST, navigation);
+    html = renderConferenceReferences(html, homepage.conference);
     html = wrapPrimaryContentInMain(html);
     html = injectHead(html, meta, config, file, DIST); // Pass DIST as baseDir
     html = injectGoogleTag(html, config);

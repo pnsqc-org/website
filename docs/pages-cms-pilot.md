@@ -1,7 +1,7 @@
 # PNSQC Pages CMS pilot
 
 The pilot exposes website copy defaults, author biographies, 2025 paper titles and
-abstracts, media, and website navigation. Navigation is generated at build time
+abstracts, media, website navigation, conference settings and homepage sections. Navigation is generated at build time
 from the root `navigation.json`; desktop and mobile share the same content.
 The working branch is `pages-cms-pilot`. The approved navigation extension changes
 the header, build and interaction code; deployment settings and dependencies remain
@@ -469,4 +469,163 @@ scripts, inline styles or iframe markup. The current Markdown renderer is not a
 security boundary for arbitrary untrusted HTML, so retain human review in the pilot.
 Test schema failures, component output, unchanged SEO/routes, both-theme axe,
 keyboard interaction and responsive screenshots. Migrate one page at a time with
-reviewed rollback commits. No visual editor or new schema is installed here.
+reviewed rollback commits. The homepage extension below implements structured sections;
+no visual editor is installed.
+
+## Conference settings and homepage extension
+
+`conference.config.json` and `homepage.json` use schema version 1. The build reads
+them locally, validates them before replacing `dist/`, renders HTML templates in
+`src/_partials/homepage/`, and then performs the existing partial/SEO injection.
+Neither JSON file is published or fetched by the browser. Homepage metadata stays
+in `src/index.html`; site-wide defaults remain in `site.config.json`.
+
+### Conference schema and ownership
+
+| Field group                        | Meaning and consumers                                                                                                                                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `year`, `annualNumber`             | Active conference identity; homepage labels and ordinal, shared footer heading. Year changes require a coordinated route migration.                                                      |
+| `theme`, `status`                  | Optional theme (initially blank) and explicit editorial state (initially unspecified). Informational in this phase; no new theme/status banner is introduced.                            |
+| `startDate`, `endDate`, `timezone` | ISO dates and IANA timezone. Homepage, registration date range and at-a-glance heading share the dates.                                                                                  |
+| `venue`                            | Name, street address, city, region, postal code and map URL. Homepage and registration use shared values. Venue contact details, lodging offers and transport copy remain page-specific. |
+| `registration`                     | Editorial status, local page URL, MeetingHand registration URL, super/early-bird timestamps and sales-end date. Homepage countdown and registration pricing consume the same deadlines.  |
+| `cfp`                              | Editorial status, optional deadline, local page URL and submission URL. Current status is closed; the unverified original deadline stays blank.                                          |
+| `poster`                           | Editorial status, deadline, rolling-until-full policy and local/external URLs. Homepage, poster page, CFP notice and track notice share the deadline.                                    |
+| `countdown`                        | Visibility, conference-start timestamp, initial/expired labels and ordered stages referencing registration deadlines or `countdown.target`. No duplicate timestamps in stage records.    |
+
+Status and rolling-policy fields record editorial intent; they do not change an
+external service or automatically rewrite promotional prose. Editors must review
+the notices and visibility together when changing them. Dates are not advanced,
+offers hidden or registration closed merely because the build runs after a deadline.
+Registration pricing retains its pre-existing browser-local month/day selection;
+changing that behavior to year-aware expiration requires a separate content decision.
+Timezone identifies the conference; timestamp offsets must be entered explicitly.
+
+The complete matching-reference inventory is in
+[Conference content inventory](conference-content-inventory.md). Intentional boundaries:
+
+- `/conference/2026/` page identity, titles, route paths, document names, image paths,
+  sponsor campaign identifiers and navigation records stay attached to that year.
+  The navigation editor remains the owner of link labels, order and visibility.
+- The existing Author Resources table says **October 13–15**, while the homepage,
+  registration and at-a-glance say **October 12–14**. The former remains a documented
+  exception pending approval to correct content.
+- Workshop dates in `program-data.js` classify MeetingHand records; they are not
+  interchangeable with the conference end date. Program mapping, logos and the
+  generated 2026 presenter profiles remain integration configuration.
+- Innovation Day, archives, policy years, board history, event images and copyright
+  years are independent facts, not references to the current conference year.
+- MeetingHand owns program/speaker/sponsor records and registration transactions.
+  Meetup owns events; existing Luma overrides and Pages Functions remain unchanged.
+  Substack owns subscription processing and newsletter content. No records, tokens
+  or API authentication are copied into CMS content.
+
+### Homepage components
+
+`homepage.json` contains `schemaVersion` and an ordered `sections` array. Every
+section has a stable `id`, an allowlisted `type`, a boolean `visible` and the fields
+defined in `scripts/homepage-fields.json`. There is at most one of each section type.
+
+| Type            | Content fields                                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hero`          | Intro, description, image/alt, two button labels/destinations. Required, visible and first; provides the H1. Shared identity/location/dates and nested countdown are rendered by templates. |
+| `explore`       | Eyebrow, heading, description; ordered cards with stable ID, visibility, approved style, eyebrow, heading, description, label and URL.                                                      |
+| `poster`        | Image/alt, eyebrow, heading/highlight, introductory paragraphs, deadline sentence, callout, benefits heading, ordered benefit records and CTA.                                              |
+| `recent-events` | Heading, fallback image/alt and contact text/link. The section and its modal are added/removed together.                                                                                    |
+| `sponsors`      | Eyebrow, heading, description, help text, directory link and empty-state text. CMS visibility and MeetingHand's available-data visibility both apply.                                       |
+| `newsletter`    | Heading, description, disclosure, archive-link label, email label/placeholder, button and attribution. Substack endpoint and archive destination remain developer-owned.                    |
+
+Text is plain text, escaped for HTML. Highlighted phrases and paragraphs are separate
+fields; layout, SVGs, classes, forms, accessible labels and interaction hooks stay in
+templates. Cards and benefits support 1–12 items. The hero's countdown stays nested
+to preserve its position. Section IDs are stable content identifiers; existing DOM
+anchors remain fixed for integrations and incoming links.
+
+Shared values in editorial text use an allowlist such as `{conference.year}`,
+`{conference.posterDeadline}`, `{conference.posterUrl}` and
+`{conference.registrationUrl}`. Developer HTML templates use double braces.
+These are substitutions, not executable expressions. Unsupported references fail.
+Dates and URLs should be changed at their source rather than replaced with literals
+in each heading or button.
+
+### CMS operations and validation
+
+The Homepage editor uses native `type: block`, `list`, and `blockKey: type`.
+Editors can add a missing supported section, remove/hide optional sections and
+reorder them after the hero. Duplicating a singleton section or removing the H1
+fails the build. Native list controls also support card and benefit ordering.
+[Block syntax](https://pagescms.org/docs/configuration/fields/block/) and
+[list syntax](https://pagescms.org/docs/configuration/fields/) are documented upstream.
+
+Existing CMS editors, merge behavior and media libraries remain intact. Stable IDs
+use the UUID field with editing disabled. File operations remain disabled, while
+list operations remain available. The editor provides required/plain-text rules,
+image selectors, approved choices and ISO-format hints. Build validation additionally
+checks real dates, ordering, IDs, unknown fields, local destinations and anchors,
+image existence, alternative text, URL schemes and HTML injection.
+
+Navigation fragment validation receives rendered homepage content. Hiding Recent
+Events while navigation still links to `/#recent-events` fails with a fragment error.
+Coordinate the navigation edit first. Hidden content must still be valid.
+
+Hosted acceptance remains pending: confirm UUID creation, block add/remove/reorder,
+image selection, blank optional fields and merge behavior in the actual hosted CMS.
+Changing a block's type may retain old keys under merge mode; remove and recreate
+the section instead if validation reports unsupported fields. If native block
+round-tripping proves unsuitable, use fixed typed objects plus an ordered ID list;
+no custom plugin is required. Local tests do not establish hosted behavior.
+
+### Rollover and recovery
+
+Conference rollover is a coordinated maintainer task: create the new year's routes
+and assets, confirm external event identifiers, update shared settings, navigation,
+page titles, program mappings and promotional notices, and run all checks. Preserve
+the previous year's historical routes/data. Updating `year` alone is intentionally
+insufficient and may fail destination/date validation.
+
+CMS saves are commits on the selected branch. Review the Cloudflare preview associated
+with that exact commit, including `/`, `/register/`, `/cfp/`, `/conference/2026/poster/`,
+`/conference/2026/tracks/` and `/conference/2026/at-a-glance/`. Check both themes and
+phone/desktop sizes, countdown transitions, card links, recent-event modal, sponsors
+and newsletter. A failed build may leave the previous preview visible.
+
+For recovery, restore the affected JSON record/file from the last known-good commit,
+preserving IDs. Keep schema, templates and build changes together if reverting the
+whole feature. Do not edit `dist/` or discard another editor's changes. On initial
+fetch the local branch was clean and one commit behind origin: `5e0256e`, a CMS
+navigation update hiding a registration submenu link. It was not merged or overwritten;
+integration with that commit remains a maintainer step under the no-merge constraint.
+
+### Verification
+
+`tests/fixtures/homepage/before.html` preserves the pre-extraction source.
+`node scripts/check-homepage.mjs --baseline` captures pre-change built screenshots;
+run without that flag after rebuilding to compare. Artifacts stay in `.cache/homepage/`.
+The browser clock is fixed and external requests are blocked to isolate layout.
+The four 1440px/390px dark/light screenshots matched exactly. This does not claim
+live API success; existing program/events/browser integration tests and hosted
+preview checks cover those separate concerns.
+
+The homepage tests compare the full DOM content, classes and integration attributes
+against the original, plus ordering, visibility, shared dates, required fields,
+invalid dates/URLs, missing alt text, IDs and injection. Existing navigation/title
+tests now consume rendered homepage content and retain their original assertions.
+Registration script tests receive build-generated pricing data and retain the
+original expected behavior. Final command results are recorded in the implementation
+handoff; hosted CMS saves, production deployment and live subscription submissions
+are not performed by this implementation.
+
+Local verification on this implementation:
+
+- `npm run lint` and `npm run format`: passed.
+- Explicit Prettier checks for the configuration, build modules, tests and docs: passed.
+- `npm test`: 173 tests passed across 18 files. Vitest required elevated execution
+  because the sandbox blocked its temporary configuration under `node_modules`.
+- `npm run build`: passed.
+- Homepage DOM comparison and four desktop/mobile dark/light screenshots: matched.
+- `npm run audit:a11y -- --skip-build`: 72 page/theme combinations, zero violations.
+  The report write required elevated execution after a sandbox permission failure.
+- `git diff --check`: passed. No commits, pushes, merges or deployments performed.
+
+The existing separately documented open-mobile-navigation contrast finding is
+outside these closed-menu page scans and has not been changed or suppressed.

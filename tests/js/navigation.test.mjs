@@ -2,7 +2,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
-import { loadNavigation, renderNavigation } from '../../scripts/navigation.mjs';
+import {
+  loadNavigation as loadSource,
+  renderNavigation as renderSource,
+} from '../../scripts/navigation.mjs';
+import { prepareHomepage } from '../../scripts/homepage.mjs';
+const options = { renderedPages: prepareHomepage().renderedPages };
+const loadNavigation = () => loadSource(undefined, options);
+const renderNavigation = (data) => renderSource(data, options);
 
 const source = readFileSync(new URL('../../src/js/navigation.js', import.meta.url), 'utf8');
 const header = readFileSync(new URL('../../src/_partials/header.html', import.meta.url), 'utf8');

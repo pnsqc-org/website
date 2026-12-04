@@ -60,7 +60,7 @@ og_image_alt: Attendees discussing a poster paper presentation at PNSQC.
 
           <div class="mt-8 mb-8 text-center">
             <a
-              href="https://meetinghand.com/e/pnsqc-2026/abstract"
+              href="{{conference.posterExternalUrl}}"
               class="button-gold inline-flex items-center gap-2 px-10 py-5 font-bold text-lg rounded-lg transition-colors shadow-xl"
             >
               Submit your poster proposal
@@ -84,7 +84,7 @@ og_image_alt: Attendees discussing a poster paper presentation at PNSQC.
             </p>
             <p>
               Space is limited. Proposals are reviewed on a rolling basis and accepted until all
-              spots are filled or September 22, whichever comes first.
+              spots are filled or {{conference.posterDeadline}}, whichever comes first.
             </p>
           </div>
 
@@ -326,9 +326,10 @@ og_image_alt: Attendees discussing a poster paper presentation at PNSQC.
           <ol>
             <li>
               <strong>Submit your proposal early.</strong> Proposals are accepted on a rolling basis
-              until all spots are filled or September 22, whichever comes first. Include your poster
-              title, a short abstract of 250 to 500 words, a brief bio for each presenter, and an
-              optional sketch. The program committee will notify you by September 24.
+              until all spots are filled or {{conference.posterDeadline}}, whichever comes first.
+              Include your poster title, a short abstract of 250 to 500 words, a brief bio for each
+              presenter, and an optional sketch. The program committee will notify you by September
+              24.
             </li>
             <li>
               <strong>Create your poster and optional handout.</strong> Focus on what you are most
@@ -353,12 +354,13 @@ og_image_alt: Attendees discussing a poster paper presentation at PNSQC.
             </ul>
             <p>
               Spots are limited. Proposals are reviewed on a rolling basis and accepted until all
-              spots are filled or September 22, 2026, whichever comes first. Submit early.
+              spots are filled or {{conference.posterDeadline}}, 2026, whichever comes first. Submit
+              early.
             </p>
             <p>
-              <strong>Submission cutoff:</strong> When all spots are filled or September 22, 2026,
-              whichever comes first. Accepted poster authors receive a 50% discount on conference
-              registration.
+              <strong>Submission cutoff:</strong> When all spots are filled or
+              {{conference.posterDeadline}}, 2026, whichever comes first. Accepted poster authors
+              receive a 50% discount on conference registration.
             </p>
           </div>
 

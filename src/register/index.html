@@ -62,7 +62,7 @@ og_image: /images/events/conference/2025/group_photo.jpg
               <h2
                 class="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-pnsqc-gold via-pnsqc-gold-light to-pnsqc-gold bg-clip-text text-transparent mb-8"
               >
-                October 12-14, 2026
+                {{conference.dateRangeHyphen}}
               </h2>
 
               <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -101,7 +101,7 @@ og_image: /images/events/conference/2025/group_photo.jpg
                   ></span>
                 </div>
                 <a
-                  href="https://meetinghand.com/e/pnsqc-2026/registration"
+                  href="{{conference.registrationExternalUrl}}"
                   class="button-gold inline-flex items-center gap-2 px-8 py-4 font-bold text-xl rounded-lg transition-all shadow-lg hover:shadow-xl pulse-glow"
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -128,13 +128,15 @@ og_image: /images/events/conference/2025/group_photo.jpg
           <div id="venue" class="content-panel gold-readable-surface">
             <h2 class="text-2xl font-bold text-white mb-4">Attend In-Person</h2>
             <p class="text-pnsqc-slate text-lg leading-relaxed">
-              PNSQC 2026 will be hosted at the University Place Hotel & Conference Center, located
-              in inner southwest Portland, Oregon.
+              PNSQC 2026 will be hosted at the {{conference.venueName}}, located in inner southwest
+              {{conference.location}}.
             </p>
             <br />
             <address class="not-italic text-pnsqc-slate text-lg leading-relaxed">
-              <div class="text-white font-semibold">University Place Hotel & Conference Center</div>
-              <div>310 SW Lincoln Street, Portland, Oregon 97201</div>
+              <div class="text-white font-semibold">{{conference.venueName}}</div>
+              <div>
+                {{conference.venueAddress}}, {{conference.location}} {{conference.venuePostalCode}}
+              </div>
               <div>
                 (503) 221-0140 &nbsp;|&nbsp;
                 <a class="inline-text-link" href="mailto:uplace@pdx.edu">uplace@pdx.edu</a>
@@ -147,7 +149,7 @@ og_image: /images/events/conference/2025/group_photo.jpg
             <p class="mt-5 text-pnsqc-slate text-lg leading-relaxed">
               <a
                 class="text-pnsqc-gold hover:text-pnsqc-gold-light transition-colors"
-                href="https://www.google.com/maps?q=University+Place+Hotel+%26+Conference+Center+310+SW+Lincoln+Street+Portland+OR+97201"
+                href="{{conference.venueMapUrl}}"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -345,7 +347,10 @@ og_image: /images/events/conference/2025/group_photo.jpg
 
           <div class="content-panel gold-readable-surface--tinted">
             <h2 class="text-2xl font-bold text-white mb-6">Registration Pricing</h2>
-            <table class="pricing-table w-full border-collapse">
+            <table
+              class="pricing-table w-full border-collapse"
+              data-conference-pricing="{{conference.pricingJson}}"
+            >
               <colgroup>
                 <col />
                 <col />
@@ -359,11 +364,11 @@ og_image: /images/events/conference/2025/group_photo.jpg
                   </th>
                   <th class="py-4 px-4 text-center text-pnsqc-gold font-bold text-lg">
                     <span>Super Early Bird</span>
-                    <span class="block"> (ends June 30) </span>
+                    <span class="block"> (ends {{conference.superEarlyBirdDate}}) </span>
                   </th>
                   <th class="py-4 px-4 text-center text-pnsqc-gold font-bold text-lg">
                     <span>Early Bird</span>
-                    <span class="block"> (ends Sept 15) </span>
+                    <span class="block"> (ends {{conference.earlyBirdDateShort}}) </span>
                   </th>
                   <th class="py-4 px-4 text-center text-pnsqc-gold font-bold text-lg">Regular</th>
                 </tr>
@@ -428,7 +433,7 @@ og_image: /images/events/conference/2025/group_photo.jpg
                   </div>
                   <div class="rounded-lg bg-white/5 border border-white/10 p-4">
                     <div class="text-white font-semibold mb-1">Where</div>
-                    <div>University Place Hotel, 310 SW Lincoln Street, Portland, OR</div>
+                    <div>University Place Hotel, {{conference.venueAddress}}, Portland, OR</div>
                   </div>
                 </div>
               </div>
@@ -463,7 +468,7 @@ og_image: /images/events/conference/2025/group_photo.jpg
               ></span>
             </div>
             <a
-              href="https://meetinghand.com/e/pnsqc-2026/registration"
+              href="{{conference.registrationExternalUrl}}"
               class="button-gold inline-flex items-center gap-2 px-8 py-4 font-bold text-xl rounded-lg transition-all shadow-lg hover:shadow-xl pulse-glow"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

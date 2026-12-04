@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
+import { prepareHomepage } from '../../scripts/homepage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SRC = join(ROOT, 'src');
@@ -87,7 +88,7 @@ test('source page titles match the first h1, folder hierarchy, and PNSQC suffix'
   assert.ok(htmlFiles.length > 0, 'expected source HTML pages to exist');
 
   for (const filePath of htmlFiles) {
-    const html = readFileSync(filePath, 'utf8');
+    const html = readFileSync(filePath, 'utf8').replace('<!-- HOMEPAGE_CONTENT -->', () => prepareHomepage().html);
     const metaTitle = readMetaTitle(html, filePath);
     const { document } = new JSDOM(html).window;
     const h1 = document.querySelector('h1');

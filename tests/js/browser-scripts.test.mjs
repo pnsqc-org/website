@@ -1,3 +1,4 @@
+import { loadConference, pricingPeriods } from '../../scripts/conference.mjs';
 // @vitest-environment jsdom
 
 import assert from 'node:assert/strict';
@@ -131,7 +132,7 @@ test('pricing-period highlights the active column, badges, and summary copy', as
   `);
   vi.setSystemTime(new Date('2026-06-30T12:00:00Z'));
 
-  await importFreshSrcModule('pricing-period.js');
+  await loadPricingPeriod();
 
   assert.equal(
     document.querySelector('[data-pricing-period-badge]').textContent,
@@ -152,7 +153,7 @@ test('pricing-period handles regular pricing and missing pricing tables', async 
     <table class="pricing-table"><tbody><tr><td>A</td><td>B</td><td>C</td><td>D</td></tr></tbody></table>
   `);
   vi.setSystemTime(new Date('2026-09-16T12:00:00Z'));
-  await importFreshSrcModule('pricing-period.js');
+  await loadPricingPeriod();
   assert.match(
     document.querySelector('.pricing-period-summary').textContent,
     /sales end October 11/,
@@ -163,7 +164,7 @@ test('pricing-period handles regular pricing and missing pricing tables', async 
   );
 
   resetDom('<span data-pricing-period-badge>unchanged</span>');
-  await importFreshSrcModule('pricing-period.js');
+  await loadPricingPeriod();
   assert.equal(document.querySelector('[data-pricing-period-badge]').textContent, 'unchanged');
 });
 
@@ -183,7 +184,7 @@ test('pricing-period hides badges when Date construction is invalid', async () =
     <table class="pricing-table"><tbody><tr><td>A</td><td>B</td><td>C</td><td>D</td></tr></tbody></table>
   `);
 
-  await importFreshSrcModule('pricing-period.js');
+  await loadPricingPeriod();
 
   assert.equal(document.querySelector('[data-pricing-period-badge]').textContent, '');
   assert.equal(
@@ -525,3 +526,9 @@ test('sponsor directory handles absent roots, missing endpoints, non-ok response
   await flushPromises();
   assert.equal(document.querySelector('[data-sponsor-empty]').hidden, false);
 });
+
+async function loadPricingPeriod() {
+  const table = document.querySelector('.pricing-table');
+  if (table) table.dataset.conferencePricing = JSON.stringify(pricingPeriods(loadConference()));
+  await importFreshSrcModule('pricing-period.js');
+}

@@ -72,7 +72,7 @@ function resolveInternal(srcDir, route, seen = new Set()) {
   return null;
 }
 
-function validateHref(item, location, srcDir) {
+function validateHref(item, location, srcDir, renderedPages = {}) {
   const href = item.href;
   if (href === undefined || href === '') {
     if (item.type !== 'dropdown') fail(location, 'enter a destination URL for this link.');
@@ -120,15 +120,20 @@ function validateHref(item, location, srcDir) {
   const file = resolveInternal(srcDir, route);
   if (!file) fail(location, `internal destination "${href}" does not exist in src/ or _redirects.`);
   if (fragment && file.endsWith('.html')) {
-    const ids = [...readFileSync(file, 'utf8').matchAll(/\bid\s*=\s*["']([^"']+)["']/g)].map(
-      (match) => match[1],
-    );
+    const ids = [
+      ...(renderedPages[route] ?? readFileSync(file, 'utf8')).matchAll(
+        /\bid\s*=\s*["']([^"']+)["']/g,
+      ),
+    ].map((match) => match[1]);
     if (!ids.includes(fragment))
       fail(location, `fragment "#${fragment}" does not exist in the destination page.`);
   }
 }
 
-export function validateNavigation(data, { srcDir = path.join(ROOT, 'src') } = {}) {
+export function validateNavigation(
+  data,
+  { srcDir = path.join(ROOT, 'src'), renderedPages = {} } = {},
+) {
   if (
     !data ||
     typeof data !== 'object' ||
@@ -170,7 +175,7 @@ export function validateNavigation(data, { srcDir = path.join(ROOT, 'src') } = {
         fail(location, 'the only approved CTA style is gold.');
       if (item.type === 'cta' && item.style !== 'gold')
         fail(location, 'choose the gold CTA style.');
-      validateHref(item, location, srcDir);
+      validateHref(item, location, srcDir, renderedPages);
       if (item.children !== undefined && !Array.isArray(item.children))
         fail(location, 'children must be a list.');
       const children = item.children || [];
@@ -192,14 +197,14 @@ export function validateNavigation(data, { srcDir = path.join(ROOT, 'src') } = {
   return data;
 }
 
-export function loadNavigation(file = path.join(ROOT, 'navigation.json')) {
+export function loadNavigation(file = path.join(ROOT, 'navigation.json'), options = {}) {
   let data;
   try {
     data = JSON.parse(readFileSync(file, 'utf8'));
   } catch (error) {
     fail('file', `cannot read JSON: ${error.message}`);
   }
-  return validateNavigation(data);
+  return validateNavigation(data, options);
 }
 
 export function escapeHtml(value) {

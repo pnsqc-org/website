@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @source '../../scripts/navigation.mjs';
+@source '../../scripts/homepage.mjs';
 
 @theme {
   /* PNSQC Brand Colors - warm, community-focused palette */

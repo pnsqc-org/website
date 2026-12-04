@@ -1,0 +1,87 @@
+<section class="relative flex items-center">
+  <div class="relative home-container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <!-- Left: Text Content -->
+      <div class="order-2 lg:order-1">
+        <h1 class="font-bold leading-tight text-center">
+          <span class="block text-2xl sm:text-3xl text-white tracking-wider mb-2">{{intro}}</span>
+          <span
+            style="padding-bottom: 0.14em"
+            class="block text-5xl sm:text-6xl lg:text-6xl italic bg-gradient-to-r from-pnsqc-gold to-pnsqc-gold-light bg-clip-text text-transparent glow-text-gold"
+          >
+            The {{conference.annualNumber}}<sup class="text-pnsqc-gold" style="font-size: 0.6em"
+              >{{conference.ordinal}}</sup
+            >
+            ANNUAL PNSQC
+          </span>
+        </h1>
+
+        <!-- Location & Date -->
+        <div
+          class="mt-4 flex flex-col sm:flex-row flex-wrap justify-center items-center gap-2 sm:gap-4 text-pnsqc-cyan"
+        >
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+            <span class="text-lg font-medium">{{conference.location}}</span>
+          </div>
+          <span class="text-pnsqc-slate hidden sm:inline">&bull;</span>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+            <span class="text-lg font-medium">{{conference.dateRange}}</span>
+          </div>
+        </div>
+
+        <p class="mt-4 text-lg sm:text-xl text-pnsqc-slate text-center leading-relaxed">
+          {{description}}
+        </p>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+          <a
+            href="{{button1Url}}"
+            class="inline-flex items-center gap-2 px-6 py-3 border border-pnsqc-cyan/50 bg-pnsqc-cyan/10 text-white font-medium rounded-lg hover:bg-pnsqc-cyan/20 transition-colors"
+          >
+            {{button1Label}}
+          </a>
+          <a
+            href="{{button2Url}}"
+            class="inline-flex items-center gap-2 px-6 py-3 border border-pnsqc-gold/50 bg-pnsqc-gold/10 text-white font-medium rounded-lg hover:bg-pnsqc-gold/20 transition-colors"
+          >
+            {{button2Label}}
+          </a>
+        </div>
+
+        <!-- Registration Countdown (progressive enhancement) -->
+        <div class="mt-6">{{countdown}}</div>
+      </div>
+
+      <!-- Right: Hero Image -->
+      <div class="relative block order-1 lg:order-2">
+        <div
+          class="rounded-2xl overflow-hidden border border-pnsqc-gold/20 shadow-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50"
+        >
+          <img src="{{image}}" alt="{{imageAlt}}" class="w-full h-auto" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

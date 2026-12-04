@@ -2,26 +2,14 @@
   const pricingTable = document.querySelector('.pricing-table');
   if (!pricingTable) return;
 
-  const periods = [
-    {
-      month: 5,
-      day: 30,
-      columnIndex: 1,
-      label: 'Super Early Bird',
-      ctaSuffix: 'Super Early Bird pricing ends June 30',
-      savings: 320,
-      windowClose: 'June 30',
-    },
-    {
-      month: 8,
-      day: 15,
-      columnIndex: 2,
-      label: 'Early Bird',
-      ctaSuffix: 'Early Bird pricing ends Sept 15',
-      savings: 160,
-      windowClose: 'Sept 15',
-    },
-  ];
+  let settings;
+  try {
+    settings = JSON.parse(pricingTable.dataset.conferencePricing || 'null');
+  } catch {
+    return;
+  }
+  if (!settings || !Array.isArray(settings.periods) || !settings.regular) return;
+  const { periods, regular } = settings;
 
   const getActivePeriod = (today = new Date()) => {
     if (!(today instanceof Date) || Number.isNaN(today.getTime())) return null;
@@ -32,13 +20,7 @@
     return (
       periods.find(
         (period) => month < period.month || (month === period.month && day <= period.day),
-      ) || {
-        columnIndex: 3,
-        label: 'Regular',
-        ctaSuffix: 'sales end October 11',
-        savings: 0,
-        windowClose: 'October 11',
-      }
+      ) || regular
     );
   };
 

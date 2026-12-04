@@ -1,0 +1,202 @@
+{
+  "hero": {
+    "intro": {
+      "kind": "text",
+      "required": true
+    },
+    "description": {
+      "kind": "text",
+      "required": true
+    },
+    "image": {
+      "kind": "image",
+      "required": true
+    },
+    "imageAlt": {
+      "kind": "text",
+      "required": true
+    },
+    "button1Label": {
+      "kind": "text",
+      "required": true
+    },
+    "button1Url": {
+      "kind": "url",
+      "required": true
+    },
+    "button2Label": {
+      "kind": "text",
+      "required": true
+    },
+    "button2Url": {
+      "kind": "url",
+      "required": true
+    }
+  },
+  "explore": {
+    "eyebrow": {
+      "kind": "text",
+      "required": true
+    },
+    "heading": {
+      "kind": "text",
+      "required": true
+    },
+    "description": {
+      "kind": "text",
+      "required": true
+    },
+    "cards": {
+      "kind": "cards",
+      "required": true
+    }
+  },
+  "poster": {
+    "image": {
+      "kind": "image",
+      "required": true
+    },
+    "imageAlt": {
+      "kind": "text",
+      "required": true
+    },
+    "eyebrow": {
+      "kind": "text",
+      "required": true
+    },
+    "heading": {
+      "kind": "text",
+      "required": true
+    },
+    "headingHighlight": {
+      "kind": "text",
+      "required": true
+    },
+    "introduction": {
+      "kind": "text",
+      "required": true
+    },
+    "description": {
+      "kind": "text",
+      "required": true
+    },
+    "deadline": {
+      "kind": "text",
+      "required": true
+    },
+    "calloutHeading": {
+      "kind": "text",
+      "required": true
+    },
+    "calloutDescription": {
+      "kind": "text",
+      "required": true
+    },
+    "benefitsHeading": {
+      "kind": "text",
+      "required": true
+    },
+    "buttonLabel": {
+      "kind": "text",
+      "required": true
+    },
+    "buttonUrl": {
+      "kind": "url",
+      "required": true
+    },
+    "benefits": {
+      "kind": "benefits",
+      "required": true
+    }
+  },
+  "recent-events": {
+    "heading": {
+      "kind": "text",
+      "required": true
+    },
+    "fallbackImage": {
+      "kind": "image",
+      "required": true
+    },
+    "fallbackAlt": {
+      "kind": "text",
+      "required": true
+    },
+    "contactText": {
+      "kind": "text",
+      "required": true
+    },
+    "contactLabel": {
+      "kind": "text",
+      "required": true
+    },
+    "contactUrl": {
+      "kind": "emailUrl",
+      "required": true
+    }
+  },
+  "sponsors": {
+    "eyebrow": {
+      "kind": "text",
+      "required": true
+    },
+    "heading": {
+      "kind": "text",
+      "required": true
+    },
+    "description": {
+      "kind": "text",
+      "required": true
+    },
+    "helpText": {
+      "kind": "text",
+      "required": true
+    },
+    "buttonLabel": {
+      "kind": "text",
+      "required": true
+    },
+    "buttonUrl": {
+      "kind": "url",
+      "required": true
+    },
+    "emptyText": {
+      "kind": "text",
+      "required": true
+    }
+  },
+  "newsletter": {
+    "heading": {
+      "kind": "text",
+      "required": true
+    },
+    "description": {
+      "kind": "text",
+      "required": true
+    },
+    "disclosure": {
+      "kind": "text",
+      "required": true
+    },
+    "archiveLabel": {
+      "kind": "text",
+      "required": true
+    },
+    "emailLabel": {
+      "kind": "text",
+      "required": true
+    },
+    "placeholder": {
+      "kind": "text",
+      "required": true
+    },
+    "buttonLabel": {
+      "kind": "text",
+      "required": true
+    },
+    "message": {
+      "kind": "text",
+      "required": true
+    }
+  }
+}

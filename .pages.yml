@@ -18,6 +18,748 @@ media:
     extensions: [pdf, docx, pptx]
 
 content:
+  - name: 'conference-settings'
+    label: 'Conference Settings'
+    type: 'file'
+    path: 'conference.config.json'
+    format: 'json'
+    operations: false
+    fields:
+      - name: 'schemaVersion'
+        label: 'Schema Version'
+        type: 'number'
+        required: true
+        readonly: true
+      - name: 'year'
+        label: 'Year'
+        type: 'number'
+        required: true
+        description: 'Year rollover requires matching routes, navigation, API mappings and an administrator review. Do not change this alone.'
+      - name: 'annualNumber'
+        label: 'Annual Number'
+        type: 'number'
+        required: true
+      - name: 'theme'
+        label: 'Theme'
+        type: 'string'
+        required: false
+      - name: 'status'
+        label: 'Status'
+        type: 'select'
+        required: true
+        description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+        options:
+          values:
+            - 'unspecified'
+            - 'upcoming'
+            - 'in-progress'
+            - 'completed'
+      - name: 'startDate'
+        label: 'Start Date'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+          message: 'Use ISO format as shown; the build also validates calendar dates.'
+      - name: 'endDate'
+        label: 'End Date'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+          message: 'Use ISO format as shown; the build also validates calendar dates.'
+      - name: 'timezone'
+        label: 'Timezone'
+        type: 'string'
+        required: true
+      - name: 'venue'
+        label: 'Venue'
+        type: 'object'
+        fields:
+          - name: 'name'
+            label: 'Name'
+            type: 'string'
+            required: true
+          - name: 'address'
+            label: 'Address'
+            type: 'string'
+            required: true
+          - name: 'city'
+            label: 'City'
+            type: 'string'
+            required: true
+          - name: 'region'
+            label: 'Region'
+            type: 'string'
+            required: true
+          - name: 'postalCode'
+            label: 'Postal Code'
+            type: 'string'
+            required: true
+          - name: 'mapUrl'
+            label: 'Map Url'
+            type: 'string'
+            required: true
+      - name: 'registration'
+        label: 'Registration'
+        type: 'object'
+        fields:
+          - name: 'status'
+            label: 'Status'
+            type: 'select'
+            required: true
+            description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+            options:
+              values:
+                - 'unspecified'
+                - 'promoted'
+                - 'open'
+                - 'closed'
+          - name: 'pageUrl'
+            label: 'Page Url'
+            type: 'string'
+            required: true
+          - name: 'url'
+            label: 'Url'
+            type: 'string'
+            required: true
+          - name: 'superEarlyBirdDeadline'
+            label: 'Super Early Bird Deadline'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'earlyBirdDeadline'
+            label: 'Early Bird Deadline'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'salesEndDate'
+            label: 'Sales End Date'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+      - name: 'cfp'
+        label: 'Cfp'
+        type: 'object'
+        fields:
+          - name: 'status'
+            label: 'Status'
+            type: 'select'
+            required: true
+            description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+            options:
+              values:
+                - 'unspecified'
+                - 'promoted'
+                - 'open'
+                - 'closed'
+          - name: 'deadline'
+            label: 'Deadline'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'pageUrl'
+            label: 'Page Url'
+            type: 'string'
+            required: true
+          - name: 'url'
+            label: 'Url'
+            type: 'string'
+            required: true
+      - name: 'poster'
+        label: 'Poster'
+        type: 'object'
+        fields:
+          - name: 'status'
+            label: 'Status'
+            type: 'select'
+            required: true
+            description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+            options:
+              values:
+                - 'unspecified'
+                - 'promoted'
+                - 'open'
+                - 'closed'
+          - name: 'deadline'
+            label: 'Deadline'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'rollingUntilFull'
+            label: 'Rolling Until Full'
+            type: 'boolean'
+            required: true
+          - name: 'pageUrl'
+            label: 'Page Url'
+            type: 'string'
+            required: true
+          - name: 'url'
+            label: 'Url'
+            type: 'string'
+            required: true
+      - name: 'countdown'
+        label: 'Countdown'
+        type: 'object'
+        fields:
+          - name: 'visible'
+            label: 'Visible'
+            type: 'boolean'
+            required: true
+          - name: 'target'
+            label: 'Target'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'initialLabel'
+            label: 'Initial Label'
+            type: 'string'
+            required: true
+          - name: 'expiredText'
+            label: 'Expired Text'
+            type: 'string'
+            required: true
+          - name: 'stages'
+            label: 'Countdown stages'
+            type: 'object'
+            list:
+              min: 1
+              max: 3
+            fields:
+              - name: 'id'
+                type: 'string'
+                required: true
+                label: 'Stable identifier'
+              - name: 'target'
+                type: 'select'
+                required: true
+                options:
+                  values:
+                    - 'registration.superEarlyBirdDeadline'
+                    - 'registration.earlyBirdDeadline'
+                    - 'countdown.target'
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+  - name: 'homepage'
+    label: 'Homepage'
+    type: 'file'
+    path: 'homepage.json'
+    format: 'json'
+    operations: false
+    fields:
+      - name: 'schemaVersion'
+        type: 'number'
+        readonly: true
+        required: true
+      - name: 'sections'
+        label: 'Homepage sections'
+        description: 'Keep one visible Hero first. Each type can appear once. Hide or remove other sections and reorder them. Update navigation before removing an anchor destination.'
+        type: 'block'
+        blockKey: 'type'
+        list:
+          min: 1
+          max: 6
+          collapsible:
+            summary: '{fields.type}'
+        blocks:
+          - name: 'hero'
+            label: 'Hero'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'visible'
+                label: 'Show this section'
+                type: 'boolean'
+                default: true
+              - name: 'intro'
+                label: 'Intro'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'image'
+                label: 'Image'
+                type: 'image'
+                required: true
+                options:
+                  media: 'images'
+              - name: 'imageAlt'
+                label: 'Image Alt'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'button1Label'
+                label: 'Button1Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'button1Url'
+                label: 'Button1Url'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+              - name: 'button2Label'
+                label: 'Button2Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'button2Url'
+                label: 'Button2Url'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+          - name: 'explore'
+            label: 'Explore'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'visible'
+                label: 'Show this section'
+                type: 'boolean'
+                default: true
+              - name: 'eyebrow'
+                label: 'Eyebrow'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'heading'
+                label: 'Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'cards'
+                label: 'Conference cards'
+                type: 'object'
+                list:
+                  min: 1
+                  max: 12
+                  collapsible:
+                    summary: '{fields.heading}'
+                fields:
+                  - name: 'id'
+                    label: 'Permanent identifier'
+                    type: 'uuid'
+                    required: true
+                    options:
+                      editable: false
+                  - name: 'visible'
+                    label: 'Show this card'
+                    type: 'boolean'
+                    default: true
+                  - name: 'variant'
+                    label: 'Approved card style'
+                    type: 'select'
+                    required: true
+                    default: 'gold'
+                    options:
+                      values:
+                        - 'gold'
+                        - 'cyan'
+                        - 'emerald'
+                        - 'purple'
+                  - name: 'eyebrow'
+                    label: 'Eyebrow'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'heading'
+                    label: 'Heading'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'description'
+                    label: 'Description'
+                    type: 'text'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'label'
+                    label: 'Label'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'url'
+                    label: 'Url'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+                    description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+          - name: 'poster'
+            label: 'Poster'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'visible'
+                label: 'Show this section'
+                type: 'boolean'
+                default: true
+              - name: 'image'
+                label: 'Image'
+                type: 'image'
+                required: true
+                options:
+                  media: 'images'
+              - name: 'imageAlt'
+                label: 'Image Alt'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'eyebrow'
+                label: 'Eyebrow'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'heading'
+                label: 'Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'headingHighlight'
+                label: 'Heading Highlight'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'introduction'
+                label: 'Introduction'
+                type: 'text'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'deadline'
+                label: 'Deadline'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'calloutHeading'
+                label: 'Callout Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'calloutDescription'
+                label: 'Callout Description'
+                type: 'text'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'benefitsHeading'
+                label: 'Benefits Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'buttonLabel'
+                label: 'Button Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'buttonUrl'
+                label: 'Button Url'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+              - name: 'benefits'
+                label: 'Benefits'
+                type: 'object'
+                list:
+                  min: 1
+                  max: 12
+                fields:
+                  - name: 'id'
+                    label: 'Permanent identifier'
+                    type: 'uuid'
+                    required: true
+                    options:
+                      editable: false
+                  - name: 'text'
+                    label: 'Text'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+          - name: 'recent-events'
+            label: 'Recent events'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'visible'
+                label: 'Show this section'
+                type: 'boolean'
+                default: true
+              - name: 'heading'
+                label: 'Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'fallbackImage'
+                label: 'Fallback Image'
+                type: 'image'
+                required: true
+                options:
+                  media: 'images'
+              - name: 'fallbackAlt'
+                label: 'Fallback Alt'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'contactText'
+                label: 'Contact Text'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'contactLabel'
+                label: 'Contact Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'contactUrl'
+                label: 'Contact Url'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+          - name: 'sponsors'
+            label: 'Sponsors'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'visible'
+                label: 'Show this section'
+                type: 'boolean'
+                default: true
+              - name: 'eyebrow'
+                label: 'Eyebrow'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'heading'
+                label: 'Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'helpText'
+                label: 'Help Text'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'buttonLabel'
+                label: 'Button Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'buttonUrl'
+                label: 'Button Url'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+              - name: 'emptyText'
+                label: 'Empty Text'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+          - name: 'newsletter'
+            label: 'Newsletter'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'visible'
+                label: 'Show this section'
+                type: 'boolean'
+                default: true
+              - name: 'heading'
+                label: 'Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'disclosure'
+                label: 'Disclosure'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'archiveLabel'
+                label: 'Archive Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'emailLabel'
+                label: 'Email Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'placeholder'
+                label: 'Placeholder'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'buttonLabel'
+                label: 'Button Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'message'
+                label: 'Message'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+
   - name: website-navigation
     label: Website Navigation
     type: file

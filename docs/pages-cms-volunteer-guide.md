@@ -1,7 +1,7 @@
 # PNSQC volunteer content editing
 
 Use Pages CMS to correct existing biographies, 2025 presentation text and website
-social-preview defaults, edit website navigation, conference settings, the homepage and shared footer,
+social-preview defaults, edit website navigation, conference settings, conference tracks, the homepage and shared footer,
 or upload images and documents. Your coordinator must
 finish access setup before you start. Current conference schedules and speakers
 are maintained in MeetingHand; ask the coordinator for those changes.
@@ -9,7 +9,7 @@ are maintained in MeetingHand; ask the coordinator for those changes.
 1. Open your Pages CMS invitation and sign in. Select the PNSQC website project and
    confirm the branch is `pages-cms-pilot`. If it is unavailable, contact the
    coordinator before editing.
-2. Choose Footer, Homepage, Conference Settings, Website Settings, Speakers and author biographies, or Historical
+2. Choose Conference — 2026 Track Descriptions, Footer, Homepage, Conference Settings, Website Settings, Speakers and author biographies, or Historical
    archives. Search for the name or presentation title and open it.
 3. Make a small correction. Biography and abstract fields support normal formatting
    controls for paragraphs, bold text and links. Identifiers and author relationships
@@ -174,3 +174,52 @@ page. Check both themes, narrow phone widths, link destinations and keyboard foc
 Newsletter testing should use the automated mock; do not create real subscriptions
 as a layout check. Hosted CMS field/list round-trip verification remains a coordinator
 task before volunteer rollout. A failed build can leave an older preview visible.
+
+## Conference track descriptions
+
+Choose **Conference — 2026 Track Descriptions** on `pages-cms-pilot`. Each entry
+is a separate file in `content/tracks/2026/`; the list shows readable track names.
+
+1. Choose **New Entry**, enter the track name, card description, intended audience
+   and full description paragraphs, then choose a supported icon/color. A permanent
+   ID and filename are generated automatically. Do not edit them. Saving a new track
+   requires no website code or configuration changes.
+2. Edit **Card topic tags** to add, remove or reorder the short tags. Use **Expanded
+   topic lists and examples** for the longer lists shown after Read More. Add one
+   paragraph or list entry at a time; use plain text, not HTML or Markdown.
+3. Leave the chair empty or turn **Show chair** off if none is assigned. To assign
+   one later, turn it on and select an existing biography, or enter a display name.
+   A display-name override takes precedence over the biography's name. A title or
+   affiliation is optional. Selecting a biography does not show its biography text.
+4. Select or upload a photograph using the Images library, then supply meaningful
+   alternative text. A chair can be shown without a photograph. To remove a photo,
+   clear its alternative text too. Tools & Productivity initially has no chair.
+5. Change **Display order** to reorder tracks: smaller numbers come first. Use
+   numbers such as 10, 20 and 30. Equal numbers use permanent IDs to break the tie;
+   choose different numbers when the exact order matters.
+6. Turn **Show this track** off to hide both its card and expanded description.
+   Turn it back on to restore it. Other presentations and biographies are unaffected.
+7. Delete only unreferenced tracks. The original four have paper-presenter
+   relationships and should normally be hidden instead. CMS allows Delete, but
+   the build rejects removal of a referenced track. Ask the website team to migrate
+   those relationships before retiring the entry permanently.
+
+Renaming a displayed title does not change its ID or the external MeetingHand topic
+used by presenter listings. Coordinate changes to those external names separately.
+Adding a new track does not create a new MeetingHand topic or presenter group.
+
+Use the Cloudflare preview for the exact CMS save. Check
+`/conference/2026/tracks/` on phone and desktop, both themes, the topic order,
+chair photographs and all Read More dialogs. Confirm keyboard opening, scrolling,
+Escape and focus return. A new fifth or sixth track should appear automatically.
+If everything is hidden, the page shows that descriptions will be announced soon.
+
+If a preview build fails, correct the field identified in its error. For an
+accidental deletion, ask the coordinator to restore the original file from Git
+history with its original ID; then hide it if needed. Do not recreate a referenced
+track with a new ID. An older preview may remain visible after a failed build.
+
+For a future conference, ask the website team to add that year's collection and
+page. Never move or overwrite the 2026 records. The year comes from the folder and
+page route, not the active conference setting. Page introductions, announcements
+and SEO text remain separate from the track entries and require a separate edit.

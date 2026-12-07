@@ -1,0 +1,40 @@
+<div class="{{cardClass}} min-w-0 wrap-anywhere" data-track-id="{{id}}">
+  <div class="flex items-start justify-between gap-3 mb-4">
+    <div class="{{iconClass}} shrink-0">
+      <!-- TRACK_ICON -->
+    </div>
+    <button
+      type="button"
+      class="{{buttonClass}}"
+      data-details-modal-open="details-modal-template-{{anchor}}"
+      data-details-modal-title="{{name}}"
+      data-details-modal-label="Track {{position}}"
+    >
+      Read More
+      <svg
+        class="h-3.5 w-3.5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 5l7 7-7 7"
+        ></path>
+      </svg>
+    </button>
+  </div>
+
+  <h2 class="text-2xl font-bold text-white mb-3">{{name}}</h2>
+  <!-- TRACK_CHAIR -->
+
+  <p class="text-sm text-pnsqc-slate mb-5 leading-relaxed">{{summary}}</p>
+
+  <div class="space-y-2 mb-6">
+    <p class="text-xs text-pnsqc-slate font-medium uppercase tracking-wider">Topics Include:</p>
+    <div class="flex flex-wrap gap-2"><!-- TRACK_TOPICS --></div>
+  </div>
+</div>

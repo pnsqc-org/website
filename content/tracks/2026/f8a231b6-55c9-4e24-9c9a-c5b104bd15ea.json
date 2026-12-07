@@ -1,0 +1,55 @@
+{
+  "id": "f8a231b6-55c9-4e24-9c9a-c5b104bd15ea",
+  "name": "Emerging Technologies & AI Systems",
+  "anchor": "track-3",
+  "order": 30,
+  "visible": true,
+  "summary": "Testing, evaluating, governing, and assuring trustworthy AI-enabled and intelligent technologies. For teams building or testing AI-enabled systems, or adapting quality practices in an AI-driven world.",
+  "audience": "For teams building or testing AI-enabled systems, or adapting quality practices in an AI-driven world.",
+  "descriptionParagraphs": [
+    "This track addresses quality challenges unique to AI-enabled and intelligent systems, including how such systems are evaluated, governed, and monitored in real-world use.",
+    "Submissions should emphasize practical testing and assessment techniques, governance and oversight approaches, and lessons learned from deployment and operation rather than speculative or promotional content."
+  ],
+  "topics": [
+    "AI Testing",
+    "Bias & Fairness",
+    "Explainability",
+    "Governance"
+  ],
+  "detailSections": [
+    {
+      "heading": "Topics May Include",
+      "items": [
+        "Testing AI-enabled features and systems",
+        "Bias, fairness, explainability, and transparency",
+        "Reliability, safety, and validation of intelligent behavior",
+        "Human oversight and governance models",
+        "Regulatory, ethical, and compliance considerations"
+      ]
+    },
+    {
+      "heading": "Example Paper Titles",
+      "items": [
+        "Testing AI Features When Expected Results Aren't Deterministic",
+        "What \"Good Enough\" Means for AI-Driven Decisions",
+        "Introducing AI Testing into a Traditional QA Organization",
+        "Evaluating AI Systems Without a Data Science Background",
+        "Bias, Risk, and Responsibility: A Tester's Perspective",
+        "Human Oversight Models That Actually Work for AI Systems",
+        "Validating Intelligent Behavior in Production Environments",
+        "Lessons Learned Governing AI Features Under Real Constraints",
+        "Trusting AI Outputs: What We Measure and Why",
+        "When AI Behaved Unexpectedly: How We Detected, Diagnosed, and Responded"
+      ]
+    }
+  ],
+  "style": "purple",
+  "chair": {
+    "visible": true,
+    "bioRef": "",
+    "name": "Satish Kunchakuri",
+    "photo": "/images/people/satish-kunchakuri.jpeg",
+    "photoAlt": "Satish Kunchakuri avatar",
+    "title": ""
+  }
+}

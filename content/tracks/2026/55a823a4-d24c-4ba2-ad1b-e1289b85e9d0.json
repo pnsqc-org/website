@@ -1,0 +1,57 @@
+{
+  "id": "55a823a4-d24c-4ba2-ad1b-e1289b85e9d0",
+  "name": "Organizational Quality & Leadership",
+  "anchor": "track-2",
+  "order": 20,
+  "visible": true,
+  "summary": "Quality governance, decision frameworks, culture, and organizational strategy tied to measurable outcomes. For managers, leads, and teams figuring out how to make better decisions about quality, risk, and priorities.",
+  "audience": "For managers, leads, and teams figuring out how to make better decisions about quality, risk, and priorities.",
+  "descriptionParagraphs": [
+    "This track focuses on how people and organizations plan, govern, and sustain quality, especially as delivery speeds increase, systems grow more complex, and responsibility is distributed across teams and vendors.",
+    "It is a strong home for Agile practices, test management, and leadership perspectives that shape how quality decisions are made, communicated, and acted upon.",
+    "The track also welcomes perspectives from enterprise and public-sector organizations responsible for procuring, configuring, integrating, and assuring the quality of software they do not fully control, where visibility, accountability, and risk management are critical."
+  ],
+  "topics": [
+    "Agile Practices",
+    "Test Management",
+    "Risk-Based Testing",
+    "Leadership"
+  ],
+  "detailSections": [
+    {
+      "heading": "Topics May Include",
+      "items": [
+        "Agile and Lean quality practices",
+        "Test management, planning, and reporting",
+        "Risk-based testing and prioritization",
+        "Quality metrics and decision frameworks",
+        "Leadership, culture, and cross-team coordination",
+        "Managing quality across vendors, platforms, and integrated systems"
+      ]
+    },
+    {
+      "heading": "Example Paper Titles",
+      "items": [
+        "Test Management That Supports Teams Instead of Slowing Them Down",
+        "How We Made Better Quality Decisions with Fewer Metrics",
+        "Aligning Agile Teams on Quality Without Heavy Process",
+        "Risk-Based Testing as an Organizational Practice, Not a Spreadsheet",
+        "Turning Test Reports into Decisions Leaders Actually Use",
+        "Quality Ownership in Cross-Functional Teams: What Worked and What Didn't",
+        "Planning for Quality in Fast-Moving Agile Environments",
+        "Managing Quality Across Multiple Teams and Vendors",
+        "Quality Governance When You Don't Own the Code",
+        "Creating a Shared Definition of Quality Across Product, Engineering, and QA"
+      ]
+    }
+  ],
+  "style": "cyan",
+  "chair": {
+    "visible": true,
+    "bioRef": "gwendolyn-avington",
+    "name": "Dr. Gwen Avington",
+    "photo": "/images/people/gwendolyn-avington.png",
+    "photoAlt": "Dr. Gwen Avington avatar",
+    "title": ""
+  }
+}

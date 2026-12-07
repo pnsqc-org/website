@@ -2,7 +2,8 @@
 
 The pilot exposes website copy defaults, author biographies, 2025 paper titles and
 abstracts, media, website navigation, conference settings, homepage sections and the
-shared footer. Navigation is generated at build time
+shared footer, plus a native collection of 2026 conference track descriptions.
+Navigation is generated at build time
 from the root `navigation.json`; desktop and mobile share the same content.
 The working branch is `pages-cms-pilot`. The approved navigation extension changes
 the header, build and interaction code; deployment settings and dependencies remain
@@ -784,3 +785,137 @@ Footer implementation verification:
 For future JSON-only edits, run the full accessibility audit explicitly:
 `npm run audit:a11y -- --skip-build` after building. The existing staged-route hook
 selects HTML paths and does not by itself identify a footer JSON-only change.
+
+## Conference track collections
+
+The native **Conference — 2026 Track Descriptions** collection manages one JSON
+file per track under `content/tracks/2026/`. There is no array file or list of
+filenames in the build. Creation and deletion are explicitly enabled; rename is
+disabled. Existing editors and media libraries are unchanged.
+
+### Identity, schema and editor behavior
+
+New entries receive a UUID v4 from the native UUID field, with manual editing and
+regeneration disabled. `filename: '{fields.id}.json'` generates the file name;
+`view.primary: name` provides a readable listing. The listing includes the name,
+chair override, visibility and order, with numeric ascending order by default.
+Use explicit order numbers (10, 20, 30), not cross-file drag-and-drop. The renderer
+breaks equal-order ties by UUID, independent of title and filesystem enumeration.
+
+| Field                   | Meaning                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| `id`                    | Permanent UUID; must match the filename and be unique across years             |
+| `name`                  | Editable display title, independent of identity and MeetingHand topics         |
+| `anchor`                | Optional protected legacy identifier; new tracks derive one from UUID          |
+| `order`, `visible`      | Nonnegative integer ordering and whole-track visibility                        |
+| `summary`               | Existing card description                                                      |
+| `audience`              | First paragraph of the expanded description                                    |
+| `descriptionParagraphs` | Ordered nonempty list of multiline paragraphs                                  |
+| `topics`                | Optional ordered card tags; missing/empty lists are supported                  |
+| `detailSections`        | Optional ordered heading/items objects for expanded topics and examples        |
+| `style`                 | Controlled gold/processor, cyan/people, purple/lightbulb or emerald/gear style |
+| `chair`                 | Optional object with visible, bioRef, name override, photo, photoAlt and title |
+
+The full descriptions include all original explanatory paragraphs, expanded topics
+and example paper titles. These are escaped plain text and structured lists, not
+HTML or Markdown. Paragraph line breaks are preserved. Invalid records, including
+hidden records, fail with their year/ID or filename; none are silently skipped.
+
+A chair may be absent, hidden, or shown without a photo. A visible chair needs a
+name override or a valid reference to `content/bios/<slug>/about.json`. The native
+reference field stores the biography slug. The referenced name supplies the default;
+an override preserves special display names such as Dr. Gwen Avington. Biography
+text is not added to the card. Heather Wilcox and Gwendolyn Avington have existing
+records; Satish Kunchakuri does not. Local chair photographs remain explicit because
+biography image data is missing or different. A selected photo requires alternative
+text. No placeholder chair is created for Tools & Productivity.
+
+### Rendering and year boundaries
+
+`scripts/tracks.mjs` discovers every UUID-named JSON file in the year directory,
+validates before the build touches `dist/`, and renders cards and modal templates.
+`src/_partials/tracks/` owns layout and icons; `scripts/track-styles.json` owns the
+allowlisted class combinations. Tailwind scans these sources. No runtime JSON
+fetching, dependency or plugin was introduced. Archive discovery now considers
+numeric year directories only, so the tracks directory is not an archive year.
+
+The page route supplies the year. `/conference/2026/tracks/` always uses 2026
+records, even if `conference.config.json.year` changes. Records have no duplicated
+year field, and active-conference substitutions are rejected in track prose.
+All discovered year collections are validated, including ones not published yet.
+Future years need a new page with the same card/details markers and one collection
+declaration pointing at the new year directory, reusing these fields. Create new
+UUIDs instead of moving historical files. No future-year content is seeded.
+
+Pages CMS supports subfolder collections, but an explicit collection per year is
+used to make historical editing deliberate. Do not use the filename token
+`{year}` for the conference year: it means the entry's creation year.
+
+The original one-column phone/two-column 768px+ layout is preserved. Odd counts
+render natural final rows, and zero visible tracks display an announcement message.
+The original modal IDs, shared script, colors, icons and photos are retained. The
+scrollable modal body now has a keyboard-focusable named region; expanded-content
+axe testing found that the original body was not keyboard accessible in Safari.
+
+### Relationship safeguards and limitations
+
+`scripts/track-references.json` is a developer-owned relationship registry, not a
+track rendering manifest. It records the four existing IDs/legacy anchors used by
+the paper-presenter grouping in `src/js/program-data.js`, which matches external
+MeetingHand topic strings. Renaming a track title leaves those topic strings and
+presenter groupings unchanged. Existing navigation, footer and CFP links target
+the whole tracks page, not individual cards. Historical presentation data and
+author records are not modified or deleted.
+
+Deleting a registered track or changing its protected anchor fails build validation.
+Hiding remains allowed. New unreferenced tracks can be added or deleted without
+changing any code or CMS configuration. When introducing another dependency,
+developers must register it using the permanent ID; before retiring a reference,
+they must migrate its consumer. Tests check that registered topic strings still
+exist in the program configuration. This is not a live MeetingHand relationship
+audit, and the build never changes external data.
+
+Native CMS deletion controls cannot enforce conditional relationships before a
+save. A deletion can therefore create a failing preview build. Restore the exact
+file and UUID from Git history, then hide the track, or coordinate migration of
+the dependency with the website team. Do not create a replacement UUID to repair
+a deleted reference. A failed build can leave an older successful preview visible.
+
+Page-level introduction, SEO metadata and proposal announcement wording are
+unchanged. The SEO description still names the four original tracks; revising it
+after changing the track set is a separate editorial task. The announcement's
+poster deadline still uses centralized conference settings. Freezing historical
+announcement dates is outside this extraction and needs a separate decision.
+
+### Verification and manual acceptance
+
+`tests/fixtures/tracks/before.html` preserves the original source. Baseline rendered
+HTML, screenshots and geometry are in ignored `.cache/tracks/`. The initial
+baseline is captured from that saved HTML, including every expanded description.
+Run `npm run build`, `npm test`, `node scripts/check-tracks.mjs`, lint, formatting
+and `npm run audit:a11y -- --skip-build` to verify changes. Browser checks cover
+320, 390, 768, 1024 and 1440px in both themes, original card geometry, all four
+expanded descriptions, keyboard opening/scrolling/closing/focus return, long names
+and tags, and zero/one/odd/even collection sizes. Network requests are intercepted.
+
+Archive tests retain their existing assertions but are scoped to biographies and
+numeric archive years; track JSON has its own filename/schema tests. No archive
+validation is weakened to accept UUID files inside archive directories.
+
+Hosted Pages CMS round-tripping still needs verification: create an unreferenced
+fifth track, inspect the generated UUID filename, assign a biography/photo, reorder
+topics and tracks, hide/restore it, then delete it. Check the Cloudflare preview
+for that exact commit at `/conference/2026/tracks/` in both themes and open every
+Read More dialog. Verify the paper-presenter page and navigation remain unchanged.
+Use the automated reference-deletion test instead of deliberately breaking a
+protected record in a shared preview. This implementation does not commit, push,
+merge, deploy or modify production infrastructure.
+
+Track extraction verification: all 236 regression tests passed, including 30 track
+tests. The final targeted rerun passed all 55 track/archive checks. Production build,
+lint, formatting and diff whitespace checks passed. Browser checks passed at all
+five widths in both themes, with unchanged initial card geometry, zero page or
+expanded-modal axe violations, and no overflow for the tested collection sizes.
+The full-site audit passed all 72 page/theme combinations with zero violations.
+Desktop and mobile screenshots were visually reviewed. Hosted CMS saves remain a
+manual acceptance step; no commits, pushes or deployments were performed.

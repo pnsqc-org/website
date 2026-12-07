@@ -18,6 +18,170 @@ media:
     extensions: [pdf, docx, pptx]
 
 content:
+  - name: 'conference-2026-tracks'
+    label: 'Conference — 2026 Track Descriptions'
+    type: 'collection'
+    path: 'content/tracks/2026'
+    format: 'json'
+    subfolders: false
+    filename: '{fields.id}.json'
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      primary: 'name'
+      fields:
+        - 'name'
+        - 'chair.name'
+        - 'visible'
+        - 'order'
+      sort:
+        - 'order'
+        - 'name'
+      search:
+        - 'name'
+        - 'summary'
+        - 'chair.name'
+      default:
+        sort: 'order'
+        order: 'asc'
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        type: 'uuid'
+        required: true
+        options:
+          editable: false
+          generate: false
+        description: 'Generated automatically for new tracks. Do not change IDs or filenames; relationships use this value.'
+      - name: 'name'
+        label: 'Track name'
+        type: 'string'
+        required: true
+        description: 'Plain text only; HTML and scripts are not allowed.'
+      - name: 'anchor'
+        label: 'Legacy anchor'
+        type: 'string'
+        required: false
+        description: 'Existing modal identifiers are preserved. New tracks automatically use their permanent ID.'
+        readonly: true
+      - name: 'order'
+        label: 'Display order'
+        type: 'number'
+        required: true
+        default: 50
+        options:
+          min: 0
+          step: 1
+        description: 'Smaller numbers appear first. Use 10, 20, 30 to leave room between tracks. Ties use permanent IDs.'
+      - name: 'visible'
+        label: 'Show this track'
+        type: 'boolean'
+        default: true
+        description: 'Turn off to temporarily hide the card and Read More content. Hide referenced tracks instead of deleting them.'
+      - name: 'summary'
+        label: 'Card description'
+        type: 'text'
+        required: true
+        description: 'Plain text only; HTML and scripts are not allowed.'
+      - name: 'audience'
+        label: 'Intended audience'
+        type: 'text'
+        required: true
+        description: 'Plain text only; HTML and scripts are not allowed.'
+      - name: 'descriptionParagraphs'
+        label: 'Full description paragraphs'
+        type: 'text'
+        required: true
+        description: 'One paragraph per entry. Reorder entries as needed. Line breaks within a paragraph are preserved.'
+        list:
+          min: 1
+      - name: 'topics'
+        label: 'Card topic tags'
+        type: 'string'
+        required: false
+        description: 'Add, remove or reorder the short tags displayed on the card.'
+        list: true
+      - name: 'detailSections'
+        label: 'Expanded topic lists and examples'
+        type: 'object'
+        list:
+          collapsible:
+            summary: '{fields.heading}'
+        fields:
+          - name: 'heading'
+            label: 'Section heading'
+            type: 'string'
+            required: true
+            description: 'Plain text only; HTML and scripts are not allowed.'
+          - name: 'items'
+            label: 'List entries'
+            type: 'string'
+            required: true
+            description: 'Plain text only; HTML and scripts are not allowed.'
+            list:
+              min: 1
+        description: 'Preserve the expanded topics and example paper titles. Each section has an ordered list.'
+      - name: 'style'
+        label: 'Icon and color'
+        type: 'select'
+        required: true
+        default: 'gold'
+        options:
+          values:
+            - value: 'gold'
+              label: 'Gold — processor'
+            - value: 'cyan'
+              label: 'Cyan — people'
+            - value: 'purple'
+              label: 'Purple — lightbulb'
+            - value: 'emerald'
+              label: 'Emerald — gear'
+        description: 'Choose an existing visual style. Layout and icons are maintained by the website team.'
+      - name: 'chair'
+        label: 'Track chair (optional)'
+        type: 'object'
+        required: false
+        description: 'Leave empty or turn off visibility if no chair is assigned. A chair can be assigned later.'
+        fields:
+          - name: 'visible'
+            label: 'Show chair'
+            type: 'boolean'
+            default: false
+          - name: 'bioRef'
+            label: 'Existing biography (optional)'
+            type: 'reference'
+            required: false
+            options:
+              collection: 'author-bios'
+              value: '{fields.slug}'
+              label: '{fields.name}'
+              search: 'name,slug'
+            description: 'Reuse a biography name, or enter a display name below. Biography text is not displayed on track cards.'
+          - name: 'name'
+            label: 'Display name override'
+            type: 'string'
+            required: false
+            description: 'Preserves titles such as Dr. Gwen Avington. Required only when showing a chair without a biography reference.'
+          - name: 'photo'
+            label: 'Chair photograph'
+            type: 'image'
+            required: false
+            options:
+              media: 'images'
+            description: 'Select or upload a photograph. Leave empty when no photograph is available.'
+          - name: 'photoAlt'
+            label: 'Photograph alternative text'
+            type: 'string'
+            required: false
+            description: 'Required when a photograph is selected. Describe the person pictured.'
+          - name: 'title'
+            label: 'Title or affiliation (optional)'
+            type: 'string'
+            required: false
+            description: 'Plain text only; HTML and scripts are not allowed.'
+
   - name: 'website-footer'
     label: 'Footer'
     type: 'file'

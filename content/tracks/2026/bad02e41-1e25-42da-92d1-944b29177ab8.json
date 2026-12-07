@@ -1,0 +1,55 @@
+{
+  "id": "bad02e41-1e25-42da-92d1-944b29177ab8",
+  "name": "Quality Engineering & Systems Reliability",
+  "anchor": "track-1",
+  "order": 10,
+  "visible": true,
+  "summary": "Engineering practices, architectures, metrics, and reliability techniques grounded in evidence and real-world experience. For engineers and practitioners working on real systems who want to share how quality actually holds up under change.",
+  "audience": "For engineers and practitioners working on real systems who want to share how quality actually holds up under change.",
+  "descriptionParagraphs": [
+    "This track focuses on how teams design, test, and sustain quality in software systems of all kinds, whether systems are built in-house, assembled from multiple components, or integrated with vendor-provided platforms.",
+    "Submissions may address human-driven testing, automation where appropriate, or combinations of both, with an emphasis on what actually works in practice to improve reliability and reduce risk."
+  ],
+  "topics": [
+    "Test Design",
+    "Automation",
+    "Observability",
+    "Integration Testing"
+  ],
+  "detailSections": [
+    {
+      "heading": "Topics May Include",
+      "items": [
+        "Test design, exploratory testing, and coverage strategies",
+        "Automation approaches and long-term maintainability",
+        "System, integration, and reliability testing",
+        "Observability, metrics, and feedback loops",
+        "Managing technical risk in complex or integrated systems"
+      ]
+    },
+    {
+      "heading": "Example Paper Titles",
+      "items": [
+        "Exploratory Testing as a Reliability Signal, Not a Last Resort",
+        "What Actually Improved System Stability: Lessons from Production Defects",
+        "Balancing Manual and Automated Testing in a Growing Product",
+        "Testing Integrations When You Don't Control All the Dependencies",
+        "Coverage Isn't Confidence: Rethinking What Our Tests Really Tell Us",
+        "Improving Reliability Without Adding More Tests",
+        "How We Identified Risk Early Using Lightweight Testing Techniques",
+        "From Defects to Insights: Using Failures to Strengthen System Design",
+        "Designing Tests for Complex Systems with Limited Observability",
+        "When Simpler Testing Approaches Outperformed Sophisticated Tooling"
+      ]
+    }
+  ],
+  "style": "gold",
+  "chair": {
+    "visible": true,
+    "bioRef": "heather-wilcox",
+    "name": "",
+    "photo": "/images/people/heather-wilcox.jpeg",
+    "photoAlt": "Heather Wilcox avatar",
+    "title": ""
+  }
+}

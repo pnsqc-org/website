@@ -17,6 +17,7 @@ import { marked } from 'marked';
 import { loadNavigation, renderNavigation } from './scripts/navigation.mjs';
 import { prepareHomepage } from './scripts/homepage.mjs';
 import { loadFooter, renderFooter } from './scripts/footer.mjs';
+import { prepareTrackPages } from './scripts/tracks.mjs';
 import { renderConferenceReferences } from './scripts/conference.mjs';
 
 const require = createRequire(import.meta.url);
@@ -840,7 +841,7 @@ async function buildArchiveProgramData() {
   writeConferencePaperPresenterProfiles(sharedProfiles);
 
   const yearDirs = readdirSync(CONTENT, { withFileTypes: true }).filter(
-    (entry) => entry.isDirectory() && entry.name !== 'bios' && entry.name !== 'speakers',
+    (entry) => entry.isDirectory() && /^\d{4}$/.test(entry.name),
   );
 
   for (const entry of yearDirs) {
@@ -918,6 +919,7 @@ function assembleDist() {
 async function main() {
   // Fail before touching dist/ when editorial navigation is invalid.
   const homepage = prepareHomepage();
+  const trackPages = prepareTrackPages();
   const navigationOptions = { renderedPages: homepage.renderedPages };
   const footer = renderFooter(loadFooter(), homepage.conference, navigationOptions);
   const navigation = renderNavigation(
@@ -942,6 +944,11 @@ async function main() {
     html = html.replace('<!-- HOMEPAGE_CONTENT -->', () => homepage.html);
     const meta = parseMeta(html);
     const relFile = relative(DIST, file);
+    const tracks = trackPages.get(relFile.replaceAll('\\', '/'));
+    if (tracks)
+      html = html
+        .replace('<!-- TRACK_CARDS -->', () => tracks.cards)
+        .replace('<!-- TRACK_DETAILS -->', () => tracks.details);
 
     html = injectPartials(html, file, DIST, navigation, footer);
     html = renderConferenceReferences(html, homepage.conference);

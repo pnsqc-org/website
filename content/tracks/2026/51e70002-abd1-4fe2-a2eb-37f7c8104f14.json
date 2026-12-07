@@ -1,0 +1,49 @@
+{
+  "id": "51e70002-abd1-4fe2-a2eb-37f7c8104f14",
+  "name": "Tools & Productivity",
+  "anchor": "track-4",
+  "order": 40,
+  "visible": true,
+  "summary": "Practical tools, frameworks, and techniques that improve the productivity and effectiveness of quality engineering teams. For practitioners and tool builders demonstrating how work actually gets done.",
+  "audience": "For practitioners and tool builders demonstrating how work actually gets done, with concrete workflows and lessons learned. Papers will show conditions before vs after, and will mention what doesn't work.",
+  "descriptionParagraphs": [
+    "This track focuses on practical tools, frameworks, and techniques that improve the productivity and effectiveness of quality engineering teams. Submissions should emphasize real-world experience, engineering insights, and lessons learned from building, integrating, or applying tools in modern software development environments.",
+    "Submissions should focus on technical insights and practical experience rather than product demonstrations or sales presentations.\nTools may be referenced, but talks should provide lessons and techniques that other teams can apply."
+  ],
+  "topics": [
+    "Test Automation Platforms",
+    "CI/CD Test Infrastructure",
+    "AI-Assisted Testing",
+    "Developer Testing Workflows"
+  ],
+  "detailSections": [
+    {
+      "heading": "Topics May Include",
+      "items": [
+        "Test automation platforms and frameworks",
+        "Developer productivity and testing workflows",
+        "Observability, diagnostics, and debugging tools",
+        "CI/CD testing infrastructure",
+        "Managing flaky tests and test reliability",
+        "AI-assisted testing tools and practices",
+        "Toolchains for modern quality engineering",
+        "Integrating testing into developer workflows",
+        "Scaling test automation in large systems"
+      ]
+    },
+    {
+      "heading": "Example Paper Titles",
+      "items": [
+        "Lessons Learned Building AI-Generated Test Suites",
+        "Managing Flaky Tests in CI at Scale",
+        "Using Observability Data to Diagnose Test Failures",
+        "Integrating Quality Signals into Developer Workflows",
+        "Tooling Strategies for Testing Microservices",
+        "Improving Test Feedback Loops for Developers",
+        "Reducing Test Execution Time in Large CI Pipelines",
+        "Making Test Automation Maintainable Over Time"
+      ]
+    }
+  ],
+  "style": "emerald"
+}

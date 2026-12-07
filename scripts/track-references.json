@@ -1,0 +1,34 @@
+[
+  {
+    "year": 2026,
+    "id": "bad02e41-1e25-42da-92d1-944b29177ab8",
+    "anchor": "track-1",
+    "topic": "Quality Engineering & Systems Reliability",
+    "source": "src/js/program-data.js",
+    "reason": "Paper presenter grouping matches this MeetingHand topic. Hide this track, or ask the website team to migrate the grouping before deletion."
+  },
+  {
+    "year": 2026,
+    "id": "55a823a4-d24c-4ba2-ad1b-e1289b85e9d0",
+    "anchor": "track-2",
+    "topic": "Organizational Quality & Leadership",
+    "source": "src/js/program-data.js",
+    "reason": "Paper presenter grouping matches this MeetingHand topic. Hide this track, or ask the website team to migrate the grouping before deletion."
+  },
+  {
+    "year": 2026,
+    "id": "f8a231b6-55c9-4e24-9c9a-c5b104bd15ea",
+    "anchor": "track-3",
+    "topic": "Emerging Technologies & AI Systems",
+    "source": "src/js/program-data.js",
+    "reason": "Paper presenter grouping matches this MeetingHand topic. Hide this track, or ask the website team to migrate the grouping before deletion."
+  },
+  {
+    "year": 2026,
+    "id": "51e70002-abd1-4fe2-a2eb-37f7c8104f14",
+    "anchor": "track-4",
+    "topic": "Tools & Productivity",
+    "source": "src/js/program-data.js",
+    "reason": "Paper presenter grouping matches this MeetingHand topic. Hide this track, or ask the website team to migrate the grouping before deletion."
+  }
+]

@@ -261,3 +261,10 @@ the filename, then copied into `dist/images/people/` during `npm run build`.
 
 During `npm run build`, the files under `content/` remain the source of truth. The canonical
 browser-facing archive payload is `dist/data/archive/<year>/program.json`.
+
+Conference track descriptions use the native Pages CMS **Conference — 2026 Track
+Descriptions** collection, with one UUID-named JSON file per track under
+`content/tracks/2026/`. The build discovers records automatically, preserving the
+page's conference year. See the [volunteer guide](docs/pages-cms-volunteer-guide.md#conference-track-descriptions)
+for creating, ordering, hiding and safely deleting tracks, and the
+[implementation guide](docs/pages-cms-pilot.md#conference-track-collections) for schema and validation.

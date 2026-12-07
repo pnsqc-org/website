@@ -96,8 +96,7 @@ test('desktop pointer opening and keyboard navigation work through nested menus'
   assert.equal(toggle.getAttribute('aria-expanded'), 'false');
   toggle.focus();
   key(window, toggle, 'ArrowDown');
-  assert.equal(doc.activeElement.textContent, 'Register');
-  key(window, doc.activeElement, 'ArrowDown');
+  assert.equal(root.querySelector('a[href="/register/"]'), null); // CMS-hidden links cannot receive focus.
   assert.equal(doc.activeElement.textContent, 'Sponsors');
   key(window, doc.activeElement, 'ArrowDown');
   assert.equal(doc.activeElement.textContent, 'Program');

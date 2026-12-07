@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import { marked } from 'marked';
 import { loadNavigation, renderNavigation } from './scripts/navigation.mjs';
 import { prepareHomepage } from './scripts/homepage.mjs';
+import { loadFooter, renderFooter } from './scripts/footer.mjs';
 import { renderConferenceReferences } from './scripts/conference.mjs';
 
 const require = createRequire(import.meta.url);
@@ -218,7 +219,7 @@ function escAttr(s) {
 
 // ── Inject partials ─────────────────────────────────────────────────
 
-function injectPartials(html, filePath, baseDir, navigation) {
+function injectPartials(html, filePath, baseDir, navigation, footer) {
   const partials = [
     { tag: 'header', label: 'HEADER', file: 'src/_partials/header.html' },
     { tag: 'footer', label: 'FOOTER', file: 'src/_partials/footer.html' },
@@ -241,6 +242,7 @@ function injectPartials(html, filePath, baseDir, navigation) {
         .replace('<!-- DESKTOP_NAVIGATION -->', () => navigation.desktop)
         .replace('<!-- MOBILE_NAVIGATION -->', () => navigation.mobile);
     }
+    if (tag === 'footer') partialContent = footer.trimEnd();
 
     // Match from the marker comment through the closing tag
     const markerRe = new RegExp(
@@ -917,6 +919,7 @@ async function main() {
   // Fail before touching dist/ when editorial navigation is invalid.
   const homepage = prepareHomepage();
   const navigationOptions = { renderedPages: homepage.renderedPages };
+  const footer = renderFooter(loadFooter(), homepage.conference, navigationOptions);
   const navigation = renderNavigation(
     loadNavigation(undefined, navigationOptions),
     navigationOptions,
@@ -940,7 +943,7 @@ async function main() {
     const meta = parseMeta(html);
     const relFile = relative(DIST, file);
 
-    html = injectPartials(html, file, DIST, navigation);
+    html = injectPartials(html, file, DIST, navigation, footer);
     html = renderConferenceReferences(html, homepage.conference);
     html = wrapPrimaryContentInMain(html);
     html = injectHead(html, meta, config, file, DIST); // Pass DIST as baseDir

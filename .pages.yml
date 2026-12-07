@@ -18,6 +18,566 @@ media:
     extensions: [pdf, docx, pptx]
 
 content:
+  - name: 'website-footer'
+    label: 'Footer'
+    type: 'file'
+    path: 'footer.json'
+    format: 'json'
+    operations: false
+    fields:
+      - name: 'schemaVersion'
+        label: 'Schema Version'
+        type: 'number'
+        required: true
+        readonly: true
+      - name: 'identity'
+        label: 'PNSQC Identity and Mission'
+        type: 'object'
+        required: true
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'logo'
+            label: 'PNSQC logo'
+            type: 'image'
+            required: true
+            options:
+              media: 'images'
+          - name: 'logoAlt'
+            label: 'Logo Alt'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Describe the logo for people who cannot see it.'
+          - name: 'logoUrl'
+            label: 'Logo Url'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Choose where the logo links, usually the homepage (/).'
+          - name: 'mission'
+            label: 'Mission'
+            type: 'text'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Plain text. Line breaks are preserved.'
+      - name: 'conference'
+        label: 'Conference Links'
+        type: 'object'
+        required: true
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'headingSuffix'
+            label: 'Heading Suffix'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'The conference year is added automatically from Conference Settings. Enter only the words after the year, such as Conference.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              max: 30
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'destination'
+                label: 'Destination'
+                type: 'select'
+                required: true
+                default: 'custom'
+                description: 'Shared destinations follow Navigation URLs, independently of navigation visibility. Select Custom URL to enter your own destination.'
+                options:
+                  values:
+                    - value: 'custom'
+                      label: 'Custom URL'
+                    - value: '8cbf0000-0000-4000-8000-000000000007'
+                      label: 'Keynotes & Invited Speakers'
+                    - value: '8cbf0000-0000-4000-8000-000000000008'
+                      label: 'Workshops'
+                    - value: '8cbf0000-0000-4000-8000-000000000010'
+                      label: 'Track Descriptions'
+                    - value: '8cbf0000-0000-4000-8000-000000000018'
+                      label: 'Volunteer'
+                    - value: '8cbf0000-0000-4000-8000-000000000019'
+                      label: 'Become a Sponsor'
+                    - value: '8cbf0000-0000-4000-8000-000000000030'
+                      label: 'About'
+                    - value: '8cbf0000-0000-4000-8000-000000000031'
+                      label: 'Board & Organization'
+                    - value: '8cbf0000-0000-4000-8000-000000000042'
+                      label: 'Contact Us'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: false
+                default: ''
+                pattern:
+                  regex: '^[^<>]*$'
+                  message: 'Enter plain text without HTML.'
+                description: 'Leave empty for a shared destination. For Custom URL, enter an existing site path or https URL; {conference.posterUrl} follows Conference Settings.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+              - name: 'condition'
+                label: 'Show when'
+                type: 'select'
+                required: true
+                default: 'always'
+                description: 'Also requires Show this item. Uses Conference Settings status, never the clock. Open and Promoted statuses count as available.'
+                options:
+                  values:
+                    - value: 'always'
+                      label: 'Always (manual visibility only)'
+                    - value: 'poster-open'
+                      label: 'Poster submissions open or promoted'
+                    - value: 'cfp-open'
+                      label: 'Call for proposals open or promoted'
+                    - value: 'registration-open'
+                      label: 'Registration open or promoted'
+      - name: 'involved'
+        label: 'Get Involved Links'
+        type: 'object'
+        required: true
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'heading'
+            label: 'Heading'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              max: 30
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'destination'
+                label: 'Destination'
+                type: 'select'
+                required: true
+                default: 'custom'
+                description: 'Shared destinations follow Navigation URLs, independently of navigation visibility. Select Custom URL to enter your own destination.'
+                options:
+                  values:
+                    - value: 'custom'
+                      label: 'Custom URL'
+                    - value: '8cbf0000-0000-4000-8000-000000000007'
+                      label: 'Keynotes & Invited Speakers'
+                    - value: '8cbf0000-0000-4000-8000-000000000008'
+                      label: 'Workshops'
+                    - value: '8cbf0000-0000-4000-8000-000000000010'
+                      label: 'Track Descriptions'
+                    - value: '8cbf0000-0000-4000-8000-000000000018'
+                      label: 'Volunteer'
+                    - value: '8cbf0000-0000-4000-8000-000000000019'
+                      label: 'Become a Sponsor'
+                    - value: '8cbf0000-0000-4000-8000-000000000030'
+                      label: 'About'
+                    - value: '8cbf0000-0000-4000-8000-000000000031'
+                      label: 'Board & Organization'
+                    - value: '8cbf0000-0000-4000-8000-000000000042'
+                      label: 'Contact Us'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: false
+                default: ''
+                pattern:
+                  regex: '^[^<>]*$'
+                  message: 'Enter plain text without HTML.'
+                description: 'Leave empty for a shared destination. For Custom URL, enter an existing site path or https URL; {conference.posterUrl} follows Conference Settings.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+              - name: 'condition'
+                label: 'Show when'
+                type: 'select'
+                required: true
+                default: 'always'
+                description: 'Also requires Show this item. Uses Conference Settings status, never the clock. Open and Promoted statuses count as available.'
+                options:
+                  values:
+                    - value: 'always'
+                      label: 'Always (manual visibility only)'
+                    - value: 'poster-open'
+                      label: 'Poster submissions open or promoted'
+                    - value: 'cfp-open'
+                      label: 'Call for proposals open or promoted'
+                    - value: 'registration-open'
+                      label: 'Registration open or promoted'
+      - name: 'about'
+        label: 'About Links'
+        type: 'object'
+        required: true
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'heading'
+            label: 'Heading'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              max: 30
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'destination'
+                label: 'Destination'
+                type: 'select'
+                required: true
+                default: 'custom'
+                description: 'Shared destinations follow Navigation URLs, independently of navigation visibility. Select Custom URL to enter your own destination.'
+                options:
+                  values:
+                    - value: 'custom'
+                      label: 'Custom URL'
+                    - value: '8cbf0000-0000-4000-8000-000000000007'
+                      label: 'Keynotes & Invited Speakers'
+                    - value: '8cbf0000-0000-4000-8000-000000000008'
+                      label: 'Workshops'
+                    - value: '8cbf0000-0000-4000-8000-000000000010'
+                      label: 'Track Descriptions'
+                    - value: '8cbf0000-0000-4000-8000-000000000018'
+                      label: 'Volunteer'
+                    - value: '8cbf0000-0000-4000-8000-000000000019'
+                      label: 'Become a Sponsor'
+                    - value: '8cbf0000-0000-4000-8000-000000000030'
+                      label: 'About'
+                    - value: '8cbf0000-0000-4000-8000-000000000031'
+                      label: 'Board & Organization'
+                    - value: '8cbf0000-0000-4000-8000-000000000042'
+                      label: 'Contact Us'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: false
+                default: ''
+                pattern:
+                  regex: '^[^<>]*$'
+                  message: 'Enter plain text without HTML.'
+                description: 'Leave empty for a shared destination. For Custom URL, enter an existing site path or https URL; {conference.posterUrl} follows Conference Settings.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+              - name: 'condition'
+                label: 'Show when'
+                type: 'select'
+                required: true
+                default: 'always'
+                description: 'Also requires Show this item. Uses Conference Settings status, never the clock. Open and Promoted statuses count as available.'
+                options:
+                  values:
+                    - value: 'always'
+                      label: 'Always (manual visibility only)'
+                    - value: 'poster-open'
+                      label: 'Poster submissions open or promoted'
+                    - value: 'cfp-open'
+                      label: 'Call for proposals open or promoted'
+                    - value: 'registration-open'
+                      label: 'Registration open or promoted'
+      - name: 'social'
+        label: 'Social Media'
+        type: 'object'
+        required: true
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'label'
+            label: 'Label'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              max: 30
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'platform'
+                label: 'Social icon'
+                type: 'select'
+                required: true
+                options:
+                  values:
+                    - 'linkedin'
+                    - 'youtube'
+                    - 'meetup'
+                    - 'slack'
+                    - 'substack'
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'accessibleLabel'
+                label: 'Accessible label'
+                type: 'string'
+                required: true
+                description: 'Describe the destination for screen reader users.'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+                description: 'Enter the full https URL for this social profile.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+      - name: 'newsletter'
+        label: 'Newsletter / Substack'
+        type: 'object'
+        required: true
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'provider'
+            label: 'Provider'
+            type: 'string'
+            required: true
+            readonly: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Maintained by the website team together with the Substack script; do not change independently.'
+          - name: 'publicationUrl'
+            label: 'Publication Url'
+            type: 'string'
+            required: true
+            readonly: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Maintained by the website team together with the Substack script; do not change independently.'
+          - name: 'heading'
+            label: 'Heading'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'description'
+            label: 'Description'
+            type: 'text'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Plain text. Line breaks are preserved.'
+          - name: 'emailLabel'
+            label: 'Email Label'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'placeholder'
+            label: 'Placeholder'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'buttonLabel'
+            label: 'Button Label'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'attribution'
+            label: 'Attribution'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'successMessage'
+            label: 'Success message'
+            type: 'text'
+            required: true
+            description: 'Shown when the request is sent; Substack may still require email confirmation.'
+          - name: 'failureMessage'
+            label: 'Failure message'
+            type: 'text'
+            required: true
+            description: 'Shown when the network request fails.'
+      - name: 'copyright'
+        label: 'Copyright'
+        type: 'object'
+        required: true
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'year'
+            label: 'Year'
+            type: 'number'
+            required: true
+            description: 'Copyright year only; this does not set the conference year.'
+          - name: 'organization'
+            label: 'Organization'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'rights'
+            label: 'Rights'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+
   - name: 'conference-settings'
     label: 'Conference Settings'
     type: 'file'

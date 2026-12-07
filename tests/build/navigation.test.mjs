@@ -50,7 +50,14 @@ function tree(element) {
 
 test('original desktop and mobile labels, destinations, ordering and link behavior are preserved', () => {
   const before = new JSDOM(original);
-  const rendered = renderNavigation(data());
+  const rendered = renderNavigation(
+    JSON.parse(
+      readFileSync(
+        new URL('../fixtures/navigation/navigation-before.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  );
   for (const [view, selector] of [
     ['desktop', '.header-menu-band'],
     ['mobile', '#mobile-menu'],
@@ -78,7 +85,10 @@ test('both layouts use one tree, including three levels and intentional About/CT
     const dom = new JSDOM(rendered[view]);
     const doc = dom.window.document;
     assert.equal(doc.querySelectorAll('[data-nav-toggle]').length, 9);
-    assert.equal(doc.querySelectorAll('a[href="/register/"]').length, 2);
+    assert.equal(
+      doc.querySelectorAll('a[href="/register/"]').length,
+      flat(nav.items).filter((item) => item.href === '/register/' && item.visible !== false).length,
+    );
     assert.ok(links(doc.body).some((link) => link.label === 'Financial Policy'));
     const about = doc.getElementById(`${view}-about-toggle`);
     assert.equal(about.tagName, view === 'desktop' ? 'A' : 'BUTTON');

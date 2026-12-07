@@ -1322,3 +1322,6 @@ a.gold-readable--tinted:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer column counts are selected at build time after visibility filtering. */
+@source inline("grid-cols-1 grid-cols-2 lg:grid-cols-3 lg:grid-cols-4");

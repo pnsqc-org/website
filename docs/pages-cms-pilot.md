@@ -1,7 +1,8 @@
 # PNSQC Pages CMS pilot
 
 The pilot exposes website copy defaults, author biographies, 2025 paper titles and
-abstracts, media, website navigation, conference settings and homepage sections. Navigation is generated at build time
+abstracts, media, website navigation, conference settings, homepage sections and the
+shared footer. Navigation is generated at build time
 from the root `navigation.json`; desktop and mobile share the same content.
 The working branch is `pages-cms-pilot`. The approved navigation extension changes
 the header, build and interaction code; deployment settings and dependencies remain
@@ -629,3 +630,157 @@ Local verification on this implementation:
 
 The existing separately documented open-mobile-navigation contrast finding is
 outside these closed-menu page scans and has not been changed or suppressed.
+
+## Shared footer extraction
+
+The Footer editor reads root `footer.json`, alongside `navigation.json`,
+`conference.config.json` and `homepage.json`. `scripts/footer.mjs` reuses conference
+validation/reference resolution, the HTML escaper and public-URL validation. It
+validates and renders once before `build.mjs` changes `dist/`, and the existing
+partial injector inserts that result into every shared footer placeholder. Source
+pages remain unchanged. Developer templates and the five SVG icons live under
+`src/_partials/footer/`; that directory is removed from deploy output with other
+partials. The JSON is not copied to `dist/` or fetched at runtime.
+
+The original footer had a one-column mobile/four-column desktop grid with social
+icons inside the identity column. The approved change makes the mobile grid two
+columns, moves social links into their own full-width section, and retains the
+full-width newsletter and copyright sections. The previously unlinked logo now
+links to `/` by default. Mission copy, all original destinations, social icons,
+newsletter copy, form action and copyright wording are preserved.
+
+### Footer schema
+
+The root has `schemaVersion: 1` and seven fixed component objects, each with a
+stable `id` and `visible` flag. Columns have fixed positions, while their link
+collections can be reordered independently. Native object/list fields fit this
+fixed structure; no plugin or visual editor is introduced.
+
+| Component           | Editable content                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `identity`          | `logo`, `logoAlt`, `logoUrl`, multiline `mission`                                                                                                |
+| `conference`        | `headingSuffix`, ordered `links`; heading prefixes the centralized conference year                                                               |
+| `involved`, `about` | `heading`, ordered `links`                                                                                                                       |
+| `social`            | Accessible section `label`, ordered social `links`                                                                                               |
+| `newsletter`        | Heading, multiline description, email label, placeholder, button label, attribution, success/failure messages; readonly provider/publication URL |
+| `copyright`         | Independent copyright `year`, organization, rights text                                                                                          |
+
+Column links contain `id`, `label`, `destination`, `url`, `visible`, `newTab`, and
+`condition`. A destination is either `custom` or a stable navigation ID. Shared
+destinations resolve the navigation URL at build time, independently of its label
+or visibility; their `url` field stays empty. Custom destinations require a URL.
+The editor offers the existing shared destinations; new destinations can use
+Custom URL. A deleted referenced navigation ID fails validation with a recovery
+instruction. Adding a new shared dropdown choice requires a configuration update.
+Conditions are `always`, `poster-open`, `cfp-open` and `registration-open`. For the
+last three, only the corresponding Conference Settings status `open` or `promoted`
+counts as available. Manual visibility must also be true. No dates or status values
+are copied into footer data, and clock time never silently hides a link. The initial
+poster link uses `poster-open` and `{conference.posterUrl}`; its rendered destination
+and visibility match the original. Other links default to `always`.
+
+Social links contain `id`, `platform`, `label`, `accessibleLabel`, `url`,
+`visible` and `newTab`. The display label is the icon tooltip; the accessible label
+names the link for assistive technology. The five supported platforms and original destinations are:
+
+- LinkedIn: `https://www.linkedin.com/company/pacific-northwest-software-quality-conference`
+- YouTube: `https://www.youtube.com/@PNSQC`
+- Meetup: `https://www.meetup.com/pnw-software-quality-professionals-pnsqc/`
+- Slack: the existing public invitation URL, preserved exactly in `footer.json`.
+- Substack: `https://newsletter.pnsqc.org`
+
+The SVGs remain developer-owned and are selected by allowlisted platform names;
+editorial content cannot supply arbitrary markup or icon paths. SVGs are decorative,
+while each icon link has an accessible label. New-tab links receive
+`rel="noopener noreferrer"`. Existing social links keep their same-tab behavior.
+
+### Newsletter integration and validation
+
+Newsletter content, visibility and integration identity are one logical CMS object.
+The provider (`substack`) and publication URL (`https://newsletter.pnsqc.org`) are
+readonly and validated against the existing integration. Its form keeps the native
+POST fallback `/api/v1/free?nojs=true`, `email` input, existing DOM IDs, accessible
+labels and live message region. `src/js/substack-subscribe.js` accepts optional per-form success/failure text via
+escaped data attributes, retaining its existing defaults for the homepage. It sends
+the existing no-CORS POST to `/api/v1/free`, handles validation/network failures and
+removes the fallback target when JavaScript is active. The script remains included
+once even when footer newsletter visibility is off, because the homepage form also
+depends on it. The success message acknowledges that the request was sent, not
+that Substack confirmed a subscription: no-CORS responses remain opaque. Endpoint,
+request fields, loading and invalid-email handling remain developer-controlled.
+No test sends real subscriptions.
+
+Validation rejects missing/unknown fields, invalid versions, duplicate IDs, unsafe
+URLs/HTML, missing local images, blank alternatives, unsupported icons/conditions,
+invalid booleans and invalid copyright years. Hidden content is also validated.
+Each collection permits up to 30 links. The conference heading suffix cannot include
+an independently maintained four-digit year. Multiline text is escaped and converted
+to line breaks; neither HTML nor arbitrary CSS is accepted.
+
+CMS `operations: false` prevents file creation/deletion while list editing remains
+available. Existing media configuration, editors and merge settings are preserved.
+Native UUID creation, add/remove/reorder, visibility and media round-tripping still
+need hosted verification; local tests do not imply a successful hosted CMS save.
+
+### Responsive footer
+
+The default primary grid has two columns below 1024px and four at Tailwind `lg`
+(1024px and wider). This keeps longer labels comfortable on tablets. Hidden columns
+are omitted and the grid uses the visible count, capped at two below `lg`. A single
+remaining column uses the available width; an empty grid is hidden. Social,
+newsletter and copyright follow the grid as full-width siblings in DOM order.
+Newsletter copy and form sit side by side at `lg`; input and button stack below
+`sm` (640px). Text can wrap even without spaces. Footer links and controls have
+44px minimum touch heights; icon artwork remains unchanged. Layout is not editable
+in CMS. Copyright remains fixed at 2026 until an editor changes it, independently
+of the conference year.
+
+### Footer baseline, checks and recovery
+
+`tests/fixtures/footer/before.html` records the original shared partial.
+`node scripts/check-footer.mjs --baseline` captured screenshots before extraction
+at 1440, 768, 390 and 320 pixels in dark and light themes. Running it without the
+flag captures the new footer at 320, 375, 390, 768, 1024 and 1440 pixels in both
+themes. It verifies identical markup across all 36 built pages, four/two-column
+geometry, full-width section placement, form stacking, keyboard order, 44px touch
+heights and footer-scoped axe checks. Each viewport/theme also exercises long
+content with zero through four visible columns and checks overflow and grid tracks.
+Images and geometry are in
+ignored `.cache/footer/`. Pixel equality is not expected because the requested
+layout changed. The previous full-page homepage screenshot baseline also includes
+the old footer and must not be treated as an unchanged-footer expectation.
+
+`tests/build/footer.test.mjs` compares original destinations, mission, logo and
+Substack contracts, tests ordering/visibility/status conditions, independent years,
+escaping and invalid content, and exercises the generated newsletter beside the
+homepage form with mocked requests and unique DOM IDs. Existing Substack tests also
+cover loading, invalid email and network errors. Final results are recorded in the
+implementation handoff below.
+
+Review `/`, `/about/contact/` and `/conference/2026/keynotes-invited-speakers/` in
+the Cloudflare preview for the exact CMS save. Footer changes affect every route.
+If an edit fails validation, restore the last known-good `footer.json` through a
+reviewed Git change while preserving unrelated CMS saves. A feature rollback must
+restore the renderer/build/templates together. Never edit generated `dist/` files.
+No commits, pushes, merges, deployments or production settings changes are part of
+this extraction.
+
+Footer implementation verification:
+
+- Build, lint, source formatting, explicit formatting of the new JSON/modules/tests,
+  and `git diff --check`: passed.
+- All 206 regression tests passed, including 33 footer tests. Historical navigation
+  markup is now tested with a frozen input fixture; current-content assertions and
+  keyboard checks respect the CMS-hidden Register submenu. Navigation content and
+  runtime behavior were not changed.
+- Footer browser checks: all six widths in both themes passed, including long-copy
+  and hidden-column variations, with zero footer axe violations.
+- Full-site accessibility audit: 72 page/theme combinations (36 routes in each
+  theme), zero violations. The audit required elevated execution to write its
+  report after the sandbox blocked the initial report write.
+- Newsletter submission testing used mocked requests only. Hosted CMS saves and
+  live subscription processing were not tested.
+
+For future JSON-only edits, run the full accessibility audit explicitly:
+`npm run audit:a11y -- --skip-build` after building. The existing staged-route hook
+selects HTML paths and does not by itself identify a footer JSON-only change.

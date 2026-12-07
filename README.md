@@ -124,6 +124,12 @@ cards canonical: false social: false
 
 ### 2) Keep partial placeholders empty
 
+Footer content is edited in `footer.json` or the Pages CMS **Footer** editor.
+The build validates it and renders developer-owned templates in
+`src/_partials/footer/` into the shared `src/_partials/footer.html` shell.
+See [the volunteer guide](docs/pages-cms-volunteer-guide.md#footer) for editing,
+visibility and newsletter integration details.
+
 In files under `src/`, use the header/footer markers with empty tags:
 
 ```html

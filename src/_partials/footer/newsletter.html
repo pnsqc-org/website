@@ -1,0 +1,48 @@
+<section
+  class="mt-10 rounded-xl border border-pnsqc-gold/20 bg-white/5 p-5 sm:p-6"
+  aria-labelledby="footer-newsletter-title"
+  data-footer-section="newsletter"
+>
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+    <div class="min-w-0 max-w-xl wrap-anywhere">
+      <h2 id="footer-newsletter-title" class="text-lg font-semibold text-white">{{heading}}</h2>
+      <p class="mt-1 text-sm leading-relaxed text-pnsqc-slate">{{description}}</p>
+    </div>
+
+    <div class="min-w-0 w-full lg:max-w-xl wrap-anywhere">
+      <form
+        action="{{action}}"
+        method="post"
+        target="_blank"
+        class="flex flex-col gap-2 sm:flex-row sm:items-end"
+        data-substack-form=""
+        data-success-message="{{successMessage}}"
+        data-failure-message="{{failureMessage}}"
+      >
+        <div class="min-w-0 flex-1">
+          <label for="footer-newsletter-email" class="mb-1.5 block text-sm font-medium text-white"
+            >{{emailLabel}}</label
+          >
+          <input
+            type="email"
+            name="email"
+            id="footer-newsletter-email"
+            autocomplete="email"
+            placeholder="{{placeholder}}"
+            required=""
+            class="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-white placeholder-pnsqc-slate focus:border-pnsqc-gold/50 focus:outline-none focus:ring-2 focus:ring-pnsqc-gold/20 transition-colors"
+          />
+        </div>
+        <button
+          type="submit"
+          class="button-gold min-h-11 min-w-0 sm:max-w-1/2 rounded-lg px-5 py-2.5 font-semibold wrap-anywhere transition-colors"
+        >
+          {{buttonLabel}}
+        </button>
+      </form>
+      <p class="mt-2 text-xs text-pnsqc-slate" data-substack-msg="" aria-live="polite">
+        {{attribution}}
+      </p>
+    </div>
+  </div>
+</section>

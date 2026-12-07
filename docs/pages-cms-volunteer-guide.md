@@ -1,7 +1,7 @@
 # PNSQC volunteer content editing
 
 Use Pages CMS to correct existing biographies, 2025 presentation text and website
-social-preview defaults, edit website navigation, conference settings and the homepage,
+social-preview defaults, edit website navigation, conference settings, the homepage and shared footer,
 or upload images and documents. Your coordinator must
 finish access setup before you start. Current conference schedules and speakers
 are maintained in MeetingHand; ask the coordinator for those changes.
@@ -9,7 +9,7 @@ are maintained in MeetingHand; ask the coordinator for those changes.
 1. Open your Pages CMS invitation and sign in. Select the PNSQC website project and
    confirm the branch is `pages-cms-pilot`. If it is unavailable, contact the
    coordinator before editing.
-2. Choose Homepage, Conference Settings, Website Settings, Speakers and author biographies, or Historical
+2. Choose Footer, Homepage, Conference Settings, Website Settings, Speakers and author biographies, or Historical
    archives. Search for the name or presentation title and open it.
 3. Make a small correction. Biography and abstract fields support normal formatting
    controls for paragraphs, bold text and links. Identifiers and author relationships
@@ -82,6 +82,8 @@ Do not delete the navigation file or regenerate permanent identifiers to recover
 
 ## Conference Settings and Homepage
 
+For the shared footer editor, see **Footer** below.
+
 Choose **Conference Settings** to change shared conference facts. Dates use
 `YYYY-MM-DD`; countdown deadlines also include a time and offset, for example
 `2026-06-30T23:59:59-07:00`. Keep countdown stages in chronological order.
@@ -124,3 +126,51 @@ Known exception: Author Resources still lists October 13–15 while the other ma
 conference dates are October 12–14. This discrepancy is awaiting a separate content
 decision. Do not change the shared dates to compensate. Hosted block editing and
 merge behavior must be verified by the coordinator before volunteer rollout.
+
+## Footer
+
+Choose **Footer** on `pages-cms-pilot`. This changes the shared footer on
+every page. It has four columns: PNSQC identity and mission, Conference links,
+Get Involved, and About. The layout is four columns at 1024px and wider, and two
+on phones and tablets. Hidden columns leave no reserved slots.
+Social media, Newsletter, and Copyright each occupy a separate full-width row below.
+
+- Select the logo from Images, supply meaningful alternative text and set its
+  destination (initially the homepage). Mission text supports line breaks.
+- Edit the Conference heading's words after the year, such as “Conference”. The
+  year comes automatically from Conference Settings; do not type a year here.
+- Add, remove or reorder links within a column. Use **Show this item** to hide
+  a link or an entire column. Every new link needs a label, destination and visibility
+  condition. Choose a shared destination to follow the URL maintained in Navigation,
+  leaving the URL field empty. Footer labels and visibility stay independent.
+  To set a different destination, choose **Custom URL** and enter an existing site
+  path or full HTTPS URL. Drag list entries to change their order.
+- **Show when** normally stays **Always**. The poster link initially follows
+  the poster status in Conference Settings: **open** or **promoted** shows it,
+  **closed** or **unspecified** hides it. Turning off **Show this item** always
+  hides the link. Deadlines do not change visibility automatically. Keep
+  `{conference.posterUrl}` as its destination to follow the shared poster URL.
+- Social links can be reordered, hidden, removed or added using the supported
+  LinkedIn, YouTube, Meetup, Slack and Substack icons. Edit their accessible label
+  and URL; the separate display label appears as an icon tooltip. Open-in-new-tab is optional; existing links initially use the same tab.
+- **Newsletter / Substack** is one component. Its visibility
+  controls both copy and form together. Edit its heading, description, email label,
+  placeholder, button, attribution and success/failure messages. The success message
+  should say the request was sent or ask the reader to check their email; it cannot
+  confirm that Substack accepted a subscription. Provider and publication URL are read-only:
+  ask the website team to change the integration. Hiding the footer newsletter does
+  not hide the homepage newsletter. The subscription script continues to support both.
+- Copyright year, organization and rights text are editable. Copyright year is
+  independent of the conference year; it is initially 2026 and does not auto-advance.
+
+Permanent IDs are managed automatically. Do not paste HTML, SVG or scripts into
+fields. Hidden entries still need valid content. If a build fails, correct the
+field named in the error. If a shared navigation destination was removed, select
+another destination or use Custom URL. Alternatively, ask the coordinator to restore the last good `footer.json`
+from Git history; do not delete the file or edit generated `dist/` output.
+
+Review the preview for your exact save on `/`, `/about/contact/` and a conference
+page. Check both themes, narrow phone widths, link destinations and keyboard focus.
+Newsletter testing should use the automated mock; do not create real subscriptions
+as a layout check. Hosted CMS field/list round-trip verification remains a coordinator
+task before volunteer rollout. A failed build can leave an older preview visible.

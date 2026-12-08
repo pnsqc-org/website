@@ -1,5 +1,54 @@
 # PNSQC volunteer content editing
 
+## Website Pages
+
+Choose **Website Pages** to edit Volunteer or Make a Donation. These pages share
+the same reusable sections. Existing tracks, biographies, navigation, homepage and
+footer remain in their own editors.
+
+1. Choose **New Entry** to create a page. Enter a title, unique lowercase URL such
+   as `/community/`, and SEO title/description. Keep the default **unpublished**
+   status while drafting. Permanent identifiers are generated automatically;
+   deletion and filename renaming are disabled.
+2. Under **Blocks**, add Rich Text, Call to Action, Card Grid, Information List,
+   Image and Text, or Payment Links. Drag sections to reorder them. You may repeat
+   section types, remove sections, and add/reorder/remove cards, buttons and entries.
+3. Toggle **Visible** to hide or restore content. An empty section can still show
+   its heading/panel, so hide the whole section when appropriate.
+4. Rich Text uses Markdown: blank lines separate paragraphs, `**bold**` emphasizes
+   text, `- item` creates a list, and `[label](/about/)` adds a link. Use the Heading
+   field for section headings; body subheadings start at `###`. No HTML or embeds.
+   Adjacent Prose sections share a panel. Choose approved card layouts and icons.
+5. Select images through the existing Images picker and enter descriptive alternative
+   text. Links accept existing site paths, HTTPS URLs and simple `mailto:` addresses.
+6. For donations, select the approved payment group. Amounts and Stripe destinations
+   are protected developer configuration. Editing text never changes a Stripe amount.
+   Ask the coordinator about payment changes; never test by completing a payment.
+
+Volunteer role categories reference entries in the department Information List.
+Renaming a department updates existing category labels. Update role references
+before deleting a referenced department. New nested references currently require
+developer help; a new card may instead use a Category label and blank Category Reference.
+
+**Preview and publish:** unpublished records are omitted from all builds, including
+Cloudflare previews. For rendered review, publish on an isolated review branch and
+follow the existing authorized preview workflow, or ask for a local preview.
+Cloudflare preview URLs are public. Publishing content does not itself release a
+branch to production. Add navigation separately after review.
+
+Before unpublishing, remove or update inbound page/navigation/footer links. Build
+validation prevents broken references. Restore a page by publishing it again. Ask
+a developer before changing an existing URL so its old address receives a redirect.
+Recover mistakes through repository history with your coordinator; never regenerate
+IDs or edit generated HTML.
+
+Before onboarding editors, the coordinator must verify hosted New Entry/defaults,
+all six blocks, optional objects, media, repeated sections, visibility, reordering,
+publish/restore and disabled delete/rename controls. See
+[architecture, limitations and recovery](website-page-architecture.md).
+
+## Existing content editors
+
 Use Pages CMS to correct existing biographies, 2025 presentation text and website
 social-preview defaults, edit website navigation, conference settings, conference tracks, the homepage and shared footer,
 or upload images and documents. Your coordinator must

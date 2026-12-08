@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "4808d935-8283-4559-9e73-06dbea67a80a",
+  "title": "Make a Donation",
+  "path": "/about/donate/",
+  "status": "published",
+  "seo": {
+    "title": "Make a Donation - About - PNSQC",
+    "description": "Support PNSQC's volunteer-run nonprofit community, speaker stipends, and STEM education outreach.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "blocks": [
+    {
+      "id": "7cdee2a0-6587-4091-81c3-3fc447b9dee5",
+      "type": "rich-text",
+      "visible": true,
+      "heading": "",
+      "body": "Thank you. Your support helps ensure this community continues to thrive for future generations.",
+      "presentation": "intro-constrained"
+    },
+    {
+      "id": "3104a361-4593-4f79-af7f-6ffdf880d3df",
+      "type": "payment-links",
+      "visible": true,
+      "heading": "Choose a Donation Amount",
+      "description": "",
+      "paymentGroup": "pnsqc-donations",
+      "explanation": "Stripe Checkout opens in a new window as a secure payment page.",
+      "anchor": "donation-options-heading"
+    },
+    {
+      "id": "0ba58369-446e-4b8c-ab33-d2cc11cbeef8",
+      "type": "information-list",
+      "visible": true,
+      "heading": "Nonprofit Status",
+      "introduction": "PNSQC is a registered 501(c)(3) nonprofit organization. Donations are deductible. You will receive an email receipt for tax purposes.",
+      "presentation": "facts",
+      "anchor": "nonprofit-status-heading",
+      "entries": [
+        {
+          "id": "2f6e4594-dc6b-4def-b1a1-8ebfff7bfc67",
+          "label": "Tax ID",
+          "description": "91-1084551",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "ce6ec3d1-9008-40d1-8f39-dfb3ae39cdba",
+      "type": "rich-text",
+      "visible": true,
+      "heading": "Support the PNSQC Community",
+      "body": "For more than 40 years, PNSQC has brought together experts, practitioners, leaders, students, and innovators to share knowledge and advance the practice of software quality. We are a volunteer-run 501(c)(3) nonprofit. Everything we do is focused on education, community, and the advancement of quality.",
+      "presentation": "prose"
+    },
+    {
+      "id": "cf5184bc-64f6-435a-9b71-6a87fb24a833",
+      "type": "rich-text",
+      "visible": true,
+      "heading": "Help Us Do More for Our Speakers",
+      "body": "Most conferences ask speakers to pay their own way. PNSQC has been giving a $250 travel stipend to its speakers because we believe people who share their knowledge with the community shouldn't have to bear the full cost of doing so.\n\nOur goal is to increase that support from $250 to $500 per speaker. That takes approximately $7,500 in additional funding.\n\nIf PNSQC has helped you learn, grow, build connections, or advance your career, please consider helping us support the people who make that possible.",
+      "presentation": "prose"
+    },
+    {
+      "id": "a0fc25ea-bbd0-48bf-9380-d316a14e38ee",
+      "type": "rich-text",
+      "visible": true,
+      "heading": "Why It Matters",
+      "body": "Speaking at a conference takes real commitment. Preparing a paper, building a presentation, traveling, and spending days away from work and family all cost something. The practitioners who share their experiences at PNSQC do it because they believe in helping others learn from real successes, failures, and lessons from the field.\n\nIn fact, several speakers in recent years have voluntarily declined their stipend and donated it back to PNSQC to support future presenters. That spirit of paying it forward is part of what makes this community what it is.\n\nWe have also held conference registration fees flat for five years because we believe cost shouldn't be the reason someone misses the opportunity to participate.",
+      "presentation": "prose"
+    }
+  ]
+}

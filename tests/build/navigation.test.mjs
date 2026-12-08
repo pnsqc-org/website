@@ -1,3 +1,4 @@
+import { preparePages } from '../../scripts/pages.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
@@ -10,7 +11,10 @@ import {
 } from '../../scripts/navigation.mjs';
 import { prepareHomepage } from '../../scripts/homepage.mjs';
 
-const options = { renderedPages: prepareHomepage().renderedPages };
+const options = {
+  renderedPages: preparePages(undefined, { renderedPages: prepareHomepage().renderedPages })
+    .renderedPages,
+};
 const loadNavigation = () => loadNavigationSource(undefined, options);
 const renderNavigation = (data) => renderNavigationSource(data, options);
 const validateNavigation = (data) => validateNavigationSource(data, options);

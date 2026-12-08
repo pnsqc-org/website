@@ -1,0 +1,24 @@
+{
+  "pnsqc-donations": [
+    {
+      "label": "$50",
+      "url": "https://buy.stripe.com/fZueVdgrQ3hGcVq9Ukf3a04",
+      "accessibleLabel": "Donate $50 through Stripe"
+    },
+    {
+      "label": "$100",
+      "url": "https://buy.stripe.com/dRmaEXa3s8C0g7Cd6wf3a05",
+      "accessibleLabel": "Donate $100 through Stripe"
+    },
+    {
+      "label": "$250",
+      "url": "https://buy.stripe.com/aFacN53F405u7B65E4f3a06",
+      "accessibleLabel": "Donate $250 through Stripe"
+    },
+    {
+      "label": "$500",
+      "url": "https://buy.stripe.com/dRmbJ14J8bOc7B62rSf3a07",
+      "accessibleLabel": "Donate $500 through Stripe"
+    }
+  ]
+}

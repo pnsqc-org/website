@@ -1,5 +1,11 @@
 # PNSQC Website
 
+General page content for Volunteer and Donate is managed through the native
+**Website Pages** collection in `content/pages/`, using one shared renderer and six
+reusable block types. See the [architecture guide](docs/website-page-architecture.md),
+[volunteer guide](docs/pages-cms-volunteer-guide.md), and
+[migration inventory](docs/website-migration-inventory.md).
+
 Official website for the Pacific Northwest Software Quality Conference (PNSQC).
 
 This repository is a static site built from plain HTML + Tailwind CSS, with a small Node build step that prepares deployable output. There are also various JS modules to help make the site interactive and pull data from third-party services we utilize.

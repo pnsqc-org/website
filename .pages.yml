@@ -18,6 +18,72 @@ media:
     extensions: [pdf, docx, pptx]
 
 content:
+  - name: 'website-pages'
+    label: 'Website Pages'
+    type: 'collection'
+    path: 'content/pages'
+    format: 'json'
+    subfolders: false
+    filename: '{fields.id}.json'
+    operations:
+      create: true
+      delete: false
+      rename: false
+    view:
+      primary: 'title'
+      fields:
+        - 'title'
+        - 'path'
+        - 'status'
+      sort:
+        - 'title'
+      default:
+        sort: 'title'
+        order: 'asc'
+    fields:
+      - name: 'schemaVersion'
+        type: 'number'
+        default: 1
+        readonly: true
+        required: true
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'title'
+        type: 'string'
+        required: true
+      - name: 'path'
+        type: 'string'
+        required: true
+        description: 'Unique lowercase path, such as /community/. Existing URL changes require a developer-reviewed redirect.'
+      - name: 'status'
+        type: 'select'
+        default: 'unpublished'
+        options:
+          values:
+            - 'unpublished'
+            - 'published'
+        required: true
+      - name: 'seo'
+        component: 'page-seo'
+        required: true
+      - name: 'blocks'
+        type: 'block'
+        blockKey: 'type'
+        list: true
+        blocks:
+          - name: 'rich-text'
+            component: 'rich-text-block'
+          - name: 'call-to-action'
+            component: 'call-to-action-block'
+          - name: 'card-grid'
+            component: 'card-grid-block'
+          - name: 'information-list'
+            component: 'information-list-block'
+          - name: 'image-and-text'
+            component: 'image-and-text-block'
+          - name: 'payment-links'
+            component: 'payment-links-block'
+        default: []
   - name: 'conference-2026-tracks'
     label: 'Conference — 2026 Track Descriptions'
     type: 'collection'
@@ -1008,13 +1074,11 @@ content:
             fields:
               - name: 'id'
                 label: 'Permanent identifier'
-                type: 'uuid'
+                component: page-permanent-id
                 required: true
-                options:
-                  editable: false
               - name: 'visible'
                 label: 'Show this section'
-                type: 'boolean'
+                component: content-visible
                 default: true
               - name: 'intro'
                 label: 'Intro'
@@ -1078,13 +1142,11 @@ content:
             fields:
               - name: 'id'
                 label: 'Permanent identifier'
-                type: 'uuid'
+                component: page-permanent-id
                 required: true
-                options:
-                  editable: false
               - name: 'visible'
                 label: 'Show this section'
-                type: 'boolean'
+                component: content-visible
                 default: true
               - name: 'eyebrow'
                 label: 'Eyebrow'
@@ -1118,13 +1180,11 @@ content:
                 fields:
                   - name: 'id'
                     label: 'Permanent identifier'
-                    type: 'uuid'
+                    component: page-permanent-id
                     required: true
-                    options:
-                      editable: false
                   - name: 'visible'
                     label: 'Show this card'
-                    type: 'boolean'
+                    component: content-visible
                     default: true
                   - name: 'variant'
                     label: 'Approved card style'
@@ -1178,13 +1238,11 @@ content:
             fields:
               - name: 'id'
                 label: 'Permanent identifier'
-                type: 'uuid'
+                component: page-permanent-id
                 required: true
-                options:
-                  editable: false
               - name: 'visible'
                 label: 'Show this section'
-                type: 'boolean'
+                component: content-visible
                 default: true
               - name: 'image'
                 label: 'Image'
@@ -1286,10 +1344,8 @@ content:
                 fields:
                   - name: 'id'
                     label: 'Permanent identifier'
-                    type: 'uuid'
+                    component: page-permanent-id
                     required: true
-                    options:
-                      editable: false
                   - name: 'text'
                     label: 'Text'
                     type: 'string'
@@ -1302,13 +1358,11 @@ content:
             fields:
               - name: 'id'
                 label: 'Permanent identifier'
-                type: 'uuid'
+                component: page-permanent-id
                 required: true
-                options:
-                  editable: false
               - name: 'visible'
                 label: 'Show this section'
-                type: 'boolean'
+                component: content-visible
                 default: true
               - name: 'heading'
                 label: 'Heading'
@@ -1356,13 +1410,11 @@ content:
             fields:
               - name: 'id'
                 label: 'Permanent identifier'
-                type: 'uuid'
+                component: page-permanent-id
                 required: true
-                options:
-                  editable: false
               - name: 'visible'
                 label: 'Show this section'
-                type: 'boolean'
+                component: content-visible
                 default: true
               - name: 'eyebrow'
                 label: 'Eyebrow'
@@ -1419,13 +1471,11 @@ content:
             fields:
               - name: 'id'
                 label: 'Permanent identifier'
-                type: 'uuid'
+                component: page-permanent-id
                 required: true
-                options:
-                  editable: false
               - name: 'visible'
                 label: 'Show this section'
-                type: 'boolean'
+                component: content-visible
                 default: true
               - name: 'heading'
                 label: 'Heading'
@@ -1825,3 +1875,301 @@ components:
           values:
             - value: gold
               label: Gold
+
+  page-permanent-id:
+    type: 'uuid'
+    required: true
+    options:
+      editable: false
+      generate: false
+    description: 'Permanent identity. Do not change after creation.'
+  content-visible:
+    type: 'boolean'
+    default: true
+    required: true
+  page-image:
+    type: 'object'
+    fields:
+      - name: 'src'
+        type: 'image'
+        required: true
+        options:
+          media: 'images'
+      - name: 'alt'
+        type: 'string'
+        required: true
+  page-seo:
+    type: 'object'
+    fields:
+      - name: 'title'
+        type: 'string'
+        required: true
+      - name: 'description'
+        type: 'text'
+        required: true
+      - name: 'image'
+        type: 'image'
+        options:
+          media: 'images'
+      - name: 'imageAlt'
+        type: 'string'
+        required: false
+        description: 'Required when an image is selected.'
+  page-button:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'label'
+        type: 'string'
+        required: true
+      - name: 'url'
+        type: 'string'
+        required: true
+        description: 'Site path, https URL or mailto address. Use Payment Links for Stripe.'
+      - name: 'style'
+        type: 'select'
+        default: 'inline'
+        options:
+          values:
+            - 'inline'
+            - 'text'
+            - 'gold'
+            - 'outline'
+      - name: 'icon'
+        type: 'select'
+        default: 'none'
+        options:
+          values:
+            - 'none'
+            - 'document'
+            - 'email'
+      - name: 'newTab'
+        type: 'boolean'
+        default: false
+        required: true
+  page-card:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'title'
+        type: 'string'
+        required: true
+      - name: 'description'
+        type: 'text'
+        required: true
+      - name: 'category'
+        type: 'string'
+        required: false
+      - name: 'categoryRef'
+        type: 'string'
+        required: false
+        description: 'Optional permanent information-entry ID. Existing references update labels automatically. Clear this to use a custom category; new cross-page references currently need developer help.'
+      - name: 'icon'
+        type: 'select'
+        default: 'none'
+        options:
+          values:
+            - 'none'
+            - 'document'
+            - 'email'
+      - name: 'image'
+        component: 'page-image'
+      - name: 'link'
+        component: 'page-button'
+  page-information-entry:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'label'
+        type: 'string'
+        required: true
+      - name: 'description'
+        type: 'text'
+        required: true
+      - name: 'icon'
+        type: 'select'
+        default: 'none'
+        options:
+          values:
+            - 'none'
+            - 'document'
+            - 'email'
+      - name: 'link'
+        component: 'page-button'
+  rich-text-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: false
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'body'
+        type: 'text'
+        required: true
+        description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
+      - name: 'presentation'
+        type: 'select'
+        default: 'prose'
+        options:
+          values:
+            - 'prose'
+            - 'intro'
+            - 'intro-constrained'
+            - 'panel'
+      - name: 'links'
+        component: 'page-button'
+        list: true
+        default: []
+  call-to-action-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: true
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'description'
+        type: 'text'
+        required: true
+        description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
+      - name: 'buttons'
+        component: 'page-button'
+        list: true
+        default: []
+  card-grid-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: true
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'introduction'
+        type: 'text'
+        required: false
+      - name: 'layout'
+        type: 'select'
+        default: 'panels'
+        options:
+          values:
+            - 'panels'
+            - 'grouped'
+      - name: 'cards'
+        component: 'page-card'
+        list: true
+        default: []
+  information-list-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: true
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'introduction'
+        type: 'text'
+        required: false
+      - name: 'presentation'
+        type: 'select'
+        default: 'columns'
+        options:
+          values:
+            - 'columns'
+            - 'facts'
+      - name: 'entries'
+        component: 'page-information-entry'
+        list: true
+        default: []
+  image-and-text-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: true
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'description'
+        type: 'text'
+        required: true
+        description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
+      - name: 'image'
+        component: 'page-image'
+        required: true
+      - name: 'placement'
+        type: 'select'
+        default: 'left'
+        options:
+          values:
+            - 'left'
+            - 'right'
+      - name: 'buttons'
+        component: 'page-button'
+        list: true
+        default: []
+  payment-links-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: true
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'description'
+        type: 'text'
+        required: false
+      - name: 'paymentGroup'
+        type: 'select'
+        default: 'pnsqc-donations'
+        options:
+          values:
+            - 'pnsqc-donations'
+        description: 'Approved amounts and checkout destinations are maintained by developers, not this editor.'
+      - name: 'explanation'
+        type: 'text'
+        required: true

@@ -173,13 +173,15 @@ export function renderHomepage(home, c) {
 export function loadHomepage(file = path.join(root, 'homepage.json')) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
-export function prepareHomepage() {
+export function prepareHomepage(options = {}) {
   const conference = loadConference();
   const homepage = loadHomepage();
   // Validate before choosing template filenames; validate generated fragments again below.
-  validateHomepage(homepage, conference, { deferHomepageFragments: true });
+  validateHomepage(homepage, conference, { ...options, deferHomepageFragments: true });
   const html = renderHomepage(homepage, conference);
   const renderedPages = { '/': html };
-  validateHomepage(homepage, conference, { renderedPages });
+  validateHomepage(homepage, conference, {
+    renderedPages: { ...options.renderedPages, ...renderedPages },
+  });
   return { conference, homepage, html, renderedPages };
 }

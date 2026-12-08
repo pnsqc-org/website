@@ -3,6 +3,15 @@
 @source '../../scripts/homepage.mjs';
 @source '../../scripts/tracks.mjs';
 @source '../../scripts/track-styles.json';
+@source '../../scripts/page-blocks.mjs';
+@source '../../scripts/pages.mjs';
+
+.cms-page {
+  overflow-wrap: anywhere;
+}
+.cms-page a {
+  min-height: 44px;
+}
 
 @theme {
   /* PNSQC Brand Colors - warm, community-focused palette */

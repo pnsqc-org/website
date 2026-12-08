@@ -15,9 +15,10 @@ import path, { join, relative } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { marked } from 'marked';
 import { loadNavigation, renderNavigation } from './scripts/navigation.mjs';
-import { prepareHomepage } from './scripts/homepage.mjs';
+import { prepareHomepage, validateHomepage } from './scripts/homepage.mjs';
 import { loadFooter, renderFooter } from './scripts/footer.mjs';
 import { prepareTrackPages } from './scripts/tracks.mjs';
+import { preparePages, loadPages, pageRouteStubs } from './scripts/pages.mjs';
 import { renderConferenceReferences } from './scripts/conference.mjs';
 
 const require = createRequire(import.meta.url);
@@ -868,7 +869,7 @@ function generateSitemap(files, config, targetDir) {
     return rel !== '404.html' && !rel.split('/').some((segment) => segment.startsWith('_'));
   });
   const urls = sitemapFiles.map((file) => {
-    const rel = relative(targetDir, file);
+    const rel = relative(targetDir, file).split(path.sep).join('/');
     const urlPath = '/' + rel.replace(/index\.html$/, '').replace(/\.html$/, '');
     const lastmod = statSync(file).mtime.toISOString().split('T')[0];
     return `  <url>\n    <loc>${config.baseUrl}${urlPath}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
@@ -918,9 +919,14 @@ function assembleDist() {
 
 async function main() {
   // Fail before touching dist/ when editorial navigation is invalid.
-  const homepage = prepareHomepage();
+  const pageRecords = loadPages();
+  const homepage = prepareHomepage({ renderedPages: pageRouteStubs(pageRecords) });
   const trackPages = prepareTrackPages();
-  const navigationOptions = { renderedPages: homepage.renderedPages };
+  const genericPages = preparePages(pageRecords, { renderedPages: homepage.renderedPages });
+  validateHomepage(homepage.homepage, homepage.conference, {
+    renderedPages: genericPages.renderedPages,
+  });
+  const navigationOptions = { renderedPages: genericPages.renderedPages };
   const footer = renderFooter(loadFooter(), homepage.conference, navigationOptions);
   const navigation = renderNavigation(
     loadNavigation(undefined, navigationOptions),
@@ -929,6 +935,11 @@ async function main() {
   // Step 1: Copy src/ to dist/
   console.log('\nbuild.mjs -> assembling dist/\n');
   assembleDist();
+  for (const [output, html] of genericPages.pages) {
+    const destination = join(DIST, output);
+    mkdirSync(path.dirname(destination), { recursive: true });
+    writeFileSync(destination, html);
+  }
 
   console.log('build.mjs -> generating archive program data\n');
   await buildArchiveProgramData();

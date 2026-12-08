@@ -1,3 +1,4 @@
+import { preparePages } from '../../scripts/pages.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
@@ -64,10 +65,16 @@ test('sections reorder, hide and restore without affecting neighboring integrati
 test('navigation rejects a hidden homepage anchor using generated content', () => {
   const home = loadHomepage();
   const c = loadConference();
-  const nav = loadNavigation(undefined, { renderedPages: prepareHomepage().renderedPages });
+  const nav = loadNavigation(undefined, {
+    renderedPages: preparePages(undefined, { renderedPages: prepareHomepage().renderedPages })
+      .renderedPages,
+  });
   home.sections.find((s) => s.type === 'recent-events').visible = false;
   assert.throws(
-    () => validateNavigation(nav, { renderedPages: { '/': renderHomepage(home, c) } }),
+    () =>
+      validateNavigation(nav, {
+        renderedPages: { ...preparePages().renderedPages, '/': renderHomepage(home, c) },
+      }),
     /fragment/,
   );
 });

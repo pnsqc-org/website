@@ -36,9 +36,10 @@ function sourceFile(srcDir, route) {
   });
 }
 
-function resolveInternal(srcDir, route, seen = new Set()) {
+function resolveInternal(srcDir, route, seen = new Set(), renderedPages = {}) {
+  if (Object.hasOwn(renderedPages, route)) return { html: renderedPages[route] };
   const file = sourceFile(srcDir, route);
-  if (file) return file;
+  if (file) return { file };
   if (seen.has(route)) return null;
   seen.add(route);
   const redirects = path.join(srcDir, '_redirects');
@@ -67,7 +68,7 @@ function resolveInternal(srcDir, route, seen = new Set()) {
     names.forEach((name, i) => {
       destination = destination.replaceAll(`:${name}`, match[i + 1]);
     });
-    return resolveInternal(srcDir, destination, seen);
+    return resolveInternal(srcDir, destination, seen, renderedPages);
   }
   return null;
 }
@@ -117,11 +118,15 @@ function validateHref(item, location, srcDir, renderedPages = {}) {
     fail(location, 'unsafe or ambiguous internal path.');
   if (route.startsWith('/_') || route.includes('/_'))
     fail(location, 'link to a public route, not a private template.');
-  const file = resolveInternal(srcDir, route);
-  if (!file) fail(location, `internal destination "${href}" does not exist in src/ or _redirects.`);
-  if (fragment && file.endsWith('.html')) {
+  const destination = resolveInternal(srcDir, route, new Set(), renderedPages);
+  if (!destination)
+    fail(
+      location,
+      `internal destination "${href}" does not exist in src/ or generated pages or _redirects.`,
+    );
+  if (fragment && (destination.html !== undefined || destination.file?.endsWith('.html'))) {
     const ids = [
-      ...(renderedPages[route] ?? readFileSync(file, 'utf8')).matchAll(
+      ...(destination.html ?? readFileSync(destination.file, 'utf8')).matchAll(
         /\bid\s*=\s*["']([^"']+)["']/g,
       ),
     ].map((match) => match[1]);

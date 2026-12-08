@@ -1,3 +1,4 @@
+import { preparePages } from '../../scripts/pages.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
@@ -6,7 +7,10 @@ import { loadFooter, renderFooter, validateFooter } from '../../scripts/footer.m
 import { loadConference } from '../../scripts/conference.mjs';
 import { prepareHomepage } from '../../scripts/homepage.mjs';
 
-const options = { renderedPages: prepareHomepage().renderedPages };
+const options = {
+  renderedPages: preparePages(undefined, { renderedPages: prepareHomepage().renderedPages })
+    .renderedPages,
+};
 const render = (f = loadFooter(), c = loadConference()) => renderFooter(f, c, options);
 const doc = (html) => new JSDOM(html).window.document;
 const before = doc(

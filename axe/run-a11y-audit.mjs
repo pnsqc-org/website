@@ -119,7 +119,20 @@ function parseNameStatus(output) {
 async function getStagedHtmlFiles() {
   const output = await runCommand(
     'git',
-    ['diff', '--cached', '--name-status', '-z', '--diff-filter=ACMR', '--', '*.html'],
+    [
+      'diff',
+      '--cached',
+      '--name-status',
+      '-z',
+      '--diff-filter=ACMR',
+      '--',
+      '*.html',
+      'content/pages/*.json',
+      'scripts/pages.mjs',
+      'scripts/page-blocks.mjs',
+      'scripts/content-validation.mjs',
+      'scripts/payment-links.json',
+    ],
     'Staged HTML lookup',
   );
 
@@ -153,6 +166,15 @@ function srcHtmlPathToRoute(file) {
 
 async function getStagedRoutes() {
   const stagedHtmlFiles = await getStagedHtmlFiles();
+
+  if (
+    stagedHtmlFiles.some((file) => file.startsWith('content/pages/') || file.startsWith('scripts/'))
+  ) {
+    return {
+      mode: 'full',
+      message: 'Managed pages or shared page rendering changed; running full accessibility audit.',
+    };
+  }
 
   if (stagedHtmlFiles.length === 0) {
     return {

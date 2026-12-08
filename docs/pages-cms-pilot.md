@@ -1,5 +1,23 @@
 # PNSQC Pages CMS pilot
 
+## Website Pages extension
+
+The native **Website Pages** collection adds one JSON file per general page under
+`content/pages/`. Volunteer and Donate use the same six-block registry and renderer.
+Creation is enabled; deletion and filename renaming are disabled; new records
+default to unpublished. Existing specialized editors remain intact.
+
+See [Website Pages architecture](website-page-architecture.md) for schemas,
+validation, protected payments, publication/preview rules, developer extension and
+hosted acceptance limitations. The [migration inventory](website-migration-inventory.md)
+covers remaining source routes. The [volunteer guide](pages-cms-volunteer-guide.md)
+includes the editing workflow.
+
+Work began on `pages-cms-pilot` with a clean tree, two commits behind the remote:
+a CMS test-track creation followed by deletion, with no net file diff. Those remote
+commits were not rewritten or merged. Synchronize history before a future authorized
+release. This implementation does not commit, push or deploy.
+
 The pilot exposes website copy defaults, author biographies, 2025 paper titles and
 abstracts, media, website navigation, conference settings, homepage sections and the
 shared footer, plus a native collection of 2026 conference track descriptions.

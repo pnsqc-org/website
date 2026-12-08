@@ -12,8 +12,9 @@ import {
 import { prepareHomepage } from '../../scripts/homepage.mjs';
 
 const options = {
-  renderedPages: preparePages(undefined, { renderedPages: prepareHomepage().renderedPages })
-    .renderedPages,
+  renderedPages: preparePages(undefined, {
+    renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
+  }).renderedPages,
 };
 const loadNavigation = () => loadNavigationSource(undefined, options);
 const renderNavigation = (data) => renderNavigationSource(data, options);

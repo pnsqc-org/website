@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "848b7c18-9645-499a-bb14-0be5e43b0976",
+  "title": "Make a Donation for Innovation Day",
+  "path": "/innovation-day/donations/",
+  "status": "published",
+  "category": "Innovation Day",
+  "seo": {
+    "title": "Make a Donation for Innovation Day - Innovation Day - PNSQC",
+    "description": "Support PNSQC Innovation Day and expand access to STEM education, technology awareness, and community engagement.",
+    "image": "/images/innovation-day/innovation-day-overview.png",
+    "imageAlt": "Student presentations, robotics demonstrations, and seminars at PNSQC Innovation Day."
+  },
+  "blocks": [
+    {
+      "id": "484480d9-e499-4d25-abdf-185c6a845c79",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "intro-constrained",
+      "body": "Thank you. Your support helps ensure this community continues to thrive for future generations."
+    },
+    {
+      "id": "c3808d82-5254-43db-91d4-037bde8d6144",
+      "visible": true,
+      "type": "payment-links",
+      "heading": "Choose a Donation Amount",
+      "anchor": "donation-options-heading",
+      "paymentGroup": "innovation-day-donations",
+      "explanation": "Stripe Checkout opens in a new window as a secure payment page.",
+      "headingLevel": 2
+    },
+    {
+      "id": "8167866d-e655-4140-b0d0-a0d851881ee5",
+      "visible": true,
+      "type": "information-list",
+      "presentation": "facts",
+      "heading": "Nonprofit Status",
+      "anchor": "nonprofit-status-heading",
+      "introduction": "PNSQC is a registered 501(c)(3) nonprofit organization. Donations are deductible. You will receive an email receipt for tax purposes.",
+      "entries": [
+        {
+          "id": "82434b52-ebfb-40bb-a71b-48760c801bce",
+          "visible": true,
+          "label": "Tax ID",
+          "description": "91-1084551"
+        }
+      ],
+      "headingLevel": 2
+    },
+    {
+      "id": "3fb5ba09-01e1-433b-b745-6c9fc2e1dc6b",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Investing in the Next Generation",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "dfcf6c9f-c79b-4a38-9f67-8f892f876ee9",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Support for Students and Teachers",
+      "headingLevel": 3,
+      "body": "With the rapid emergence of technologies such as artificial intelligence, cybersecurity, and automation, we believe community education and knowledge sharing are more important than ever.\n\nTo help address this need, PNSQC is expanding its community outreach efforts through the launch of the PNSQC Innovation Day. The event brings students, educators, parents, professionals, and community members together to explore the evolving world of STEM through educational seminars, robotics demonstrations, and hands-on projects."
+    },
+    {
+      "id": "dc708fd5-d2d8-4f30-966a-f78a6b854564",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "How Your Donation Helps",
+      "headingLevel": 3,
+      "body": "Your support helps PNSQC expand access to STEM education, technology awareness, and community engagement opportunities throughout the region in the following ways:\n\n\n\n- Outreach and engagement with underserved STEM programs and schools\n- Student ambassador and volunteer programs that connect schools and communities\n- Community AI awareness and education initiatives\n- Educational and outreach materials for students, teachers, and families\n\nMost importantly, your donation helps make STEM and technology learning more accessible, approachable, engaging, and inclusive for students, educators, parents, and community members alike."
+    }
+  ]
+}

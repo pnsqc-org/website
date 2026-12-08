@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "87621d92-9d95-4292-a30e-141b5b61ed56",
+  "title": "Code of Conduct",
+  "path": "/about/governance/code-of-conduct/",
+  "status": "published",
+  "presentation": "document",
+  "seo": {
+    "title": "Code of Conduct - Governance - About - PNSQC",
+    "description": "PNSQC's code of conduct outlines our community standards and behavioral expectations for all conference participants.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "205d1cfa-4a1d-44c2-8346-b3f0897df2db",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "Version 1.1 - 3/13/2013\n\nPNSQC is a community conference intended for networking and collaboration in the software community.\n\nWe value the participation of each member of the community and want all attendees to have an enjoyable and fulfilling experience. Accordingly, all attendees are expected to show respect and courtesy to other attendees throughout the conference and at all conference events, whether officially sponsored by PNSQC or not.\n\nTo make clear what is expected, all attendees, speakers, vendors, exhibitors and volunteers at any PNSQC event are required to conform to the following Code of Conduct. Organizers will enforce this code throughout the event."
+    },
+    {
+      "id": "583e3aa0-38b9-4844-9e4c-d48b9ef77c9f",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "CONDUCT",
+      "headingLevel": 2,
+      "body": "PNSQC is dedicated to providing a harassment-free conference experience for everyone, regardless of gender, sexual orientation, disability, physical appearance, race, or religion. We do not tolerate harassment of conference participants in any form.\n\nAll communication should be appropriate for a professional audience including people of many different backgrounds. Sexual language and imagery is not appropriate for any conference venue, including talks.\n\nBe kind to others. Do not insult or put down other attendees. Behave professionally. Remember that harassment and sexist, racist, or exclusionary jokes are not appropriate for PNSQC.\n\nThank you for helping make this a welcoming, friendly event for all."
+    },
+    {
+      "id": "42aaffe7-e530-43b7-ab81-9589441800c3",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "HARASSMENT",
+      "headingLevel": 2,
+      "body": "Harassment includes offensive verbal comments related to gender, sexual orientation, disability, physical appearance, race, religion, sexual images in public spaces, deliberate intimidation, stalking, following, harassing photography or recording, sustained disruption of talks or other events, inappropriate physical contact, and unwelcome sexual attention.\n\nParticipants asked to stop any harassing behavior are expected to comply immediately.\n\nExhibitors in the expo hall, sponsor or vendor booths, or similar activities are also subject to the anti-harassment policy. In particular, exhibitors should not use sexualized images, activities, or other material. Booth staff, including volunteers, should not use sexualized clothing, uniforms, costumes, or otherwise create a sexualized environment.\n\nBe careful in the words that you choose. Remember that sexist, racist, and other exclusionary jokes can be offensive to those around you. Excessive swearing and offensive jokes are not appropriate for PNSQC."
+    },
+    {
+      "id": "8bd379a7-30c8-44ec-9fe9-a3b86619b9c9",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "ENFORCEMENT",
+      "headingLevel": 2,
+      "body": "If a participant engages in behavior that violates this code of conduct, the conference organizers may take any action they deem appropriate, including warning the offender or expulsion from the conference with no refund. Action is at the sole discretion of the conference organizers."
+    },
+    {
+      "id": "aa93a68d-a16f-46df-8a2a-2078133ff713",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "CONTACT INFORMATION",
+      "headingLevel": 2,
+      "body": "If you are being harassed, notice that someone else is being harassed, or have any other concerns, please contact a member of conference staff. Conference staff will be wearing \"Volunteer\" ribbons on their lanyards.\n\nIf the matter is especially urgent, please contact any of these individuals:\n\n\n\n- PNSQC President at [president@pnsqc.org](mailto:president@pnsqc.org)\n- PNSQC Vice President at [vp@pnsqc.org](mailto:vp@pnsqc.org)\n- PNSQC Secretary at [secretary@pnsqc.org](mailto:secretary@pnsqc.org)\n\nConference staff will be happy to help participants contact hotel or venue security or local law enforcement, provide escorts, or otherwise assist those experiencing harassment to feel safe for the duration of the conference. We value your attendance."
+    },
+    {
+      "id": "bcde3322-e67c-4948-9400-507230083315",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "LICENSE",
+      "headingLevel": 2,
+      "body": "This Code of Conduct was licensed from the PyCon Code of Conduct, retrieved 2013-03-08, under a Creative Commons Attribution 3.0 Unported License.\n\n\n\n- [PyCon Code of Conduct](https://us.pycon.org/2013/about/code-of-conduct/)\n- [Creative Commons Attribution 3.0 Unported License](http://creativecommons.org/licenses/by/3.0/)"
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "category": "Governance"
+}

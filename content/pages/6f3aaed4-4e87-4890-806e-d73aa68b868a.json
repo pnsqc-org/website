@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "6f3aaed4-4e87-4890-806e-d73aa68b868a",
+  "title": "Privacy & Regulatory Compliance Policy",
+  "path": "/about/governance/privacy-compliance-policy/",
+  "status": "published",
+  "presentation": "document",
+  "seo": {
+    "title": "Privacy & Regulatory Compliance Policy - Governance - About - PNSQC",
+    "description": "PNSQC's commitment to protecting personal information and maintaining regulatory compliance.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "aba406bc-2e66-4f8c-98dc-9dd677db247a",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "Version 2.0 - 17 May 2022"
+    },
+    {
+      "id": "605b4550-e882-4511-b94d-dd4a5a586ede",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "A. Introduction",
+      "headingLevel": 2,
+      "body": "This policy replaces PNSQC Privacy Policy v1.0 dated 12 May 2009 and contains two main sections:\n\n\n\n- Section C covers privacy and is based on PNSQC Privacy Policy v1.0 dated 12 May 2009 with minimum edits.\n- Section D covers PNSQC intention to comply with applicable laws and government regulations pertaining to privacy, copyrights, and trademarks."
+    },
+    {
+      "id": "9ec2b334-6b14-43ef-84d7-56c68a25ec4b",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "B. Glossary",
+      "headingLevel": 2,
+      "body": "- **You** and **your** refer to PNSQC members or guests.\n- **We** and **our** refer to the PNSQC organization, including its contractors, volunteers, and Board members when conducting PNSQC business or engaged in PNSQC community activities.\n- **Website** with capital letter W refers to PNSQC's website at [www.pnsqc.org](https://www.pnsqc.org/)."
+    },
+    {
+      "id": "a77527e6-7a27-498f-b69a-b1b1c72648fc",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "C. Privacy",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "0d355273-1a84-45ad-88f9-66624be2556d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Scope",
+      "headingLevel": 3,
+      "body": "Protecting your privacy is important to PNSQC. This policy is our guideline for how we manage any personal information we collect from our communities, members, exhibitors, sponsors, volunteers, and others. This policy is designed to protect you from the misappropriation of the personal information you share with us. This policy has been formulated so that you understand what we will, and will not do, with your personal information including name, mailing address, email address, company affiliation, and telephone number."
+    },
+    {
+      "id": "e0561286-d8c2-4a06-ac0d-42aa9136bb04",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Information We Collect",
+      "headingLevel": 3,
+      "body": "Personal information, such as your name and address, is used to service your account and to inform you about updates to our products and services. We may also use this information to notify you of new products and services from PNSQC or our exhibitors or sponsors. PNSQC collects this information in order to record and support your participation in the activities you select. By submitting personal information, you understand and agree that PNSQC may store and process your customer profile and transfer it between any of our offices. We store information as long as we need it or until you request that it be removed from our system."
+    },
+    {
+      "id": "cb2c5517-faf3-4657-b2fa-24212dd8c686",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Membership Information",
+      "headingLevel": 3,
+      "body": "Additional information may be requested for purposes of becoming either a PNSQC voting member or a PNSQC community member. All such information is submitted by you voluntarily as part of your actions and participation as a member. If you cancel your membership at some point in time and request deletion of specific information, we will delete that information."
+    },
+    {
+      "id": "18de3c82-3244-4ad9-be17-63a155cc1685",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Distribution to Third Parties",
+      "headingLevel": 3,
+      "body": "We will not sell your personal information to third parties. We may distribute your personal information to third parties, but only with your permission. For example, with your permission we may give your email address to conference exhibitors. We also may distribute information to third parties in an aggregated form that will not include any personal information.\n\nIt is possible that we may need to disclose personal information when required by law, such as responses to civil or criminal subpoenas, or other requests by law enforcement personnel. We will disclose such information when we have a good-faith belief that it is necessary to comply with a court order, ongoing judicial proceeding, subpoena, or other legal process or request to PNSQC. We may also release information if needed to exercise our legal rights or defend against legal claims."
+    },
+    {
+      "id": "e8d68af1-da8c-4e9b-b12d-b96dc7fe7170",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Changes",
+      "headingLevel": 3,
+      "body": "If our information practices change at some time in the future, we will post the policy changes to our Website. You will always have the ability to opt out of these new uses."
+    },
+    {
+      "id": "42e7db77-d81a-4729-85ce-2ef1a68a6876",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Data Protection",
+      "headingLevel": 3,
+      "body": "PNSQC takes precautions to protect users' information from unauthorized use. When users submit sensitive information via our Website, the information is protected both online and offline. When our registration form asks for a credit card number or other sensitive information, that information is encrypted and protected."
+    },
+    {
+      "id": "8fe141fd-8f83-4bda-8ec0-3bce4c276fe7",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Links",
+      "headingLevel": 3,
+      "body": "The PNSQC Website may contain links to other websites, for example exhibitors or sponsors. PNSQC is not responsible for the privacy practices or the content of such websites."
+    },
+    {
+      "id": "0df0fb74-969a-48bb-8c6d-26599d2eba45",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Cookies",
+      "headingLevel": 3,
+      "body": "A cookie is a data file that websites may write to your computer's hard drive when you visit such sites to store information, such as a user identification code, that the site uses to track the pages you have visited. PNSQC may use cookies to track user traffic patterns throughout the PNSQC Website and to remember passwords and personal preferences so that you do not have to enter them each time you visit the Website. We will only use this data on an anonymous basis and will not correlate this information with personally identifiable data of any user. Business partners of PNSQC and vendors providing hosting and other services for PNSQC may set their own cookies which may collect similar anonymous information. We take no responsibility for actions by such vendors and third parties.\n\nSome website browsers automatically accept cookies, but you can usually change your browser settings to display a warning before accepting a cookie, or to refuse all cookies. If you choose to disable the receipt of cookies from our Website, you may not be able to use certain features of the site."
+    },
+    {
+      "id": "b4643f37-2329-4ff1-bac8-f193070fbe64",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "D. Regulatory Compliance",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "f8bc40ab-2123-4d28-a189-f58b5ee004d2",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Scope",
+      "headingLevel": 3,
+      "body": "Complying with applicable laws and government regulations is important for PNSQC. PNSQC, including its Board members, contractors, employees, volunteers, and members, shall comply with applicable laws and government regulations when conducting PNSQC business or engaged in PNSQC community activities."
+    },
+    {
+      "id": "22783e42-71c6-4a05-9ed6-c55efb6a3536",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "General Data Protection Regulation and the Data Protection Act 2018",
+      "headingLevel": 3,
+      "body": "PNSQC shall comply with GDPR and its UK variant, the Data Protection Act 2018, in safeguarding personal information of PNSQC members residing in the European Union and the United Kingdom, respectively."
+    },
+    {
+      "id": "48c26396-f8ee-4716-a2a0-a9c97a589682",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Children's Online Privacy Protection Act",
+      "headingLevel": 3,
+      "body": "PNSQC Website and services are not designed for, or targeted to reach, children under the age of 13. Children under the age of 13 are not eligible to use services that require submission of personal information and should not submit any personal information for a user or personalization profile.\n\nIf you are a child under the age of 13, you can only set up user profiles or submit personal information together with your parent or guardian. Please seek guidance from your parent or guardian if you are under the age of 13."
+    },
+    {
+      "id": "0809cacf-97c7-40f9-bc6b-4e17646baeb0",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "The Digital Millennium Copyright Act Notice",
+      "headingLevel": 3,
+      "body": "If you believe there is content appearing on our Website that infringes your copyright, you may contact PNSQC per instructions below. To be effective notice, however, your claim must be in writing and contain the following information:\n\n\n\n- Physical or electronic signature of a person authorized to act on behalf of the owner of an exclusive right that is allegedly infringed.\n- Identification of the copyrighted work claimed to have been infringed, and that is sought to be removed or have access disabled. This identification must be specific enough to permit location of the material.\n- Contact information at which the owner of the material, and owner's agent for the complaint if applicable, may be contacted.\n- A statement that the complaining party has a good-faith belief that use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law.\n- A statement that the information in the notification is accurate and that the complaining party is authorized to act on behalf of the owner of an exclusive right that is allegedly infringed."
+    },
+    {
+      "id": "e8262af2-27c5-4362-9f87-ab6561844998",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Logos and Trademarks Notice",
+      "headingLevel": 3,
+      "body": "**PNSQC Logos and Trademarks:** Some of the content on our Website and published materials includes logos and trademarks owned by PNSQC. You may not display these logos and trademarks without permission from PNSQC. When use of these logos and trademarks is permitted by PNSQC, the context of your use must be truthful and must not be misleading, especially in connection with PNSQC.\n\n**Third-Party Logos and Trademarks:** Some of the content on our Website includes names, trade names, logos, or trademarks owned by third parties which are the property of their respective owners. The appearance or inclusion of these third-party trademarks is not an endorsement by PNSQC of the products or services sold under those third-party trademarks. Nothing in this policy or other PNSQC policies grants you any rights in those trademarks."
+    },
+    {
+      "id": "b6606c43-7fd2-4f34-8600-2e0213de388b",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Further Questions, Comments, or Concerns",
+      "headingLevel": 3,
+      "body": "If you have questions, comments, or concerns, or if you believe PNSQC, our Website, or materials published by PNSQC in any format is not following this policy, please contact PNSQC by emailing the President of PNSQC at [president@pnsqc.org](mailto:president@pnsqc.org). In your message, please state \"Subject: Privacy & Regulatory Compliance Policy inquiry.\""
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "category": "Governance"
+}

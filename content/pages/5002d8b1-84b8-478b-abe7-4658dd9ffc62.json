@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "id": "5002d8b1-84b8-478b-abe7-4658dd9ffc62",
+  "title": "PNSQC [[conference.year]] Sponsor Prospectus",
+  "path": "/become-a-sponsor/",
+  "status": "published",
+  "category": "Sponsorship",
+  "conferenceYear": 2026,
+  "presentation": "sections",
+  "seo": {
+    "title": "PNSQC [[conference.year]] Sponsor Prospectus - PNSQC",
+    "description": "An invitation to sponsor PNSQC [[conference.year]]. Partner with the Pacific Northwest's long-standing software quality community.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "blocks": [
+    {
+      "id": "c906e71d-1295-4612-9cde-8b7211373bb3",
+      "visible": true,
+      "section": 1,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "image-and-text",
+      "placement": "right",
+      "image": {
+        "src": "/images/sponsors/community-support.png",
+        "alt": "Community to Learning to Quality to Impact"
+      },
+      "heading": "Enabling Quality Through Community",
+      "description": "PNSQC's mission is Enabling Quality Through Community. As a 501(c)(3) nonprofit, we exist not to pursue revenue, but to strengthen the software quality profession through learning, collaboration, and open knowledge exchange.\n\n Sponsors who partner with PNSQC are not simply advertising — they are supporting a community-driven movement dedicated to elevating software quality across organizations, careers, and industries.",
+      "headingLevel": 2
+    },
+    {
+      "id": "14d388e3-3937-4efe-b02f-83562050a146",
+      "visible": true,
+      "section": 2,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Why Sponsor PNSQC?",
+      "headingLevel": 2,
+      "body": "PNSQC is the only peer-reviewed software quality conference in the United States. Our proceedings and curated sessions create a relationship-first environment for meaningful engagement, rather than transactional exposure.\n\nWe prioritize high-signal conversations over expo-floor noise, giving sponsors direct access to practitioners, engineering leaders, and decision-makers who influence real-world quality and technology decisions.",
+      "headingTone": "gold"
+    },
+    {
+      "id": "14687911-2150-4947-ab62-7b9c1a6b1a23",
+      "visible": true,
+      "section": 2,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "card-grid",
+      "layout": "panels",
+      "cards": [
+        {
+          "id": "e139bce2-8e2d-44ba-ab93-fdb423fcf87a",
+          "visible": true,
+          "title": "What PNSQC Is Not",
+          "body": "PNSQC is a relationship-first conference. We intentionally replace expo-floor noise and badge-swiping with deep technical engagement. If your goal is meaningful conversations with people who influence real technical and business decisions, PNSQC is unmatched.\n\n Our attendees come to learn, contribute, and connect — not to collect giveaways.",
+          "tone": "white"
+        },
+        {
+          "id": "fc563a0b-1233-4956-9237-c99c86b9c7ba",
+          "visible": true,
+          "title": "Why This Audience Is Different",
+          "body": "PNSQC attendees value depth over hype. They expect evidence, experience, and applicability — not marketing demos or trend-chasing talks. This creates:\n\n \n\n- ✓ Fewer but higher-quality conversations\n- ✓ Strong technical and leadership context\n- ✓ Long-term relationships rather than transactional leads\n- ✓ Alignment with mission-driven values",
+          "tone": "white"
+        }
+      ]
+    },
+    {
+      "id": "c785472f-ee6f-4170-8243-513ade7a24b5",
+      "visible": true,
+      "section": 3,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Who Attends PNSQC",
+      "headingLevel": 2,
+      "body": "Each year, PNSQC brings together more than 300 attendees from across the United States and internationally. Attendees include QA engineers, SDETs, developers, team leads, managers, directors, and executives from private industry, government, and education. More than half of attendees come from the Pacific Northwest and West Coast technology hubs, with representation from over 100 organizations.",
+      "headingTone": "gold"
+    },
+    {
+      "id": "0e1ed78a-a1e3-4671-b4ed-43da76e35e95",
+      "visible": true,
+      "section": 3,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "image-and-text",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/sponsors/attendees-by-roles.png",
+        "alt": "PNSQC Content and Demographics — Attendees by Roles"
+      },
+      "imageSize": "natural"
+    },
+    {
+      "id": "6efa0df0-e2ca-44b1-afb8-da718817b766",
+      "visible": true,
+      "section": 3,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "information-list",
+      "presentation": "percentages",
+      "heading": "Attendees by Role",
+      "headingLevel": 3,
+      "entries": [
+        {
+          "id": "59856f33-6979-482d-821a-1d3c4305172a",
+          "visible": true,
+          "label": "Individual Contributors & Independent Contractors",
+          "description": "58%",
+          "percentage": 58
+        },
+        {
+          "id": "aeba795b-6092-4829-a749-4b9f8f531092",
+          "visible": true,
+          "label": "Team Lead / Supervisor & Manager",
+          "description": "25%",
+          "percentage": 25
+        },
+        {
+          "id": "74a1f0ce-0596-4887-b11d-bcf041207780",
+          "visible": true,
+          "label": "Director & VP",
+          "description": "9%",
+          "percentage": 9
+        },
+        {
+          "id": "bf45e5d3-c4d6-48a2-bed3-498e274586f0",
+          "visible": true,
+          "label": "C-Suite",
+          "description": "8%",
+          "percentage": 8
+        }
+      ]
+    },
+    {
+      "id": "f849cda5-5c4a-4053-a43a-95abf89a6cb0",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "image-and-text",
+      "placement": "right",
+      "image": {
+        "src": "/images/sponsors/common-areas-of-focus.png",
+        "alt": "Common Areas of Focus"
+      },
+      "heading": "What Our Community Is Focused On",
+      "description": "Rather than static tracks, PNSQC organizes its program around evolving content pillars that reflect where software quality is headed — not where it has been.\n\n \n\n- ● AI-augmented software quality & testing\n- ● Quality engineering at scale\n- ● Leadership, decision-making, & quality culture\n- ● Ethics, trust, and responsibility in modern systems\n- ● Evidence-based practices and real-world case studies",
+      "headingLevel": 2
+    },
+    {
+      "id": "74f2ed26-70aa-4447-8e02-7ffc6c662a6e",
+      "visible": true,
+      "section": 5,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Sponsor Value & ROI",
+      "headingLevel": 2,
+      "body": "PNSQC sponsors benefit from year-round visibility and meaningful engagement. Sponsors consistently report fewer, but significantly higher-quality conversations compared to large commercial conferences.",
+      "headingTone": "gold"
+    },
+    {
+      "id": "802392e0-e7e9-4460-8c16-ce53737f5b9b",
+      "visible": true,
+      "section": 5,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "card-grid",
+      "layout": "three",
+      "cards": [
+        {
+          "id": "54f08c80-c467-43d3-b74a-3cfcee2a0a9c",
+          "visible": true,
+          "title": "High-Quality Conversations",
+          "body": "Direct engagement with practitioners and leaders who influence real decisions.",
+          "tone": "white",
+          "symbol": "💬"
+        },
+        {
+          "id": "ee06cd03-7db8-4175-91b7-65770a1c0e87",
+          "visible": true,
+          "title": "Thought Leadership",
+          "body": "Panels, sessions, and webinar opportunities to share your expertise.",
+          "tone": "white",
+          "symbol": "🎓"
+        },
+        {
+          "id": "54d21c5a-57b9-492c-9f0c-b7836e401fd3",
+          "visible": true,
+          "title": "Year-Round Visibility",
+          "body": "Exposure across PNSQC community touchpoints before, during, and after the conference.",
+          "tone": "white",
+          "symbol": "🌐"
+        },
+        {
+          "id": "99867e98-1927-4af2-ae28-3da880b18ef8",
+          "visible": true,
+          "title": "Mission Alignment",
+          "body": "Partner with a trusted, mission-driven nonprofit organization.",
+          "tone": "white",
+          "symbol": "🤝"
+        },
+        {
+          "id": "231d3cbf-1d85-4257-9e5f-7710ec04d9b2",
+          "visible": true,
+          "title": "Community Impact",
+          "body": "Support diversity, education, and community initiatives.",
+          "tone": "white",
+          "symbol": "🌱"
+        },
+        {
+          "id": "50e34b7b-f46f-42b7-9eaa-c39ea9f3d208",
+          "visible": true,
+          "title": "Long-Term Relationships",
+          "body": "Build lasting connections beyond a single event.",
+          "tone": "white",
+          "symbol": "📈"
+        }
+      ]
+    },
+    {
+      "id": "fe26efeb-e835-4519-8dfd-881d8fb2d27d",
+      "visible": true,
+      "section": 5,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "quote",
+      "body": "> \"PNSQC is not just a conference — it's a community that lifts each other up.\"",
+      "paired": true
+    },
+    {
+      "id": "bc5eceac-8ec0-4fa1-8966-215b993fb9fa",
+      "visible": true,
+      "section": 5,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "quote",
+      "body": "> \"Conversations here spark the innovations that become next year's presentations.\"",
+      "paired": true
+    },
+    {
+      "id": "f775428d-4e0d-441a-8f7b-b5fc65201c4d",
+      "visible": true,
+      "section": 6,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "table",
+      "presentation": "comparison",
+      "accessibleLabel": "Sponsorship Packages",
+      "columns": [
+        {
+          "id": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+          "label": "Sponsor Benefits"
+        },
+        {
+          "id": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+          "label": "Platinum"
+        },
+        {
+          "id": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+          "label": "Gold"
+        },
+        {
+          "id": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+          "label": "Silver"
+        },
+        {
+          "id": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+          "label": "Virtual"
+        }
+      ],
+      "showColumnHeadings": true,
+      "firstColumnIsRowHeader": false,
+      "rows": [
+        {
+          "id": "18348abb-8d9c-4796-8ee4-35eca529fd45",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Full Conference Onsite Passes"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "3 Full Passes"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "2 Full Passes"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": "1 Onsite Pass"
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "349e872b-cd98-4902-827d-4699bd48bbf4",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Virtual Passes"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "3 Virtual Passes"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "2 Virtual Passes"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": "1 Virtual Pass"
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": "3 Virtual Passes"
+            }
+          ]
+        },
+        {
+          "id": "aaab2d9c-365b-4467-a0c6-089e71ba53e9",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "High-Signal Lead Data"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "Opt-In Attendee List\\*\\*"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "Opt-In Attendee List\\*\\*"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": ""
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "2243dcfc-95c7-4fc5-bd6d-1e1f0f383b99",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Expo Presence"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "Premium Table Location"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "Standard Table Space"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": "Standard Table Space"
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": "Brochure Table Space"
+            }
+          ]
+        },
+        {
+          "id": "0eb6ab92-5e71-47df-bb70-5b11c09acf58",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Invited Technical Session\\*"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "40-Min Sponsor Session"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": ""
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": ""
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "a5c0d053-f28e-4c29-851c-6d8a67613672",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Panel Participation"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "✓"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "✓"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": ""
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "726c07da-e71e-46ac-a200-1b040b2ac2bd",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Homepage Sponsor Highlight"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "Prominent Placement"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "Standard Placement"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": "Listed Placement"
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": "Listed Placement"
+            }
+          ]
+        },
+        {
+          "id": "352bb646-3372-4eb7-84fa-4f3e5adf9d9d",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Logo in Digital Program"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "✓"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "✓"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": "✓"
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": "✓"
+            }
+          ]
+        },
+        {
+          "id": "efac02ce-d37f-42d1-9bd2-9f3ba8bbb73c",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Main Ballroom Slides"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "✓"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "✓"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": ""
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "8cfc6812-9d00-4b2f-b7b0-1377b61a8f95",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Newsletter Visibility"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "Spotlight Feature"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "Logo Inclusion"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": "Listed Mention"
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": "Listed Mention"
+            }
+          ]
+        },
+        {
+          "id": "2da86c8b-eaf8-4c21-ba48-f925c99cde8d",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "64b7cc07-deb9-4b38-bfbe-8f68b8cf97e9",
+              "body": "Social Media Promotion"
+            },
+            {
+              "columnId": "b91350ad-8e23-44b7-a348-9e96e90edb2e",
+              "body": "Dedicated Post"
+            },
+            {
+              "columnId": "97ba568d-b22b-4484-a55d-ec9da6345b74",
+              "body": "Group Recognition"
+            },
+            {
+              "columnId": "251d0f8f-d32a-43da-9873-2a5659d9fad5",
+              "body": "Group Recognition"
+            },
+            {
+              "columnId": "36c115f4-9c37-4421-97d0-ed52a56ea5a5",
+              "body": "Group Recognition"
+            }
+          ]
+        }
+      ],
+      "heading": "Sponsorship Packages",
+      "headingLevel": 2,
+      "headingTone": "gold"
+    },
+    {
+      "id": "fdb7ccd0-37cb-4462-b80e-86edc756421a",
+      "visible": true,
+      "section": 6,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "\\*Invited Technical Session is practitioner-focused, non-commercial, and program reviewed.\n\n\\*\\*Contact information is shared only from attendees who explicitly opt in."
+    },
+    {
+      "id": "9113f783-5665-4322-8081-8db0245435cd",
+      "visible": true,
+      "section": 7,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Additional Sponsorship Opportunities",
+      "headingLevel": 2,
+      "body": "These opportunities support the attendee experience and strengthen community connection, while maintaining PNSQC's non-commercial, practitioner-first culture.",
+      "headingTone": "gold"
+    },
+    {
+      "id": "78755dd6-1ef5-4dbe-94e0-2938a65b3cb9",
+      "visible": true,
+      "section": 7,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "information-list",
+      "presentation": "opportunities",
+      "entries": [
+        {
+          "id": "4c098d64-8310-4185-adca-662525bf7f1f",
+          "visible": true,
+          "label": "Branded Lanyards"
+        },
+        {
+          "id": "5095a680-acc0-4317-ad27-ed1a9ac9c756",
+          "visible": true,
+          "label": "Conference Bags"
+        },
+        {
+          "id": "e0a10f70-8786-490f-b155-adf0a1f8f335",
+          "visible": true,
+          "label": "Networking Reception"
+        },
+        {
+          "id": "c6e8ffc7-99d8-4080-b539-dc05a5ea2994",
+          "visible": true,
+          "label": "Sponsored Lunch"
+        },
+        {
+          "id": "3e829a22-43d2-4287-916e-d5d1958fcd29",
+          "visible": true,
+          "label": "Sponsored Proceedings"
+        },
+        {
+          "id": "87bc995c-b0ea-43e6-9c86-0c8e9c935654",
+          "visible": true,
+          "label": "Youth & Robotics Outreach"
+        }
+      ]
+    },
+    {
+      "id": "4632389d-7d91-40c1-bed4-490ebe1790bd",
+      "visible": true,
+      "section": 8,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Can't make the conference? Partner with our community year-round.",
+      "headingLevel": 2,
+      "body": "Not every great partnership starts with showing up in Portland in October. If your calendar doesn't line up with the conference dates, or if you're looking for ongoing visibility with the software quality community, there's still a meaningful way in.\n\nOur Community Partnership options are available year-round, independent of the conference. The same audience — 3,000+ QA engineers, SDETs, engineering managers, and software quality leaders — on your schedule.",
+      "headingTone": "gold"
+    },
+    {
+      "id": "00f173bd-5dec-458a-96f3-d0d4c22867df",
+      "visible": true,
+      "section": 8,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "card-grid",
+      "layout": "three",
+      "cards": [
+        {
+          "id": "5659d94e-7140-491f-ba46-c3082b4b3db1",
+          "visible": true,
+          "title": "Newsletter Feature",
+          "body": "Your company featured in one issue of the PNSQC weekly newsletter, reaching 3,000+ practitioners directly in their inbox. Includes your logo, a short company profile, and a link to a page of your choice.",
+          "tone": "white",
+          "symbol": "★"
+        },
+        {
+          "id": "0e51d5c6-01a2-4d1a-8bd4-60e2b682d838",
+          "visible": true,
+          "title": "Newsletter Ad Placement",
+          "body": "A dedicated CTA block in one issue of our weekly newsletter. Your logo, a description of the event or resource you want to promote, and a direct link to your registration page or landing page. Available as a single placement or multi-issue series.",
+          "tone": "white",
+          "symbol": "★"
+        },
+        {
+          "id": "88ed0138-6e4d-4a16-9f9f-c8f1a6a41cf7",
+          "visible": true,
+          "title": "Sponsored Meetup",
+          "body": "Sponsor one of our monthly community meetups. Your company is named in all promotion and gets a brief intro slot at the event — virtual or in-person.",
+          "tone": "white",
+          "symbol": "★"
+        },
+        {
+          "id": "cd240f12-ad0f-40d7-aba9-4100cc13160f",
+          "visible": true,
+          "title": "Sponsored Blog Post",
+          "body": "Contribute an educational article published on our website and promoted on our newsletter and LinkedIn. Practitioner-focused, not a product pitch.",
+          "tone": "white",
+          "symbol": "★"
+        },
+        {
+          "id": "4c99ced4-21ac-4811-8b7c-5c0e5919f077",
+          "visible": true,
+          "title": "Sponsored Video",
+          "body": "Your logo and a short sponsor message inserted at the start of a PNSQC meetup or webinar video, posted to our YouTube channel and LinkedIn.",
+          "tone": "white",
+          "symbol": "★"
+        },
+        {
+          "id": "b79e9b2c-7942-4fcf-a435-da9883e65b2d",
+          "visible": true,
+          "title": "Website Banner",
+          "body": "A banner placement on pnsqc.org for a defined period, linking to a destination of your choice. Reaches practitioners actively engaged with the software quality community.",
+          "tone": "white",
+          "symbol": "★"
+        },
+        {
+          "id": "268441c9-9ccd-48d8-a862-cbee0c19506f",
+          "visible": true,
+          "title": "Community Scholarships",
+          "body": "Support students and early-career professionals attending PNSQC. Scholarship sponsorship is available at three levels, from supporting one recipient to becoming the Lead Scholarship Sponsor for the year. Recipients are selected based on interest in software quality, growth potential, and barriers to participation.",
+          "tone": "white",
+          "symbol": "★"
+        }
+      ]
+    },
+    {
+      "id": "94e7ad81-2a01-4d50-ba8e-0602aa91405c",
+      "visible": true,
+      "section": 8,
+      "surface": "plain",
+      "sectionSpacing": "large",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "Options can be combined. Pricing available upon request."
+    },
+    {
+      "id": "035daa2d-3466-4ca7-a066-a95d9f8df40c",
+      "visible": true,
+      "section": 9,
+      "surface": "blue",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Join Us in Shaping the Future of Software Quality",
+      "headingLevel": 2,
+      "body": "Partner with the Pacific Northwest's long-standing quality community. Engage practitioners and leaders shaping the software industry."
+    },
+    {
+      "id": "561efc43-09d3-4505-aed5-c0f71b1c37f1",
+      "visible": true,
+      "section": 9,
+      "surface": "blue",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "buttons",
+      "body": "",
+      "links": [
+        {
+          "id": "e3e61974-1ba9-44e7-ad12-3eb566c43c54",
+          "visible": true,
+          "label": "Contact sponsors@pnsqc.org",
+          "url": "mailto:sponsors@pnsqc.org",
+          "newTab": false,
+          "style": "gold"
+        }
+      ]
+    }
+  ],
+  "header": {
+    "style": "campaign",
+    "eyebrow": "Pacific NW Software Quality Conference",
+    "description": "An invitation to sponsor PNSQC in [[conference.year]] — a peer-reviewed, community-driven conference for practitioners and leaders shaping the future of software quality.",
+    "buttons": [
+      {
+        "label": "Contact Us to Sponsor",
+        "url": "mailto:sponsors@pnsqc.org",
+        "newTab": false
+      },
+      {
+        "label": "View Current Sponsors",
+        "url": "/conference/2026/sponsors/",
+        "newTab": false
+      }
+    ],
+    "titlePrefix": "PNSQC [[conference.year]]"
+  }
+}

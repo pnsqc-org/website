@@ -3,7 +3,9 @@
 ## Website Pages extension
 
 The native **Website Pages** collection adds one JSON file per general page under
-`content/pages/`. Volunteer and Donate use the same six-block registry and renderer.
+`content/pages/`. Volunteer, Donate and the 17 informational pages use the same
+seven-block registry and renderer, including the reusable Table block. See the
+[migration inventory](website-migration-inventory.md) for scope and deferred pages.
 Creation is enabled; deletion and filename renaming are disabled; new records
 default to unpublished. Existing specialized editors remain intact.
 

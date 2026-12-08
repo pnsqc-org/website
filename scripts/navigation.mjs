@@ -38,6 +38,8 @@ function sourceFile(srcDir, route) {
 
 function resolveInternal(srcDir, route, seen = new Set(), renderedPages = {}) {
   if (Object.hasOwn(renderedPages, route)) return { html: renderedPages[route] };
+  if (!route.endsWith('/') && Object.hasOwn(renderedPages, `${route}/`))
+    return { html: renderedPages[`${route}/`] };
   const file = sourceFile(srcDir, route);
   if (file) return { file };
   if (seen.has(route)) return null;

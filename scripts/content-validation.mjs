@@ -83,16 +83,23 @@ export function richText(value, options = {}) {
             return `<em>${render(token.tokens)}</em>`;
           case 'codespan':
             return `<code>${escapeHtml(token.text)}</code>`;
+          case 'del':
+            return `<s>${render(token.tokens)}</s>`;
+          case 'blockquote':
+            requireValue(!options.inlineOnly, 'blockquotes are not allowed in table cells');
+            return `<blockquote>${render(token.tokens)}</blockquote>`;
           case 'br':
             return '<br>';
           case 'link':
             safeUrl(token.href, options);
-            return `<a class="inline-text-link" href="${escapeHtml(token.href)}">${render(token.tokens)}</a>`;
+            return `<a class="inline-text-link" href="${escapeHtml(token.href)}"${options.linkTargets?.find((target) => target.url === token.href)?.newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${render(token.tokens)}</a>`;
           case 'list': {
             const tag = token.ordered ? 'ol' : 'ul';
-            return `<${tag}>${token.items.map((item) => `<li>${render(item.tokens)}</li>`).join('')}</${tag}>`;
+            requireValue(!options.inlineOnly, 'lists are not allowed in table cells');
+            return `<${tag}${token.ordered && token.start !== 1 ? ` start="${Number(token.start)}"` : ''}>${token.items.map((item) => `<li>${render(item.tokens)}</li>`).join('')}</${tag}>`;
           }
           case 'heading':
+            requireValue(!options.inlineOnly, 'headings are not allowed in table cells');
             requireValue(
               token.depth >= 3,
               'use the block heading for H2; body headings start at H3',

@@ -1,10 +1,43 @@
 # Website migration inventory
 
-Only Volunteer and Donate are migrated in this pilot. The informational migration
-assessment below describes the next requested work; its missing component requires
-approval before implementation. Paths are existing source routes.
-Preserving visual appearance may require additional presentation variants even
-where the current content types fit the initial library.
+The approved informational migration now has 17 records in `content/pages/`, alongside
+the existing Volunteer and Donate records. Their former source HTML is preserved in
+`tests/fixtures/pages/informational/` for regression comparisons. Public routes remain
+unchanged. The assessment and proposal below are retained as the pre-implementation
+inventory; the new Table block and shared presentation extensions were approved.
+
+Author Resources uses the explicitly approved centralized October 12–14 dates.
+Other existing annual wording and document versions are preserved. Board/Organization,
+Innovation Day speakers, student committee/ambassadors and news remain deferred.
+No production, hosting, dependency, commit or push changes are part of this work.
+
+Local baseline and comparison artifacts are under `.cache/informational-migration/`.
+Hosted CMS operations, publication controls and Cloudflare preview approval still
+require manual acceptance. These artifacts are ignored local files, not deployed assets.
+
+### Local verification (December 8, 2026)
+
+- 350 tests passed in 24 files. Preservation checks cover source text, heading order,
+  link behavior, images/alt text, bookmarks, policy lists, SEO and canonical URLs.
+- Lint, source formatting, explicit CMS/script/document/JSON formatting and production
+  build passed. The build produces 36 HTML pages and 34 sitemap URLs.
+- Full-site axe audit: 72 page/theme combinations, zero violations.
+- Managed-page browser checks: 228 combinations across 320, 375, 390, 768, 1024 and
+  1440px in light/dark themes; no horizontal overflow or focus/touch-target failures.
+  The final CFP/Poster adjustments also passed 24 targeted combinations.
+- Current remote `pages-cms-pilot` and local HEAD both matched
+  `665e26c97c3ecdeea714fcb64886046203e5f038` when checked. Nothing was committed or pushed.
+
+Screenshots use `*-before-*` and `*-after-*` names in the artifact directory.
+`after-checks.json` contains the full browser results; `targeted-checks.json` records
+the last affected-route rerun. `reports/axe-report.json` contains the full-site audit.
+
+Before release, manually exercise the hosted editor's New Entry/defaults, optional
+fields, document picker, galleries, table rows/columns, visibility, ordering and
+publish/restore behavior. Review the exact branch diff and side-by-side screenshots
+in the Cloudflare preview, particularly Sponsor, Poster and Innovation Day. Automated
+content and accessibility checks do not prove pixel-identical appearance. Confirm
+governance review permissions and preserve outgoing conference settings before rollover.
 
 | Route or shared content                                | Classification                                         | Migration fit / additional work                                                     |
 | ------------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------- |

@@ -1,3 +1,4 @@
+import { preparePages } from '../../scripts/pages.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path, { join, relative } from 'node:path';
@@ -90,7 +91,7 @@ test.each(htmlFiles.map((filePath) => [relativePath(filePath), filePath]))(
   (_label, filePath) => {
     const html = readFileSync(filePath, 'utf8').replace(
       '<!-- HOMEPAGE_CONTENT -->',
-      () => prepareHomepage().html,
+      () => prepareHomepage({ renderedPages: preparePages().renderedPages }).html,
     );
     const metaTitle = readMetaTitle(html, filePath);
     const dom = new JSDOM(html);

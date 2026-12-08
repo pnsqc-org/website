@@ -8,8 +8,9 @@ import { loadConference } from '../../scripts/conference.mjs';
 import { prepareHomepage } from '../../scripts/homepage.mjs';
 
 const options = {
-  renderedPages: preparePages(undefined, { renderedPages: prepareHomepage().renderedPages })
-    .renderedPages,
+  renderedPages: preparePages(undefined, {
+    renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
+  }).renderedPages,
 };
 const render = (f = loadFooter(), c = loadConference()) => renderFooter(f, c, options);
 const doc = (html) => new JSDOM(html).window.document;
@@ -291,10 +292,13 @@ for (const [name, change] of [
   });
 
 test('rendered footer works beside the homepage form without duplicate IDs or real submissions', async () => {
-  const dom = new JSDOM(`${prepareHomepage().html}${render()}`, {
-    url: 'https://pnsqc.org/',
-    runScripts: 'outside-only',
-  });
+  const dom = new JSDOM(
+    `${prepareHomepage({ renderedPages: preparePages().renderedPages }).html}${render()}`,
+    {
+      url: 'https://pnsqc.org/',
+      runScripts: 'outside-only',
+    },
+  );
   const document = dom.window.document;
   const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
   assert.equal(new Set(ids).size, ids.length);

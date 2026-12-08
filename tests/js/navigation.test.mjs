@@ -9,8 +9,9 @@ import {
 } from '../../scripts/navigation.mjs';
 import { prepareHomepage } from '../../scripts/homepage.mjs';
 const options = {
-  renderedPages: preparePages(undefined, { renderedPages: prepareHomepage().renderedPages })
-    .renderedPages,
+  renderedPages: preparePages(undefined, {
+    renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
+  }).renderedPages,
 };
 const loadNavigation = () => loadSource(undefined, options);
 const renderNavigation = (data) => renderSource(data, options);

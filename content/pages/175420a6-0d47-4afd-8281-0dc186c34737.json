@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "id": "175420a6-0d47-4afd-8281-0dc186c34737",
+  "title": "Call for Poster Papers Poster Papers at PNSQC [[conference.year]]",
+  "path": "/conference/2026/poster/",
+  "status": "published",
+  "category": "Conference",
+  "conferenceYear": 2026,
+  "presentation": "document-wide",
+  "seo": {
+    "title": "Call for Poster Papers Poster Papers at PNSQC [[conference.year]] - [[conference.year]] - Conference - PNSQC",
+    "description": "Submit a PNSQC [[conference.year]] poster paper proposal. Share an idea, work in progress, project, experiment, or lesson learned during the evening networking poster session.",
+    "image": "/images/poster-papers/poster-papers-1.jpg",
+    "imageAlt": "Attendees discussing a poster paper presentation at PNSQC."
+  },
+  "blocks": [
+    {
+      "id": "4e1d3a59-b687-4e59-a763-882706b0ed58",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "Not every idea needs a 45-minute stage and a 12-page paper. Some of the best conversations at PNSQC happen around a poster, a drink, and a question nobody has fully answered yet.\n\nPoster papers are a different format. Interactive, exploratory, informal. You display your work during the evening networking session and talk directly with attendees who are genuinely curious about your topic. Field test your ideas. Share what you are learning. Start a conversation."
+    },
+    {
+      "id": "2e6ca692-4455-447e-8af7-1febe1b3d826",
+      "visible": true,
+      "type": "image-and-text",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/poster-papers/poster-papers-1.jpg",
+        "alt": "Attendees discussing a poster paper presentation"
+      },
+      "imageSize": "content"
+    },
+    {
+      "id": "41b13ebc-a9d7-4f48-b8f7-65b0e0d1dbbe",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "buttons",
+      "body": "",
+      "links": [
+        {
+          "id": "7e3b39a0-997a-41bb-8d11-b32e0e71fdee",
+          "visible": true,
+          "label": "Submit your poster proposal",
+          "url": "[[conference.posterExternalUrl]]",
+          "newTab": false,
+          "style": "gold"
+        }
+      ]
+    },
+    {
+      "id": "1817c418-fc7a-419a-8e0c-516a68abceb1",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "notice",
+      "body": "**50% off conference registration** for accepted poster authors.\n\n Space is limited. Proposals are reviewed on a rolling basis and accepted until all spots are filled or [[conference.posterDeadline]], whichever comes first."
+    },
+    {
+      "id": "28256319-50b8-4a42-8eaf-4e7ce41db6a9",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "notice",
+      "body": "**PNSQC is one of the few practitioner software quality conferences in the world to offer a poster paper program.** Academic conferences have done this for decades. Almost no one in the practitioner world has followed.\n\n We built this program because our mission has always been to serve the community: real practitioners sharing real ideas, with a low enough barrier that you do not need a publication record, a research budget, or a polished talk to contribute. If you have something worth discussing, you belong here."
+    },
+    {
+      "id": "2ccbc862-0a9e-4901-827d-7adba8e3d7cb",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Who this is for",
+      "headingLevel": 2,
+      "body": "Poster papers are intentionally a different format from our technical papers, serving a different purpose. Here are four kinds of people who tend to find them most useful.",
+      "anchor": "who-this-is-for"
+    },
+    {
+      "id": "dc368949-099a-44ce-8b57-bc225dbe66fa",
+      "visible": true,
+      "type": "card-grid",
+      "layout": "panels",
+      "cards": [
+        {
+          "id": "1ac287f6-dd77-41c7-b7a6-ca0c9173bf40",
+          "visible": true,
+          "title": "The Explorer",
+          "body": "You have an idea worth discussing but not enough data for a full paper. A poster lets you road-test it with experienced practitioners before you commit.",
+          "tone": "gold"
+        },
+        {
+          "id": "b05dc0df-7b92-41e0-b516-aabe955d8f13",
+          "visible": true,
+          "title": "The Practitioner",
+          "body": "You did something interesting at work. It worked or it did not. Either way there is a lesson. No formal research framework required.",
+          "tone": "gold"
+        },
+        {
+          "id": "153771bc-69c1-45e3-b4c1-c8334e97077e",
+          "visible": true,
+          "title": "The Emerging Speaker",
+          "body": "You want a feel for conference presenting before committing to a full session. Talking to a few people at a time is different from a room of 150.",
+          "tone": "gold"
+        },
+        {
+          "id": "740e9740-a165-44b5-be67-3ed7feccd6fb",
+          "visible": true,
+          "title": "The Student",
+          "body": "A capstone project, thesis, or course research idea belongs here. No prior conference experience required. You do not need to be done yet.",
+          "tone": "gold"
+        }
+      ]
+    },
+    {
+      "id": "81cb5456-3720-43a2-8fc2-b48312d3edbf",
+      "visible": true,
+      "type": "image-and-text",
+      "placement": "gallery",
+      "images": [
+        {
+          "src": "/images/poster-papers/poster-session-conversation.jpg",
+          "alt": "Attendees talking with a presenter at a PNSQC poster session",
+          "caption": "Poster sessions are conversations, not performances."
+        },
+        {
+          "src": "/images/poster-papers/poster-display-examples.jpg",
+          "alt": "A poster paper display set up for conference attendees",
+          "caption": "Some posters are polished. Some are handwritten. Both work."
+        }
+      ]
+    },
+    {
+      "id": "181f0833-0b3e-45db-8026-44a333ef2e65",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "What a poster paper actually is",
+      "headingLevel": 2,
+      "body": "A poster paper is a visual presentation of an idea, project, experiment, or lesson learned. Poster boards sit on provided easels, or large-format papers can be taped to a wall. You stand with your poster during the evening Happy Hour and Poster Session and talk with whoever stops by.\n\nUnlike a full technical paper:\n\n\n\n- No formal written paper required\n- Work-in-progress and exploratory ideas are explicitly encouraged\n- Conversation and discussion are the whole point\n- Visual storytelling, not lecture delivery\n- Think \"science fair\" with a software quality twist\n\nConsider preparing a 1 to 2 page handout to give away. It encourages your audience to keep thinking about your ideas after the conference. Some of the most interesting follow-up conversations at PNSQC have started with a handout someone found in their bag two days later.\n\n\n\n> \"Each person or group engaged me in a different way. Each wanted to have a different discussion about the same material. An idea I offered as a small takeaway became much more pronounced. The little kernel, I realized, had the potential to be something much bigger.\"\n> \n>  \n> \n> From \"The Value of a Poster Paper Presentation,\" Association for Software Testing, 2012\n\nThat is exactly what poster sessions do. They surface the real idea inside the work. A thought you carried lightly becomes the thing everyone wants to talk about. That rarely happens in a 45-minute formal talk.",
+      "anchor": "what-a-poster-paper-actually-is"
+    },
+    {
+      "id": "fb111bd3-292c-4cd7-9cff-4b4cc3dee5e0",
+      "visible": true,
+      "type": "image-and-text",
+      "placement": "gallery",
+      "images": [
+        {
+          "src": "/images/poster-papers/technical-poster-discussion.jpg",
+          "alt": "Conference attendees reading a detailed technical poster paper display",
+          "caption": "Deep technical content works just as well in poster format."
+        },
+        {
+          "src": "/images/poster-papers/networking-poster-session.jpg",
+          "alt": "PNSQC attendees gathered around poster displays during networking",
+          "caption": "The evening networking session is where the real conversations happen."
+        }
+      ]
+    },
+    {
+      "id": "2a335bd4-0d1c-4588-bd57-289353efc5dd",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "> \"I had never heard of PNSQC until last year. I put together a poster paper on ethical models and quality. It started some fantastic conversations, and I developed that into the talk I was invited to give this year.\"\n> \n>  \n> \n> PNSQC attendee, on how their poster became a full invited talk the following year"
+    },
+    {
+      "id": "5913fc4e-358b-46d8-80fd-c50718fecd5c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "What to present",
+      "headingLevel": 2,
+      "body": "If you are not sure whether your idea counts, it probably does. A good poster does not need all the answers. It needs an interesting question. Here are some examples of strong topics at PNSQC [[conference.year]].\n\n",
+      "anchor": "what-to-present"
+    },
+    {
+      "id": "af4e186a-45ac-4403-b119-b27ad7266856",
+      "visible": true,
+      "type": "information-list",
+      "presentation": "topics",
+      "entries": [
+        {
+          "id": "eef43879-ef54-460c-ad95-f25166884cb9",
+          "visible": true,
+          "label": "AI-assisted testing workflows and what actually happened"
+        },
+        {
+          "id": "78184a54-d93d-4cfe-a634-3c54a781e045",
+          "visible": true,
+          "label": "Building an internal developer tool that saved us time"
+        },
+        {
+          "id": "ab9c2f85-9f72-43b8-908f-697001eace62",
+          "visible": true,
+          "label": "Lessons learned from test automation attempts"
+        },
+        {
+          "id": "e6130660-c3e5-42b8-8c71-8be89b5eca17",
+          "visible": true,
+          "label": "Developer experience improvements that increased team effectiveness"
+        },
+        {
+          "id": "b50ffb88-ea59-4ac4-bc90-232fe27231ad",
+          "visible": true,
+          "label": "Quality metrics dashboards you built and what they revealed"
+        },
+        {
+          "id": "bfd683ec-6682-4c81-bf58-e5b601ba49e1",
+          "visible": true,
+          "label": "CI/CD pipeline quality improvements"
+        },
+        {
+          "id": "a5ea414c-653b-445b-9114-0b1233a373e9",
+          "visible": true,
+          "label": "Using static analysis, linters, and AI code review together"
+        },
+        {
+          "id": "3cd12556-a059-4d3f-8e0f-c4fabfafbf00",
+          "visible": true,
+          "label": "Accessibility, performance, or security testing studies"
+        },
+        {
+          "id": "22093dfd-7171-4755-b1e9-bb080b3a4ae6",
+          "visible": true,
+          "label": "A feature flag experiment that changed how we release software"
+        },
+        {
+          "id": "870ab728-698f-4f23-911a-1cb76486ec9c",
+          "visible": true,
+          "label": "Building software for AI agents instead of humans"
+        },
+        {
+          "id": "bc5d79c1-a04b-4e2b-8a85-3625957b0a24",
+          "visible": true,
+          "label": "Reliability and observability experiments"
+        },
+        {
+          "id": "c1423298-89ca-4db1-a00a-18f85910c31a",
+          "visible": true,
+          "label": "Student capstone, thesis, or course research"
+        },
+        {
+          "id": "ac816915-e09f-475e-9d2b-9dc073e4ce48",
+          "visible": true,
+          "label": "Questions you are actively trying to answer"
+        }
+      ]
+    },
+    {
+      "id": "e81cae8a-83f1-427e-b9ef-05ba1e6402b0",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "",
+      "headingLevel": 2,
+      "body": "Accepted posters span the full range: polished research, handwritten exploratory ideas, and everything in between. What matters is the conversation it starts."
+    },
+    {
+      "id": "02f3045e-e759-4498-81a8-d69c7f7bbf20",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "How to submit",
+      "headingLevel": 2,
+      "body": "The submission process is intentionally lightweight. No giant template, no multi-stage form. Three straightforward steps.\n\n\n\n1. **Submit your proposal early.** Proposals are accepted on a rolling basis until all spots are filled or [[conference.posterDeadline]], whichever comes first. Include your poster title, a short abstract of 250 to 500 words, a brief bio for each presenter, and an optional sketch. The program committee will notify you by September 24.\n2. **Create your poster and optional handout.** Focus on what you are most passionate about. Keep it visual. A 1 to 2 page handout gives attendees something to take away. Templates are available on the [Author Resources page](/conference/[[conference.year]]/author-resources/).\n3. **Show up ready to talk.** While others are networking among peers, you are networking your topic and ideas with a focused, interested audience. Come ready to spread the joy of what you are excited about.",
+      "anchor": "how-to-submit"
+    },
+    {
+      "id": "f1238d49-33de-4c6c-922b-9cf0c74ed5f2",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "What to include in your proposal",
+      "headingLevel": 3,
+      "body": "- Poster title\n- Abstract of 250 to 500 words describing your idea, project, or question\n- Short bio for each presenter\n- Optional: a rough sketch, mockup, or draft image of your poster\n\nSpots are limited. Proposals are reviewed on a rolling basis and accepted until all spots are filled or [[conference.posterDeadline]], [[conference.year]], whichever comes first. Submit early.\n\n**Submission cutoff:** When all spots are filled or [[conference.posterDeadline]], [[conference.year]], whichever comes first. Accepted poster authors receive a 50% discount on conference registration.",
+      "anchor": "proposal-requirements"
+    },
+    {
+      "id": "376d6977-179f-49e6-aa17-1974f43ab9c6",
+      "visible": true,
+      "type": "table",
+      "presentation": "prose",
+      "accessibleLabel": "Key dates",
+      "columns": [
+        {
+          "id": "9bac81dc-ff39-48a8-b612-e21ad2e370d1",
+          "label": "Dates"
+        },
+        {
+          "id": "c960f51b-c8c3-4259-b248-abd581c95902",
+          "label": "Milestone"
+        }
+      ],
+      "showColumnHeadings": true,
+      "firstColumnIsRowHeader": false,
+      "rows": [
+        {
+          "id": "5ba88c71-1fe4-428b-aa2a-2a67f9959b59",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "9bac81dc-ff39-48a8-b612-e21ad2e370d1",
+              "body": "Now until filled or Sept 22"
+            },
+            {
+              "columnId": "c960f51b-c8c3-4259-b248-abd581c95902",
+              "body": "Submit your poster proposal: title, abstract, bio, and optional sketch."
+            }
+          ]
+        },
+        {
+          "id": "6576d111-e4d6-4f5d-86df-53826aab6b69",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "9bac81dc-ff39-48a8-b612-e21ad2e370d1",
+              "body": "Sept 24"
+            },
+            {
+              "columnId": "c960f51b-c8c3-4259-b248-abd581c95902",
+              "body": "Receive notification from the program committee and your assigned reviewer."
+            }
+          ]
+        },
+        {
+          "id": "934206dc-1793-483f-a722-c28167174c76",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "9bac81dc-ff39-48a8-b612-e21ad2e370d1",
+              "body": "Sept 28"
+            },
+            {
+              "columnId": "c960f51b-c8c3-4259-b248-abd581c95902",
+              "body": "Submit your first draft poster to your assigned reviewer."
+            }
+          ]
+        },
+        {
+          "id": "66a5115e-4278-4420-93d8-7124a7f135dc",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "9bac81dc-ff39-48a8-b612-e21ad2e370d1",
+              "body": "Sept 30"
+            },
+            {
+              "columnId": "c960f51b-c8c3-4259-b248-abd581c95902",
+              "body": "Receive feedback from your reviewer."
+            }
+          ]
+        },
+        {
+          "id": "9c58bc44-2e8e-4d06-8a47-4dba45ec87e0",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "9bac81dc-ff39-48a8-b612-e21ad2e370d1",
+              "body": "October 12 to 13"
+            },
+            {
+              "columnId": "c960f51b-c8c3-4259-b248-abd581c95902",
+              "body": "Share your ideas and discuss them with fellow attendees at the conference."
+            }
+          ]
+        }
+      ],
+      "heading": "Key dates",
+      "headingLevel": 2,
+      "anchor": "key-dates"
+    },
+    {
+      "id": "32b3eee8-6527-412a-ae07-3dc4ad551823",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Questions?",
+      "headingLevel": 2,
+      "body": "Email the program committee at [program@pnsqc.org](mailto:program@pnsqc.org). If you are not sure whether your idea is a good fit, just ask. We would rather help you shape a proposal than have you talk yourself out of submitting.\n\nFor additional poster design guidance, see [\"Ten Simple Rules for a Good Poster Presentation\"](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0030102) by Thomas C. Erren and Philip E. Bourne, published in PLOS Computational Biology.",
+      "anchor": "questions"
+    }
+  ],
+  "titleAnchor": "poster-papers-at-pnsqc-2026",
+  "header": {
+    "style": "plain",
+    "titlePrefix": "Call for Poster Papers"
+  }
+}

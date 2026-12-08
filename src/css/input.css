@@ -1,10 +1,59 @@
 @import 'tailwindcss';
+
+.cms-formatted ul,
+.cms-formatted ol {
+  padding-left: 1.5rem;
+  margin-block: 0.75rem;
+  color: var(--color-pnsqc-slate);
+}
+
+.cms-formatted ul {
+  list-style: disc;
+}
+
+.cms-formatted ol {
+  list-style: decimal;
+}
+
+.cms-formatted li + li {
+  margin-top: 0.4rem;
+}
+
+.page-section.cms-joined-header {
+  padding-bottom: 0;
+}
+
+.cms-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1.5rem;
+}
+.cms-table-scroll:focus-visible {
+  outline: 2px solid var(--color-pnsqc-gold);
+  outline-offset: 4px;
+}
+.cms-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.cms-table th,
+.cms-table td {
+  padding: 0.75rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-pnsqc-slate);
+  overflow-wrap: anywhere;
+}
+.cms-table--comparison thead {
+  background: var(--color-pnsqc-blue-dark);
+}
 @source '../../scripts/navigation.mjs';
 @source '../../scripts/homepage.mjs';
 @source '../../scripts/tracks.mjs';
 @source '../../scripts/track-styles.json';
 @source '../../scripts/page-blocks.mjs';
 @source '../../scripts/pages.mjs';
+@source '../../scripts/page-header.mjs';
 
 .cms-page {
   overflow-wrap: anywhere;
@@ -727,6 +776,15 @@ h1 {
 }
 
 .page-content .poster-topic-grid > li {
+  margin-top: 0;
+}
+
+.cms-page .cms-topic-grid {
+  list-style: none;
+  padding-left: 0;
+}
+
+.cms-page .cms-topic-grid > li {
   margin-top: 0;
 }
 

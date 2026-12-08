@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "d3917dbb-e378-499b-b0c7-5d70ee59aff4",
+  "title": "Invest in Future Innovators",
+  "path": "/innovation-day/sponsors/",
+  "status": "published",
+  "category": "Innovation Day",
+  "conferenceYear": 2026,
+  "presentation": "sections",
+  "seo": {
+    "title": "Invest in Future Innovators - Innovation Day - PNSQC",
+    "description": "Help students prepare for the workforce of tomorrow by supporting PNSQC Innovation Day.",
+    "image": "/images/innovation-day/innovation-day-overview.png",
+    "imageAlt": "Student presentations, robotics demonstrations, and seminars at PNSQC Innovation Day."
+  },
+  "blocks": [
+    {
+      "id": "188b4cb1-6a91-4a1d-a378-3d511c50c8a3",
+      "visible": true,
+      "section": 1,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "table",
+      "presentation": "comparison",
+      "accessibleLabel": "Sponsor Packages",
+      "columns": [
+        {
+          "id": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+          "label": "Sponsor Benefits"
+        },
+        {
+          "id": "d54ee605-fc92-4448-be00-6d818dffc8be",
+          "label": "Gold"
+        },
+        {
+          "id": "6194b9c2-0172-406c-8e1f-6524827238a4",
+          "label": "Silver"
+        },
+        {
+          "id": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+          "label": "Bronze"
+        }
+      ],
+      "showColumnHeadings": true,
+      "firstColumnIsRowHeader": false,
+      "rows": [
+        {
+          "id": "ce1314b0-aecd-40e0-87f8-0fa255c69718",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+              "body": "Logo or name on PNSQC Innovation Day Sponsor Page  \n (linked to sponsor website)"
+            },
+            {
+              "columnId": "d54ee605-fc92-4448-be00-6d818dffc8be",
+              "body": "✓"
+            },
+            {
+              "columnId": "6194b9c2-0172-406c-8e1f-6524827238a4",
+              "body": "✓"
+            },
+            {
+              "columnId": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+              "body": "✓"
+            }
+          ]
+        },
+        {
+          "id": "6c0f9754-e443-4e19-b658-7ad6ca550929",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+              "body": "Certificate of Appreciation"
+            },
+            {
+              "columnId": "d54ee605-fc92-4448-be00-6d818dffc8be",
+              "body": "✓"
+            },
+            {
+              "columnId": "6194b9c2-0172-406c-8e1f-6524827238a4",
+              "body": "✓"
+            },
+            {
+              "columnId": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+              "body": "✓"
+            }
+          ]
+        },
+        {
+          "id": "61701fb8-8779-4b6e-b054-50fa8b8d0f13",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+              "body": "Prominent logo placement at event venue"
+            },
+            {
+              "columnId": "d54ee605-fc92-4448-be00-6d818dffc8be",
+              "body": "✓"
+            },
+            {
+              "columnId": "6194b9c2-0172-406c-8e1f-6524827238a4",
+              "body": "✓"
+            },
+            {
+              "columnId": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "83914656-8ef7-45ef-b8fa-297e7701c143",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+              "body": "Presentation Space"
+            },
+            {
+              "columnId": "d54ee605-fc92-4448-be00-6d818dffc8be",
+              "body": "Full Table"
+            },
+            {
+              "columnId": "6194b9c2-0172-406c-8e1f-6524827238a4",
+              "body": "Half Table"
+            },
+            {
+              "columnId": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "f8db5127-5c11-4996-a648-390c7d2addc9",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+              "body": "Announcement by PNSQC"
+            },
+            {
+              "columnId": "d54ee605-fc92-4448-be00-6d818dffc8be",
+              "body": "✓"
+            },
+            {
+              "columnId": "6194b9c2-0172-406c-8e1f-6524827238a4",
+              "body": ""
+            },
+            {
+              "columnId": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "24a4c345-5280-495f-bf01-1d353203a50b",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+              "body": "Logo or name on PNSQC Newsletter"
+            },
+            {
+              "columnId": "d54ee605-fc92-4448-be00-6d818dffc8be",
+              "body": "✓"
+            },
+            {
+              "columnId": "6194b9c2-0172-406c-8e1f-6524827238a4",
+              "body": ""
+            },
+            {
+              "columnId": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "id": "11a1290c-4387-481a-9879-86d73eecec50",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "45b9000c-ecfb-4a27-8caa-05e13144911b",
+              "body": "Acknowledgement on PNSQC social media"
+            },
+            {
+              "columnId": "d54ee605-fc92-4448-be00-6d818dffc8be",
+              "body": "✓"
+            },
+            {
+              "columnId": "6194b9c2-0172-406c-8e1f-6524827238a4",
+              "body": ""
+            },
+            {
+              "columnId": "d63a3ade-72a9-4ff9-a53e-532d926a7c40",
+              "body": ""
+            }
+          ]
+        }
+      ],
+      "heading": "Sponsor Packages",
+      "headingLevel": 2,
+      "headingTone": "gold"
+    },
+    {
+      "id": "70973879-0edb-4875-8da2-e565182c9193",
+      "visible": true,
+      "section": 2,
+      "surface": "blue",
+      "sectionSpacing": "large",
+      "type": "information-list",
+      "presentation": "opportunities",
+      "heading": "Other Sponsor Opportunities",
+      "headingLevel": 2,
+      "headingTone": "gold",
+      "entries": [
+        {
+          "id": "ef35f643-b15d-403c-b1c4-e21a9d60a07f",
+          "visible": true,
+          "label": "Snacks and refreshments"
+        },
+        {
+          "id": "6931c0b6-8dc7-482e-bffe-da8378bf9c9d",
+          "visible": true,
+          "label": "Conference Bags"
+        },
+        {
+          "id": "af7aeeff-1746-439d-85f4-54878d8c8288",
+          "visible": true,
+          "label": "T-Shirts"
+        },
+        {
+          "id": "113177b4-da47-4bbc-9463-c26cd7e44e32",
+          "visible": true,
+          "label": "Lanyards"
+        },
+        {
+          "id": "3d9d2cce-3890-4b8a-940b-683000bc04dc",
+          "visible": true,
+          "label": "SWAG and gifts or prizes"
+        }
+      ]
+    }
+  ],
+  "header": {
+    "style": "centered",
+    "eyebrow": "Innovation Day Sponsorships",
+    "description": "Help students prepare for the workforce of tomorrow by supporting PNSQC Innovation Day.\n\nYour support helps fund student projects, robotics activities, educational seminars, outreach, and hands-on learning experiences. Most importantly, it helps students gain confidence, develop new skills, and connect with the people and opportunities that can help shape their future.\n\nFor information about sponsorships please email [outreach@pnsqc.org](mailto:outreach@pnsqc.org) for additional details.",
+    "buttons": []
+  }
+}

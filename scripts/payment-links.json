@@ -20,5 +20,27 @@
       "url": "https://buy.stripe.com/dRmbJ14J8bOc7B62rSf3a07",
       "accessibleLabel": "Donate $500 through Stripe"
     }
+  ],
+  "innovation-day-donations": [
+    {
+      "label": "$50",
+      "url": "https://buy.stripe.com/5kQ14ngrQbOccVq6I8f3a0d",
+      "accessibleLabel": "Donate $50 through Stripe"
+    },
+    {
+      "label": "$100",
+      "url": "https://buy.stripe.com/fZu4gz3F405u5sYeaAf3a0c",
+      "accessibleLabel": "Donate $100 through Stripe"
+    },
+    {
+      "label": "$250",
+      "url": "https://buy.stripe.com/8x2fZh5NcbOc1cI8Qgf3a0b",
+      "accessibleLabel": "Donate $250 through Stripe"
+    },
+    {
+      "label": "$500",
+      "url": "https://buy.stripe.com/fZu5kDcbA4lKdZu7Mcf3a0a",
+      "accessibleLabel": "Donate $500 through Stripe"
+    }
   ]
 }

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "049de85a-0dcf-4e9d-b28b-266072cb446d",
+  "title": "Financial Policy",
+  "path": "/about/governance/financial-policy/",
+  "status": "published",
+  "presentation": "document",
+  "seo": {
+    "title": "Financial Policy - Governance - About - PNSQC",
+    "description": "PNSQC's financial management guidelines and fiscal responsibility standards for the organization.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "8e2d28e0-9a3b-46cc-8b1a-197e9d69135c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "Version 1 - January 10, 2022\n\n***PNSQC Secretary Note**: This version was approved by the Board of PNSQC on January 10, 2022.*"
+    },
+    {
+      "id": "098a0378-bb49-4c62-9d88-fe3d5b080756",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "1. General Scope",
+      "headingLevel": 2,
+      "body": "This document covers Signature Authorities and Payment Procedures."
+    },
+    {
+      "id": "6446b31d-4d0e-468f-b6b3-f46c7c44500d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "2. Signature Authorities and Payment Procedures",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "8436a040-d794-4a07-9bd9-cbeffec3f30d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "a. Non-Recurring Expenses",
+      "headingLevel": 3,
+      "body": "- Under $300: Treasurer can approve.\n- Equal to or greater than $300: Requires review and approval from the President or Vice President through the requester and copied to the Treasurer. \n  \n  - Requester is to provide a minimum of two bids for comparison in a new purchase.\n  - At the request of one or more Board members, a vendor or contractor previously used by PNSQC may be asked to provide a new price quote, with or without a competitive process.\n  - Requestor is to provide a detailed breakdown of the request, price quote or estimate on up-front cost and anticipated follow-on costs, if any, along with relevant assumptions and projections.\n  - Contract review and approval by the Board are required prior to signing. See also Sections 2c and 2e.\n- Receipts are required in all cases and should be provided in electronic form.\n- Treasurer must pay non-recurring bills based on terms of executed contracts or other legally binding requirements.\n- All expenses will be tracked in the current Board-approved financial tracking software. Transaction information will be made available at PNSQC business meetings.\n- Use responsible assumptions and projections as background when sharing information.\n- The Treasurer may consult with any Board member or party with relevant information to ascertain the appropriateness of an expense before issuance of payment."
+    },
+    {
+      "id": "0a0d8f8f-01d5-4a2d-9d75-00832092b2de",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "b. Payment Related Process Flow",
+      "headingLevel": 3,
+      "body": "- Under $300: no Board vote needed. Treasurer can approve.\n- Equal to or greater than $300: President or Vice President review and approval are needed unless an expense is already part of a Board-approved expense or contract. See also Sections 2a, 2c, and 2e.\n- Acceptable methods of payment that can be used by PNSQC are checks, money orders, PayPal, ACH, Stripe, and wire transfer. When possible, the Treasurer will use a payment method that minimizes cost to PNSQC."
+    },
+    {
+      "id": "06cf1e15-a3c5-4dab-bda1-385dae10c6ff",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "c. Recurring Expenses, Bills, or Payments",
+      "headingLevel": 3,
+      "body": "- Recurring bills must be traceable to a Board-approved contract or other Board actions to approve when total annual expense exceeds $1,000.\n- Recurring bills with prior Board approval do not require approval month to month or prior to applicable payment due dates or milestones. Recurring bills and their payments will be audited by the Treasurer or a member of the Audit Committee.\n- Treasurer must pay recurring bills based on the terms of executed contracts, subscription agreements, or other legally binding requirements.\n- Recurring bills under executed contracts will be reviewed quarterly.\n- All recurring bills will be tracked in the current Board-approved financial tracking software. Transaction information will be made available at PNSQC business meetings."
+    },
+    {
+      "id": "e7184777-844f-41cf-a10e-b7442826f987",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "d. Reimbursement Requests",
+      "headingLevel": 3,
+      "body": "- Sent to the Treasurer and approver, if required, via email, and must include a legible scan of the receipt as an attachment in a common electronic format.\n- Each request for reimbursement must state clearly the nature of the expense, the amount in US dollars, and the date.\n- Only products or services acquired in a manner consistent with applicable local laws can be approved for reimbursement.\n- Time of Board members or volunteers cannot be reimbursed.\n- A person seeking reimbursement or payment cannot approve the request for himself or herself."
+    },
+    {
+      "id": "c8089b94-31da-4bdd-ac99-b910b9a1e060",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "e. Contracts",
+      "headingLevel": 3,
+      "body": "- A contract with annual expenses greater than $1,000 must be approved by the Board.\n- Legal review is not required except when requested by one or more Board members.\n- Any Board member can sign a contract as long as that Board member understands what is being signed and a majority of Board members voted yes.\n- The Board must enforce the terms of executed contracts, except when PNSQC is advised to do otherwise by a licensed attorney retained by PNSQC."
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "category": "Governance"
+}

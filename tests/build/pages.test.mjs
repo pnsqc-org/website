@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { JSDOM } from 'jsdom';
-import { loadPages, preparePages, pageOutput } from '../../scripts/pages.mjs';
+import { loadPages, preparePages, pageOutput, pageRouteStubs } from '../../scripts/pages.mjs';
 import { richText } from '../../scripts/content-validation.mjs';
 import { validateNavigation } from '../../scripts/navigation.mjs';
 import { blockRegistry, payments } from '../../scripts/page-blocks.mjs';
@@ -36,7 +36,70 @@ const fresh = () => ({
     },
   ],
 });
-const render = (page) => [...preparePages([page]).pages.values()][0];
+const render = (page) =>
+  [
+    ...preparePages([page], {
+      renderedPages: pageRouteStubs(loadPages().filter((other) => other.path !== page.path)),
+    }).pages.values(),
+  ][0];
+
+test('heading-only text blocks accept omitted empty CMS bodies', () => {
+  const page = fresh();
+  delete page.blocks[0].body;
+  assert.match(render(page), /Welcome/);
+});
+
+test('linked cards respect hidden links and allow title-only descriptions', () => {
+  const page = fresh();
+  page.blocks = [
+    {
+      ...identity(),
+      type: 'card-grid',
+      heading: 'Resources',
+      layout: 'links',
+      cards: [
+        {
+          ...identity(),
+          title: 'Resource',
+          link: {
+            ...identity(),
+            visible: false,
+            label: 'Read',
+            url: '/about/',
+            style: 'inline',
+            newTab: false,
+          },
+        },
+      ],
+    },
+  ];
+  const html = render(page);
+  assert.doesNotMatch(html, /undefined|href="\/about\/"/);
+  page.blocks[0].cards[0].link.visible = true;
+  assert.match(render(page), /href="\/about\/"/);
+});
+
+test('slashless managed destinations retain anchor validation', () => {
+  const nav = { items: [{ id: 'link', label: 'Example', type: 'link', href: '/example#section' }] };
+  assert.doesNotThrow(() =>
+    validateNavigation(nav, { renderedPages: { '/example/': '<h2 id="section">Section</h2>' } }),
+  );
+  assert.throws(
+    () => validateNavigation(nav, { renderedPages: { '/example/': '<h2>Section</h2>' } }),
+    /fragment/,
+  );
+});
+
+test('header links cannot point at hidden headings in the final render', () => {
+  const page = fresh();
+  page.blocks[0].anchor = 'welcome';
+  page.blocks[0].visible = false;
+  page.header = {
+    style: 'plain',
+    buttons: [{ label: 'Read', url: '/example/#welcome', newTab: false }],
+  };
+  assert.throws(() => render(page), /fragment/);
+});
 
 for (const name of ['volunteer', 'donate'])
   test(`${name}: preserves text, heading order and all destinations`, () => {
@@ -144,7 +207,7 @@ test('rejects duplicate routes, identities and source collisions', () => {
   other.path = '/other/';
   other.id = p.id;
   assert.throws(() => preparePages([p, other]), /UUID/);
-  p.path = '/about/';
+  p.path = '/register/';
   assert.throws(() => preparePages([p]), /collision/);
 });
 
@@ -229,8 +292,16 @@ test('category references follow entry renames and prevent deletion of reference
   assert.throws(() => render(p), /missing category/);
 });
 
-test('all six block renderers exist and payment amounts cannot be supplied by content', () => {
-  assert.equal(Object.keys(blockRegistry).length, 6);
+test('all approved block renderers exist and payment amounts cannot be supplied by content', () => {
+  assert.deepEqual(Object.keys(blockRegistry).sort(), [
+    'call-to-action',
+    'card-grid',
+    'image-and-text',
+    'information-list',
+    'payment-links',
+    'rich-text',
+    'table',
+  ]);
   assert.deepEqual(
     payments['pnsqc-donations'].map((p) => p.label),
     ['$50', '$100', '$250', '$500'],
@@ -334,7 +405,7 @@ test('cards and information entries preserve editor ordering, restore and remova
 
 test('built pilot pages retain shared header/footer, title, metadata and sitemap entries', () => {
   const home = doc(readFileSync('dist/index.html', 'utf8'));
-  for (const route of ['/volunteer/', '/about/donate/']) {
+  for (const { path: route } of loadPages().filter((page) => page.status === 'published')) {
     const d = doc(readFileSync(`dist${route}index.html`, 'utf8'));
     assert.ok(d.title.endsWith(' - PNSQC'));
     assert.equal(

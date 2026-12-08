@@ -42,7 +42,7 @@ function structure(node) {
   };
 }
 test('extracted homepage preserves complete content, classes, attributes and integration hooks', () => {
-  const after = document(prepareHomepage().html);
+  const after = document(prepareHomepage({ renderedPages: preparePages().renderedPages }).html);
   assert.deepEqual(content(after).map(structure), content(before).map(structure));
 });
 test('sections reorder, hide and restore without affecting neighboring integration IDs', () => {
@@ -52,7 +52,7 @@ test('sections reorder, hide and restore without affecting neighboring integrati
   recent.visible = false;
   const newsletter = home.sections.pop();
   home.sections.splice(1, 0, newsletter);
-  validateHomepage(home, c);
+  validateHomepage(home, c, { renderedPages: preparePages().renderedPages });
   let doc = document(renderHomepage(home, c));
   assert.equal(doc.querySelector('#recent-events'), null);
   assert.equal(doc.querySelector('#recent-events-description-modal'), null);
@@ -66,8 +66,9 @@ test('navigation rejects a hidden homepage anchor using generated content', () =
   const home = loadHomepage();
   const c = loadConference();
   const nav = loadNavigation(undefined, {
-    renderedPages: preparePages(undefined, { renderedPages: prepareHomepage().renderedPages })
-      .renderedPages,
+    renderedPages: preparePages(undefined, {
+      renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
+    }).renderedPages,
   });
   home.sections.find((s) => s.type === 'recent-events').visible = false;
   assert.throws(
@@ -101,7 +102,7 @@ test('cards can be reordered, hidden, added and removed', () => {
   explore.cards[1].visible = false;
   const card = { ...explore.cards[0], id: 'another-card', heading: 'Another resource' };
   explore.cards.push(card);
-  validateHomepage(home, c);
+  validateHomepage(home, c, { renderedPages: preparePages().renderedPages });
   const doc = document(renderHomepage(home, c));
   assert.equal(doc.querySelector('h3').textContent, 'Author Resources');
   assert.match(doc.body.textContent, /Another resource/);
@@ -129,7 +130,10 @@ for (const [name, mutate, pattern] of [
   test(`homepage rejects ${name}`, () => {
     const h = loadHomepage();
     mutate(h);
-    assert.throws(() => validateHomepage(h, loadConference()), pattern);
+    assert.throws(
+      () => validateHomepage(h, loadConference(), { renderedPages: preparePages().renderedPages }),
+      pattern,
+    );
   });
 for (const [name, mutate, pattern] of [
   ['invalid calendar date', (c) => (c.startDate = '2026-02-30'), /real ISO/],
@@ -195,7 +199,10 @@ test('shared settings reach registration, CFP, tracks and poster consumers', () 
   c.venue.city = 'Example City';
   c.registration.superEarlyBirdDeadline = '2026-07-01T23:59:59-07:00';
   for (const route of ['cfp', 'conference/2026/tracks', 'conference/2026/poster']) {
-    const html = readFileSync(new URL(`../../src/${route}/index.html`, import.meta.url), 'utf8');
+    const html =
+      route === 'conference/2026/tracks'
+        ? readFileSync(new URL(`../../src/${route}/index.html`, import.meta.url), 'utf8')
+        : preparePages(undefined, { conference: c }).pages.get(`${route}/index.html`);
     assert.match(renderConferenceReferences(html, c), /September 23/);
   }
   const html = readFileSync(new URL('../../src/register/index.html', import.meta.url), 'utf8');

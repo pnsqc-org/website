@@ -35,8 +35,11 @@ content:
         - 'title'
         - 'path'
         - 'status'
+        - 'category'
       sort:
         - 'title'
+        - 'category'
+      search: [title, path, category]
       default:
         sort: 'title'
         order: 'asc'
@@ -66,6 +69,52 @@ content:
       - name: 'seo'
         component: 'page-seo'
         required: true
+      - name: presentation
+        type: select
+        default: standard
+        options:
+          values: [standard, standard-narrow, document, document-wide, sections, sections-narrow]
+        description: 'Use document for continuous policy prose; document-wide for wider author guides.'
+      - name: category
+        type: select
+        options:
+          values:
+            [
+              General Information,
+              Conference,
+              Governance,
+              Sponsorship,
+              Author Resources,
+              Innovation Day,
+            ]
+      - name: conferenceYear
+        type: number
+        description: 'Historical year for shared conference values. Keep 2026 pages set to 2026 during annual rollover.'
+      - name: titleAnchor
+        type: string
+        description: 'Existing bookmark for the page title. Preserve it when renaming the title.'
+      - name: breadcrumbs
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+      - name: returnLink
+        type: object
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+      - name: header
+        component: page-header
+        description: Optional reusable page introduction. Preserve the existing presentation preset.
       - name: 'blocks'
         type: 'block'
         blockKey: 'type'
@@ -83,6 +132,8 @@ content:
             component: 'image-and-text-block'
           - name: 'payment-links'
             component: 'payment-links-block'
+          - name: 'table'
+            component: 'page-table-block'
         default: []
   - name: 'conference-2026-tracks'
     label: 'Conference — 2026 Track Descriptions'
@@ -1927,29 +1978,29 @@ components:
         required: true
       - name: 'url'
         type: 'string'
-        required: true
+        required: false
         description: 'Site path, https URL or mailto address. Use Payment Links for Stripe.'
       - name: 'style'
         type: 'select'
         default: 'inline'
         options:
-          values:
-            - 'inline'
-            - 'text'
-            - 'gold'
-            - 'outline'
+          values: ['inline', 'text', 'gold', 'outline', 'cyan']
       - name: 'icon'
         type: 'select'
         default: 'none'
         options:
-          values:
-            - 'none'
-            - 'document'
-            - 'email'
+          values: ['none', 'document', 'email', 'check', 'warning']
       - name: 'newTab'
         type: 'boolean'
         default: false
         required: true
+      - {
+          'name': 'file',
+          'type': 'file',
+          'options': { 'media': 'documents', 'extensions': ['pdf', 'docx', 'pptx'] },
+          'description': 'Choose a document OR enter a destination URL, never both.',
+        }
+
   page-card:
     type: 'object'
     fields:
@@ -1962,7 +2013,7 @@ components:
         required: true
       - name: 'description'
         type: 'text'
-        required: true
+        required: false
       - name: 'category'
         type: 'string'
         required: false
@@ -1974,14 +2025,41 @@ components:
         type: 'select'
         default: 'none'
         options:
-          values:
-            - 'none'
-            - 'document'
-            - 'email'
+          values: ['none', 'document', 'email', 'check', 'warning']
       - name: 'image'
         component: 'page-image'
       - name: 'link'
         component: 'page-button'
+      - {
+          'name': 'body',
+          'type': 'text',
+          'description': 'Optional formatted Markdown body; replaces the plain description when provided. No HTML.',
+        }
+      - {
+          'name': 'tone',
+          'type': 'select',
+          'options': { 'values': ['plain', 'gold', 'cyan', 'white'] },
+        }
+      - { 'name': 'anchor', 'type': 'string', 'description': 'Preserve existing bookmarks.' }
+      - {
+          'name': 'decoration',
+          'type': 'select',
+          'options':
+            {
+              'values':
+                [
+                  'expand-access-to-technology-learning',
+                  'build-a-community-that-inspires',
+                  'open-pathways-from-curiosity-to-career',
+                ],
+            },
+        }
+      - {
+          'name': 'symbol',
+          'type': 'string',
+          'description': 'Optional short decorative symbol, such as an emoji.',
+        }
+
   page-information-entry:
     type: 'object'
     fields:
@@ -1994,17 +2072,126 @@ components:
         required: true
       - name: 'description'
         type: 'text'
-        required: true
+        required: false
       - name: 'icon'
         type: 'select'
         default: 'none'
         options:
-          values:
-            - 'none'
-            - 'document'
-            - 'email'
+          values: ['none', 'document', 'email', 'check', 'warning']
       - name: 'link'
         component: 'page-button'
+      - { 'name': 'email', 'type': 'string' }
+      - { 'name': 'addressLines', 'type': 'string', 'list': true }
+      - {
+          'name': 'percentage',
+          'type': 'number',
+          'options': { 'min': 0, 'max': 100 },
+          'description': 'For percentage lists, set the description to this value followed by %.',
+        }
+
+  page-table-block:
+    type: object
+    fields:
+      - name: id
+        component: page-permanent-id
+      - name: visible
+        component: content-visible
+      - name: heading
+        type: string
+      - name: anchor
+        type: string
+        description: 'Preserve existing section links when editing a heading.'
+      - name: caption
+        type: string
+      - name: accessibleLabel
+        type: string
+        description: 'Describe the table when it has no visible heading or caption.'
+      - name: presentation
+        type: select
+        default: prose
+        options:
+          values: [prose, comparison]
+      - name: showColumnHeadings
+        type: boolean
+        default: true
+        required: true
+      - name: firstColumnIsRowHeader
+        type: boolean
+        default: false
+        required: true
+      - name: columns
+        type: object
+        list: true
+        required: true
+        fields:
+          - name: id
+            component: page-permanent-id
+          - name: label
+            type: string
+            description: 'Required when column headings are displayed.'
+      - name: rows
+        type: object
+        list: true
+        default: []
+        fields:
+          - name: id
+            component: page-permanent-id
+          - name: visible
+            component: content-visible
+          - name: cells
+            type: object
+            list: true
+            required: true
+            description: 'One cell per column. Keep the column identifier when reordering.'
+            fields:
+              - name: columnId
+                type: string
+                required: true
+                description: 'Permanent identifier of the column this cell belongs to.'
+              - name: body
+                type: text
+                description: 'Text, emphasis and links. Empty cells are allowed; HTML is not.'
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
   rich-text-block:
     type: 'object'
     fields:
@@ -2015,27 +2202,77 @@ components:
       - name: 'heading'
         type: 'string'
         required: false
+      - name: headingLevel
+        type: number
+        default: 2
+        options:
+          min: 2
+          max: 6
+        description: '2 for sections, 3–6 for nested subsections. Keep the existing policy hierarchy.'
       - name: 'anchor'
         type: 'string'
         required: false
         description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
       - name: 'body'
         type: 'text'
-        required: true
+        required: false
         description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
       - name: 'presentation'
         type: 'select'
         default: 'prose'
         options:
           values:
-            - 'prose'
-            - 'intro'
-            - 'intro-constrained'
-            - 'panel'
+            [
+              'prose',
+              'intro',
+              'intro-constrained',
+              'panel',
+              'notice',
+              'announcement',
+              'context',
+              'section',
+              'buttons',
+              'quote',
+            ]
       - name: 'links'
         component: 'page-button'
         list: true
         default: []
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
   call-to-action-block:
     type: 'object'
     fields:
@@ -2058,6 +2295,48 @@ components:
         component: 'page-button'
         list: true
         default: []
+      - { 'name': 'tone', 'type': 'select', 'options': { 'values': ['gold', 'cyan'] } }
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
   card-grid-block:
     type: 'object'
     fields:
@@ -2067,7 +2346,7 @@ components:
         component: 'content-visible'
       - name: 'heading'
         type: 'string'
-        required: true
+        required: false
       - name: 'anchor'
         type: 'string'
         required: false
@@ -2079,13 +2358,52 @@ components:
         type: 'select'
         default: 'panels'
         options:
-          values:
-            - 'panels'
-            - 'grouped'
+          values: ['panels', 'grouped', 'three', 'stacked', 'links', 'facts', 'notices']
       - name: 'cards'
         component: 'page-card'
         list: true
         default: []
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
   information-list-block:
     type: 'object'
     fields:
@@ -2095,7 +2413,7 @@ components:
         component: 'content-visible'
       - name: 'heading'
         type: 'string'
-        required: true
+        required: false
       - name: 'anchor'
         type: 'string'
         required: false
@@ -2108,12 +2426,52 @@ components:
         default: 'columns'
         options:
           values:
-            - 'columns'
-            - 'facts'
+            ['columns', 'facts', 'contacts', 'address', 'percentages', 'opportunities', 'topics']
       - name: 'entries'
         component: 'page-information-entry'
         list: true
         default: []
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
   image-and-text-block:
     type: 'object'
     fields:
@@ -2123,29 +2481,90 @@ components:
         component: 'content-visible'
       - name: 'heading'
         type: 'string'
-        required: true
+        required: false
       - name: 'anchor'
         type: 'string'
         required: false
         description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
       - name: 'description'
         type: 'text'
-        required: true
+        required: false
         description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
       - name: 'image'
         component: 'page-image'
-        required: true
+        required: false
       - name: 'placement'
         type: 'select'
         default: 'left'
         options:
-          values:
-            - 'left'
-            - 'right'
+          values: ['left', 'right', 'standalone', 'gallery']
       - name: 'buttons'
         component: 'page-button'
         list: true
         default: []
+      - {
+          'name': 'imageSize',
+          'type': 'select',
+          'options': { 'values': ['full', 'content', 'portrait', 'flags', 'natural'] },
+        }
+      - {
+          'name': 'images',
+          'type': 'object',
+          'list': true,
+          'fields':
+            [
+              {
+                'name': 'src',
+                'type': 'image',
+                'required': true,
+                'options': { 'media': 'images' },
+              },
+              { 'name': 'alt', 'type': 'string', 'required': true },
+              { 'name': 'caption', 'type': 'text' },
+            ],
+          'description': 'Gallery images in display order. Each image needs alternative text.',
+        }
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
   payment-links-block:
     type: 'object'
     fields:
@@ -2167,9 +2586,82 @@ components:
         type: 'select'
         default: 'pnsqc-donations'
         options:
-          values:
-            - 'pnsqc-donations'
-        description: 'Approved amounts and checkout destinations are maintained by developers, not this editor.'
+          values: ['pnsqc-donations', 'innovation-day-donations']
       - name: 'explanation'
         type: 'text'
         required: true
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  page-header:
+    type: object
+    fields:
+      - {
+          'name': 'style',
+          'type': 'select',
+          'options': { 'values': ['split-logo', 'centered', 'plain', 'photo', 'campaign'] },
+          'required': true,
+        }
+      - { 'name': 'eyebrow', 'type': 'string' }
+      - { 'name': 'subtitle', 'type': 'string' }
+      - {
+          'name': 'description',
+          'type': 'text',
+          'description': 'Markdown paragraphs, emphasis and links. No HTML.',
+        }
+      - { 'name': 'image', 'component': 'page-image' }
+      - {
+          'name': 'titlePrefix',
+          'type': 'string',
+          'description': 'Optional first part of the page title; must match its beginning exactly.',
+        }
+      - { 'name': 'details', 'type': 'string', 'list': true }
+      - {
+          'name': 'buttons',
+          'type': 'object',
+          'list': true,
+          'fields':
+            [
+              { 'name': 'label', 'type': 'string', 'required': true },
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }

@@ -1,9 +1,9 @@
 # Website Pages architecture
 
 The `Website Pages` native Pages CMS collection stores one JSON record per page
-under `content/pages/`. The initial records are `volunteer.json` and `donate.json`.
-Both use the same discovery, validation, block registry and HTML shell. Their
-public routes remain `/volunteer/` and `/about/donate/`.
+under `content/pages/`. The initial records, `volunteer.json` and `donate.json`, are
+joined by 17 informational records named by permanent UUID. All use the same
+discovery, validation, block registry and HTML shell. Public routes are unchanged.
 
 ## Records and identity
 
@@ -32,16 +32,17 @@ and generates HTML. `scripts/content-validation.mjs` shares text, URL, image and
 Markdown safety checks. Navigation URL validation is reused, including generated
 destinations and anchors. No JSON fetch is added to the browser.
 
-| Type               | Fields beyond id/type/visible/heading/optional anchor            |
-| ------------------ | ---------------------------------------------------------------- |
-| `rich-text`        | `body` Markdown, `presentation`, optional `links`                |
-| `call-to-action`   | Markdown `description`, ordered `buttons`                        |
-| `card-grid`        | optional `introduction`, `layout`, ordered `cards`               |
-| `information-list` | optional `introduction`, `presentation`, ordered `entries`       |
-| `image-and-text`   | Markdown `description`, `image`, `placement`, optional `buttons` |
-| `payment-links`    | optional `description`, `paymentGroup`, `explanation`            |
+| Type               | Fields beyond id/type/visible/heading/optional anchor                               |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| `rich-text`        | `body` Markdown, `presentation`, optional `links`                                   |
+| `call-to-action`   | Markdown `description`, ordered `buttons`                                           |
+| `card-grid`        | optional `introduction`, `layout`, ordered `cards`                                  |
+| `information-list` | optional `introduction`, `presentation`, ordered `entries`                          |
+| `image-and-text`   | Markdown `description`, `image`, `placement`, optional `buttons`                    |
+| `payment-links`    | optional `description`, `paymentGroup`, `explanation`                               |
+| `table`            | `caption`, `accessibleLabel`, `columns`, `rows`, header settings and `presentation` |
 
-Rich Text headings are optional. Other block headings are required. Optional
+Headings are optional except for Call to Action and Payment Links. Optional
 `anchor` preserves existing public fragment links; otherwise headings use their
 block UUID. Do not change anchors used by links.
 
@@ -50,8 +51,10 @@ information entries. Existing homepage UUID and visibility fields reuse the same
 definitions; specialized homepage data and renderer contracts remain unchanged.
 
 Buttons contain `label`, `url`, `style`, optional `icon`, `newTab`, identity and
-visibility. Styles are `inline`, `text`, `gold`, or `outline`. Icons are the
-developer-maintained `document` and `email` icons; empty means no icon. URLs accept
+visibility. Select either a `url` or a document `file`, never both. Files must be
+existing PDF, DOCX or PPTX assets under `/docs/`. Styles are `inline`, `text`, `gold`,
+`outline` or `cyan`. Icons include developer-maintained document, email, check and
+warning symbols; `none` means no icon. URLs accept
 existing internal destinations, HTTP(S), and simple `mailto:user@example.org`
 addresses. Payment checkout links belong in Payment Links, not ordinary buttons.
 
@@ -71,10 +74,48 @@ reference blank and enter an ordinary category label.
 
 ## Rendering and presentation
 
+Informational pages additionally support a reusable header, breadcrumbs, return
+link, title anchor, category and optional conference year. Presentation presets are
+`standard`, `standard-narrow`, `document`, `document-wide`, `sections` and
+`sections-narrow`. Continuous document presets keep policy prose together. Sectioned
+presets group consecutive blocks with the same positive `section` number; the first
+block supplies that section's approved surface and spacing. `paired` groups adjacent
+blocks in two columns at `md`. All layouts remain developer-controlled.
+
+Rich Text adds notice, announcement, context, section, buttons and quote presentations. Cards add
+three-column, stacked, linked, facts and notice layouts, formatted bodies, stable
+anchors and developer-maintained decorative icons. Information List adds contacts,
+postal addresses, percentages, opportunities and topics. Image and Text adds
+standalone images and galleries with plain captions. Existing presentations remain
+supported. Header/card SVG is never CMS content; icons live in `scripts/page-icons.json`.
+
+The Table block lives in `scripts/page-table.mjs`. Columns and rows have globally
+unique permanent IDs; cells reference column IDs. Every row, including a hidden one,
+must cover every column exactly once. Empty cells are valid. Column order determines
+display order, independent of cell storage order. The first displayed column is the
+row header when enabled. Column headings use `scope="col"`, row headings use
+`scope="row"`; captions or accessible labels name each table and scroll region.
+Only inline-safe formatted cell content is accepted, not embedded lists or headings.
+Structural column edits require coordinating every row; the CMS has no verified
+nested column picker. The volunteer guide documents this limitation.
+
+`scripts/page-references.mjs` resolves allowlisted `[[conference.<key>]]` strings
+before validation. Referencing pages require an explicit `conferenceYear`. Active-year
+pages use centralized settings; other years require validated
+`content/conferences/<year>.json`. Archive the outgoing settings before rollover.
+There is no fallback that silently advances historical pages. Unknown/malformed
+tokens and executable pricing payload references fail. The approved Author Resources
+date correction uses `[[conference.dateRangeHyphen]]`.
+
+Innovation Day donations use their own protected entry in `scripts/payment-links.json`.
+Editors can edit surrounding copy, not amounts or checkout destinations. No payment,
+subscription or registration processing was replaced.
+
 Rich Text supports `intro`, `intro-constrained`, `panel` and `prose`. Adjacent visible
 prose blocks share one article panel, preserving the original Donate presentation.
 Moving a different block between them separates those panels. Markdown supports
-paragraphs, bold, emphasis, inline code, lists, links and body headings H3–H6.
+paragraphs, bold, emphasis, strikethrough, blockquotes, inline code, lists with preserved
+ordered starting numbers, links and body headings H3–H6.
 Raw HTML, embeds, unsupported Markdown constructs and H1/H2 body headings fail
 validation. The renderer emits only allowlisted tags and escapes text and attributes;
 `marked` is used as a tokenizer, not as an unrestricted HTML renderer.
@@ -154,7 +195,7 @@ Configuration syntax was checked against current Pages CMS documentation for
 [images](https://pagescms.org/docs/configuration/fields/image/).
 Authenticated hosted application validation remains a manual acceptance step.
 On a disposable review branch, verify New Entry, unpublished defaults, UUIDs,
-all six block types, repeated sections, media selection, reordering, visibility,
+all seven block types, optional headers, tables, repeated sections, media selection, reordering, visibility,
 publication/restoration, optional nested objects, and disabled delete/rename controls.
 Confirm saved JSON matches the schema and run the build before onboarding editors.
 
@@ -176,6 +217,10 @@ Tests never submit a form, send email or start a payment.
 
 Run `npm run lint`, `npm run format`, `npm test`, `npm run build`,
 `node scripts/check-pages.mjs`, and `npm run audit:a11y -- --skip-build`.
+For the migrated informational pages, run `node scripts/check-informational-pages.mjs`
+after building. It discovers published page records, checks six widths in both
+themes, tests focus/touch targets and overflow, and captures desktop/mobile screenshots
+with axe checks under `.cache/informational-migration/`. External requests are blocked.
 Also format/check new scripts, JSON, YAML, tests and documentation explicitly because
 the repository's default lint/format commands primarily cover `src/`.
 Staged page records and shared renderer changes trigger the full staged accessibility

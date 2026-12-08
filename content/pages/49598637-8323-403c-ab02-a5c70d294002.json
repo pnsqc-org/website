@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "49598637-8323-403c-ab02-a5c70d294002",
+  "title": "Contact Us",
+  "path": "/about/contact/",
+  "status": "published",
+  "category": "General Information",
+  "seo": {
+    "title": "Contact Us - About - PNSQC",
+    "description": "Contact PNSQC by mail or email for conference questions, sponsorship inquiries, and partnerships.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "blocks": [
+    {
+      "id": "7817352a-fa31-4e21-8349-395e8ac4fe34",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Mailing Address",
+      "presentation": "address",
+      "paired": true,
+      "entries": [
+        {
+          "id": "e5e30ba5-0b00-4747-a072-a7e74aa8de41",
+          "visible": true,
+          "label": "Pacific NW Software Quality Conference",
+          "addressLines": ["4110 SE Hawthorne Blvd", "PMB 274", "Portland, OR 97214"]
+        }
+      ],
+      "headingLevel": 2
+    },
+    {
+      "id": "0dae4264-7f9d-4f1b-a7dc-704ba0683c11",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Email Addresses",
+      "presentation": "contacts",
+      "paired": true,
+      "entries": [
+        {
+          "id": "6a274306-f076-48a7-8872-0cfc57b7757c",
+          "visible": true,
+          "label": "program@pnsqc.org",
+          "email": "program@pnsqc.org",
+          "description": "Event programming questions for conference/meetups"
+        },
+        {
+          "id": "665b5f58-6c1f-4957-9ea7-c1b0ba3932cf",
+          "visible": true,
+          "label": "events@pnsqc.org",
+          "email": "events@pnsqc.org",
+          "description": "Event registration assistance (including discounts/refunds)"
+        },
+        {
+          "id": "9a92dcf5-f79f-4e4b-a53a-8880f9170772",
+          "visible": true,
+          "label": "sponsors@pnsqc.org",
+          "email": "sponsors@pnsqc.org",
+          "description": "Paid sponsorship of our conference or organization"
+        },
+        {
+          "id": "8680ec28-51eb-4094-88cc-f82075c38ff3",
+          "visible": true,
+          "label": "outreach@pnsqc.org",
+          "email": "outreach@pnsqc.org",
+          "description": "Other partnerships and collaborations"
+        }
+      ],
+      "headingLevel": 2
+    }
+  ]
+}

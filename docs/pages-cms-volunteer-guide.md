@@ -2,7 +2,9 @@
 
 ## Website Pages
 
-Choose **Website Pages** to edit Volunteer or Make a Donation. These pages share
+Choose **Website Pages** to edit About, Contact, governance policies, Become a Sponsor,
+Author Resources, Write & Present, Poster Papers, Innovation Day overview/sponsors/donations,
+Volunteer or Make a Donation. Filter by category or search the title or public URL. These pages share
 the same reusable sections. Existing tracks, biographies, navigation, homepage and
 footer remain in their own editors.
 
@@ -11,7 +13,7 @@ footer remain in their own editors.
    status while drafting. Permanent identifiers are generated automatically;
    deletion and filename renaming are disabled.
 2. Under **Blocks**, add Rich Text, Call to Action, Card Grid, Information List,
-   Image and Text, or Payment Links. Drag sections to reorder them. You may repeat
+   Image and Text, Payment Links, or Table. Drag sections to reorder them. You may repeat
    section types, remove sections, and add/reorder/remove cards, buttons and entries.
 3. Toggle **Visible** to hide or restore content. An empty section can still show
    its heading/panel, so hide the whole section when appropriate.
@@ -43,9 +45,60 @@ Recover mistakes through repository history with your coordinator; never regener
 IDs or edit generated HTML.
 
 Before onboarding editors, the coordinator must verify hosted New Entry/defaults,
-all six blocks, optional objects, media, repeated sections, visibility, reordering,
+all seven blocks, optional objects, media, repeated sections, visibility, reordering,
 publish/restore and disabled delete/rename controls. See
 [architecture, limitations and recovery](website-page-architecture.md).
+
+### Informational pages and policies
+
+Keep existing policy wording, ordered-list numbering, headings and bookmarks intact.
+Use **Heading Level** to preserve nested sections. Do not change **Anchor** or
+**Title Anchor** when changing a label: existing links depend on them. Markdown also
+supports blockquotes (`> text`) and strikethrough (`~~text~~`). A numbered list can
+start at its original number. Raw HTML is rejected.
+
+Ask the designated PNSQC policy reviewer to approve the exact latest diff and preview
+before a production maintainer releases a governance change. An editor checkbox is
+not approval enforcement. Repository protections must be verified by the coordinator;
+this migration does not change branch permissions or production settings.
+
+Use **Image and Text → Gallery** for ordered photographs and captions. Each image
+requires alternative text. For a downloadable resource, choose **File** from Documents
+or enter a **URL**, but leave the other field empty. The existing 2025 author agreement
+is intentionally preserved; changing its version requires editorial review.
+
+Contact entries support email addresses and ordered postal-address lines. Card bodies
+support Markdown; a formatted Body replaces the plain Description. Keep existing
+presentation, section-number and pairing settings when editing copy. They select
+developer-maintained layouts, not arbitrary CSS.
+
+### Tables
+
+Edit column labels and row cells, drag rows to reorder, or hide a row with **Visible**.
+Columns have permanent IDs; each row must contain exactly one cell referencing each
+column ID. Reordering columns moves their matching cells automatically. When adding
+or removing a column, update the cells in every row, including hidden rows. Ask the
+website team for help with structural column changes: the native nested editor does
+not provide a verified column-reference picker. Do not regenerate IDs. Empty cell text
+is allowed. Supply a heading, caption or accessible label; keep header settings intact.
+
+Tables scroll within their own keyboard-focusable region on narrow screens. They do
+not require the whole page to scroll horizontally.
+
+### Conference references and recovery
+
+Keep tokens such as `[[conference.year]]`, `[[conference.posterDeadline]]` and
+`[[conference.dateRangeHyphen]]` when editing surrounding text. These read centralized
+settings for the page's **Conference Year**. Author Resources uses the approved
+October 12–14, 2026 dates. Do not advance a historical page's year during rollover.
+Before changing the active year, the website team must archive the outgoing settings
+in `content/conferences/<year>.json`; a missing archive deliberately fails the build.
+
+If a preview fails, read the named page and validation error, restore the last working
+field or record through repository history, and ask the coordinator for help. Do not
+restore retired source HTML beside its JSON record: duplicate routes fail validation.
+Never edit `dist/`. Hosted editor actions and Cloudflare preview review remain manual
+acceptance checks; a local build is not a deployment.
 
 ## Existing content editors
 

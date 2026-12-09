@@ -157,7 +157,17 @@ test('unpublished pages have no output, can be restored and cannot be linked pub
     /does not exist/,
   );
   p.status = 'published';
-  assert.equal(preparePages([p]).pages.size, 1);
+  const published = preparePages([p]);
+  assert.equal(published.pages.size, 1);
+  assert.ok(published.pages.has('example/index.html'));
+  const navigation = { items: [{ id: 'test', label: 'Example', type: 'link', href: p.path }] };
+  assert.doesNotThrow(() => validateNavigation(navigation, published));
+  p.status = 'unpublished';
+  const unpublished = preparePages([p]);
+  assert.equal(unpublished.pages.size, 0);
+  assert.throws(() => validateNavigation(navigation, unpublished), /does not exist/);
+  p.status = 'published';
+  assert.deepEqual(preparePages([p]).pages, published.pages);
 });
 
 test('published managed pages cannot link to drafts', () => {
@@ -405,6 +415,11 @@ test('cards and information entries preserve editor ordering, restore and remova
 
 test('built pilot pages retain shared header/footer, title, metadata and sitemap entries', () => {
   const home = doc(readFileSync('dist/index.html', 'utf8'));
+  const { baseUrl } = JSON.parse(readFileSync('site.config.json', 'utf8'));
+  const sitemap = new JSDOM(readFileSync('dist/sitemap.xml', 'utf8'), {
+    contentType: 'application/xml',
+  }).window.document;
+  const urls = [...sitemap.querySelectorAll('loc')].map((entry) => entry.textContent);
   for (const { path: route } of loadPages().filter((page) => page.status === 'published')) {
     const d = doc(readFileSync(`dist${route}index.html`, 'utf8'));
     assert.ok(d.title.endsWith(' - PNSQC'));
@@ -417,6 +432,8 @@ test('built pilot pages retain shared header/footer, title, metadata and sitemap
       home.querySelectorAll('header nav').length,
     );
     assert.ok(d.querySelector('main'));
-    assert.match(readFileSync('dist/sitemap.xml', 'utf8'), new RegExp(route));
+    const url = new URL(route, baseUrl).href;
+    assert.equal(d.querySelector('link[rel="canonical"]').href, url);
+    assert.equal(urls.filter((entry) => entry === url).length, 1);
   }
 });

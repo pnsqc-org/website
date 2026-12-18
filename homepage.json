@@ -15,17 +15,6 @@
       "type": "hero"
     },
     {
-      "id": "56d81823-571f-4c8f-b8be-0cbf8b2ddc25",
-      "visible": true,
-      "heading": "Recent PNSQC Events",
-      "fallbackImage": "/images/events/conference/2025/social.jpg",
-      "fallbackAlt": "PNSQC 2025 conference gathering",
-      "contactText": "If your company wants to co-host meetups, please contact:",
-      "contactLabel": "program@pnsqc.org",
-      "contactUrl": "mailto:program@pnsqc.org",
-      "type": "recent-events"
-    },
-    {
       "id": "d5b458d3-e091-4f51-a95c-7ed726c1e80b",
       "visible": true,
       "eyebrow": "PNSQC {conference.year}",
@@ -122,6 +111,17 @@
       "buttonUrl": "/conference/{conference.year}/sponsors/",
       "emptyText": "Platinum sponsors will be announced soon.",
       "type": "sponsors"
+    },
+    {
+      "id": "56d81823-571f-4c8f-b8be-0cbf8b2ddc25",
+      "visible": true,
+      "heading": "Recent PNSQC Events",
+      "fallbackImage": "/images/events/conference/2025/social.jpg",
+      "fallbackAlt": "PNSQC 2025 conference gathering",
+      "contactText": "If your company wants to co-host meetups, please contact:",
+      "contactLabel": "program@pnsqc.org",
+      "contactUrl": "mailto:program@pnsqc.org",
+      "type": "recent-events"
     },
     {
       "id": "4878d2d0-2c8e-44db-9c1e-cf30e8e5c822",

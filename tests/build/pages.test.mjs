@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'vitest';
+import { beforeAll, describe, test } from 'vitest';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -413,27 +413,33 @@ test('cards and information entries preserve editor ordering, restore and remova
   assert.equal(text(doc(render(p)).querySelector('li span')), list.entries[0].label);
 });
 
-test('built pilot pages retain shared header/footer, title, metadata and sitemap entries', () => {
-  const home = doc(readFileSync('dist/index.html', 'utf8'));
+describe('built pages retain shared header/footer, title, metadata and sitemap entries', () => {
+  const routes = loadPages()
+    .filter((page) => page.status === 'published')
+    .map((page) => page.path);
   const { baseUrl } = JSON.parse(readFileSync('site.config.json', 'utf8'));
-  const sitemap = new JSDOM(readFileSync('dist/sitemap.xml', 'utf8'), {
-    contentType: 'application/xml',
-  }).window.document;
-  const urls = [...sitemap.querySelectorAll('loc')].map((entry) => entry.textContent);
-  for (const { path: route } of loadPages().filter((page) => page.status === 'published')) {
+  let footer;
+  let navCount;
+  let urls;
+
+  beforeAll(() => {
+    const home = doc(readFileSync('dist/index.html', 'utf8'));
+    footer = home.querySelector('footer').outerHTML.replace(/\s+/g, ' ');
+    navCount = home.querySelectorAll('header nav').length;
+    const sitemap = new JSDOM(readFileSync('dist/sitemap.xml', 'utf8'), {
+      contentType: 'application/xml',
+    }).window.document;
+    urls = [...sitemap.querySelectorAll('loc')].map((entry) => entry.textContent);
+  });
+
+  test.each(routes)('%s', (route) => {
     const d = doc(readFileSync(`dist${route}index.html`, 'utf8'));
     assert.ok(d.title.endsWith(' - PNSQC'));
-    assert.equal(
-      d.querySelector('footer').outerHTML.replace(/\s+/g, ' '),
-      home.querySelector('footer').outerHTML.replace(/\s+/g, ' '),
-    );
-    assert.equal(
-      d.querySelectorAll('header nav').length,
-      home.querySelectorAll('header nav').length,
-    );
+    assert.equal(d.querySelector('footer').outerHTML.replace(/\s+/g, ' '), footer);
+    assert.equal(d.querySelectorAll('header nav').length, navCount);
     assert.ok(d.querySelector('main'));
     const url = new URL(route, baseUrl).href;
     assert.equal(d.querySelector('link[rel="canonical"]').href, url);
     assert.equal(urls.filter((entry) => entry === url).length, 1);
-  }
+  });
 });

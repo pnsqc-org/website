@@ -122,8 +122,8 @@ for (const [name, mutate, pattern] of [
     (h) => (section(h, 'explore').heading = '<img src=x onerror=alert(1)>'),
     /plain text/,
   ],
-  ['unsafe URL', (h) => (section(h, 'hero').button1Url = 'javascript:alert(1)'), /http/],
-  ['encoded traversal', (h) => (section(h, 'hero').button1Url = '/%2e%2e/register/'), /unsafe/],
+  ['unsafe URL', (h) => (section(h, 'hero').buttons[0].url = 'javascript:alert(1)'), /http/],
+  ['encoded traversal', (h) => (section(h, 'hero').buttons[0].url = '/%2e%2e/register/'), /unsafe/],
   ['missing image alt', (h) => (section(h, 'hero').imageAlt = ' '), /plain text/],
   ['missing image', (h) => (section(h, 'hero').image = '/images/not-real.jpg'), /does not exist/],
   ['duplicate identifier', (h) => (section(h, 'explore').id = section(h, 'hero').id), /unique/],
@@ -134,7 +134,6 @@ for (const [name, mutate, pattern] of [
   ],
   ['unknown component', (h) => (section(h, 'explore').type = '../hero'), /supported/],
   ['unknown field', (h) => (section(h, 'explore').html = 'hello'), /unsupported/],
-  ['hidden hero', (h) => (section(h, 'hero').visible = false), /hero/],
   [
     'unknown reference',
     (h) => (section(h, 'explore').heading = '{conference.toString}'),

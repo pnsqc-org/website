@@ -2,7 +2,28 @@ import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import { escapeHtml } from './navigation.mjs';
-import { validateUrl } from './homepage.mjs';
+import { validateHref } from './navigation.mjs';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+export function validateUrl(
+  value,
+  location,
+  {
+    srcDir = path.join(root, 'src'),
+    renderedPages = {},
+    deferHomepageFragments = false,
+    visible = true,
+  } = {},
+) {
+  if (deferHomepageFragments && value.startsWith('/#')) value = '/';
+  validateHref(
+    { type: 'link', href: value, external: /^https?:\/\//i.test(value) },
+    location,
+    srcDir,
+    renderedPages,
+    visible,
+  );
+}
 
 export const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export function requireValue(condition, message) {

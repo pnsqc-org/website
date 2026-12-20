@@ -340,8 +340,11 @@ test('all approved block renderers exist and payment amounts cannot be supplied 
     'card-grid',
     'image-and-text',
     'information-list',
+    'newsletter',
     'payment-links',
+    'recent-events',
     'rich-text',
+    'sponsors',
     'table',
   ]);
   assert.deepEqual(

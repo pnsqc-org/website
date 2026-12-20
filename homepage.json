@@ -19,11 +19,25 @@
       "description": "The Pacific Northwest's premier software quality conference brings together practitioners, researchers, and leaders to share real-world knowledge and build a stronger quality community.",
       "image": "/images/events/conference/2025/group_photo.jpg",
       "imageAlt": "Software quality professionals collaborating",
-      "button1Label": "Register to Attend",
-      "button1Url": "{conference.registrationUrl}",
-      "button2Label": "Submit a Poster Paper",
-      "button2Url": "{conference.posterUrl}",
-      "type": "hero"
+      "type": "hero",
+      "buttons": [
+        {
+          "id": "290966fe-6801-426c-b887-0265e69911cf",
+          "visible": true,
+          "label": "Register to Attend",
+          "url": "{conference.registrationUrl}",
+          "style": "heroCyan",
+          "newTab": false
+        },
+        {
+          "id": "162d806d-588d-4dff-9dc2-2b0be0c9767e",
+          "visible": true,
+          "label": "Submit a Poster Paper",
+          "url": "{conference.posterUrl}",
+          "style": "heroGold",
+          "newTab": false
+        }
+      ]
     },
     {
       "id": "d5b458d3-e091-4f51-a95c-7ed726c1e80b",
@@ -89,8 +103,6 @@
       "calloutHeading": "Bring your idea to the conference",
       "calloutDescription": "Poster Paper authors share ideas in a relaxed atmosphere of peer engagement and review, making the format a strong fit for brainstorming, lessons learned, and practical problem solving.",
       "benefitsHeading": "Benefits of writing a poster paper:",
-      "buttonLabel": "Learn More About Poster Papers",
-      "buttonUrl": "{conference.posterUrl}",
       "benefits": [
         {
           "id": "bd154534-a2eb-4bc1-b79c-5df596292cfc",
@@ -109,7 +121,17 @@
           "text": "Receive 50% off conference admission if selected"
         }
       ],
-      "type": "poster"
+      "type": "poster",
+      "buttons": [
+        {
+          "id": "71883416-0568-432d-9eff-3ff0c73d99e4",
+          "visible": true,
+          "label": "Learn More About Poster Papers",
+          "url": "{conference.posterUrl}",
+          "style": "posterGold",
+          "newTab": false
+        }
+      ]
     },
     {
       "id": "4193371d-ce8b-4eeb-b088-10bd90065699",
@@ -118,10 +140,18 @@
       "heading": "Our Platinum Sponsors for PNSQC {conference.year}",
       "description": "We gratefully recognize our top organizations supporting PNSQC {conference.year}, helping the software quality community learn, connect, and grow.",
       "helpText": "Select a sponsor to learn more and visit their website.",
-      "buttonLabel": "View all {conference.year} sponsors",
-      "buttonUrl": "/conference/{conference.year}/sponsors/",
       "emptyText": "Platinum sponsors will be announced soon.",
-      "type": "sponsors"
+      "type": "sponsors",
+      "buttons": [
+        {
+          "id": "d6641351-e4ec-480b-ad2a-195b6ddf945f",
+          "visible": true,
+          "label": "View all {conference.year} sponsors",
+          "url": "/conference/{conference.year}/sponsors/",
+          "style": "sponsorLink",
+          "newTab": false
+        }
+      ]
     },
     {
       "id": "4878d2d0-2c8e-44db-9c1e-cf30e8e5c822",
@@ -143,11 +173,25 @@
       "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
       "image": "/images/Jetsons.gif",
       "imageAlt": "George Jetson",
-      "button1Label": "Read More",
-      "button1Url": "https://newsletter.pnsqc.org/p/pnsqc-pulse-december-10-2026",
-      "button2Label": "Read More 2",
-      "button2Url": "https://newsletter.pnsqc.org/p/pnsqc-pulse-december-10-2026",
-      "type": "hero"
+      "type": "hero",
+      "buttons": [
+        {
+          "id": "1abe5997-b779-410e-bb68-c58abefe2b5b",
+          "visible": true,
+          "label": "Read More",
+          "url": "https://newsletter.pnsqc.org/p/pnsqc-pulse-december-10-2026",
+          "style": "heroCyan",
+          "newTab": false
+        },
+        {
+          "id": "b5103398-7f1f-4e54-ab3e-979520fa3d50",
+          "visible": true,
+          "label": "Read More 2",
+          "url": "https://newsletter.pnsqc.org/p/pnsqc-pulse-december-10-2026",
+          "style": "heroGold",
+          "newTab": false
+        }
+      ]
     }
   ]
 }

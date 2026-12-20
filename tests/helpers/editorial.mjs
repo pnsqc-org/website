@@ -52,10 +52,16 @@ export function homepage() {
         intro: 'Welcome',
         image,
         imageAlt: 'Logo',
-        button1Label: 'Join',
-        button1Url: '/',
-        button2Label: 'Explore',
-        button2Url: '/',
+        buttons: [
+          {
+            id: 'aa94aa40-06de-4b86-8181-39eb5c46117b',
+            visible: true,
+            label: 'Join',
+            url: '/',
+            style: 'cyan',
+            newTab: false,
+          },
+        ],
       },
       {
         ...section('explore'),
@@ -74,7 +80,7 @@ export function homepage() {
         contactLabel: 'Contact',
         contactUrl: 'mailto:test@example.org',
       },
-      { ...section('sponsors'), buttonLabel: 'Learn', buttonUrl: '/', emptyText: 'Coming soon' },
+      { ...section('sponsors'), emptyText: 'Coming soon' },
       {
         ...section('newsletter'),
         archiveLabel: 'Archive',

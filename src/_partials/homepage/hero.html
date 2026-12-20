@@ -1,6 +1,6 @@
 <section class="relative flex items-center">
   <div class="relative home-container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    <div class="grid {{columns}} gap-8 lg:gap-12 items-center">
       <!-- Left: Text Content -->
       <div class="order-2 lg:order-1">
         <h1 class="font-bold leading-tight text-center">
@@ -55,33 +55,13 @@
           {{description}}
         </p>
 
-        <div class="mt-6 flex flex-wrap justify-center gap-4">
-          <a
-            href="{{button1Url}}"
-            class="inline-flex items-center gap-2 px-6 py-3 border border-pnsqc-cyan/50 bg-pnsqc-cyan/10 text-white font-medium rounded-lg hover:bg-pnsqc-cyan/20 transition-colors"
-          >
-            {{button1Label}}
-          </a>
-          <a
-            href="{{button2Url}}"
-            class="inline-flex items-center gap-2 px-6 py-3 border border-pnsqc-gold/50 bg-pnsqc-gold/10 text-white font-medium rounded-lg hover:bg-pnsqc-gold/20 transition-colors"
-          >
-            {{button2Label}}
-          </a>
-        </div>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">{{buttons}}</div>
 
         <!-- Registration Countdown (progressive enhancement) -->
         <div class="mt-6">{{countdown}}</div>
       </div>
 
-      <!-- Right: Hero Image -->
-      <div class="relative block order-1 lg:order-2">
-        <div
-          class="rounded-2xl overflow-hidden border border-pnsqc-gold/20 shadow-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50"
-        >
-          <img src="{{image}}" alt="{{imageAlt}}" class="w-full h-auto" />
-        </div>
-      </div>
+      {{heroImage}}
     </div>
   </div>
 </section>

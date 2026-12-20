@@ -10,27 +10,15 @@
     },
     "image": {
       "kind": "image",
-      "required": true
+      "required": false
     },
     "imageAlt": {
       "kind": "text",
-      "required": true
+      "required": false
     },
-    "button1Label": {
-      "kind": "text",
-      "required": true
-    },
-    "button1Url": {
-      "kind": "url",
-      "required": true
-    },
-    "button2Label": {
-      "kind": "text",
-      "required": true
-    },
-    "button2Url": {
-      "kind": "url",
-      "required": true
+    "buttons": {
+      "kind": "buttons",
+      "required": false
     }
   },
   "explore": {
@@ -96,16 +84,12 @@
       "kind": "text",
       "required": true
     },
-    "buttonLabel": {
-      "kind": "text",
-      "required": true
-    },
-    "buttonUrl": {
-      "kind": "url",
-      "required": true
-    },
     "benefits": {
       "kind": "benefits",
+      "required": false
+    },
+    "buttons": {
+      "kind": "buttons",
       "required": false
     }
   },
@@ -152,17 +136,13 @@
       "kind": "text",
       "required": false
     },
-    "buttonLabel": {
-      "kind": "text",
-      "required": true
-    },
-    "buttonUrl": {
-      "kind": "url",
-      "required": true
-    },
     "emptyText": {
       "kind": "text",
       "required": true
+    },
+    "buttons": {
+      "kind": "buttons",
+      "required": false
     }
   },
   "newsletter": {

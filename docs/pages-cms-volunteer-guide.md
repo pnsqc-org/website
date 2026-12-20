@@ -203,9 +203,19 @@ Do not change the conference year alone: ask the coordinator to prepare routes,
 navigation, integration mappings and historical preservation first.
 
 Choose **Homepage** to edit section copy, images, alt text, buttons, cards and
-benefits. The Hero supplies the main heading. Keep one visible Hero anywhere in
-the list. Explore grids can repeat, and cards and benefits have no fixed list
-length. Other sections can appear once. Review long lists on mobile.
+benefits. Hero, Explore and Poster are exclusive to Homepage. Repeat or move them
+freely. The first visible Hero supplies the main heading and countdown. Other Heroes
+use secondary headings. Add any number of buttons, or leave the list empty.
+Images on Heroes are optional. Describe any image you add.
+
+Both editors offer Rich Text, Call to Action, Card Grid, Information List, Image and
+Text, Table, Payment Links, Recent Events, Sponsors and Newsletter. For text alone,
+choose Rich Text and leave links empty. Use Payment Links for approved payment
+destinations. Show at most one Recent Events and one Sponsors widget per page.
+Newsletter forms can repeat. Drag blocks to change their order, use visibility to
+hide or restore them, and check incoming links before deleting a block. Review
+long lists on mobile.
+
 Use **Show this section** to hide a promotion without losing its content. Countdown
 visibility is under Conference Settings. A hidden sponsor section stays hidden even
 when MeetingHand has sponsors; a visible one can remain hidden until data is available.

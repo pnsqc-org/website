@@ -10,7 +10,7 @@ import {
   knownFields,
   safeUrl,
 } from './content-validation.mjs';
-import { validateBlocks, renderBlocks } from './page-blocks.mjs';
+import { validateBlocks, renderBlocks, blockRegistry, checkRenderedIds } from './page-blocks.mjs';
 import { resolvePageReferences } from './page-references.mjs';
 import { validatePageHeader, renderPageHeader } from './page-header.mjs';
 
@@ -34,6 +34,7 @@ export function pageOutput(route) {
     `invalid page path ${route}; use a lowercase /path/`,
   );
   check(!/^\/(?:images|js|css|docs|data|fonts)\//.test(route), `reserved page path ${route}`);
+  check(route !== '/api/recent-events/', 'reserved event feed path');
   return `${route.slice(1)}index.html`;
 }
 export function pageRouteStubs(records = loadPages()) {
@@ -43,6 +44,16 @@ export function pageRouteStubs(records = loadPages()) {
       .map((p) => [
         p.path,
         (p.titleAnchor ? `<h1 id="${e(p.titleAnchor)}"></h1>` : '') +
+          (p.blocks || [])
+            .filter((b) => b.visible)
+            .map((b) =>
+              b.type === 'recent-events'
+                ? '<div id="recent-events"></div>'
+                : b.type === 'sponsors'
+                  ? '<div id="platinum-sponsors"></div>'
+                  : '',
+            )
+            .join('') +
           (p.blocks || [])
             .filter((b) => b.visible && b.heading)
             .map((b) => `<h2 id="${e(b.anchor || `heading-${b.id}`)}"></h2>`)
@@ -178,6 +189,7 @@ export function preparePages(records = loadPages(), options = {}) {
   const pages = new Map();
   for (const p of records) {
     const context = {
+      conference: options.conference,
       srcDir,
       renderedPages,
       ids,
@@ -210,6 +222,7 @@ export function preparePages(records = loadPages(), options = {}) {
     if (p.status !== 'published') continue;
     const body = renderBlocks(p.blocks, context);
     const html = renderPage(p, body, context);
+    checkRenderedIds(html);
     pages.set(pageOutput(p.path), html);
     renderedPages[p.path] = html;
   }
@@ -217,6 +230,7 @@ export function preparePages(records = loadPages(), options = {}) {
   const finalIds = new Set(records.map((p) => p.id));
   for (const p of records.filter((p) => p.status === 'published')) {
     const context = {
+      conference: options.conference,
       srcDir,
       renderedPages,
       ids: finalIds,
@@ -247,6 +261,13 @@ export function preparePages(records = loadPages(), options = {}) {
   return { pages, renderedPages };
 }
 export function renderPage(page, body, context = {}) {
+  const scripts = [
+    ...new Set(
+      page.blocks.filter((b) => b.visible).flatMap((b) => blockRegistry[b.type].scripts || []),
+    ),
+  ]
+    .map((name) => '<script src="/js/' + name + '.js" defer></script>')
+    .join('');
   const meta = [`title: ${page.seo.title}`, `description: ${page.seo.description}`];
   if (page.seo.image)
     meta.push(`og_image: ${page.seo.image}`, `og_image_alt: ${page.seo.imageAlt}`);
@@ -272,5 +293,5 @@ HEADER (from src/_partials/header.html)
 <!-- ============================================================
 FOOTER (from src/_partials/footer.html)
 ============================================================ -->
-<footer></footer></body></html>`;
+<footer></footer>${scripts}</body></html>`;
 }

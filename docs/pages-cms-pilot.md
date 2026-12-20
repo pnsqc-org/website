@@ -527,7 +527,7 @@ The complete matching-reference inventory is in
 - Innovation Day, archives, policy years, board history, event images and copyright
   years are independent facts, not references to the current conference year.
 - MeetingHand owns program/speaker/sponsor records and registration transactions.
-  Meetup owns events; existing Luma overrides and Pages Functions remain unchanged.
+  Meetup owns events. Both Pages Functions apply the same Luma overrides.
   Substack owns subscription processing and newsletter content. No records, tokens
   or API authentication are copied into CMS content.
 
@@ -535,11 +535,24 @@ The complete matching-reference inventory is in
 
 `homepage.json` contains `schemaVersion` and an ordered `sections` array. Every
 section has a stable `id`, an allowlisted `type`, a boolean `visible` and the fields
-defined in `scripts/homepage-fields.json`. Explore can repeat. Other types are singletons.
+of its component. Hero, Explore and Poster are exclusive to the homepage.
+Both selectors reference the same ten reusable definitions in `.pages.yml`.
+Register shared renderers and validators once in `scripts/page-blocks.mjs`.
+Template-backed components use `scripts/template-components.mjs` and
+`scripts/homepage-fields.json`. Button lists use `page-button` and
+`scripts/page-buttons.mjs`. The former numbered Hero actions and single Poster
+and Sponsors actions have been migrated to ordered lists with permanent IDs.
+
+Only Recent Events and Sponsors have one visible instance per page because their
+carousel and directory controllers use fixed targets. Newsletter forms have
+distinct input IDs. The homepage receives event cards at the edge. Other pages
+request the same cached server-rendered cards from `/api/recent-events`.
+The shared footer initializes Substack. Run `npm run build` before `npm test`
+and check the homepage with `node scripts/check-homepage.mjs`.
 
 | Type            | Content fields                                                                                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hero` | Optional intro and description, image/alt and two labeled actions. One visible hero supplies the H1 and can appear anywhere. |
+| `hero` | Optional image with alt text and zero or more actions. The first visible Hero supplies the H1 and countdown. Later Heroes use H2. Without a Hero the site title supplies a screen-reader heading. |
 | `explore`       | Eyebrow, heading, description; ordered cards with stable ID, visibility, approved style, eyebrow, heading, description, label and URL.                                                      |
 | `poster`        | Image/alt, eyebrow, heading/highlight, introductory paragraphs, deadline sentence, callout, benefits heading, ordered benefit records and CTA.                                              |
 | `recent-events` | Heading, fallback image/alt and contact text/link. The section and its modal are added/removed together.                                                                                    |
@@ -563,8 +576,7 @@ in each heading or button.
 
 The Homepage editor uses native `type: block`, `list`, and `blockKey: type`.
 Editors can add a missing supported section, remove/hide optional sections and
-reorder them anywhere. Duplicating a singleton section or removing the H1
-fails the build. Native list controls also support card and benefit ordering.
+reorder them anywhere. Retain stable IDs and public link targets. Native list controls also support card and benefit ordering.
 [Block syntax](https://pagescms.org/docs/configuration/fields/block/) and
 [list syntax](https://pagescms.org/docs/configuration/fields/) are documented upstream.
 

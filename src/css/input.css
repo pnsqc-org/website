@@ -49,6 +49,10 @@
 }
 @source '../../scripts/navigation.mjs';
 @source '../../scripts/homepage.mjs';
+@source '../../scripts/template-components.mjs';
+@source '../../scripts/page-buttons.mjs';
+@source '../../scripts/template-components.mjs';
+@source '../../scripts/page-buttons.mjs';
 @source '../../scripts/tracks.mjs';
 @source '../../scripts/track-styles.json';
 @source '../../scripts/page-blocks.mjs';

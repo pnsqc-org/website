@@ -1,3 +1,15 @@
+import { loadConference } from './conference.mjs';
+import { homepageFields, validateTemplate, renderTemplate } from './template-components.mjs';
+import {
+  icons,
+  icon,
+  button,
+  buttons,
+  identity,
+  approved,
+  validateButton,
+  validateButtons,
+} from './page-buttons.mjs';
 import { readFileSync } from 'node:fs';
 import { tableBlock } from './page-table.mjs';
 import { escapeHtml as e } from './navigation.mjs';
@@ -7,7 +19,6 @@ import {
   safeUrl,
   validateImage,
   richText,
-  uuidPattern,
   knownFields,
 } from './content-validation.mjs';
 
@@ -15,27 +26,6 @@ export const payments = JSON.parse(
   readFileSync(new URL('./payment-links.json', import.meta.url), 'utf8'),
 );
 const decorations = JSON.parse(readFileSync(new URL('./page-icons.json', import.meta.url), 'utf8'));
-const icons = {
-  none: '',
-  document:
-    'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
-  email:
-    'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
-  check: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
-  warning: 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-};
-const styles = {
-  text: 'inline-flex items-center gap-2 text-pnsqc-gold hover:text-pnsqc-gold-light transition-colors text-lg font-medium',
-  inline: 'inline-text-link mt-4 inline-flex',
-  gold: 'button-gold inline-flex items-center justify-center rounded-lg px-4 py-3 font-bold',
-  outline:
-    'button-gold-ghost inline-flex items-center justify-center rounded-lg border px-4 py-3 font-bold',
-  cyan: 'inline-flex items-center justify-center rounded-lg border border-pnsqc-cyan/40 px-4 py-2 text-sm font-semibold text-white hover:bg-pnsqc-cyan/20 transition-colors',
-};
-const icon = (name) =>
-  icons[name]
-    ? `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${icons[name]}"></path></svg>`
-    : '';
 const image = (value) =>
   value
     ? `<img class="w-full h-auto rounded-lg" src="${e(value.src)}" alt="${e(value.alt)}" loading="lazy">`
@@ -46,45 +36,12 @@ const heading = (b, cls = 'text-2xl font-bold text-white mb-3') =>
     : '';
 const intro = (b) =>
   `<div class="mb-6 max-w-3xl">${heading(b)}${b.introduction ? `<p class="text-pnsqc-slate text-lg leading-relaxed">${e(b.introduction)}</p>` : ''}</div>`;
-const button = (b) =>
-  b.visible
-    ? `<a href="${e(b.file || b.url)}" class="${styles[b.style]}"${b.newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon(b.icon)}${e(b.label)}</a>`
-    : '';
-const buttons = (list) => (list || []).map(button).join('');
 const paragraph = (body, cls, options) =>
   !body?.trim()
     ? ''
     : `<div class="cms-formatted">${richText(body, options).replaceAll('<p>', `<p class="${cls}">`)}</div>`;
 const optionalLink = (link) => (link ? button(link) : '');
 
-function identity(value, context) {
-  check(value && uuidPattern.test(value.id), 'invalid permanent UUID');
-  check(!context.ids.has(value.id), `duplicate identifier ${value.id}`);
-  context.ids.add(value.id);
-  check(typeof value.visible === 'boolean', `${value.id}: visibility must be boolean`);
-}
-function approved(value, values, label) {
-  check(values.includes(value), `unsupported ${label}: ${value}`);
-}
-function validateButton(b, c) {
-  knownFields(b, ['id', 'visible', 'label', 'url', 'file', 'style', 'icon', 'newTab'], 'button');
-  identity(b, c);
-  c = { ...c, visible: c.visible !== false && b.visible };
-  plain(b.label, 'button label', !c.visible);
-  if (c.visible || b.url || b.file)
-    check(Boolean(b.url) !== Boolean(b.file), 'choose a link URL or document file');
-  if (b.file)
-    check(/^\/docs\/[^?#]+\.(?:pdf|docx|pptx)$/i.test(b.file), 'invalid document reference');
-  if (c.visible || b.url || b.file) safeUrl(b.file || b.url, c);
-  approved(b.style, Object.keys(styles), 'button style');
-  check(typeof b.newTab === 'boolean', 'newTab must be boolean');
-  if (b.icon) approved(b.icon, Object.keys(icons), 'icon');
-}
-function validateButtons(list, c) {
-  if (list === undefined) return;
-  check(Array.isArray(list), 'buttons must be an ordered list');
-  list.forEach((b) => validateButton(b, c));
-}
 function validateItem(item, c, isCard) {
   knownFields(
     item,
@@ -169,7 +126,33 @@ function validateItem(item, c, isCard) {
   }
 }
 
+export function checkRenderedIds(html) {
+  const ids = new Set();
+  for (const [, id] of html.matchAll(/<[^>]*?\sid="([^"]+)"/g)) {
+    check(!ids.has(id), 'duplicate HTML identifier ' + id);
+    ids.add(id);
+  }
+}
+function integration(type, scripts = []) {
+  return {
+    integration: true,
+    scripts,
+    fields: Object.keys(homepageFields[type]),
+    validate(b, c) {
+      validateTemplate({ ...b, visible: c.visible }, c.conference || loadConference(), c);
+    },
+    render(b, c) {
+      const html = renderTemplate(b, c.conference || loadConference(), c.primaryNewsletter === b);
+      return type === 'recent-events' && !c.homepage
+        ? html.replace('data-carousel-track', 'data-carousel-track data-event-feed')
+        : html;
+    },
+  };
+}
 export const blockRegistry = {
+  'recent-events': integration('recent-events', ['recent-events-carousel']),
+  sponsors: integration('sponsors', ['details-modal', 'sponsor-directory']),
+  newsletter: integration('newsletter'),
   table: tableBlock,
   'rich-text': {
     fields: ['body', 'presentation', 'links'],
@@ -223,7 +206,7 @@ export const blockRegistry = {
     fields: ['description', 'buttons', 'tone'],
     validate(b, c) {
       if (b.description !== undefined && b.description !== '') richText(b.description, c);
-      check(Array.isArray(b.buttons), 'buttons required');
+
       if (b.tone !== undefined) approved(b.tone, ['gold', 'cyan'], 'call to action tone');
       validateButtons(b.buttons, c);
     },
@@ -354,8 +337,22 @@ export const blockRegistry = {
 
 export function validateBlocks(blocks, context) {
   check(Array.isArray(blocks), 'blocks must be an ordered list');
+  const active = new Set();
   for (const b of blocks) {
-    identity(b, context);
+    if (context.homepage && blockRegistry[b?.type]?.integration) {
+      check(
+        typeof b.id === 'string' &&
+          /^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(b.id) &&
+          !context.ids.has(b.id),
+        'unique stable ID required',
+      );
+      context.ids.add(b.id);
+      check(typeof b.visible === 'boolean', 'boolean visibility required');
+    } else identity(b, context);
+    if (b.visible && ['recent-events', 'sponsors'].includes(b.type)) {
+      check(!active.has(b.type), 'at most one visible ' + b.type + ' per page');
+      active.add(b.type);
+    }
     const activeContext = { ...context, visible: b.visible && context.visible !== false };
     check(Object.hasOwn(blockRegistry, b.type), `unknown block type ${b.type}`);
     knownFields(

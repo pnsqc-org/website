@@ -53,28 +53,7 @@
         <p class="mt-6 text-center text-sm text-pnsqc-slate">{{helpText}}</p>
       </div>
 
-      <div class="mt-8 text-center">
-        <a
-          href="{{buttonUrl}}"
-          class="inline-text-link inline-flex items-center gap-2 text-sm font-semibold"
-        >
-          {{buttonLabel}}
-          <svg
-            class="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </a>
-      </div>
+      <div class="mt-8 flex flex-wrap justify-center gap-4 text-center">{{buttons}}</div>
 
       <p class="text-pnsqc-slate text-lg italic text-center mt-6" data-sponsor-empty hidden>
         {{emptyText}}

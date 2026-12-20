@@ -134,6 +134,12 @@ content:
             component: 'payment-links-block'
           - name: 'table'
             component: 'page-table-block'
+          - name: 'recent-events'
+            component: recent-events-block
+          - name: 'sponsors'
+            component: sponsors-block
+          - name: 'newsletter'
+            component: newsletter-block
         default: []
   - name: 'conference-2026-tracks'
     label: 'Conference — 2026 Track Descriptions'
@@ -1105,11 +1111,10 @@ content:
         required: true
       - name: 'sections'
         label: 'Homepage sections'
-        description: 'Keep one visible Hero anywhere. Explore grids may repeat. Other widgets have shared controls and appear once. Update inbound links before hiding a target.'
+        description: 'Heroes may repeat. The first visible Hero supplies the main heading and countdown. Show at most one Recent Events and Sponsors widget per page.'
         type: 'block'
         blockKey: 'type'
         list:
-          min: 1
           collapsible:
             summary: '{fields.type}'
         blocks:
@@ -1141,46 +1146,20 @@ content:
               - name: 'image'
                 label: 'Image'
                 type: 'image'
-                required: true
+                required: false
                 options:
                   media: 'images'
               - name: 'imageAlt'
                 label: 'Image Alt'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
-              - name: 'button1Label'
-                label: 'Button1Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'button1Url'
-                label: 'Button1Url'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
-              - name: 'button2Label'
-                label: 'Button2Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'button2Url'
-                label: 'Button2Url'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+              - name: 'buttons'
+                component: page-button
+                list: true
+                default: []
           - name: 'explore'
             label: 'Explore'
             fields:
@@ -1362,21 +1341,10 @@ content:
                 pattern:
                   regex: "^[^<>]*\\S[^<>]*$"
                   message: 'Enter nonblank plain text without HTML.'
-              - name: 'buttonLabel'
-                label: 'Button Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'buttonUrl'
-                label: 'Button Url'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+              - name: 'buttons'
+                component: page-button
+                list: true
+                default: []
               - name: 'benefits'
                 label: 'Benefits'
                 type: 'object'
@@ -1394,186 +1362,25 @@ content:
                       regex: "^[^<>]*\\S[^<>]*$"
                       message: 'Enter nonblank plain text without HTML.'
           - name: 'recent-events'
-            label: 'Recent events'
-            fields:
-              - name: 'id'
-                label: 'Permanent identifier'
-                component: page-permanent-id
-                required: true
-              - name: 'visible'
-                label: 'Show this section'
-                component: content-visible
-                default: true
-              - name: 'heading'
-                label: 'Heading'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'fallbackImage'
-                label: 'Fallback Image'
-                type: 'image'
-                required: true
-                options:
-                  media: 'images'
-              - name: 'fallbackAlt'
-                label: 'Fallback Alt'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'contactText'
-                label: 'Contact Text'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'contactLabel'
-                label: 'Contact Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'contactUrl'
-                label: 'Contact Url'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
+            component: recent-events-block
           - name: 'sponsors'
-            label: 'Sponsors'
-            fields:
-              - name: 'id'
-                label: 'Permanent identifier'
-                component: page-permanent-id
-                required: true
-              - name: 'visible'
-                label: 'Show this section'
-                component: content-visible
-                default: true
-              - name: 'eyebrow'
-                label: 'Eyebrow'
-                type: 'string'
-                required: false
-                pattern:
-                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'heading'
-                label: 'Heading'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'description'
-                label: 'Description'
-                type: 'text'
-                required: false
-                pattern:
-                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'helpText'
-                label: 'Help Text'
-                type: 'string'
-                required: false
-                pattern:
-                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'buttonLabel'
-                label: 'Button Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'buttonUrl'
-                label: 'Button Url'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-                description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
-              - name: 'emptyText'
-                label: 'Empty Text'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
+            component: sponsors-block
           - name: 'newsletter'
-            label: 'Newsletter'
-            fields:
-              - name: 'id'
-                label: 'Permanent identifier'
-                component: page-permanent-id
-                required: true
-              - name: 'visible'
-                label: 'Show this section'
-                component: content-visible
-                default: true
-              - name: 'heading'
-                label: 'Heading'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'description'
-                label: 'Description'
-                type: 'text'
-                required: false
-                pattern:
-                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'disclosure'
-                label: 'Disclosure'
-                type: 'string'
-                required: false
-                pattern:
-                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'archiveLabel'
-                label: 'Archive Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'emailLabel'
-                label: 'Email Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'placeholder'
-                label: 'Placeholder'
-                type: 'string'
-                required: false
-                pattern:
-                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'buttonLabel'
-                label: 'Button Label'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-              - name: 'message'
-                label: 'Message'
-                type: 'string'
-                required: true
-                pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
-                  message: 'Enter nonblank plain text without HTML.'
-
+            component: newsletter-block
+          - name: 'rich-text'
+            component: 'rich-text-block'
+          - name: 'call-to-action'
+            component: 'call-to-action-block'
+          - name: 'card-grid'
+            component: 'card-grid-block'
+          - name: 'information-list'
+            component: 'information-list-block'
+          - name: 'image-and-text'
+            component: 'image-and-text-block'
+          - name: 'payment-links'
+            component: 'payment-links-block'
+          - name: 'table'
+            component: 'page-table-block'
   - name: website-navigation
     label: Website Navigation
     type: file
@@ -1727,8 +1534,183 @@ content:
           multiple: true
           min: 1
 
-# Three finite levels; no recursive component references.
 components:
+  recent-events-block:
+    label: 'Recent events'
+    type: object
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        component: page-permanent-id
+        required: true
+      - name: 'visible'
+        label: 'Show this section'
+        component: content-visible
+        default: true
+      - name: 'heading'
+        label: 'Heading'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'fallbackImage'
+        label: 'Fallback Image'
+        type: 'image'
+        required: true
+        options:
+          media: 'images'
+      - name: 'fallbackAlt'
+        label: 'Fallback Alt'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'contactText'
+        label: 'Contact Text'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'contactLabel'
+        label: 'Contact Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'contactUrl'
+        label: 'Contact Url'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+
+  sponsors-block:
+    label: 'Sponsors'
+    type: object
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        component: page-permanent-id
+        required: true
+      - name: 'visible'
+        label: 'Show this section'
+        component: content-visible
+        default: true
+      - name: 'eyebrow'
+        label: 'Eyebrow'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'heading'
+        label: 'Heading'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'description'
+        label: 'Description'
+        type: 'text'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'helpText'
+        label: 'Help Text'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'buttons'
+        component: page-button
+        list: true
+        default: []
+      - name: 'emptyText'
+        label: 'Empty Text'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+
+  newsletter-block:
+    label: 'Newsletter'
+    type: object
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        component: page-permanent-id
+        required: true
+      - name: 'visible'
+        label: 'Show this section'
+        component: content-visible
+        default: true
+      - name: 'heading'
+        label: 'Heading'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'description'
+        label: 'Description'
+        type: 'text'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'disclosure'
+        label: 'Disclosure'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'archiveLabel'
+        label: 'Archive Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'emailLabel'
+        label: 'Email Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'placeholder'
+        label: 'Placeholder'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'buttonLabel'
+        label: 'Button Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'message'
+        label: 'Message'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+
+  # Three finite levels without recursion
   navigation-level-one:
     type: object
     fields:
@@ -1973,7 +1955,7 @@ components:
         type: 'select'
         default: 'inline'
         options:
-          values: ['inline', 'text', 'gold', 'outline', 'cyan']
+          values: ['inline', 'text', 'gold', 'outline', 'cyan', 'heroCyan', 'heroGold', 'posterGold', 'sponsorLink']
       - name: 'icon'
         type: 'select'
         default: 'none'

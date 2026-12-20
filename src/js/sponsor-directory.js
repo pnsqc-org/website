@@ -376,7 +376,10 @@
         tier.grid.replaceChildren();
 
         sponsors.forEach((sponsor, index) => {
-          const templateId = buildTemplateId(sponsor, tier.name, index);
+          const baseId = buildTemplateId(sponsor, tier.name, index);
+          let templateId = baseId;
+          let suffix = 1;
+          while (document.getElementById(templateId)) templateId = baseId + '-' + suffix++;
           const template = buildDetailsTemplate({ sponsor, tierName: tier.name, templateId });
           templateRoot.appendChild(template);
 
@@ -398,5 +401,6 @@
     .catch(() => {
       setStatus('Sponsors will be announced soon.');
       tierSections.forEach(renderEmptyState);
+      setTierSectionsVisible(true);
     });
 })();

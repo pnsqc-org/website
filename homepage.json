@@ -135,6 +135,19 @@
       "buttonLabel": "Subscribe",
       "message": "Powered by Substack",
       "type": "newsletter"
+    },
+    {
+      "id": "e1710618-d3b6-4fa9-84ff-75a8bf274c86",
+      "visible": true,
+      "intro": "Phil's special thing",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "image": "/images/Jetsons.gif",
+      "imageAlt": "George Jetson",
+      "button1Label": "Read More",
+      "button1Url": "https://newsletter.pnsqc.org/p/pnsqc-pulse-december-10-2026",
+      "button2Label": "Read More 2",
+      "button2Url": "https://newsletter.pnsqc.org/p/pnsqc-pulse-december-10-2026",
+      "type": "hero"
     }
   ]
 }

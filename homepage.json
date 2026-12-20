@@ -13,6 +13,23 @@
       "type": "recent-events"
     },
     {
+      "id": "2418e328-b264-4fd0-9378-d56d633c9ffc",
+      "visible": true,
+      "heading": "Phil's special thing",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "image": {
+        "src": "/images/Jetsons.gif",
+        "alt": "george jetson"
+      },
+      "placement": "left",
+      "buttons": [],
+      "imageSize": "portrait",
+      "images": [],
+      "paired": false,
+      "linkTargets": [],
+      "type": "image-and-text"
+    },
+    {
       "id": "a1a5c33d-6643-4ca6-942c-8c8d0ac9d87c",
       "visible": true,
       "intro": "Announcing",
@@ -169,23 +186,6 @@
       "buttonLabel": "Subscribe",
       "message": "Powered by Substack",
       "type": "newsletter"
-    },
-    {
-      "id": "2418e328-b264-4fd0-9378-d56d633c9ffc",
-      "visible": true,
-      "heading": "Phil's special thing",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "image": {
-        "src": "/images/Jetsons.gif",
-        "alt": "george jetson"
-      },
-      "placement": "left",
-      "buttons": [],
-      "imageSize": "portrait",
-      "images": [],
-      "paired": false,
-      "linkTargets": [],
-      "type": "image-and-text"
     }
   ]
 }

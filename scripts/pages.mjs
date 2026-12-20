@@ -57,7 +57,11 @@ export function pageRouteStubs(records = loadPages()) {
   );
 }
 export function preparePages(records = loadPages(), options = {}) {
-  records = records.map((page) => resolvePageReferences(page, options));
+  records = records.map((page) => {
+    if (page?.status !== 'unpublished') return resolvePageReferences(page, options);
+    // Drafts still reserve routes and IDs. Never emit these editing defaults.
+    return { blocks: [], seo: {}, ...page };
+  });
   const srcDir = options.srcDir || path.join(root, 'src');
   const ids = new Set(),
     routes = new Set(),
@@ -87,7 +91,7 @@ export function preparePages(records = loadPages(), options = {}) {
     check(p && p.schemaVersion === 1, 'unsupported page schema version');
     check(uuidPattern.test(p.id) && !ids.has(p.id), 'invalid or duplicate page UUID');
     ids.add(p.id);
-    plain(p.title, 'page title');
+    plain(p.title, 'page title', p.status === 'unpublished');
     if (p.conferenceYear !== undefined)
       check(
         Number.isInteger(p.conferenceYear) && p.conferenceYear >= 1982 && p.conferenceYear <= 2200,
@@ -153,9 +157,13 @@ export function preparePages(records = loadPages(), options = {}) {
     );
     check(!Object.hasOwn(renderedPages, p.path), `generated output collision ${p.path}`);
     knownFields(p.seo, ['title', 'description', 'image', 'imageAlt'], 'SEO');
-    plain(p.seo?.title, 'SEO title');
-    plain(p.seo?.description, 'SEO description');
-    if (p.seo.image) validateImage({ src: p.seo.image, alt: p.seo.imageAlt }, { srcDir });
+    plain(p.seo?.title, 'SEO title', p.status === 'unpublished');
+    plain(p.seo?.description, 'SEO description', p.status === 'unpublished');
+    if (p.seo.image)
+      validateImage(
+        { src: p.seo.image, alt: p.seo.imageAlt },
+        { srcDir, visible: p.status === 'published' },
+      );
     check(Array.isArray(p.blocks), 'blocks required');
     const anchors = pageRouteStubs([{ ...p, status: 'published' }])[p.path];
     if (p.status === 'published') renderedPages[p.path] = anchors;
@@ -174,6 +182,7 @@ export function preparePages(records = loadPages(), options = {}) {
       renderedPages,
       ids,
       entries,
+      visible: p.status === 'published',
       anchors: new Set(p.titleAnchor ? [p.titleAnchor] : []),
       document: p.presentation?.startsWith('document'),
       sections: p.presentation?.startsWith('sections'),
@@ -189,7 +198,7 @@ export function preparePages(records = loadPages(), options = {}) {
       for (const crumb of p.breadcrumbs || []) safeUrl(crumb.url, context);
       if (p.returnLink) safeUrl(p.returnLink.url, context);
       if (p.header) validatePageHeader(p.header, context);
-      if (p.header?.titlePrefix)
+      if (p.header?.titlePrefix && p.status === 'published')
         check(
           p.title.startsWith(p.header.titlePrefix + ' '),
           'title prefix must match the beginning of the page title',

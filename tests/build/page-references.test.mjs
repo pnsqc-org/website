@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { loadConference } from '../../scripts/conference.mjs';
+import { conference as loadConference } from '../helpers/editorial.mjs';
 import { resolvePageReferences } from '../../scripts/page-references.mjs';
 
 test('page references use centralized dates and leave stored content untouched', () => {
@@ -43,7 +43,11 @@ for (const reference of [
 ]) {
   test(`rejects unsupported or malformed reference ${reference}`, () => {
     assert.throws(
-      () => resolvePageReferences({ conferenceYear: 2026, title: reference }),
+      () =>
+        resolvePageReferences(
+          { conferenceYear: 2026, title: reference },
+          { conference: loadConference() },
+        ),
       /reference/,
     );
   });

@@ -75,9 +75,10 @@ function resolveInternal(srcDir, route, seen = new Set(), renderedPages = {}) {
   return null;
 }
 
-function validateHref(item, location, srcDir, renderedPages = {}) {
+export function validateHref(item, location, srcDir, renderedPages = {}, visible = true) {
   const href = item.href;
   if (href === undefined || href === '') {
+    if (!visible) return;
     if (item.type !== 'dropdown') fail(location, 'enter a destination URL for this link.');
     if (item.external || item.newTab)
       fail(location, 'a destination is required for external/new-tab behavior.');
@@ -120,6 +121,7 @@ function validateHref(item, location, srcDir, renderedPages = {}) {
     fail(location, 'unsafe or ambiguous internal path.');
   if (route.startsWith('/_') || route.includes('/_'))
     fail(location, 'link to a public route, not a private template.');
+  if (!visible) return;
   const destination = resolveInternal(srcDir, route, new Set(), renderedPages);
   if (!destination)
     fail(
@@ -182,13 +184,13 @@ export function validateNavigation(
         fail(location, 'the only approved CTA style is gold.');
       if (item.type === 'cta' && item.style !== 'gold')
         fail(location, 'choose the gold CTA style.');
-      validateHref(item, location, srcDir, renderedPages);
+      const visible = ancestorVisible && item.visible !== false;
+      validateHref(item, location, srcDir, renderedPages, visible);
       if (item.children !== undefined && !Array.isArray(item.children))
         fail(location, 'children must be a list.');
       const children = item.children || [];
-      const visible = ancestorVisible && item.visible !== false;
       if (item.type === 'dropdown') {
-        if (!children.length) fail(location, 'dropdowns need at least one child.');
+        if (visible && !children.length) fail(location, 'dropdowns need at least one child.');
         if (visible && !children.some((child) => child?.visible !== false))
           fail(
             location,
@@ -256,7 +258,7 @@ function renderItem(item, mobile, depth) {
   const top = depth === 1;
   if (item.type === 'cta') {
     const classes = mobile
-      ? 'mt-2 px-4 py-2 text-sm font-medium bg-pnsqc-gold text-pnsqc-navy rounded-lg text-center hover:bg-pnsqc-gold-light transition-colors'
+      ? 'header-cta-link mt-2 px-4 py-2 text-sm font-medium rounded-lg text-center transition-colors'
       : 'header-cta-link ml-2 px-4 py-2 text-sm font-semibold bg-pnsqc-gold text-pnsqc-navy rounded-lg hover:bg-pnsqc-gold-light transition-colors';
     return anchor(item, classes);
   }

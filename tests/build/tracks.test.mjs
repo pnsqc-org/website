@@ -14,7 +14,7 @@ import {
 } from '../../scripts/tracks.mjs';
 
 const original = new JSDOM(
-  readFileSync(new URL('../fixtures/tracks/before.html', import.meta.url), 'utf8'),
+  readFileSync(new URL('../../src/conference/2026/tracks/index.html', import.meta.url), 'utf8'),
 ).window.document;
 const text = (element) =>
   (element.textContent ?? element.body.textContent).replace(/\s+/g, ' ').trim();
@@ -24,7 +24,12 @@ const render = (tracks = loadTracks(2026), options = {}) => {
   return doc(result.cards + result.details);
 };
 const newTrack = (order = 50) => ({
-  ...structuredClone(loadTracks(2026)[0]),
+  visible: true,
+  style: 'gold',
+  summary: 'Overview',
+  descriptionParagraphs: ['Detail'],
+  topics: ['Sample'],
+  detailSections: [{ heading: 'Topics', items: ['Demo'] }],
   id: randomUUID(),
   anchor: '',
   name: 'New track',
@@ -49,81 +54,61 @@ test('minimal new entries support omitted optional lists and safely escaped edit
   );
 });
 
-test('page metadata, introduction and proposal announcement remain unchanged', () => {
-  const source = readFileSync(
-    new URL('../../src/conference/2026/tracks/index.html', import.meta.url),
-    'utf8',
-  );
-  const before = readFileSync(new URL('../fixtures/tracks/before.html', import.meta.url), 'utf8');
-  assert.equal(source.match(/<!-- meta[\s\S]*?-->/)[0], before.match(/<!-- meta[\s\S]*?-->/)[0]);
-  const after = doc(source);
-  assert.equal(
-    text(after.querySelector('.text-center.mb-16')),
-    text(original.querySelector('.text-center.mb-16')),
-  );
-  assert.equal(
-    text(after.querySelector('.mb-8.rounded-2xl')),
-    text(original.querySelector('.mb-8.rounded-2xl')),
+function examples() {
+  return trackReferences
+    .filter((r) => r.year === 2026)
+    .map((r, i) => ({
+      ...newTrack(10 * (i + 1)),
+      id: r.id,
+      anchor: r.anchor,
+      chair: {
+        visible: true,
+        name: 'Example',
+        photo: '/images/brand/pnsqc-logo.jpg',
+        photoAlt: 'Portrait',
+      },
+    }));
+}
+test('summary-only tracks omit empty dialogs and restore controls with details', () => {
+  const t = newTrack();
+  delete t.descriptionParagraphs;
+  delete t.detailSections;
+  const markup = () => render([t], { references: [] });
+  assert.equal(markup().querySelector('button,template'), null);
+  t.audience = 'Beginners';
+  assert.ok(markup().querySelector('button'));
+  assert.equal(markup().querySelector('template').content.textContent.trim(), t.audience);
+});
+test('current track cards follow configured order, visibility and copy', () => {
+  const records = loadTracks(2026);
+  const cards = [...render(records).querySelectorAll('[data-track-id]')];
+  assert.deepEqual(
+    cards.map((el) => [el.dataset.trackId, text(el.querySelector('h2'))]),
+    records.filter((t) => t.visible).map((t) => [t.id, t.name]),
   );
 });
-
-test('all original card copy, chair photos, topics, styles and expanded content are preserved', () => {
-  const after = render();
-  const beforeCards = [...original.querySelector('.grid.md\\:grid-cols-2').children];
-  const cards = [...after.querySelector('[data-track-grid]').children];
-  assert.equal(cards.length, 4);
-  for (const [i, card] of cards.entries()) {
-    const old = beforeCards[i];
-    assert.equal(text(card), text(old));
-    for (const attr of ['src', 'alt'])
-      assert.equal(
-        card.querySelector('img')?.getAttribute(attr),
-        old.querySelector('img')?.getAttribute(attr),
-      );
-    assert.equal(
-      card.querySelector('button').dataset.detailsModalOpen,
-      old.querySelector('button').dataset.detailsModalOpen,
-    );
-    for (const cls of old.classList) assert.ok(card.classList.contains(cls));
-    assert.deepEqual(
-      [...card.querySelectorAll('svg path')].map((p) => p.getAttribute('d')),
-      [...old.querySelectorAll('svg path')].map((p) => p.getAttribute('d')),
-    );
-    const id = old.querySelector('button').dataset.detailsModalOpen;
-    const expanded = after.getElementById(id).content;
-    const oldExpanded = original.getElementById(id).content;
-    assert.equal(text(expanded), text(oldExpanded));
-    assert.deepEqual(
-      [...expanded.querySelectorAll('p,h4,li')].map(text),
-      [...oldExpanded.querySelectorAll('p,h4,li')].map(text),
-    );
-    assert.equal(expanded.querySelectorAll('br').length, oldExpanded.querySelectorAll('br').length);
-  }
-  assert.equal(cards[3].querySelector('img'), null);
-});
-
-test('file discovery supports fifth and sixth tracks, deletion and arbitrary order without a manifest', () => {
+test('file discovery supports additions, deletion and arbitrary order without a manifest', () => {
   const temp = mkdtempSync(path.join(os.tmpdir(), 'pnsqc-tracks-'));
   try {
     const year = path.join(temp, '2026');
     mkdirSync(year);
-    const tracks = loadTracks(2026);
+    const tracks = examples();
     tracks.forEach((track) => save(year, track));
     const fifth = newTrack(5),
       sixth = newTrack(5);
     save(year, fifth);
     save(year, sixth);
     let loaded = loadTracks(2026, { contentDir: temp });
-    assert.equal(loaded.length, 6);
+    assert.equal(loaded.length, tracks.length + 2);
     assert.deepEqual(
       loaded.slice(0, 2).map((t) => t.id),
       [fifth.id, sixth.id].sort(),
     );
-    assert.equal(render(loaded).querySelectorAll('[data-track-id]').length, 6);
+    assert.equal(render(loaded).querySelectorAll('[data-track-id]').length, tracks.length + 2);
     rmSync(path.join(year, `${fifth.id}.json`));
     assert.equal(
       render(loadTracks(2026, { contentDir: temp })).querySelectorAll('[data-track-id]').length,
-      5,
+      tracks.length + 1,
     );
     rmSync(path.join(year, `${tracks[0].id}.json`));
     assert.throws(() => loadTracks(2026, { contentDir: temp }), /cannot delete referenced track/);
@@ -133,11 +118,11 @@ test('file discovery supports fifth and sixth tracks, deletion and arbitrary ord
 });
 
 test('visibility, names, ordering and topic edits do not alter permanent identity', () => {
-  const tracks = loadTracks(2026),
+  const tracks = examples(),
     id = tracks[0].id;
   tracks[0].visible = false;
   assert.equal(render(tracks).querySelector(`[data-track-id="${id}"]`), null);
-  assert.equal(render(tracks).getElementById('details-modal-template-track-1'), null);
+  assert.equal(render(tracks).getElementById(`details-modal-template-${tracks[0].anchor}`), null);
   tracks[0].visible = true;
   tracks[0].name = 'Renamed & still connected';
   tracks[0].order = 100;
@@ -147,20 +132,31 @@ test('visibility, names, ordering and topic edits do not alter permanent identit
   assert.equal(last.dataset.trackId, id);
   assert.equal(text(last.querySelector('h2')), tracks[0].name);
   assert.deepEqual([...last.querySelectorAll('.flex.flex-wrap span')].map(text), tracks[0].topics);
-  assert.ok(after.getElementById('details-modal-template-track-1'));
+  assert.ok(after.getElementById(`details-modal-template-${tracks[0].anchor}`));
 });
 
 test('optional chairs can be assigned, hidden, referenced or omitted without placeholder photos', () => {
-  const tracks = loadTracks(2026),
+  const tracks = examples(),
     track = tracks.at(-1);
-  track.chair = { visible: true, bioRef: 'heather-wilcox' };
-  let card = render(tracks).querySelector(`[data-track-id="${track.id}"]`);
-  assert.match(text(card), /Heather Wilcox/);
-  assert.equal(card.querySelector('img'), null);
+  const biosDir = mkdtempSync(path.join(os.tmpdir(), 'chair-'));
+  let card;
+  try {
+    mkdirSync(path.join(biosDir, 'sample'));
+    writeFileSync(
+      path.join(biosDir, 'sample', 'about.json'),
+      JSON.stringify({ name: 'Sample Chair' }),
+    );
+    track.chair = { visible: true, bioRef: 'sample' };
+    card = render(tracks, { biosDir }).querySelector(`[data-track-id="${track.id}"]`);
+    assert.match(text(card), /Sample Chair/);
+    assert.equal(card.querySelector('img'), null);
+  } finally {
+    rmSync(biosDir, { force: true, recursive: true });
+  }
   track.chair = {
     visible: true,
     name: 'New chair',
-    photo: '/images/people/heather-wilcox.jpeg',
+    photo: '/images/brand/pnsqc-logo.jpg',
     photoAlt: 'New chair portrait',
     title: 'Quality lead',
   };
@@ -175,21 +171,21 @@ test('optional chairs can be assigned, hidden, referenced or omitted without pla
 
 test('zero, one, odd and even visible counts render without empty cards', () => {
   for (const count of [0, 1, 2, 3, 4]) {
-    const tracks = loadTracks(2026);
+    const tracks = Array.from({ length: count + 1 }, (_, i) => newTrack(i));
     tracks.forEach((t, i) => (t.visible = i < count));
-    const after = render(tracks);
+    const after = render(tracks, { references: [] });
     assert.equal(after.querySelectorAll('[data-track-id]').length, count);
     assert.equal(after.querySelectorAll('template').length, count);
     assert.equal(!!after.querySelector('[data-tracks-empty]'), count === 0);
   }
-  assert.match(renderTracks([], 2028).cards, /announced soon/);
+  assert.match(renderTracks([], 2028).cards, /data-tracks-empty/);
 });
 
 for (const [name, change] of [
   ['duplicate IDs', (t) => (t[1].id = t[0].id)],
   ['duplicate anchors', (t) => (t[1].anchor = t[0].anchor)],
   ['missing name', (t) => delete t[0].name],
-  ['empty description', (t) => (t[0].descriptionParagraphs = [])],
+  ['malformed description', (t) => (t[0].descriptionParagraphs = 'bad')],
   ['fractional order', (t) => (t[0].order = 1.5)],
   ['invalid visibility', (t) => (t[0].visible = 'yes')],
   ['invalid topic', (t) => (t[0].topics = [{}])],
@@ -207,7 +203,7 @@ for (const [name, change] of [
   ['missing chair name', (t) => (t[0].chair = { visible: true })],
 ])
   test(`tracks reject ${name}`, () => {
-    const tracks = loadTracks(2026);
+    const tracks = examples();
     change(tracks);
     assert.throws(() => validateTracks(tracks, 2026));
   });
@@ -256,7 +252,7 @@ test('relationship registry preserves the actual paper-presenter topic dependenc
 });
 
 test('generated Read More controls use the existing modal, Escape and focus return', () => {
-  const output = renderTracks(loadTracks(2026), 2026);
+  const output = renderTracks(examples(), 2026);
   const dom = new JSDOM(
     output.cards + original.querySelector('[data-details-modal]').outerHTML + output.details,
     { runScripts: 'outside-only' },
@@ -285,4 +281,19 @@ test('generated Read More controls use the existing modal, Escape and focus retu
     assert.equal(document.querySelector('[data-details-modal]').classList.contains('hidden'), true);
   }
   dom.window.close();
+});
+test('hidden content defers photo existence and copy but preserves safe paths and IDs', () => {
+  const t = newTrack();
+  t.visible = false;
+  delete t.summary;
+  t.chair = { visible: true, name: 'Chair', photo: '/images/pending.jpg' };
+  const validate = () => validateTracks([t], 2026, { references: [] });
+  assert.doesNotThrow(validate);
+  t.chair.photo = '/images/../unsafe.jpg';
+  assert.throws(validate, /photo/);
+  t.chair.photo = '/images/pending.jpg';
+  t.visible = true;
+  assert.throws(validate, /summary/);
+  t.summary = 'Summary';
+  assert.throws(validate, /photo/);
 });

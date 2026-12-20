@@ -61,8 +61,17 @@ export function validateTracks(
     const loc = `Tracks ${year}/${track?.id || 'new entry'}`;
     fields(
       track,
-      ['id', 'name', 'order', 'visible', 'summary', 'audience', 'descriptionParagraphs', 'style'],
-      ['anchor', 'chair', 'topics', 'detailSections'],
+      ['id', 'order', 'visible', 'style'],
+      [
+        'anchor',
+        'chair',
+        'topics',
+        'detailSections',
+        'audience',
+        'descriptionParagraphs',
+        'name',
+        'summary',
+      ],
       loc,
     );
     if (typeof track.id !== 'string' || !uuid.test(track.id) || ids.has(track.id))
@@ -79,15 +88,19 @@ export function validateTracks(
     if (!Number.isSafeInteger(track.order) || track.order < 0)
       throw new Error(`${loc}.order: use a nonnegative integer.`);
     if (typeof track.visible !== 'boolean') throw new Error(`${loc}.visible: boolean required.`);
-    for (const key of ['name', 'summary', 'audience']) text(track[key], `${loc}.${key}`);
-    list(track.descriptionParagraphs, `${loc}.descriptionParagraphs`, 1);
+    for (const key of ['name', 'summary'])
+      if (track.visible || (track[key] !== undefined && track[key] !== ''))
+        text(track[key], `${loc}.${key}`);
+    if (track.audience !== undefined && track.audience !== '')
+      text(track.audience, `${loc}.audience`);
+    list(track.descriptionParagraphs ?? [], `${loc}.descriptionParagraphs`);
     list(track.topics ?? [], `${loc}.topics`);
     if (!Array.isArray(track.detailSections ?? []))
       throw new Error(`${loc}.detailSections: expected an ordered list.`);
     (track.detailSections ?? []).forEach((section, i) => {
-      fields(section, ['heading', 'items'], [], `${loc}.detailSections[${i}]`);
+      fields(section, ['heading'], ['items'], `${loc}.detailSections[${i}]`);
       text(section.heading, `${loc}.detailSections[${i}].heading`);
-      list(section.items, `${loc}.detailSections[${i}].items`, 1);
+      list(section.items ?? [], `${loc}.detailSections[${i}].items`);
     });
     if (typeof track.style !== 'string' || !Object.hasOwn(trackStyles, track.style))
       throw new Error(`${loc}.style: select a supported visual style.`);
@@ -106,18 +119,19 @@ export function validateTracks(
           `${loc}.chair biography name`,
         );
       }
-      if (chair.visible && !chair.name?.trim() && !chair.bioRef)
+      if (track.visible && chair.visible && !chair.name?.trim() && !chair.bioRef)
         throw new Error(`${loc}.chair: supply a name or biography, or hide/remove the chair.`);
       if (chair.photo) {
         if (
           !/^\/images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp|gif)$/.test(
             chair.photo,
           ) ||
-          !existsSync(path.join(srcDir, chair.photo.slice(1)))
+          (track.visible && chair.visible && !existsSync(path.join(srcDir, chair.photo.slice(1))))
         )
           throw new Error(`${loc}.chair.photo: select an existing image from the media library.`);
-        text(chair.photoAlt, `${loc}.chair.photoAlt`);
-      } else if (chair.photoAlt)
+        if ((track.visible && chair.visible) || chair.photoAlt)
+          text(chair.photoAlt, `${loc}.chair.photoAlt`);
+      } else if (track.visible && chair.visible && chair.photoAlt)
         throw new Error(
           `${loc}.chair.photoAlt: select a photograph or clear its alternative text.`,
         );
@@ -205,9 +219,15 @@ export function renderTracks(tracks, year, options = {}) {
           )
           .join('\n'),
       );
+    const paragraphs = [track.audience, ...(track.descriptionParagraphs ?? [])].filter(Boolean);
+    const sections = (track.detailSections ?? []).filter((section) => section.items?.length);
+    if (!paragraphs.length && !sections.length) {
+      cards.push(card.replace(/<button\b[^>]*>[\s\S]*?<\/button>/, ''));
+      continue;
+    }
     cards.push(card);
     details.push(
-      `<template id="details-modal-template-${anchor}"><div class="rich-content rich-content--compact space-y-6 wrap-anywhere">${[track.audience, ...track.descriptionParagraphs].map((p) => `<p>${multiline(p)}</p>`).join('\n')}${(track.detailSections ?? []).map((section) => `<section><h4 class="${style.headingClass}">${escapeHtml(section.heading)}</h4><ul class="${style.listClass}">${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`).join('\n')}</div></template>`,
+      `<template id="details-modal-template-${anchor}"><div class="rich-content rich-content--compact space-y-6 wrap-anywhere">${paragraphs.map((p) => `<p>${multiline(p)}</p>`).join('\n')}${sections.map((section) => `<section><h4 class="${style.headingClass}">${escapeHtml(section.heading)}</h4><ul class="${style.listClass}">${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`).join('\n')}</div></template>`,
     );
   }
   return {

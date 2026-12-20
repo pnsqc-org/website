@@ -52,7 +52,9 @@ const button = (b) =>
     : '';
 const buttons = (list) => (list || []).map(button).join('');
 const paragraph = (body, cls, options) =>
-  `<div class="cms-formatted">${richText(body, options).replaceAll('<p>', `<p class="${cls}">`)}</div>`;
+  !body?.trim()
+    ? ''
+    : `<div class="cms-formatted">${richText(body, options).replaceAll('<p>', `<p class="${cls}">`)}</div>`;
 const optionalLink = (link) => (link ? button(link) : '');
 
 function identity(value, context) {
@@ -67,11 +69,13 @@ function approved(value, values, label) {
 function validateButton(b, c) {
   knownFields(b, ['id', 'visible', 'label', 'url', 'file', 'style', 'icon', 'newTab'], 'button');
   identity(b, c);
-  plain(b.label, 'button label');
-  check(Boolean(b.url) !== Boolean(b.file), 'choose a link URL or document file');
+  c = { ...c, visible: c.visible !== false && b.visible };
+  plain(b.label, 'button label', !c.visible);
+  if (c.visible || b.url || b.file)
+    check(Boolean(b.url) !== Boolean(b.file), 'choose a link URL or document file');
   if (b.file)
     check(/^\/docs\/[^?#]+\.(?:pdf|docx|pptx)$/i.test(b.file), 'invalid document reference');
-  safeUrl(b.file || b.url, c);
+  if (c.visible || b.url || b.file) safeUrl(b.file || b.url, c);
   approved(b.style, Object.keys(styles), 'button style');
   check(typeof b.newTab === 'boolean', 'newTab must be boolean');
   if (b.icon) approved(b.icon, Object.keys(icons), 'icon');
@@ -81,7 +85,7 @@ function validateButtons(list, c) {
   check(Array.isArray(list), 'buttons must be an ordered list');
   list.forEach((b) => validateButton(b, c));
 }
-function validateItem(item, c, isCard, optionalDescription = false) {
+function validateItem(item, c, isCard) {
   knownFields(
     item,
     isCard
@@ -115,13 +119,9 @@ function validateItem(item, c, isCard, optionalDescription = false) {
     'entry',
   );
   identity(item, c);
-  plain(item[isCard ? 'title' : 'label'], 'entry title');
-  plain(
-    item.description,
-    'entry description',
-    optionalDescription || isCard || Boolean(item.addressLines || item.body),
-    true,
-  );
+  c = { ...c, visible: c.visible !== false && item.visible };
+  plain(item[isCard ? 'title' : 'label'], 'entry title', isCard && !c.visible);
+  plain(item.description, 'entry description', true, true);
   if (item.body) richText(item.body, c);
   if (item.decoration !== undefined)
     check(Object.hasOwn(decorations, item.decoration), 'unsupported decorative icon');
@@ -192,7 +192,7 @@ export const blockRegistry = {
       );
       check(
         (b.body === undefined || typeof b.body === 'string') &&
-          (b.body?.trim() || b.heading || b.links?.length),
+          (c.visible === false || b.body?.trim() || b.heading || b.links?.length),
         'text body, heading or links required',
       );
       if (b.body?.trim()) richText(b.body, c);
@@ -201,13 +201,13 @@ export const blockRegistry = {
     render(b, c) {
       b = { ...b, body: b.body || '' };
       if (b.presentation === 'buttons')
-        return `<div class="my-8 flex flex-wrap justify-center gap-4">${buttons(b.links)}</div>`;
+        return `${heading(b)}${b.body.trim() ? richText(b.body, c) : ''}<div class="my-8 flex flex-wrap justify-center gap-4">${buttons(b.links)}</div>`;
       if (b.presentation === 'quote')
-        return `<div class="page-content p-6 border-l-4 border-pnsqc-gold bg-pnsqc-navy/50 rounded-r-lg">${richText(b.body, c)}</div>`;
+        return `${heading(b)}${b.body.trim() ? `<div class="page-content p-6 border-l-4 border-pnsqc-gold bg-pnsqc-navy/50 rounded-r-lg">${richText(b.body, c)}</div>` : ''}${buttons(b.links)}`;
       if (b.presentation === 'section')
         return `${heading(b)}${b.body.trim() ? paragraph(b.body, 'text-pnsqc-slate text-lg leading-relaxed mb-6', c) : ''}${buttons(b.links)}`;
       if (b.presentation === 'context')
-        return `<div class="mb-8 p-6 bg-pnsqc-blue/20 border border-pnsqc-gold/20 rounded-lg">${heading(b)}${paragraph(b.body, 'text-pnsqc-cyan leading-relaxed', c)}</div>`;
+        return `<div class="mb-8 p-6 bg-pnsqc-blue/20 border border-pnsqc-gold/20 rounded-lg">${heading(b)}${paragraph(b.body, 'text-pnsqc-cyan leading-relaxed', c)}${buttons(b.links)}</div>`;
       if (b.presentation === 'announcement')
         return `<section class="mt-8 mb-8 p-5 bg-pnsqc-gold/10 border border-pnsqc-gold/40 rounded-2xl gold-readable-surface--tinted">${heading(b, 'text-xl sm:text-2xl font-bold text-white mb-3')}${paragraph(b.body, 'text-pnsqc-slate text-lg leading-relaxed mb-3', c)}${buttons(b.links)}</section>`;
       if (b.presentation === 'notice')
@@ -222,7 +222,7 @@ export const blockRegistry = {
   'call-to-action': {
     fields: ['description', 'buttons', 'tone'],
     validate(b, c) {
-      richText(b.description, c);
+      if (b.description !== undefined && b.description !== '') richText(b.description, c);
       check(Array.isArray(b.buttons), 'buttons required');
       if (b.tone !== undefined) approved(b.tone, ['gold', 'cyan'], 'call to action tone');
       validateButtons(b.buttons, c);
@@ -243,7 +243,9 @@ export const blockRegistry = {
       check(Array.isArray(b.cards), 'cards required');
       b.cards.forEach((i) => validateItem(i, c, true));
       if (b.layout === 'links')
-        b.cards.forEach((i) => check(i.link, 'linked cards require a destination'));
+        b.cards
+          .filter((i) => i.visible && c.visible !== false)
+          .forEach((i) => check(i.link, 'linked cards require a destination'));
     },
     render(b, c) {
       if (b.layout === 'notices')
@@ -285,9 +287,7 @@ export const blockRegistry = {
       );
       plain(b.introduction, 'introduction', true, true);
       check(Array.isArray(b.entries), 'entries required');
-      b.entries.forEach((i) =>
-        validateItem(i, c, false, ['opportunities', 'topics'].includes(b.presentation)),
-      );
+      b.entries.forEach((i) => validateItem(i, c, false));
       if (b.presentation === 'percentages')
         b.entries.forEach((i) =>
           check(
@@ -321,13 +321,13 @@ export const blockRegistry = {
         b.images.forEach((value) => {
           knownFields(value, ['src', 'alt', 'caption'], 'gallery image');
           validateImage({ src: value.src, alt: value.alt }, c);
-          if (value.caption !== undefined) plain(value.caption, 'image caption');
+          if (value.caption !== undefined) plain(value.caption, 'image caption', true);
         });
-      } else validateImage(b.image, c);
+      } else if (c.visible !== false || b.image !== undefined) validateImage(b.image, c);
       if (b.imageSize !== undefined)
         approved(b.imageSize, ['full', 'content', 'portrait', 'flags', 'natural'], 'image size');
       if (b.description?.trim()) richText(b.description, c);
-      else check(['standalone', 'gallery'].includes(b.placement), 'image description required');
+
       approved(b.placement, ['left', 'right', 'standalone', 'gallery'], 'image placement');
       validateButtons(b.buttons, c);
     },
@@ -356,6 +356,7 @@ export function validateBlocks(blocks, context) {
   check(Array.isArray(blocks), 'blocks must be an ordered list');
   for (const b of blocks) {
     identity(b, context);
+    const activeContext = { ...context, visible: b.visible && context.visible !== false };
     check(Object.hasOwn(blockRegistry, b.type), `unknown block type ${b.type}`);
     knownFields(
       b,
@@ -380,7 +381,9 @@ export function validateBlocks(blocks, context) {
     plain(
       b.heading,
       'heading',
-      ['rich-text', 'table', 'card-grid', 'information-list', 'image-and-text'].includes(b.type),
+      !b.visible ||
+        context.visible === false ||
+        ['rich-text', 'table', 'card-grid', 'information-list', 'image-and-text'].includes(b.type),
     );
     if (b.headingTone !== undefined) approved(b.headingTone, ['gold', 'white'], 'heading tone');
     if (b.paired !== undefined)
@@ -400,7 +403,7 @@ export function validateBlocks(blocks, context) {
       check(Array.isArray(b.linkTargets), 'link targets must be a list');
       for (const target of b.linkTargets) {
         knownFields(target, ['url', 'newTab'], 'link target');
-        safeUrl(target.url, context);
+        safeUrl(target.url, activeContext);
         check(typeof target.newTab === 'boolean', 'link target newTab must be boolean');
       }
     }
@@ -417,7 +420,7 @@ export function validateBlocks(blocks, context) {
       check(!context.anchors.has(anchor), 'duplicate anchor');
       context.anchors.add(anchor);
     }
-    blockRegistry[b.type].validate(b, context);
+    blockRegistry[b.type].validate(b, activeContext);
   }
 }
 export function renderBlocks(blocks, context) {

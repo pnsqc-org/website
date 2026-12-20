@@ -43,7 +43,7 @@ export function safeUrl(value, options = {}) {
 export function validateImage(image, options) {
   knownFields(image, ['src', 'alt'], 'image');
   requireValue(image && typeof image === 'object', 'image is required');
-  plain(image.alt, 'image alternative text');
+  plain(image.alt, 'image alternative text', options.visible === false);
   requireValue(
     typeof image.src === 'string' &&
       /^\/images\/[a-zA-Z0-9_./ -]+\.(?:png|jpe?g|webp|gif)$/i.test(image.src) &&
@@ -53,8 +53,7 @@ export function validateImage(image, options) {
   const file = path.resolve(options.srcDir, '.' + image.src);
   requireValue(
     file.startsWith(path.resolve(options.srcDir) + path.sep) &&
-      existsSync(file) &&
-      statSync(file).isFile(),
+      (options.visible === false || (existsSync(file) && statSync(file).isFile())),
     'image file does not exist',
   );
 }

@@ -53,7 +53,7 @@ content:
         component: 'page-permanent-id'
       - name: 'title'
         type: 'string'
-        required: true
+        required: false
       - name: 'path'
         type: 'string'
         required: true
@@ -68,7 +68,7 @@ content:
         required: true
       - name: 'seo'
         component: 'page-seo'
-        required: true
+        required: false
       - name: presentation
         type: select
         default: standard
@@ -175,7 +175,7 @@ content:
       - name: 'name'
         label: 'Track name'
         type: 'string'
-        required: true
+        required: false
         description: 'Plain text only; HTML and scripts are not allowed.'
       - name: 'anchor'
         label: 'Legacy anchor'
@@ -200,20 +200,19 @@ content:
       - name: 'summary'
         label: 'Card description'
         type: 'text'
-        required: true
+        required: false
         description: 'Plain text only; HTML and scripts are not allowed.'
       - name: 'audience'
         label: 'Intended audience'
         type: 'text'
-        required: true
+        required: false
         description: 'Plain text only; HTML and scripts are not allowed.'
       - name: 'descriptionParagraphs'
         label: 'Full description paragraphs'
         type: 'text'
-        required: true
+        required: false
         description: 'One paragraph per entry. Reorder entries as needed. Line breaks within a paragraph are preserved.'
-        list:
-          min: 1
+        list: true
       - name: 'topics'
         label: 'Card topic tags'
         type: 'string'
@@ -235,10 +234,9 @@ content:
           - name: 'items'
             label: 'List entries'
             type: 'string'
-            required: true
+            required: false
             description: 'Plain text only; HTML and scripts are not allowed.'
-            list:
-              min: 1
+            list: true
         description: 'Preserve the expanded topics and example paper titles. Each section has an ordered list.'
       - name: 'style'
         label: 'Icon and color'
@@ -314,7 +312,7 @@ content:
       - name: 'identity'
         label: 'PNSQC Identity and Mission'
         type: 'object'
-        required: true
+        required: false
         fields:
           - name: 'id'
             label: 'Permanent identifier'
@@ -351,15 +349,15 @@ content:
           - name: 'mission'
             label: 'Mission'
             type: 'text'
-            required: true
+            required: false
             pattern:
-              regex: "^[^<>]*\\S[^<>]*$"
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
               message: 'Enter plain text without HTML.'
             description: 'Plain text. Line breaks are preserved.'
       - name: 'conference'
         label: 'Conference Links'
         type: 'object'
-        required: true
+        required: false
         fields:
           - name: 'id'
             label: 'Permanent identifier'
@@ -383,7 +381,6 @@ content:
             label: 'Links'
             type: 'object'
             list:
-              max: 30
               collapsible:
                 summary: '{fields.label}'
             fields:
@@ -462,7 +459,7 @@ content:
       - name: 'involved'
         label: 'Get Involved Links'
         type: 'object'
-        required: true
+        required: false
         fields:
           - name: 'id'
             label: 'Permanent identifier'
@@ -485,7 +482,6 @@ content:
             label: 'Links'
             type: 'object'
             list:
-              max: 30
               collapsible:
                 summary: '{fields.label}'
             fields:
@@ -564,7 +560,7 @@ content:
       - name: 'about'
         label: 'About Links'
         type: 'object'
-        required: true
+        required: false
         fields:
           - name: 'id'
             label: 'Permanent identifier'
@@ -587,7 +583,6 @@ content:
             label: 'Links'
             type: 'object'
             list:
-              max: 30
               collapsible:
                 summary: '{fields.label}'
             fields:
@@ -666,7 +661,7 @@ content:
       - name: 'social'
         label: 'Social Media'
         type: 'object'
-        required: true
+        required: false
         fields:
           - name: 'id'
             label: 'Permanent identifier'
@@ -689,7 +684,6 @@ content:
             label: 'Links'
             type: 'object'
             list:
-              max: 30
               collapsible:
                 summary: '{fields.label}'
             fields:
@@ -741,7 +735,7 @@ content:
       - name: 'newsletter'
         label: 'Newsletter / Substack'
         type: 'object'
-        required: true
+        required: false
         fields:
           - name: 'id'
             label: 'Permanent identifier'
@@ -781,9 +775,9 @@ content:
           - name: 'description'
             label: 'Description'
             type: 'text'
-            required: true
+            required: false
             pattern:
-              regex: "^[^<>]*\\S[^<>]*$"
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
               message: 'Enter plain text without HTML.'
             description: 'Plain text. Line breaks are preserved.'
           - name: 'emailLabel'
@@ -796,9 +790,9 @@ content:
           - name: 'placeholder'
             label: 'Placeholder'
             type: 'string'
-            required: true
+            required: false
             pattern:
-              regex: "^[^<>]*\\S[^<>]*$"
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
               message: 'Enter plain text without HTML.'
           - name: 'buttonLabel'
             label: 'Button Label'
@@ -810,9 +804,9 @@ content:
           - name: 'attribution'
             label: 'Attribution'
             type: 'string'
-            required: true
+            required: false
             pattern:
-              regex: "^[^<>]*\\S[^<>]*$"
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
               message: 'Enter plain text without HTML.'
           - name: 'successMessage'
             label: 'Success message'
@@ -827,7 +821,7 @@ content:
       - name: 'copyright'
         label: 'Copyright'
         type: 'object'
-        required: true
+        required: false
         fields:
           - name: 'id'
             label: 'Permanent identifier'
@@ -920,27 +914,27 @@ content:
           - name: 'name'
             label: 'Name'
             type: 'string'
-            required: true
+            required: false
           - name: 'address'
             label: 'Address'
             type: 'string'
-            required: true
+            required: false
           - name: 'city'
             label: 'City'
             type: 'string'
-            required: true
+            required: false
           - name: 'region'
             label: 'Region'
             type: 'string'
-            required: true
+            required: false
           - name: 'postalCode'
             label: 'Postal Code'
             type: 'string'
-            required: true
+            required: false
           - name: 'mapUrl'
             label: 'Map Url'
             type: 'string'
-            required: true
+            required: false
       - name: 'registration'
         label: 'Registration'
         type: 'object'
@@ -959,31 +953,31 @@ content:
           - name: 'pageUrl'
             label: 'Page Url'
             type: 'string'
-            required: true
+            required: false
           - name: 'url'
             label: 'Url'
             type: 'string'
-            required: true
+            required: false
           - name: 'superEarlyBirdDeadline'
             label: 'Super Early Bird Deadline'
             type: 'string'
-            required: true
+            required: false
             pattern:
-              regex: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2})?$"
               message: 'Use ISO format as shown; the build also validates calendar dates.'
           - name: 'earlyBirdDeadline'
             label: 'Early Bird Deadline'
             type: 'string'
-            required: true
+            required: false
             pattern:
-              regex: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2})?$"
               message: 'Use ISO format as shown; the build also validates calendar dates.'
           - name: 'salesEndDate'
             label: 'Sales End Date'
             type: 'string'
-            required: true
+            required: false
             pattern:
-              regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+              regex: "^(?:(?:\\d{4}-\\d{2}-\\d{2})?)?$"
               message: 'Use ISO format as shown; the build also validates calendar dates.'
       - name: 'cfp'
         label: 'Cfp'
@@ -1010,11 +1004,11 @@ content:
           - name: 'pageUrl'
             label: 'Page Url'
             type: 'string'
-            required: true
+            required: false
           - name: 'url'
             label: 'Url'
             type: 'string'
-            required: true
+            required: false
       - name: 'poster'
         label: 'Poster'
         type: 'object'
@@ -1033,9 +1027,9 @@ content:
           - name: 'deadline'
             label: 'Deadline'
             type: 'string'
-            required: true
+            required: false
             pattern:
-              regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+              regex: "^(?:(?:\\d{4}-\\d{2}-\\d{2})?)?$"
               message: 'Use ISO format as shown; the build also validates calendar dates.'
           - name: 'rollingUntilFull'
             label: 'Rolling Until Full'
@@ -1044,11 +1038,11 @@ content:
           - name: 'pageUrl'
             label: 'Page Url'
             type: 'string'
-            required: true
+            required: false
           - name: 'url'
             label: 'Url'
             type: 'string'
-            required: true
+            required: false
       - name: 'countdown'
         label: 'Countdown'
         type: 'object'
@@ -1060,23 +1054,23 @@ content:
           - name: 'target'
             label: 'Target'
             type: 'string'
-            required: true
+            required: false
             pattern:
-              regex: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2})?$"
               message: 'Use ISO format as shown; the build also validates calendar dates.'
           - name: 'initialLabel'
             label: 'Initial Label'
             type: 'string'
-            required: true
+            required: false
           - name: 'expiredText'
             label: 'Expired Text'
             type: 'string'
-            required: true
+            required: false
           - name: 'stages'
             label: 'Countdown stages'
             type: 'object'
             list:
-              min: 1
+              min: 0
               max: 3
             fields:
               - name: 'id'
@@ -1111,12 +1105,11 @@ content:
         required: true
       - name: 'sections'
         label: 'Homepage sections'
-        description: 'Keep one visible Hero first. Each type can appear once. Hide or remove other sections and reorder them. Update navigation before removing an anchor destination.'
+        description: 'Keep one visible Hero anywhere. Explore grids may repeat. Other widgets have shared controls and appear once. Update inbound links before hiding a target.'
         type: 'block'
         blockKey: 'type'
         list:
           min: 1
-          max: 6
           collapsible:
             summary: '{fields.type}'
         blocks:
@@ -1134,16 +1127,16 @@ content:
               - name: 'intro'
                 label: 'Intro'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'description'
                 label: 'Description'
                 type: 'text'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'image'
                 label: 'Image'
@@ -1202,9 +1195,9 @@ content:
               - name: 'eyebrow'
                 label: 'Eyebrow'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'heading'
                 label: 'Heading'
@@ -1216,16 +1209,14 @@ content:
               - name: 'description'
                 label: 'Description'
                 type: 'text'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'cards'
                 label: 'Conference cards'
                 type: 'object'
                 list:
-                  min: 1
-                  max: 12
                   collapsible:
                     summary: '{fields.heading}'
                 fields:
@@ -1251,9 +1242,9 @@ content:
                   - name: 'eyebrow'
                     label: 'Eyebrow'
                     type: 'string'
-                    required: true
+                    required: false
                     pattern:
-                      regex: "^[^<>]*\\S[^<>]*$"
+                      regex: "^(?:[^<>]*\\S[^<>]*)?$"
                       message: 'Enter nonblank plain text without HTML.'
                   - name: 'heading'
                     label: 'Heading'
@@ -1265,16 +1256,16 @@ content:
                   - name: 'description'
                     label: 'Description'
                     type: 'text'
-                    required: true
+                    required: false
                     pattern:
-                      regex: "^[^<>]*\\S[^<>]*$"
+                      regex: "^(?:[^<>]*\\S[^<>]*)?$"
                       message: 'Enter nonblank plain text without HTML.'
                   - name: 'label'
                     label: 'Label'
                     type: 'string'
-                    required: true
+                    required: false
                     pattern:
-                      regex: "^[^<>]*\\S[^<>]*$"
+                      regex: "^(?:[^<>]*\\S[^<>]*)?$"
                       message: 'Enter nonblank plain text without HTML.'
                   - name: 'url'
                     label: 'Url'
@@ -1311,9 +1302,9 @@ content:
               - name: 'eyebrow'
                 label: 'Eyebrow'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'heading'
                 label: 'Heading'
@@ -1325,23 +1316,23 @@ content:
               - name: 'headingHighlight'
                 label: 'Heading Highlight'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'introduction'
                 label: 'Introduction'
                 type: 'text'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'description'
                 label: 'Description'
                 type: 'text'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'deadline'
                 label: 'Deadline'
@@ -1360,9 +1351,9 @@ content:
               - name: 'calloutDescription'
                 label: 'Callout Description'
                 type: 'text'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'benefitsHeading'
                 label: 'Benefits Heading'
@@ -1389,9 +1380,7 @@ content:
               - name: 'benefits'
                 label: 'Benefits'
                 type: 'object'
-                list:
-                  min: 1
-                  max: 12
+                list: true
                 fields:
                   - name: 'id'
                     label: 'Permanent identifier'
@@ -1470,9 +1459,9 @@ content:
               - name: 'eyebrow'
                 label: 'Eyebrow'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'heading'
                 label: 'Heading'
@@ -1484,16 +1473,16 @@ content:
               - name: 'description'
                 label: 'Description'
                 type: 'text'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'helpText'
                 label: 'Help Text'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'buttonLabel'
                 label: 'Button Label'
@@ -1538,16 +1527,16 @@ content:
               - name: 'description'
                 label: 'Description'
                 type: 'text'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'disclosure'
                 label: 'Disclosure'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'archiveLabel'
                 label: 'Archive Label'
@@ -1566,9 +1555,9 @@ content:
               - name: 'placeholder'
                 label: 'Placeholder'
                 type: 'string'
-                required: true
+                required: false
                 pattern:
-                  regex: "^[^<>]*\\S[^<>]*$"
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
                   message: 'Enter nonblank plain text without HTML.'
               - name: 'buttonLabel'
                 label: 'Button Label'
@@ -1778,7 +1767,7 @@ components:
         type: boolean
         label: Show this item
         default: true
-        description: Turning this off also hides all children. Hidden items must still contain valid data.
+        description: Hidden menus can be empty. Use safe URLs and restore public destinations before showing the menu.
       - name: external
         type: boolean
         label: External link
@@ -1843,7 +1832,7 @@ components:
         type: boolean
         label: Show this item
         default: true
-        description: Turning this off also hides all children. Hidden items must still contain valid data.
+        description: Hidden menus can be empty. Use safe URLs and restore public destinations before showing the menu.
       - name: external
         type: boolean
         label: External link
@@ -1907,7 +1896,7 @@ components:
         type: boolean
         label: Show this item
         default: true
-        description: Turning this off also hides all children. Hidden items must still contain valid data.
+        description: Hidden menus can be empty. Use safe URLs and restore public destinations before showing the menu.
       - name: external
         type: boolean
         label: External link
@@ -1954,10 +1943,10 @@ components:
     fields:
       - name: 'title'
         type: 'string'
-        required: true
+        required: false
       - name: 'description'
         type: 'text'
-        required: true
+        required: false
       - name: 'image'
         type: 'image'
         options:
@@ -2289,7 +2278,7 @@ components:
         description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
       - name: 'description'
         type: 'text'
-        required: true
+        required: false
         description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
       - name: 'buttons'
         component: 'page-button'

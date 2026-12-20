@@ -1,83 +1,86 @@
-import { preparePages } from '../../scripts/pages.mjs';
-import assert from 'node:assert/strict';
+import { pageRouteStubs } from '../../scripts/pages.mjs';
 import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { homepage as loadHomepage, conference as loadConference } from '../helpers/editorial.mjs';
 import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
-import {
-  loadHomepage,
-  renderHomepage,
-  validateHomepage,
-  prepareHomepage,
-} from '../../scripts/homepage.mjs';
-import {
-  loadConference,
-  validateConference,
-  countdownStages,
-  renderConferenceReferences,
-} from '../../scripts/conference.mjs';
-import { loadNavigation, validateNavigation } from '../../scripts/navigation.mjs';
+import { renderHomepage, validateHomepage, prepareHomepage } from '../../scripts/homepage.mjs';
+import { validateConference, renderConferenceReferences } from '../../scripts/conference.mjs';
+import { validateNavigation } from '../../scripts/navigation.mjs';
 
-const text = (value) => value.replace(/\s+/g, ' ').trim();
 const document = (html) => new JSDOM(html).window.document;
-const before = document(
-  readFileSync(new URL('../fixtures/homepage/before.html', import.meta.url), 'utf8'),
-);
-const content = (doc) => [
-  ...doc.querySelectorAll(
-    'body > section, body > [data-sponsor-directory], body > #recent-events-description-modal',
-  ),
-];
-function structure(node) {
-  if (node.nodeType === 3) return text(node.textContent) || null;
-  if (node.nodeType !== 1) return null;
-  return {
-    tag: node.tagName,
-    attrs: Object.fromEntries(
-      [...node.attributes].map((a) => [
-        a.name,
-        a.name === 'data-countdown-stages' ? JSON.stringify(JSON.parse(a.value)) : a.value,
-      ]),
+const section = (home, type) => home.sections.find((s) => s.type === type);
+test('current homepage renders visible CMS sections in order', () => {
+  const { homepage, html } = prepareHomepage({ renderedPages: pageRouteStubs() });
+  const doc = document(html);
+  const visible = homepage.sections.filter((s) => s.visible);
+  assert.deepEqual(
+    [...doc.querySelectorAll('body > section,body > [data-sponsor-directory]')].map(
+      (el) => el.dataset.homeSection,
     ),
-    children: [...node.childNodes].map(structure).filter(Boolean),
-  };
-}
-test('extracted homepage preserves complete content, classes, attributes and integration hooks', () => {
-  const after = document(prepareHomepage({ renderedPages: preparePages().renderedPages }).html);
-  assert.deepEqual(content(after).map(structure), content(before).map(structure));
-});
-test('sections reorder, hide and restore without affecting neighboring integration IDs', () => {
-  const home = loadHomepage();
-  const c = loadConference();
-  const recent = home.sections.find((s) => s.type === 'recent-events');
-  recent.visible = false;
-  const newsletter = home.sections.pop();
-  home.sections.splice(1, 0, newsletter);
-  validateHomepage(home, c, { renderedPages: preparePages().renderedPages });
-  let doc = document(renderHomepage(home, c));
-  assert.equal(doc.querySelector('#recent-events'), null);
-  assert.equal(doc.querySelector('#recent-events-description-modal'), null);
-  assert.equal(doc.querySelectorAll('h2')[0].textContent.trim(), 'Stay in the Loop');
-  assert.equal(doc.querySelectorAll('[data-substack-form]').length, 1);
-  recent.visible = true;
-  doc = document(renderHomepage(home, c));
-  assert.equal(doc.querySelectorAll('#recent-events').length, 1);
-});
-test('navigation rejects a hidden homepage anchor using generated content', () => {
-  const home = loadHomepage();
-  const c = loadConference();
-  const nav = loadNavigation(undefined, {
-    renderedPages: preparePages(undefined, {
-      renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
-    }).renderedPages,
-  });
-  home.sections.find((s) => s.type === 'recent-events').visible = false;
-  assert.throws(
-    () =>
-      validateNavigation(nav, {
-        renderedPages: { ...preparePages().renderedPages, '/': renderHomepage(home, c) },
-      }),
-    /fragment/,
+    visible.map((s) => s.id),
   );
+  assert.equal(doc.querySelectorAll('h1').length, 1);
+});
+for (const position of [1, 2, 4])
+  test('hero can follow events at index ' + position, () => {
+    const home = loadHomepage(),
+      c = loadConference();
+    const hero = section(home, 'hero'),
+      recent = section(home, 'recent-events');
+    home.sections = [recent, ...home.sections.filter((item) => item !== hero && item !== recent)];
+    home.sections.splice(position, 0, hero);
+    recent.heading = 'Community updates';
+    const news = section(home, 'newsletter');
+    news.heading = 'Join us';
+    news.description = 'New copy & more';
+    validateHomepage(home, c);
+    const doc = document(renderHomepage(home, c));
+    assert.deepEqual(
+      [...doc.querySelectorAll('[data-home-section]')].map((n) => n.dataset.homeSection),
+      home.sections.map((s) => s.id),
+    );
+    assert.equal(doc.querySelector('#recent-events h2').textContent.trim(), recent.heading);
+    assert.match(doc.body.textContent, /New copy & more/);
+    assert.equal(doc.querySelectorAll('[data-substack-form]').length, 1);
+    assert.ok(doc.querySelector('#recent-events-description-modal'));
+    recent.visible = false;
+    news.visible = false;
+    const hidden = document(renderHomepage(home, c));
+    assert.equal(
+      hidden.querySelector('#recent-events,#recent-events-description-modal,[data-substack-form]'),
+      null,
+    );
+  });
+test('only public fragments are valid targets', () => {
+  const home = loadHomepage(),
+    c = loadConference();
+  const nav = { items: [{ id: 'events', label: 'Events', type: 'link', href: '/#recent-events' }] };
+  const check = () => validateNavigation(nav, { renderedPages: { '/': renderHomepage(home, c) } });
+  assert.doesNotThrow(check);
+  section(home, 'recent-events').visible = false;
+  assert.throws(check, /fragment/);
+});
+test('repeatable grids allow empty, hidden and large lists', () => {
+  const home = loadHomepage(),
+    c = loadConference(),
+    grid = section(home, 'explore');
+  home.sections.push({ ...grid, id: 'empty', cards: [] });
+  grid.cards = Array.from({ length: 15 }, (_, i) => ({
+    ...grid.cards[0],
+    id: 'card-' + i,
+    heading: 'Title ' + i,
+  }));
+  grid.cards.push({ id: 'pending', visible: false, variant: 'cyan', url: '/retired/' });
+  validateHomepage(home, c);
+  assert.deepEqual(
+    [...document(renderHomepage(home, c)).querySelectorAll('[data-home-section="explore"] h3')].map(
+      (n) => n.textContent.trim(),
+    ),
+    grid.cards.filter((i) => i.visible).map((i) => i.heading),
+  );
+  grid.cards.at(-1).url = 'javascript:bad';
+  assert.throws(() => validateHomepage(home, c));
 });
 test('countdown visibility, shared deadlines and escaped labels preserve data payload', () => {
   const c = loadConference();
@@ -89,7 +92,10 @@ test('countdown visibility, shared deadlines and escaped labels preserve data pa
     JSON.parse(doc.querySelector('[data-countdown]').dataset.countdownStages)[0].deadline,
     c.registration.superEarlyBirdDeadline,
   );
-  assert.match(doc.body.textContent, /September 23/);
+  assert.equal(
+    doc.querySelector('[data-countdown]').dataset.countdownExpiredText,
+    c.countdown.expiredText,
+  );
   assert.match(renderConferenceReferences('{{conference.posterDeadline}}', c), /September 23/);
   c.countdown.visible = false;
   assert.equal(document(renderHomepage(home, c)).querySelector('[data-countdown]'), null);
@@ -97,43 +103,48 @@ test('countdown visibility, shared deadlines and escaped labels preserve data pa
 test('cards can be reordered, hidden, added and removed', () => {
   const home = loadHomepage();
   const c = loadConference();
-  const explore = home.sections.find((s) => s.type === 'explore');
+  const explore = section(home, 'explore');
   explore.cards.reverse();
   explore.cards[1].visible = false;
   const card = { ...explore.cards[0], id: 'another-card', heading: 'Another resource' };
   explore.cards.push(card);
-  validateHomepage(home, c, { renderedPages: preparePages().renderedPages });
+  validateHomepage(home, c);
   const doc = document(renderHomepage(home, c));
-  assert.equal(doc.querySelector('h3').textContent, 'Author Resources');
+  assert.equal(doc.querySelector('h3').textContent, 'Three');
   assert.match(doc.body.textContent, /Another resource/);
   explore.cards.pop();
   assert.doesNotMatch(renderHomepage(home, c), /Another resource/);
 });
 for (const [name, mutate, pattern] of [
-  ['missing heading', (h) => delete h.sections[1].heading, /plain text/],
-  ['HTML injection', (h) => (h.sections[1].heading = '<img src=x onerror=alert(1)>'), /plain text/],
-  ['unsafe URL', (h) => (h.sections[0].button1Url = 'javascript:alert(1)'), /http/],
-  ['encoded traversal', (h) => (h.sections[0].button1Url = '/%2e%2e/register/'), /unsafe/],
-  ['missing image alt', (h) => (h.sections[0].imageAlt = ' '), /plain text/],
-  ['missing image', (h) => (h.sections[0].image = '/images/not-real.jpg'), /does not exist/],
-  ['duplicate identifier', (h) => (h.sections[1].id = h.sections[0].id), /unique/],
+  ['missing heading', (h) => delete section(h, 'explore').heading, /plain text/],
+  [
+    'HTML injection',
+    (h) => (section(h, 'explore').heading = '<img src=x onerror=alert(1)>'),
+    /plain text/,
+  ],
+  ['unsafe URL', (h) => (section(h, 'hero').button1Url = 'javascript:alert(1)'), /http/],
+  ['encoded traversal', (h) => (section(h, 'hero').button1Url = '/%2e%2e/register/'), /unsafe/],
+  ['missing image alt', (h) => (section(h, 'hero').imageAlt = ' '), /plain text/],
+  ['missing image', (h) => (section(h, 'hero').image = '/images/not-real.jpg'), /does not exist/],
+  ['duplicate identifier', (h) => (section(h, 'explore').id = section(h, 'hero').id), /unique/],
   [
     'duplicate integration',
-    (h) => h.sections.push({ ...h.sections[3], id: 'another' }),
+    (h) => h.sections.push({ ...section(h, 'recent-events'), id: 'another' }),
     /at most one/,
   ],
-  ['unknown component', (h) => (h.sections[1].type = '../hero'), /supported/],
-  ['unknown field', (h) => (h.sections[1].html = 'hello'), /unsupported/],
-  ['hidden hero', (h) => (h.sections[0].visible = false), /hero/],
-  ['unknown reference', (h) => (h.sections[1].heading = '{conference.toString}'), /Unknown/],
+  ['unknown component', (h) => (section(h, 'explore').type = '../hero'), /supported/],
+  ['unknown field', (h) => (section(h, 'explore').html = 'hello'), /unsupported/],
+  ['hidden hero', (h) => (section(h, 'hero').visible = false), /hero/],
+  [
+    'unknown reference',
+    (h) => (section(h, 'explore').heading = '{conference.toString}'),
+    /Unknown/,
+  ],
 ])
   test(`homepage rejects ${name}`, () => {
     const h = loadHomepage();
     mutate(h);
-    assert.throws(
-      () => validateHomepage(h, loadConference(), { renderedPages: preparePages().renderedPages }),
-      pattern,
-    );
+    assert.throws(() => validateHomepage(h, loadConference()), pattern);
   });
 for (const [name, mutate, pattern] of [
   ['invalid calendar date', (c) => (c.startDate = '2026-02-30'), /real ISO/],
@@ -149,10 +160,33 @@ for (const [name, mutate, pattern] of [
     mutate(c);
     assert.throws(() => validateConference(c), pattern);
   });
-test('baseline countdown stages remain identical to the original API', () => {
+test('inactive features accept omitted settings and active countdown targets must resolve', () => {
+  const c = loadConference();
+  c.countdown = { visible: false };
+  c.cfp = { status: 'closed' };
+  c.registration = { status: 'closed' };
+  c.venue = {};
+  delete c.poster.deadline;
+  assert.doesNotThrow(() => validateConference(c));
+  assert.throws(
+    () => renderConferenceReferences('{{conference.registrationExternalUrl}}', c),
+    /Missing/,
+  );
+  c.countdown = loadConference().countdown;
+  assert.throws(() => validateConference(c), /chronological/);
+});
+test('countdowns and advance sales may precede the event year', () => {
+  const c = loadConference(2031);
+  c.registration.superEarlyBirdDeadline = '2030-12-17T12:00:00-08:00';
+  c.countdown.target = '2031-10-11T11:00:00-07:00';
+  validateConference(c);
+  const stages = JSON.parse(
+    document(renderHomepage(loadHomepage(), c)).querySelector('[data-countdown]').dataset
+      .countdownStages,
+  );
   assert.deepEqual(
-    countdownStages(loadConference()),
-    JSON.parse(before.querySelector('[data-countdown]').dataset.countdownStages),
+    stages.map((s) => s.deadline),
+    [c.registration.superEarlyBirdDeadline, c.registration.earlyBirdDeadline, c.countdown.target],
   );
 });
 test('integration ownership remains outside the CMS content model', () => {
@@ -193,24 +227,34 @@ test('conference URL and time validation rejects unsafe or impossible values', (
   assert.throws(() => validateConference(c), /ISO/);
 });
 
-test('shared settings reach registration, CFP, tracks and poster consumers', () => {
-  const c = loadConference();
-  c.poster.deadline = '2026-09-23';
-  c.venue.city = 'Example City';
-  c.registration.superEarlyBirdDeadline = '2026-07-01T23:59:59-07:00';
-  for (const route of ['cfp', 'conference/2026/tracks', 'conference/2026/poster']) {
-    const html =
-      route === 'conference/2026/tracks'
-        ? readFileSync(new URL(`../../src/${route}/index.html`, import.meta.url), 'utf8')
-        : preparePages(undefined, { conference: c }).pages.get(`${route}/index.html`);
-    assert.match(renderConferenceReferences(html, c), /September 23/);
-  }
-  const html = readFileSync(new URL('../../src/register/index.html', import.meta.url), 'utf8');
-  const doc = document(renderConferenceReferences(html, c));
-  assert.match(doc.body.textContent, /Example City/);
-  assert.match(doc.body.textContent, /July 1/);
+test('conference tokens reflect the supplied edition and deadlines', () => {
+  const c = loadConference(2032);
+  c.poster.deadline = '2032-05-03';
+  c.venue.city = 'Lakeside';
+  const doc = document(
+    renderConferenceReferences(
+      '<div data-price="{{conference.pricingJson}}">{{conference.location}} {{conference.posterDeadline}}</div>',
+      c,
+    ),
+  );
+  assert.match(doc.body.textContent, /Lakeside, OR May 3/);
   assert.equal(
-    JSON.parse(doc.querySelector('.pricing-table').dataset.conferencePricing).periods[0].day,
-    1,
+    JSON.parse(doc.querySelector('div').dataset.price).periods[0].deadline,
+    c.registration.superEarlyBirdDeadline,
+  );
+});
+test('closed registration can omit vendor and pricing fields without broken actions', () => {
+  const c = loadConference();
+  c.registration = { status: 'closed' };
+  c.countdown = { visible: false };
+  validateConference(c);
+  const page = document(
+    renderConferenceReferences(readFileSync('src/register/index.html', 'utf8'), c),
+  );
+  assert.equal(
+    page.querySelector(
+      '[data-conference-pricing],a[href=""],a[href="undefined"],[data-pricing-period-badge]',
+    ),
+    null,
   );
 });

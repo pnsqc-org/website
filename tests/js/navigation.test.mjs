@@ -1,19 +1,10 @@
-import { preparePages } from '../../scripts/pages.mjs';
+import { navigation as loadNavigation, routes } from '../helpers/editorial.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
-import {
-  loadNavigation as loadSource,
-  renderNavigation as renderSource,
-} from '../../scripts/navigation.mjs';
-import { prepareHomepage } from '../../scripts/homepage.mjs';
-const options = {
-  renderedPages: preparePages(undefined, {
-    renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
-  }).renderedPages,
-};
-const loadNavigation = () => loadSource(undefined, options);
+import { renderNavigation as renderSource } from '../../scripts/navigation.mjs';
+const options = { renderedPages: routes };
 const renderNavigation = (data) => renderSource(data, options);
 
 const source = readFileSync(new URL('../../src/js/navigation.js', import.meta.url), 'utf8');
@@ -78,14 +69,17 @@ test('all mobile dropdowns share generic click/ARIA behavior; Escape returns foc
     assert.equal(panel.classList.contains('hidden'), false);
     assert.equal(toggle.querySelector('svg').classList.contains('rotate-180'), true);
   }
-  const governance = doc.getElementById('mobile-governance-toggle');
-  const lastLink = doc.getElementById('mobile-governance-submenu').querySelector('a');
+  const governance = doc.getElementById('mobile-nav-governance-toggle');
+  const lastLink = doc.getElementById('mobile-nav-governance-submenu').querySelector('a');
   lastLink.focus();
   key(window, lastLink, 'Escape');
   assert.equal(doc.activeElement, governance);
   assert.equal(governance.getAttribute('aria-expanded'), 'false');
   doc.getElementById('mobile-menu-btn').click();
-  assert.equal(doc.getElementById('mobile-about-toggle').getAttribute('aria-expanded'), 'false');
+  assert.equal(
+    doc.getElementById('mobile-nav-about-toggle').getAttribute('aria-expanded'),
+    'false',
+  );
   dom.window.close();
 });
 
@@ -123,7 +117,7 @@ test('linked dropdown keeps its destination and opens with Space; Tab is not tra
   const dom = setup();
   const { window } = dom;
   const doc = window.document;
-  const about = doc.getElementById('desktop-about-toggle');
+  const about = doc.getElementById('desktop-nav-about-toggle');
   assert.equal(about.getAttribute('href'), '/about/');
   about.focus();
   key(window, about, ' ');

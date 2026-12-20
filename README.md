@@ -274,3 +274,22 @@ Descriptions** collection, with one UUID-named JSON file per track under
 page's conference year. See the [volunteer guide](docs/pages-cms-volunteer-guide.md#conference-track-descriptions)
 for creating, ordering, hiding and safely deleting tracks, and the
 [implementation guide](docs/pages-cms-pilot.md#conference-track-collections) for schema and validation.
+
+## CMS regression checks
+
+Use the [editing guide](docs/pages-cms-volunteer-guide.md) and the
+[implementation guide](docs/pages-cms-pilot.md). Current published records determine
+copy, order, visibility and collection size. The previous migration snapshots in
+`tests/fixtures/` are retained for historical review only. Independent records in
+`tests/helpers/editorial.mjs` exercise changes and invalid inputs without editing live copy.
+
+Run `npm run build` before `npm test` because integration tests inspect the built
+pages. Then run `npm run lint`, `npm run format` and `npm run audit:a11y -- --skip-build`.
+For responsive checks, run `node scripts/check-homepage.mjs`, `node scripts/check-navigation.mjs`,
+`node scripts/check-footer.mjs`, `node scripts/check-tracks.mjs` and `node scripts/check-pages.mjs`.
+Run `node scripts/check-informational-pages.mjs /volunteer/` for a specific managed route.
+
+Publication still requires safe links, valid public targets, stable identities,
+accessible names and compatible components. Review long lists at narrow widths.
+Keep the existing governance approval process for policy changes and use only approved
+payment groups. A successful local test cannot grant approval or confirm hosted CMS behavior.

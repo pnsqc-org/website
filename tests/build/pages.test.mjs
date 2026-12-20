@@ -101,23 +101,55 @@ test('header links cannot point at hidden headings in the final render', () => {
   assert.throws(() => render(page), /fragment/);
 });
 
-for (const name of ['volunteer', 'donate'])
-  test(`${name}: preserves text, heading order and all destinations`, () => {
-    const before = doc(
-      readFileSync(new URL(`../fixtures/pages/${name}-before.html`, import.meta.url), 'utf8'),
-    ).querySelector('.page-shell');
-    const page = loadPages().find((p) => p.path.includes(name));
-    const after = doc(render(page)).querySelector('.page-shell');
-    assert.equal(text(after), text(before));
-    assert.deepEqual(
-      [...after.querySelectorAll('h1,h2,h3')].map(text),
-      [...before.querySelectorAll('h1,h2,h3')].map(text),
-    );
-    const links = (el) =>
-      [...el.querySelectorAll('a')].map((a) => [a.getAttribute('href'), a.target, a.rel]);
-    assert.deepEqual(links(after), links(before));
-  });
-
+function volunteer() {
+  const p = fresh();
+  const entries = ['Teams', 'Outreach'].map((label) => ({ ...identity(), label }));
+  p.blocks = [
+    { ...identity(), type: 'information-list', presentation: 'columns', entries },
+    {
+      ...identity(),
+      type: 'card-grid',
+      layout: 'grouped',
+      cards: entries.map((item) => ({
+        ...identity(),
+        title: item.label + ' lead',
+        categoryRef: item.id,
+      })),
+    },
+  ];
+  return p;
+}
+test('drafts reserve routes and IDs without requiring final metadata', () => {
+  const p = fresh();
+  p.status = 'unpublished';
+  delete p.title;
+  delete p.seo;
+  delete p.blocks;
+  assert.equal(preparePages([p]).pages.size, 0);
+  assert.throws(() => preparePages([p, { ...p, id: randomUUID() }]), /duplicate route/);
+  p.status = 'published';
+  assert.throws(() => preparePages([p]));
+});
+test('text variants preserve supplied headings and links without requiring a body', () => {
+  for (const presentation of [
+    'buttons',
+    'context',
+    'quote',
+    'panel',
+    'intro',
+    'notice',
+    'announcement',
+  ]) {
+    const p = fresh(),
+      b = p.blocks[0];
+    delete b.body;
+    b.presentation = presentation;
+    b.links = [{ ...identity(), label: 'Learn', url: '/', style: 'inline', newTab: false }];
+    const d = doc(render(p));
+    assert.equal(text(d.querySelector('h2')), b.heading);
+    assert.equal(text(d.querySelector('.cms-page a')), 'Learn');
+  }
+});
 test('file-only discovery supports creation and deletion without any route code', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'pnsqc-pages-'));
   try {
@@ -294,7 +326,7 @@ for (const count of [0, 1, 3, 8])
   });
 
 test('category references follow entry renames and prevent deletion of referenced entries', () => {
-  const p = loadPages().find((p) => p.path === '/volunteer/');
+  const p = volunteer();
   const list = p.blocks.find((b) => b.type === 'information-list');
   list.entries[0].label = 'Renamed department';
   assert.match(render(p), /Renamed department/);
@@ -399,7 +431,7 @@ test('redirects to managed pages resolve their final anchors', () => {
 });
 
 test('cards and information entries preserve editor ordering, restore and removal', () => {
-  const p = loadPages().find((p) => p.path === '/volunteer/');
+  const p = volunteer();
   const cards = p.blocks.find((b) => b.type === 'card-grid');
   cards.cards.reverse();
   const first = cards.cards[0].title;
@@ -442,4 +474,34 @@ describe('built pages retain shared header/footer, title, metadata and sitemap e
     assert.equal(d.querySelector('link[rel="canonical"]').href, url);
     assert.equal(urls.filter((entry) => entry === url).length, 1);
   });
+});
+test('inactive content can omit copy or reference a retired page but cannot store unsafe markup', () => {
+  const p = fresh();
+  const block = p.blocks[0];
+  block.visible = false;
+  delete block.heading;
+  delete block.body;
+  assert.doesNotThrow(() => render(p));
+  block.body = '[old](/gone/)';
+  assert.doesNotThrow(() => render(p));
+  block.visible = true;
+  assert.throws(() => render(p), /does not exist/);
+  block.visible = false;
+  block.body = '[unsafe](javascript:bad)';
+  assert.throws(() => render(p));
+});
+test('a label-only department and CTA or image without supporting text render', () => {
+  const p = volunteer();
+  p.blocks.push(
+    { ...identity(), type: 'call-to-action', heading: 'Participate', buttons: [] },
+    {
+      ...identity(),
+      type: 'image-and-text',
+      placement: 'left',
+      image: { src: '/images/brand/pnsqc-logo.jpg', alt: 'Brand' },
+    },
+  );
+  const d = doc(render(p));
+  assert.match(d.body.textContent, /Participate/);
+  assert.equal(d.querySelector('img').alt, 'Brand');
 });

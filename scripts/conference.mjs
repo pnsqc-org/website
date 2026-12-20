@@ -69,18 +69,34 @@ export function validateConference(c) {
   )
     throw new Error('conference: unsupported or missing fields.');
   if (c.schemaVersion !== 1) throw new Error('conference.schemaVersion: unsupported version.');
-  objectFields(c.venue, ['name', 'address', 'city', 'region', 'postalCode', 'mapUrl'], 'venue');
+  const venueKeys = ['name', 'address', 'city', 'region', 'postalCode', 'mapUrl'];
+  objectFields(c.venue, venueKeys, 'venue', venueKeys);
+  const active = (feature) => ['open', 'promoted'].includes(feature?.status);
+  const destinations = (feature) => (active(feature) ? [] : ['pageUrl', 'url']);
   objectFields(
     c.registration,
     ['status', 'pageUrl', 'url', 'superEarlyBirdDeadline', 'earlyBirdDeadline', 'salesEndDate'],
     'registration',
+    [
+      ...destinations(c.registration),
+      ...(!active(c.registration)
+        ? ['superEarlyBirdDeadline', 'earlyBirdDeadline', 'salesEndDate']
+        : []),
+    ],
   );
-  objectFields(c.cfp, ['status', 'deadline', 'pageUrl', 'url'], 'cfp', ['deadline']);
-  objectFields(c.poster, ['status', 'deadline', 'rollingUntilFull', 'pageUrl', 'url'], 'poster');
+  objectFields(c.cfp, ['status', 'deadline', 'pageUrl', 'url'], 'cfp', [
+    'deadline',
+    ...destinations(c.cfp),
+  ]);
+  objectFields(c.poster, ['status', 'deadline', 'rollingUntilFull', 'pageUrl', 'url'], 'poster', [
+    ...destinations(c.poster),
+    ...(c.poster?.rollingUntilFull || !active(c.poster) ? ['deadline'] : []),
+  ]);
   objectFields(
     c.countdown,
     ['visible', 'target', 'initialLabel', 'expiredText', 'stages'],
     'countdown',
+    c.countdown?.visible === false ? ['target', 'initialLabel', 'expiredText', 'stages'] : [],
   );
   for (const key of ['year', 'annualNumber'])
     if (!Number.isInteger(c[key]) || c[key] < 1)
@@ -101,43 +117,45 @@ export function validateConference(c) {
   }
   if (c.endDate < c.startDate) throw new Error('conference.endDate: must follow start date.');
   for (const key of ['name', 'address', 'city', 'region', 'postalCode', 'mapUrl'])
-    plain(c.venue?.[key], `venue.${key}`);
+    if (c.venue[key] !== undefined) plain(c.venue[key], `venue.${key}`, true);
   for (const key of ['registration', 'cfp', 'poster']) {
     if (!['unspecified', 'promoted', 'open', 'closed'].includes(c[key]?.status))
       throw new Error(`${key}.status: invalid selection.`);
-    webUrl(c[key].pageUrl, `${key}.pageUrl`, true);
-    webUrl(c[key].url, `${key}.url`);
+    if (active(c[key]) || c[key].pageUrl) webUrl(c[key].pageUrl, `${key}.pageUrl`, true);
+    if (active(c[key]) || c[key].url) webUrl(c[key].url, `${key}.url`);
   }
-  webUrl(c.venue.mapUrl, 'venue.mapUrl');
+  if (c.venue.mapUrl) webUrl(c.venue.mapUrl, 'venue.mapUrl');
   if (c.cfp.deadline) date(c.cfp.deadline, 'cfp.deadline');
-  date(c.poster.deadline, 'poster.deadline');
+  if (c.poster.deadline || (active(c.poster) && !c.poster.rollingUntilFull))
+    date(c.poster.deadline, 'poster.deadline');
   if (typeof c.poster.rollingUntilFull !== 'boolean')
     throw new Error('poster.rollingUntilFull: boolean required.');
   for (const key of ['superEarlyBirdDeadline', 'earlyBirdDeadline'])
-    date(c.registration[key], `registration.${key}`, true);
-  date(c.registration.salesEndDate, 'registration.salesEndDate');
-  date(c.countdown?.target, 'countdown.target', true);
-  for (const [key, value] of [
-    ['poster.deadline', c.poster.deadline],
-    ['registration.superEarlyBirdDeadline', c.registration.superEarlyBirdDeadline],
-    ['registration.earlyBirdDeadline', c.registration.earlyBirdDeadline],
-    ['registration.salesEndDate', c.registration.salesEndDate],
-    ['countdown.target', c.countdown.target],
-  ]) {
-    if (!value.startsWith(String(c.year))) throw new Error(`${key}: must match conference year.`);
-  }
-  if (c.countdown.target.slice(0, 10) !== c.startDate)
-    throw new Error('countdown.target: must fall on the conference start date.');
+    if (active(c.registration) || c.registration[key])
+      date(c.registration[key], `registration.${key}`, true);
+  if (active(c.registration) || c.registration.salesEndDate)
+    date(c.registration.salesEndDate, 'registration.salesEndDate');
+  if (c.countdown.visible || c.countdown.target) date(c.countdown.target, 'countdown.target', true);
+  const {
+    superEarlyBirdDeadline: first,
+    earlyBirdDeadline: second,
+    salesEndDate: end,
+  } = c.registration;
   if (
-    c.registration.superEarlyBirdDeadline >= c.registration.earlyBirdDeadline ||
-    c.registration.earlyBirdDeadline.slice(0, 10) > c.registration.salesEndDate
+    (first && second && Date.parse(first) >= Date.parse(second)) ||
+    (end && [first, second].some((value) => value && value.slice(0, 10) > end))
   )
     throw new Error('registration: deadlines must be chronological.');
   if (typeof c.countdown.visible !== 'boolean')
     throw new Error('countdown.visible: boolean required.');
-  plain(c.countdown.initialLabel, 'countdown.initialLabel');
-  plain(c.countdown.expiredText, 'countdown.expiredText');
-  if (!Array.isArray(c.countdown.stages) || !c.countdown.stages.length)
+  if (!c.countdown.visible) {
+    for (const key of ['initialLabel', 'expiredText'])
+      if (c.countdown[key] !== undefined) plain(c.countdown[key], key, true);
+    if (c.countdown.stages === undefined) return c;
+  }
+  if (c.countdown.visible) plain(c.countdown.initialLabel, 'countdown.initialLabel');
+  if (c.countdown.visible) plain(c.countdown.expiredText, 'countdown.expiredText');
+  if (!Array.isArray(c.countdown.stages) || (c.countdown.visible && !c.countdown.stages.length))
     throw new Error('countdown.stages: at least one stage required.');
   const ids = new Set();
   let previous = -Infinity;
@@ -155,8 +173,9 @@ export function validateConference(c) {
       ].includes(stage.target)
     )
       throw new Error('countdown stage: unsupported target.');
+    if (!c.countdown.visible) continue;
     const current = Date.parse(get(c, stage.target));
-    if (current <= previous)
+    if (!Number.isFinite(current) || current <= previous)
       throw new Error('countdown stages: targets must be in chronological order.');
     previous = current;
   }
@@ -176,9 +195,9 @@ export function conferenceValues(c) {
     year: String(c.year),
     annualNumber: String(n),
     ordinal: n % 100 >= 11 && n % 100 <= 13 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th',
-    location: `${c.venue.city}, ${c.venue.region}`,
+    location: [c.venue.city, c.venue.region].filter(Boolean).join(', '),
     dateRange: `${long(c.startDate)}–${sameMonth ? Number(c.endDate.slice(8)) : long(c.endDate)}, ${c.year}`,
-    posterDeadline: long(c.poster.deadline),
+    posterDeadline: c.poster.deadline ? long(c.poster.deadline) : undefined,
     posterUrl: c.poster.pageUrl,
     registrationUrl: c.registration.pageUrl,
     venueName: c.venue.name,
@@ -189,9 +208,13 @@ export function conferenceValues(c) {
     posterExternalUrl: c.poster.url,
     dateRangeHyphen: `${long(c.startDate)}-${sameMonth ? Number(c.endDate.slice(8)) : long(c.endDate)}, ${c.year}`,
     dateRangeNumeric: `${c.startDate.slice(5, 7)}/${c.startDate.slice(8)}/${c.year} - ${c.endDate.slice(5, 7)}/${c.endDate.slice(8)}/${c.year}`,
-    superEarlyBirdDate: long(c.registration.superEarlyBirdDeadline),
-    earlyBirdDate: long(c.registration.earlyBirdDeadline),
-    earlyBirdDateShort: long(c.registration.earlyBirdDeadline).replace('September', 'Sept'),
+    superEarlyBirdDate: c.registration.superEarlyBirdDeadline
+      ? long(c.registration.superEarlyBirdDeadline)
+      : undefined,
+    earlyBirdDate: c.registration.earlyBirdDeadline && long(c.registration.earlyBirdDeadline),
+    earlyBirdDateShort:
+      c.registration.earlyBirdDeadline &&
+      long(c.registration.earlyBirdDeadline).replace('September', 'Sept'),
     pricingJson: JSON.stringify(pricingPeriods(c)),
   };
 }
@@ -200,12 +223,19 @@ export function pricingPeriods(c) {
     new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(
       new Date(`${value.slice(0, 10)}T12:00:00Z`),
     );
+  if (
+    !c.registration.salesEndDate ||
+    !c.registration.superEarlyBirdDeadline ||
+    !c.registration.earlyBirdDeadline
+  )
+    return null;
   const periods = [
     [c.registration.superEarlyBirdDeadline, 'Super Early Bird', 320],
     [c.registration.earlyBirdDeadline, 'Early Bird', 160],
   ].map(([date, label, savings], index) => {
     const windowClose = long(date).replace('September', 'Sept');
     return {
+      deadline: date,
       month: Number(date.slice(5, 7)) - 1,
       day: Number(date.slice(8, 10)),
       columnIndex: index + 1,
@@ -230,10 +260,19 @@ export function resolveReferences(value, c) {
   const values = conferenceValues(c);
   return value.replace(/\{conference\.([^{}]+)\}/g, (_, key) => {
     if (!Object.hasOwn(values, key)) throw new Error(`Unknown conference reference: ${key}`);
+    if (!values[key]) throw new Error(`Missing conference value for published reference: ${key}`);
     return values[key];
   });
 }
 export function renderConferenceReferences(html, c) {
+  // Optional static consumers must not emit empty hrefs or advertise unavailable tiers.
+  html = html.replace(
+    /<!-- conference-if (registrationUrl|pricing) -->([\s\S]*?)<!-- conference-end -->/g,
+    (_, kind, body) => {
+      const enabled = kind === 'registrationUrl' ? c.registration.url : pricingPeriods(c);
+      return enabled ? body : '';
+    },
+  );
   return html.replace(/\{\{conference\.([^{}]+)\}\}/g, (_, key) =>
     escapeHtml(resolveReferences(`{conference.${key}}`, c)),
   );

@@ -2,11 +2,11 @@
   "hero": {
     "intro": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "description": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "image": {
       "kind": "image",
@@ -36,7 +36,7 @@
   "explore": {
     "eyebrow": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "heading": {
       "kind": "text",
@@ -44,11 +44,11 @@
     },
     "description": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "cards": {
       "kind": "cards",
-      "required": true
+      "required": false
     }
   },
   "poster": {
@@ -62,7 +62,7 @@
     },
     "eyebrow": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "heading": {
       "kind": "text",
@@ -70,15 +70,15 @@
     },
     "headingHighlight": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "introduction": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "description": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "deadline": {
       "kind": "text",
@@ -90,7 +90,7 @@
     },
     "calloutDescription": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "benefitsHeading": {
       "kind": "text",
@@ -106,7 +106,7 @@
     },
     "benefits": {
       "kind": "benefits",
-      "required": true
+      "required": false
     }
   },
   "recent-events": {
@@ -138,7 +138,7 @@
   "sponsors": {
     "eyebrow": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "heading": {
       "kind": "text",
@@ -146,11 +146,11 @@
     },
     "description": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "helpText": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "buttonLabel": {
       "kind": "text",
@@ -172,11 +172,11 @@
     },
     "description": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "disclosure": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "archiveLabel": {
       "kind": "text",
@@ -188,7 +188,7 @@
     },
     "placeholder": {
       "kind": "text",
-      "required": true
+      "required": false
     },
     "buttonLabel": {
       "kind": "text",

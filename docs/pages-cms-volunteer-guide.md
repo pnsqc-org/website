@@ -8,10 +8,10 @@ Volunteer or Make a Donation. Filter by category or search the title or public U
 the same reusable sections. Existing tracks, biographies, navigation, homepage and
 footer remain in their own editors.
 
-1. Choose **New Entry** to create a page. Enter a title, unique lowercase URL such
-   as `/community/`, and SEO title/description. Keep the default **unpublished**
-   status while drafting. Permanent identifiers are generated automatically;
-   deletion and filename renaming are disabled.
+1. Start with a unique lowercase URL such as `/community/`. Keep the default
+   **unpublished** status while drafting. Add the title, SEO title and description
+   before publishing. The editor generates permanent IDs and reserves your URL.
+   File deletion and renaming are disabled.
 2. Under **Blocks**, add Rich Text, Call to Action, Card Grid, Information List,
    Image and Text, Payment Links, or Table. Drag sections to reorder them. You may repeat
    section types, remove sections, and add/reorder/remove cards, buttons and entries.
@@ -157,8 +157,8 @@ every page, so keep each save small and ask the coordinator to review it.
   item under the new parent and remove the old one, or ask the coordinator to move
   it while retaining its identifier. Move a large submenu with the coordinator.
 - **Hide temporarily:** turn off Show this item. Its children are hidden too.
-  Hidden entries must still be valid. Hide the parent if all of its children are
-  hidden; do not leave a visible dropdown with nothing to show.
+  A hidden dropdown can be empty. A visible dropdown needs a visible child.
+  Always use safe URLs, including for hidden items.
 - **Remove:** remove the item from its list. Removing a dropdown also removes its
   children. This removes navigation links, not the destination pages.
 - **External links:** turn on External link for an `http://` or `https://` address.
@@ -189,7 +189,11 @@ For the shared footer editor, see **Footer** below.
 Choose **Conference Settings** to change shared conference facts. Dates use
 `YYYY-MM-DD`; countdown deadlines also include a time and offset, for example
 `2026-06-30T23:59:59-07:00`. Keep countdown stages in chronological order.
-The countdown's final target must use the conference start date. Changes flow into
+Advance sales can start in a previous year. The timer may target another date.
+When the timer is off you can omit its stages and labels. Before clearing a
+deadline or vendor address, remove references from visible content and enabled
+countdown stages. Ask the website team to check any references in templates.
+Changes flow into
 the homepage and the corresponding registration, poster, CFP and track notices.
 
 Status fields describe editorial intent. They do not open or close MeetingHand,
@@ -199,8 +203,9 @@ Do not change the conference year alone: ask the coordinator to prepare routes,
 navigation, integration mappings and historical preservation first.
 
 Choose **Homepage** to edit section copy, images, alt text, buttons, cards and
-benefits. Keep the Hero visible and first. Other supported section types can be
-added when absent, removed, hidden or reordered. Only one of each type is allowed.
+benefits. The Hero supplies the main heading. Keep one visible Hero anywhere in
+the list. Explore grids can repeat, and cards and benefits have no fixed list
+length. Other sections can appear once. Review long lists on mobile.
 Use **Show this section** to hide a promotion without losing its content. Countdown
 visibility is under Conference Settings. A hidden sponsor section stays hidden even
 when MeetingHand has sponsors; a visible one can remain hidden until data is available.
@@ -266,7 +271,8 @@ Social media, Newsletter, and Copyright each occupy a separate full-width row be
   independent of the conference year; it is initially 2026 and does not auto-advance.
 
 Permanent IDs are managed automatically. Do not paste HTML, SVG or scripts into
-fields. Hidden entries still need valid content. If a build fails, correct the
+fields. Footer groups may be omitted. Mission, newsletter description, placeholder
+and attribution are optional. If a build fails, correct the
 field named in the error. If a shared navigation destination was removed, select
 another destination or use Custom URL. Alternatively, ask the coordinator to restore the last good `footer.json`
 from Git history; do not delete the file or edit generated `dist/` output.
@@ -282,8 +288,9 @@ task before volunteer rollout. A failed build can leave an older preview visible
 Choose **Conference — 2026 Track Descriptions** on `pages-cms-pilot`. Each entry
 is a separate file in `content/tracks/2026/`; the list shows readable track names.
 
-1. Choose **New Entry**, enter the track name, card description, intended audience
-   and full description paragraphs, then choose a supported icon/color. A permanent
+1. Choose **New Entry**, supply the name, summary and a supported style. Audience,
+   paragraphs and expanded lists are optional. Read More appears when detail is
+   available. A permanent
    ID and filename are generated automatically. Do not edit them. Saving a new track
    requires no website code or configuration changes.
 2. Edit **Card topic tags** to add, remove or reorder the short tags. Use **Expanded

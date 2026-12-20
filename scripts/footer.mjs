@@ -45,7 +45,7 @@ export function footerDestination(link, options = {}) {
 export function validateFooter(data, conference, options = {}) {
   options = { ...options, navigation: options.navigation || loadNavigation(undefined, options) };
   validateConference(conference);
-  fields(data, ['schemaVersion', ...componentNames], 'root');
+  fields(data, ['schemaVersion', ...componentNames], 'root', componentNames);
   if (data.schemaVersion !== 1) throw new Error('footer.json: unsupported schema version.');
   const ids = new Set();
   const identity = (item, location) => {
@@ -63,28 +63,41 @@ export function validateFooter(data, conference, options = {}) {
     plain(value, `footer.json: ${location}`);
     resolveReferences(value, conference);
   };
-  const url = (value, location) => {
+  const url = (value, location, visible = true) => {
     text(value, location);
-    validateUrl(resolveReferences(value, conference), `Footer ${location}`, options);
+    validateUrl(resolveReferences(value, conference), `Footer ${location}`, {
+      ...options,
+      visible,
+    });
   };
   const group = (key, keys) => {
-    fields(data[key], ['id', 'visible', ...keys], key);
+    if (data[key] === undefined) return;
+    const optional =
+      data[key]?.visible === false
+        ? keys
+        : ['mission', 'description', 'placeholder', 'attribution', 'links'];
+    fields(data[key], ['id', 'visible', ...keys], key, optional);
     identity(data[key], key);
     return data[key];
   };
   const brand = group('identity', ['logo', 'logoAlt', 'logoUrl', 'mission']);
-  text(brand.logoAlt, 'identity.logoAlt');
-  text(brand.mission, 'identity.mission');
-  if (
-    typeof brand.logo !== 'string' ||
-    !/^\/images\/.+\.(jpg|jpeg|png|webp|gif)$/i.test(brand.logo)
-  )
-    throw new Error('footer.json: identity.logo: select an image from the media library.');
-  url(brand.logo, 'identity.logo');
-  url(brand.logoUrl, 'identity.logoUrl');
-  const links = (items, location, social = false) => {
-    if (!Array.isArray(items) || items.length > 30)
-      throw new Error(`footer.json: ${location}: expected at most 30 links.`);
+  if (brand) {
+    if (brand.visible || brand.logoAlt) text(brand.logoAlt, 'identity.logoAlt');
+    if (brand.mission !== undefined && brand.mission !== '')
+      text(brand.mission, 'identity.mission');
+    if (brand.visible || brand.logo) {
+      if (
+        typeof brand.logo !== 'string' ||
+        !/^\/images\/.+\.(jpg|jpeg|png|webp|gif)$/i.test(brand.logo)
+      )
+        throw new Error('footer.json: identity.logo: select an image from the media library.');
+      url(brand.logo, 'identity.logo', brand.visible);
+    }
+    if (brand.visible || brand.logoUrl) url(brand.logoUrl, 'identity.logoUrl', brand.visible);
+  }
+  const links = (items, location, visible, social = false) => {
+    if (!Array.isArray(items))
+      throw new Error(`footer.json: ${location}: expected a list of links.`);
     for (const item of items) {
       fields(
         item,
@@ -109,7 +122,7 @@ export function validateFooter(data, conference, options = {}) {
           throw new Error(`footer.json: ${location}: destination and URL fields required.`);
         if (item.destination !== 'custom' && item.url != null && item.url !== '')
           throw new Error(`footer.json: ${location}: leave URL empty for a shared destination.`);
-        url(footerDestination(item, options), `${location}.url`);
+        url(footerDestination(item, options), `${location}.url`, visible && item.visible);
       }
       if (typeof item.newTab !== 'boolean')
         throw new Error(`footer.json: ${location}.newTab: boolean required.`);
@@ -128,16 +141,17 @@ export function validateFooter(data, conference, options = {}) {
   for (const key of ['conference', 'involved', 'about']) {
     const heading = key === 'conference' ? 'headingSuffix' : 'heading';
     const column = group(key, [heading, 'links']);
-    text(column[heading], `${key}.${heading}`);
-    links(column.links, `${key}.links`);
+    if (!column) continue;
+    if (column.visible || column[heading]) text(column[heading], `${key}.${heading}`);
+    if (column.links !== undefined) links(column.links, `${key}.links`, column.visible);
     if (key === 'conference' && /\d{4}|\{conference\.year\}/.test(column.headingSuffix))
       throw new Error(
         'footer.json: conference heading suffix must not include a year; it is added automatically.',
       );
   }
   const social = group('social', ['label', 'links']);
-  text(social.label, 'social.label');
-  links(social.links, 'social.links', true);
+  if (social?.visible || social?.label) text(social.label, 'social.label');
+  if (social?.links !== undefined) links(social.links, 'social.links', social.visible, true);
   const newsletter = group('newsletter', [
     'provider',
     'publicationUrl',
@@ -151,8 +165,12 @@ export function validateFooter(data, conference, options = {}) {
     'failureMessage',
   ]);
   if (
-    newsletter.provider !== 'substack' ||
-    newsletter.publicationUrl !== 'https://newsletter.pnsqc.org'
+    (newsletter &&
+      (newsletter.visible || newsletter.provider !== undefined) &&
+      newsletter.provider !== 'substack') ||
+    (newsletter &&
+      (newsletter.visible || newsletter.publicationUrl !== undefined) &&
+      newsletter.publicationUrl !== 'https://newsletter.pnsqc.org')
   )
     throw new Error(
       'footer.json: newsletter integration is maintained by the website team; keep the existing Substack provider and publication URL.',
@@ -167,12 +185,21 @@ export function validateFooter(data, conference, options = {}) {
     'successMessage',
     'failureMessage',
   ])
-    text(newsletter[key], `newsletter.${key}`);
+    if (
+      newsletter?.[key] ||
+      (newsletter?.visible && !['description', 'placeholder', 'attribution'].includes(key))
+    )
+      text(newsletter[key], `newsletter.${key}`);
   const copyright = group('copyright', ['year', 'organization', 'rights']);
-  if (!Number.isInteger(copyright.year) || copyright.year < 1980 || copyright.year > 2200)
+  if (
+    copyright &&
+    (copyright.visible || copyright.year !== undefined) &&
+    (!Number.isInteger(copyright.year) || copyright.year < 1980 || copyright.year > 2200)
+  )
     throw new Error('footer.json: copyright.year: enter a year between 1980 and 2200.');
-  text(copyright.organization, 'copyright.organization');
-  text(copyright.rights, 'copyright.rights');
+  if (copyright?.visible || copyright?.organization)
+    text(copyright.organization, 'copyright.organization');
+  if (copyright?.visible || copyright?.rights) text(copyright.rights, 'copyright.rights');
   return data;
 }
 export function footerLinkVisible(link, conference) {
@@ -196,16 +223,18 @@ export function renderFooter(data, conference, options = {}) {
     });
   const target = (link) => (link.newTab ? ' target="_blank" rel="noopener noreferrer"' : '');
   const columns = [];
-  if (data.identity.visible)
+  if (data.identity?.visible)
     columns.push(
-      render(template('identity'), data.identity, { mission: multiline(data.identity.mission) }),
+      render(template('identity'), data.identity, {
+        mission: multiline(data.identity.mission ?? ''),
+      }),
     );
   for (const key of ['conference', 'involved', 'about']) {
     const column = data[key];
-    if (!column.visible) continue;
+    if (!column?.visible) continue;
     const heading =
       key === 'conference' ? `${conference.year} ${column.headingSuffix}` : column.heading;
-    const list = column.links
+    const list = (column.links ?? [])
       .filter((link) => footerLinkVisible(link, conference))
       .map(
         (link) =>
@@ -219,9 +248,9 @@ export function renderFooter(data, conference, options = {}) {
       ),
     );
   }
-  const social = data.social.visible
+  const social = data.social?.visible
     ? render(template('social'), data.social).replace('<!-- FOOTER_SOCIAL_LINKS -->', () =>
-        data.social.links
+        (data.social.links ?? [])
           .filter((link) => link.visible)
           .map((link) =>
             render(template('social-link'), link, { target: target(link) }).replace(
@@ -233,14 +262,19 @@ export function renderFooter(data, conference, options = {}) {
           .join('\n'),
       )
     : '';
-  const newsletter = data.newsletter.visible
+  const newsletter = data.newsletter?.visible
     ? render(
         template('newsletter'),
-        { ...data.newsletter, action: `${data.newsletter.publicationUrl}/api/v1/free?nojs=true` },
-        { description: multiline(data.newsletter.description) },
+        {
+          placeholder: '',
+          attribution: '',
+          ...data.newsletter,
+          action: `${data.newsletter.publicationUrl}/api/v1/free?nojs=true`,
+        },
+        { description: multiline(data.newsletter.description ?? '') },
       )
     : '';
-  const copyright = data.copyright.visible ? render(template('copyright'), data.copyright) : '';
+  const copyright = data.copyright?.visible ? render(template('copyright'), data.copyright) : '';
   return readFileSync(path.join(root, 'src/_partials/footer.html'), 'utf8')
     .replace(
       '{{gridClasses}}',

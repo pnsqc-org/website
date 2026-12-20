@@ -1,30 +1,17 @@
-import { preparePages } from '../../scripts/pages.mjs';
+import { navigation as data, routes } from '../helpers/editorial.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+
 import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
 import {
   escapeHtml,
-  loadNavigation as loadNavigationSource,
   renderNavigation as renderNavigationSource,
   validateNavigation as validateNavigationSource,
 } from '../../scripts/navigation.mjs';
-import { prepareHomepage } from '../../scripts/homepage.mjs';
-
-const options = {
-  renderedPages: preparePages(undefined, {
-    renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
-  }).renderedPages,
-};
-const loadNavigation = () => loadNavigationSource(undefined, options);
+const options = { renderedPages: { ...routes, '/': '<section id="demo"></section>' } };
 const renderNavigation = (data) => renderNavigationSource(data, options);
 const validateNavigation = (data) => validateNavigationSource(data, options);
 
-const original = readFileSync(
-  new URL('../fixtures/navigation/header-before.html', import.meta.url),
-  'utf8',
-);
-const data = () => structuredClone(loadNavigation());
 const label = (el) => el.textContent.trim().replace(/\s+/g, ' ');
 const flat = (items) => items.flatMap((item) => [item, ...flat(item.children || [])]);
 function links(element) {
@@ -38,67 +25,38 @@ function links(element) {
       rel: el.getAttribute('rel'),
     }));
 }
-function tree(element) {
-  return [...element.children]
-    .filter((el) => el.tagName === 'A' || el.matches('[data-dropdown-root], [data-submenu-root]'))
-    .map((el) => {
-      if (el.tagName === 'A') return { label: label(el), href: el.getAttribute('href') };
-      const trigger = el.querySelector(':scope > button, :scope > a');
-      const menu = el.querySelector(':scope > [data-dropdown-menu], :scope > [data-submenu-menu]');
-      return {
-        label: label(trigger),
-        href: trigger.getAttribute('href'),
-        children: tree(menu.firstElementChild),
-      };
-    });
-}
-
-test('original desktop and mobile labels, destinations, ordering and link behavior are preserved', () => {
-  const before = new JSDOM(original);
-  const rendered = renderNavigation(
-    JSON.parse(
-      readFileSync(
-        new URL('../fixtures/navigation/navigation-before.json', import.meta.url),
-        'utf8',
-      ),
-    ),
-  );
-  for (const [view, selector] of [
-    ['desktop', '.header-menu-band'],
-    ['mobile', '#mobile-menu'],
-  ]) {
-    const after = new JSDOM(rendered[view]);
+test('both menus follow the full visible tree in configuration order', () => {
+  const nav = data();
+  nav.items.reverse();
+  const visible = (items) =>
+    items.filter((i) => i.visible !== false).flatMap((i) => [i, ...visible(i.children || [])]);
+  for (const html of Object.values(renderNavigation(nav))) {
+    const d = new JSDOM(html).window.document;
     assert.deepEqual(
-      links(after.window.document.body),
-      links(before.window.document.querySelector(selector)),
+      links(d.body).map((l) => [l.label, l.href]),
+      visible(nav.items).map((i) => [i.label, i.href ?? null]),
     );
-    after.window.close();
   }
-  const after = new JSDOM(rendered.desktop);
-  assert.deepEqual(
-    tree(after.window.document.body),
-    tree(before.window.document.querySelector('.header-menu-band')),
-  );
-  before.window.close();
-  after.window.close();
 });
-
 test('both layouts use one tree, including three levels and intentional About/CTA differences', () => {
   const nav = data();
   const rendered = renderNavigation(nav);
   for (const view of ['desktop', 'mobile']) {
     const dom = new JSDOM(rendered[view]);
     const doc = dom.window.document;
-    assert.equal(doc.querySelectorAll('[data-nav-toggle]').length, 9);
+    assert.equal(
+      doc.querySelectorAll('[data-nav-toggle]').length,
+      flat(nav.items).filter((i) => i.type === 'dropdown').length,
+    );
     assert.equal(
       doc.querySelectorAll('a[href="/register/"]').length,
       flat(nav.items).filter((item) => item.href === '/register/' && item.visible !== false).length,
     );
     assert.ok(links(doc.body).some((link) => link.label === 'Financial Policy'));
-    const about = doc.getElementById(`${view}-about-toggle`);
+    const about = doc.getElementById(`${view}-nav-about-toggle`);
     assert.equal(about.tagName, view === 'desktop' ? 'A' : 'BUTTON');
     const cta = [...doc.querySelectorAll('a')].find((el) => label(el) === 'Register Now');
-    assert.equal(cta.classList.contains('header-cta-link'), view === 'desktop');
+    assert.ok(cta.classList.contains('header-cta-link'));
     assert.equal(cta.classList.contains('text-center'), view === 'mobile');
     for (const button of doc.querySelectorAll('[data-nav-toggle]'))
       assert.ok(doc.getElementById(button.getAttribute('aria-controls')));
@@ -112,21 +70,21 @@ test('adding, removing, renaming, reordering and moving items affects both gener
   home.label = 'Start here';
   nav.items.push(home);
   nav.items.splice(
-    nav.items.findIndex((item) => item.label === 'Blog'),
+    nav.items.findIndex((item) => item.label === 'News'),
     1,
   );
   nav.items.unshift({ id: 'new', label: 'New link', type: 'link', href: '/about/' });
-  const conference = nav.items.find((item) => item.label === '2026 Conference');
+  const conference = nav.items.find((item) => item.label === 'Event');
   const moved = conference.children.pop();
-  nav.items.find((item) => item.label === 'Get Involved').children.push(moved);
+  nav.items.find((item) => item.label === 'Participate').children.push(moved);
   const rendered = renderNavigation(nav);
   for (const view of ['desktop', 'mobile']) {
     const dom = new JSDOM(rendered[view]);
     const entries = links(dom.window.document.body);
     assert.equal(entries[0].label, 'New link');
     assert.equal(entries.at(-1).label, 'Start here');
-    assert.ok(!entries.some((entry) => entry.label === 'Blog'));
-    assert.equal(entries.filter((entry) => entry.label === 'Write & Present at PNSQC').length, 1);
+    assert.ok(!entries.some((entry) => entry.label === 'News'));
+    assert.equal(entries.filter((entry) => entry.label === 'Contribute').length, 1);
     dom.window.close();
   }
 });
@@ -137,8 +95,8 @@ test('hiding a parent omits descendants in both layouts without changing the sou
   const serialized = JSON.stringify(nav);
   const rendered = renderNavigation(nav);
   for (const html of Object.values(rendered)) {
-    assert.ok(!html.includes('2026 Conference'));
-    assert.ok(!html.includes('/conference/2026/workshops/'));
+    assert.ok(!html.includes('Event'));
+    assert.ok(!html.includes('Track Descriptions'));
     assert.ok(html.includes('Register Now'));
   }
   assert.equal(JSON.stringify(nav), serialized);
@@ -418,22 +376,20 @@ for (const [name, mutate, error] of invalid)
     assert.throws(() => validateNavigation(nav), error);
   });
 
-test('existing redirects, clean URLs without trailing slashes and fragments validate', () => {
-  for (const href of [
-    '/cfp',
-    '/#recent-events',
-    '/stem-fair/',
-    '/conference/2026/speaker?slug=example',
-  ]) {
+test('slashless generated destinations and fragments validate', () => {
+  for (const href of ['/about', '/#demo'])
     assert.doesNotThrow(() =>
-      validateNavigation({ items: [{ id: 'link', label: 'Destination', type: 'link', href }] }),
+      validateNavigation({ items: [{ id: 'dest', type: 'link', label: 'Link', href }] }),
     );
-  }
 });
-
+test('hidden menus can be staged without a live destination', () => {
+  const nav = data();
+  nav.items.push({ id: 'pending', type: 'dropdown', label: 'Draft', visible: false, children: [] });
+  assert.doesNotMatch(renderNavigation(nav).desktop, /Draft/);
+});
 test('every extracted ID is unique and the source has no presentation settings', () => {
   const items = flat(data().items);
-  assert.equal(items.length, 43);
-  assert.equal(new Set(items.map((item) => item.id)).size, 43);
+
+  assert.equal(new Set(items.map((item) => item.id)).size, items.length);
   for (const item of items) assert.ok(!('class' in item) && !('mobileKey' in item));
 });

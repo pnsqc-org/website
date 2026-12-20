@@ -18,8 +18,10 @@
     const day = today.getDate();
 
     return (
-      periods.find(
-        (period) => month < period.month || (month === period.month && day <= period.day),
+      periods.find((period) =>
+        period.deadline
+          ? today.getTime() <= Date.parse(period.deadline)
+          : month < period.month || (month === period.month && day <= period.day),
       ) || regular
     );
   };

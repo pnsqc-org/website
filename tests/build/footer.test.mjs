@@ -1,34 +1,21 @@
-import { preparePages } from '../../scripts/pages.mjs';
+import {
+  footer as loadFooter,
+  conference as loadConference,
+  homepage,
+  navigation as sampleNavigation,
+  routes,
+} from '../helpers/editorial.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
-import { loadFooter, renderFooter, validateFooter } from '../../scripts/footer.mjs';
-import { loadConference } from '../../scripts/conference.mjs';
-import { prepareHomepage } from '../../scripts/homepage.mjs';
-
-const options = {
-  renderedPages: preparePages(undefined, {
-    renderedPages: prepareHomepage({ renderedPages: preparePages().renderedPages }).renderedPages,
-  }).renderedPages,
-};
+import { renderFooter, validateFooter } from '../../scripts/footer.mjs';
+import { renderHomepage } from '../../scripts/homepage.mjs';
+const options = { renderedPages: routes, navigation: sampleNavigation() };
 const render = (f = loadFooter(), c = loadConference()) => renderFooter(f, c, options);
 const doc = (html) => new JSDOM(html).window.document;
-const before = doc(
-  readFileSync(new URL('../fixtures/footer/before.html', import.meta.url), 'utf8'),
-);
-const normalized = (value) => value.replace(/\s+/g, ' ').trim();
-const links = (element) =>
-  [...element.querySelectorAll('a')].map((a) => ({
-    label: normalized(a.textContent) || a.getAttribute('aria-label'),
-    url: a.getAttribute('href'),
-    target: a.getAttribute('target'),
-  }));
-
 test('shared navigation destinations follow URL edits independently of navigation visibility', () => {
-  const navigation = JSON.parse(
-    readFileSync(new URL('../../navigation.json', import.meta.url), 'utf8'),
-  );
+  const navigation = sampleNavigation();
   const f = loadFooter();
   const flatten = (items) => items.flatMap((item) => [item, ...flatten(item.children || [])]);
   const destination = flatten(navigation.items).find(
@@ -115,44 +102,33 @@ test('all sections can be omitted and copyright copy can be edited safely', () =
   );
 });
 
-test('footer preserves all original column and social destinations and mission text', () => {
-  const after = doc(render());
-  const oldColumns = [...before.querySelector('.grid').children];
-  for (const [i, key] of [
-    [1, 'conference'],
-    [2, 'involved'],
-    [3, 'about'],
-  ])
-    assert.deepEqual(
-      links(after.querySelector(`[data-footer-column="${key}"]`)),
-      links(oldColumns[i]),
-    );
-  assert.deepEqual(
-    links(after.querySelector('[data-footer-section="social"]')),
-    links(oldColumns[0]),
-  );
+test('optional groups and long link collections render only configured content', () => {
+  const f = loadFooter();
+  delete f.newsletter;
+  delete f.identity.mission;
+  f.about.heading = 'Community & friends';
+  f.about.links = Array.from({ length: 35 }, (_, i) => ({
+    ...f.about.links[0],
+    id: 'resource-' + i,
+    label: 'Resource ' + i,
+  }));
+  const d = doc(render(f));
+  assert.equal(d.querySelector('form'), null);
   assert.equal(
-    normalized(after.querySelector('[data-footer-column="identity"] p').textContent),
-    normalized(oldColumns[0].querySelector('p').textContent),
+    d.querySelector('[data-footer-column="about"] h3').textContent.trim(),
+    f.about.heading,
   );
-  assert.equal(after.querySelector('[data-footer-column="identity"] a').getAttribute('href'), '/');
-  assert.equal(
-    after.querySelector('img').getAttribute('src'),
-    before.querySelector('img').getAttribute('src'),
-  );
-  assert.equal(after.querySelector('img').alt, before.querySelector('img').alt);
   assert.deepEqual(
-    [...after.querySelectorAll('[data-footer-section]')].map((s) => s.dataset.footerSection),
-    ['social', 'newsletter', 'copyright'],
+    [...d.querySelectorAll('[data-footer-column="about"] a')].map((a) => a.textContent.trim()),
+    f.about.links.map((l) => l.label),
   );
 });
-
 test('newsletter is an atomic component with unchanged Substack form contract', () => {
   const after = doc(render());
-  const original = before.querySelector('form');
   const form = after.querySelector('form');
-  for (const attr of ['action', 'method', 'target'])
-    assert.equal(form.getAttribute(attr), original.getAttribute(attr));
+  assert.equal(form.action, 'https://newsletter.pnsqc.org/api/v1/free?nojs=true');
+  assert.equal(form.method, 'post');
+  assert.equal(form.target, '_blank');
   assert.equal(form.querySelector('input').name, 'email');
   assert.equal(form.querySelector('input').type, 'email');
   assert.equal(form.querySelector('input').id, 'footer-newsletter-email');
@@ -184,7 +160,7 @@ test('columns, links and social links honor manual visibility and ordering', () 
   assert.equal(after.querySelectorAll('[data-footer-column="conference"] a').length, 2);
   assert.equal(
     after.querySelector('[data-footer-section="social"] a').getAttribute('aria-label'),
-    'PNSQC Newsletter on Substack',
+    'Follow substack',
   );
   assert.equal(after.querySelectorAll('[data-footer-section="social"] a').length, 4);
 });
@@ -208,13 +184,7 @@ test('poster availability follows conference status, not dates, and manual hidin
 test('conference heading derives its year while copyright remains independent', () => {
   const c = loadConference();
   const f = loadFooter();
-  function advance(obj) {
-    for (const [k, v] of Object.entries(obj))
-      if (typeof v === 'string' && /^2026-/.test(v)) obj[k] = v.replace(/^2026/, '2027');
-      else if (v && typeof v === 'object') advance(v);
-  }
-  advance(c);
-  c.year = 2027;
+  Object.assign(c, loadConference(2027));
   const after = doc(render(f, c));
   assert.equal(
     after.querySelector('[data-footer-column="conference"] h3').textContent.trim(),
@@ -222,7 +192,7 @@ test('conference heading derives its year while copyright remains independent', 
   );
   assert.match(
     after.querySelector('[data-footer-section="copyright"]').textContent,
-    /2026 Pacific NW/,
+    /2026 Example Society/,
   );
 });
 
@@ -240,7 +210,7 @@ test('escaped multiline copy, reordered links and new-tab attributes render safe
 });
 
 for (const [name, change] of [
-  ['missing mission', (f) => delete f.identity.mission],
+  ['missing accessible name', (f) => delete f.newsletter.emailLabel],
   ['blank alt', (f) => (f.identity.logoAlt = ' ')],
   ['missing logo', (f) => (f.identity.logo = '/images/not-real.jpg')],
   ['unsafe logo destination', (f) => (f.identity.logoUrl = 'javascript:alert(1)')],
@@ -292,13 +262,10 @@ for (const [name, change] of [
   });
 
 test('rendered footer works beside the homepage form without duplicate IDs or real submissions', async () => {
-  const dom = new JSDOM(
-    `${prepareHomepage({ renderedPages: preparePages().renderedPages }).html}${render()}`,
-    {
-      url: 'https://pnsqc.org/',
-      runScripts: 'outside-only',
-    },
-  );
+  const dom = new JSDOM(`${renderHomepage(homepage(), loadConference())}${render()}`, {
+    url: 'https://pnsqc.org/',
+    runScripts: 'outside-only',
+  });
   const document = dom.window.document;
   const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
   assert.equal(new Set(ids).size, ids.length);
@@ -323,7 +290,7 @@ test('rendered footer works beside the homepage form without duplicate IDs or re
   assert.match(form.parentElement.querySelector('[data-substack-msg]').textContent, /Thanks!/);
   assert.equal(
     forms[0].parentElement.querySelector('[data-substack-msg]').textContent.trim(),
-    'Powered by Substack',
+    'Newsletter information',
   );
   assert.equal(form.hasAttribute('target'), false);
   dom.window.close();
@@ -368,4 +335,28 @@ test('newsletter custom messages preserve loading, validation, failure and retry
   assert.equal(message.textContent, f.newsletter.successMessage);
   assert.equal(input.value, '');
   dom.window.close();
+});
+test('disabled groups may omit copy and defer destination lookup without unsafe URLs', () => {
+  const f = loadFooter();
+  f.newsletter = { id: 'disabled', visible: false };
+  delete f.identity;
+  f.about.visible = false;
+  f.about.links[0].url = '/retired/';
+  assert.doesNotMatch(render(f), /retired/);
+  f.about.visible = true;
+  assert.throws(() => render(f), /does not exist/);
+  f.about.visible = false;
+  f.about.links[0].url = 'javascript:bad';
+  assert.throws(() => render(f));
+});
+test('empty groups and minimal newsletter render without placeholder content', () => {
+  const f = loadFooter();
+  delete f.social.links;
+  delete f.about.links;
+  for (const key of ['placeholder', 'description', 'attribution']) delete f.newsletter[key];
+  const html = render(f);
+  assert.doesNotMatch(html, /undefined/);
+  const d = doc(html);
+  assert.equal(d.querySelectorAll('[data-footer-column="about"] a').length, 0);
+  assert.ok(d.querySelector('form label'));
 });

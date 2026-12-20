@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { loadFooter, renderFooter } from './footer.mjs';
+import { preparePages, pageRouteStubs } from './pages.mjs';
+import { footer as sampleFooter } from '../tests/helpers/editorial.mjs';
 import { prepareHomepage } from './homepage.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,8 +21,10 @@ if (baseline && existsSync(path.join(out, 'before.html')))
   );
 const browser = await chromium.launch();
 const metrics = [];
-const home = prepareHomepage();
-const render = (data) => renderFooter(data, home.conference, { renderedPages: home.renderedPages });
+const home = prepareHomepage({ renderedPages: pageRouteStubs() });
+const { renderedPages } = preparePages(undefined, { renderedPages: home.renderedPages });
+const config = loadFooter();
+const render = (data) => renderFooter(data, home.conference, { renderedPages });
 if (!baseline) {
   const normalize = (html) => html.replace(/\s+/g, ' ').trim();
   const expected = normalize(render(loadFooter()));
@@ -88,30 +92,41 @@ try {
         const accessibility = await new AxeBuilder({ page }).include('footer').analyze();
         assert.deepEqual(accessibility.violations, [], `Footer accessibility at ${width}/${theme}`);
         assert.equal(result.overflow, false, `Overflow at ${width}/${theme}`);
-        assert.equal(result.columns.length, 4);
+        const columns = ['identity', 'conference', 'involved', 'about'].filter(
+          (key) => config[key]?.visible,
+        );
+        assert.equal(result.columns.length, columns.length);
         const rows = new Set(result.columns.map((r) => Math.round(r.y)));
-        assert.equal(rows.size, width >= 1024 ? 1 : 2, `Wrong column layout at ${width}`);
-        assert.equal(result.sections.length, 3);
+        assert.equal(
+          rows.size,
+          width >= 1024 ? Math.min(1, columns.length) : Math.ceil(columns.length / 2),
+        );
+        assert.equal(
+          result.sections.length,
+          ['social', 'newsletter', 'copyright'].filter((k) => config[k]?.visible).length,
+        );
         let bottom = result.grid.bottom;
         for (const section of result.sections) {
           assert.ok(section.y >= bottom - 1);
-          assert.ok(Math.abs(section.width - result.grid.width) < 2);
+          if (columns.length) assert.ok(Math.abs(section.width - result.grid.width) < 2);
           bottom = section.bottom;
         }
         assert.deepEqual(
           await footer
             .locator('[data-footer-column]')
             .evaluateAll((els) => els.map((el) => el.dataset.footerColumn)),
-          ['identity', 'conference', 'involved', 'about'],
+          columns,
         );
-        const input = await footer.locator('input').boundingBox();
-        const button = await footer.locator('button').boundingBox();
-        assert.ok(input.height >= 44 && button.height >= 44);
-        assert.ok(
-          width < 640 ? button.y >= input.y + input.height : button.x >= input.x + input.width,
-        );
+        if (config.newsletter?.visible) {
+          const input = await footer.locator('input').boundingBox();
+          const button = await footer.locator('button').boundingBox();
+          assert.ok(input.height >= 44 && button.height >= 44);
+          assert.ok(
+            width < 640 ? button.y >= input.y + input.height : button.x >= input.x + input.width,
+          );
+        }
         const focusable = footer.locator('a, input, button');
-        await focusable.first().focus();
+        if (await focusable.count()) await focusable.first().focus();
         for (let i = 0; i < (await focusable.count()); i++) {
           assert.ok(
             await focusable.nth(i).evaluate((el) => el === document.activeElement),
@@ -127,7 +142,9 @@ try {
         assert.ok(targets.every((height) => height >= 44));
         // Exercise actual rendering for hidden columns and unusually long editorial text.
         for (const count of [4, 3, 2, 1, 0]) {
-          const data = loadFooter();
+          const data = sampleFooter();
+          data.conference.links[0].destination = 'custom';
+          data.conference.links[0].url = '/';
           ['identity', 'conference', 'involved', 'about'].forEach((key, i) => {
             data[key].visible = i < count;
           });

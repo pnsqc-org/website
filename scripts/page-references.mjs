@@ -38,6 +38,7 @@ export function resolvePageReferences(page, options = {}) {
           Object.hasOwn(values, key) && key !== 'pricingJson',
           `unsupported page conference reference ${key}`,
         );
+        check(Boolean(values[key]), `missing conference value for page reference ${key}`);
         return values[key];
       });
     if (Array.isArray(value)) return value.map(walk);

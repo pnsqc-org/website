@@ -1,4 +1,5 @@
-import { loadConference, pricingPeriods } from '../../scripts/conference.mjs';
+import { conference as loadConference } from '../helpers/editorial.mjs';
+import { pricingPeriods } from '../../scripts/conference.mjs';
 // @vitest-environment jsdom
 
 import assert from 'node:assert/strict';
@@ -527,8 +528,28 @@ test('sponsor directory handles absent roots, missing endpoints, non-ok response
   assert.equal(document.querySelector('[data-sponsor-empty]').hidden, false);
 });
 
-async function loadPricingPeriod() {
+async function loadPricingPeriod(conference = loadConference()) {
   const table = document.querySelector('.pricing-table');
-  if (table) table.dataset.conferencePricing = JSON.stringify(pricingPeriods(loadConference()));
+  if (table) table.dataset.conferencePricing = JSON.stringify(pricingPeriods(conference));
   await importFreshSrcModule('pricing-period.js');
 }
+test('a prior-year sale expires at the configured instant', async () => {
+  vi.useFakeTimers();
+  const c = loadConference();
+  c.registration.superEarlyBirdDeadline = '2025-12-31T23:59:59-08:00';
+  for (const [instant, label] of [
+    ['2026-01-01T07:59:59Z', 'Super Early Bird'],
+    ['2026-01-01T08:00:00Z', 'Early Bird'],
+  ]) {
+    resetDom(
+      '<span data-pricing-period-badge></span><table class="pricing-table"><tbody><tr><td>A</td><td>B</td><td>C</td><td>D</td></tr></tbody></table>',
+    );
+    vi.setSystemTime(new Date(instant));
+    await loadPricingPeriod(c);
+    assert.ok(
+      document
+        .querySelector('[data-pricing-period-badge]')
+        .textContent.startsWith(label + ' pricing'),
+    );
+  }
+});

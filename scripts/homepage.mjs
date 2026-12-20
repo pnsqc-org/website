@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { escapeHtml, validateNavigation } from './navigation.mjs';
+import { escapeHtml, validateHref } from './navigation.mjs';
 import {
   loadConference,
   validateConference,
@@ -27,22 +27,20 @@ const render = (html, values, raw = {}) =>
 export function validateUrl(
   value,
   location,
-  { srcDir = path.join(root, 'src'), renderedPages = {}, deferHomepageFragments = false } = {},
+  {
+    srcDir = path.join(root, 'src'),
+    renderedPages = {},
+    deferHomepageFragments = false,
+    visible = true,
+  } = {},
 ) {
   if (deferHomepageFragments && value.startsWith('/#')) value = '/';
-  validateNavigation(
-    {
-      items: [
-        {
-          id: 'validation-link',
-          label: location,
-          type: 'link',
-          href: value,
-          external: /^https?:\/\//i.test(value),
-        },
-      ],
-    },
-    { srcDir, renderedPages },
+  validateHref(
+    { type: 'link', href: value, external: /^https?:\/\//i.test(value) },
+    location,
+    srcDir,
+    renderedPages,
+    visible,
   );
 }
 export function validateHomepage(home, c, options = {}) {
@@ -65,8 +63,10 @@ export function validateHomepage(home, c, options = {}) {
       throw new Error(`${location}: unique stable ID required.`);
     ids.add(item.id);
   };
-  const field = (value, rule, location) => {
+  const field = (value, rule, location, visible) => {
+    if ((!visible || rule.required === false) && (value == null || value === '')) return;
     plain(value, location);
+    if (!visible && rule.kind === 'text') return;
     const resolved = resolveReferences(value, c);
     if (rule.kind === 'emailUrl') {
       if (!/^mailto:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(resolved))
@@ -77,13 +77,19 @@ export function validateHomepage(home, c, options = {}) {
         (!resolved.startsWith('/images/') || !/\.(jpg|jpeg|png|webp|gif)$/i.test(resolved))
       )
         throw new Error(`${location}: select a local image.`);
-      validateUrl(resolved, location, options);
+      validateUrl(resolved, location, { ...options, visible });
     }
   };
   for (const [i, section] of home.sections.entries()) {
     const location = `homepage.sections[${i}]`;
-    if (!section || !Object.hasOwn(homepageFields, section.type) || types.has(section.type))
-      throw new Error(`${location}: supported section type required, at most one of each.`);
+    if (
+      !section ||
+      !Object.hasOwn(homepageFields, section.type) ||
+      (section.type !== 'explore' && types.has(section.type))
+    )
+      throw new Error(
+        `${location}: supported section type required, at most one of each except Explore.`,
+      );
     types.add(section.type);
     id(section, location);
     if (typeof section.visible !== 'boolean')
@@ -95,8 +101,8 @@ export function validateHomepage(home, c, options = {}) {
     for (const [key, rule] of Object.entries(schema)) {
       const value = section[key];
       if (['cards', 'benefits'].includes(rule.kind)) {
-        if (!Array.isArray(value) || !value.length || value.length > 12)
-          throw new Error(`${location}.${key}: include 1–12 items.`);
+        if (value === undefined) continue;
+        if (!Array.isArray(value)) throw new Error(`${location}.${key}: expected a list.`);
         for (const item of value) {
           id(item, `${location}.${key}`);
           const keys =
@@ -112,21 +118,26 @@ export function validateHomepage(home, c, options = {}) {
             )
               throw new Error('Card: supported variant and boolean visibility required.');
             for (const k of ['url', 'eyebrow', 'heading', 'description', 'label'])
-              field(item[k], { kind: k === 'url' ? 'url' : 'text' }, `${location}.${key}.${k}`);
-          } else field(item.text, { kind: 'text' }, `${location}.${key}.text`);
+              field(
+                item[k],
+                { kind: k === 'url' ? 'url' : 'text', required: k === 'url' || k === 'heading' },
+                `${location}.${key}.${k}`,
+                section.visible && item.visible,
+              );
+          } else field(item.text, { kind: 'text' }, `${location}.${key}.text`, section.visible);
         }
-      } else field(value, rule, `${location}.${key}`);
+      } else field(value, rule, `${location}.${key}`, section.visible);
     }
   }
-  if (home.sections[0]?.type !== 'hero' || home.sections[0].visible !== true)
-    throw new Error('homepage: keep one visible hero first for the page heading.');
+  if (!home.sections.some((section) => section.type === 'hero' && section.visible))
+    throw new Error('homepage: keep one visible hero for the page heading.');
   for (const [label, url] of [
     ['venue.mapUrl', c.venue.mapUrl],
     ...['registration', 'cfp', 'poster'].flatMap((k) =>
       ['url', 'pageUrl'].map((f) => [`${k}.${f}`, c[k][f]]),
     ),
   ])
-    validateUrl(url, label, options);
+    if (url) validateUrl(url, label, options);
   return home;
 }
 export function renderHomepage(home, c) {
@@ -150,12 +161,19 @@ export function renderHomepage(home, c) {
       const raw = {};
       if (section.type === 'hero') raw.countdown = countdown;
       if (section.type === 'explore')
-        raw.cards = section.cards
+        raw.cards = (section.cards ?? [])
           .filter((card) => card.visible)
-          .map((card) => render(template(`card-${card.variant}`), resolveValues(card)))
+          .map((card) =>
+            render(template(`card-${card.variant}`), {
+              eyebrow: '',
+              description: '',
+              label: '',
+              ...resolveValues(card),
+            }),
+          )
           .join('\n');
       if (section.type === 'poster')
-        raw.benefits = section.benefits
+        raw.benefits = (section.benefits ?? [])
           .map((item, i) =>
             render(template('benefit'), {
               text: resolveReferences(item.text, c),
@@ -164,7 +182,21 @@ export function renderHomepage(home, c) {
           )
           .join('\n');
       return renderConferenceReferences(
-        render(template(section.type), resolveValues(section), raw),
+        render(
+          template(section.type).replace(
+            /^<(\w+)/,
+            `<$1 data-home-section="${escapeHtml(section.id)}"`,
+          ),
+          {
+            ...Object.fromEntries(
+              Object.entries(homepageFields[section.type])
+                .filter(([, rule]) => rule.required === false)
+                .map(([key]) => [key, '']),
+            ),
+            ...resolveValues(section),
+          },
+          raw,
+        ),
         c,
       );
     })

@@ -338,10 +338,12 @@ test('all approved block renderers exist and payment amounts cannot be supplied 
   assert.deepEqual(Object.keys(blockRegistry).sort(), [
     'call-to-action',
     'card-grid',
+    'document-list',
     'image-and-text',
     'information-list',
     'newsletter',
     'payment-links',
+    'people-cards',
     'recent-events',
     'rich-text',
     'sponsors',

@@ -9,8 +9,13 @@ import {
   countdownStages,
 } from './conference.mjs';
 
-import { validateUrl } from './content-validation.mjs';
-import { buttons, validateButtons } from './page-buttons.mjs';
+import {
+  validateUrl,
+  richText,
+  knownFields,
+  requireValue as check,
+} from './content-validation.mjs';
+import { buttons, validateButtons, identity } from './page-buttons.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const homepageFields = JSON.parse(
@@ -25,6 +30,28 @@ const render = (html, values, raw = {}) =>
     if (!Object.hasOwn(values, key)) throw new Error(`Template field missing: ${key}`);
     return escapeHtml(values[key]);
   });
+// Source selection stays developer-owned and independent of the active conference.
+const sponsorFeeds = new Map([[2026, 'https://api.meetinghand.com/api/events/pnsqc-2026']]);
+const directory = (b) => b.type === 'sponsors' && b.presentation === 'directory';
+
+function validateTiers(section, c) {
+  check(Array.isArray(section.tiers ?? []), 'expected a list of sponsor tiers');
+  const names = new Set();
+  for (const tier of section.tiers ?? []) {
+    knownFields(tier, ['id', 'visible', 'name', 'heading', 'size'], 'sponsor tier');
+    identity(tier, c);
+    const active = section.visible && tier.visible;
+    if (active || tier.name) plain(tier.name, 'sponsor tier name');
+    if (active || tier.heading) plain(tier.heading, 'sponsor tier heading');
+    if (tier.size !== undefined) check(['S', 'M', 'L'].includes(tier.size), 'invalid sponsor size');
+    if (active) {
+      const key = tier.name.trim().replace(/\s+/g, ' ').toLowerCase();
+      check(!names.has(key), 'duplicate sponsor tier');
+      names.add(key);
+    }
+  }
+}
+
 export function validateTemplate(section, c, options) {
   const ids = options.ids;
   const id = (item, location) => {
@@ -64,7 +91,18 @@ export function validateTemplate(section, c, options) {
       throw new Error(`${location}: unsupported field ${key}.`);
   for (const [key, rule] of Object.entries(schema)) {
     const value = section[key];
-    if (rule.kind === 'buttons')
+    if (rule.kind === 'sponsorMode')
+      check(
+        value === undefined || ['featured', 'directory'].includes(value),
+        'invalid sponsor presentation',
+      );
+    else if (rule.kind === 'sponsorSource')
+      check(sponsorFeeds.has(value ?? 2026), 'unsupported sponsor source year');
+    else if (rule.kind === 'tiers') validateTiers(section, options);
+    else if (directory(section) && key === 'heading' && !value) continue;
+    else if (directory(section) && key === 'emptyText') {
+      if (section.visible || value) richText(resolveReferences(value || '', c), options);
+    } else if (rule.kind === 'buttons')
       validateButtons(resolveButtons(value, c), { ...options, visible: section.visible });
     else if (['cards', 'benefits'].includes(rule.kind)) {
       if (value === undefined) continue;
@@ -95,7 +133,7 @@ export function validateTemplate(section, c, options) {
     } else field(value, rule, `${location}.${key}`, section.visible);
   }
 }
-export function renderTemplate(section, c, primary = false) {
+export function renderTemplate(section, c, primary = false, context = {}) {
   const resolveValues = (values) =>
     Object.fromEntries(
       Object.entries(values)
@@ -113,6 +151,41 @@ export function renderTemplate(section, c, primary = false) {
   const colors = ['bg-pnsqc-cyan', 'bg-purple-400', 'bg-emerald-400', 'bg-pnsqc-gold'];
   const raw = { buttons: buttons(resolveButtons(section.buttons, c)) };
   let source = template(section.type);
+  if (section.type === 'sponsors') {
+    const full = directory(section);
+    raw.endpoint = escapeHtml(sponsorFeeds.get(section.sourceYear ?? 2026));
+    raw.statusClass = full
+      ? 'mx-auto mb-10 max-w-2xl text-center text-xl font-semibold text-white sm:text-2xl'
+      : 'sr-only';
+    raw.status = full ? 'Loading sponsors...' : '';
+    if (full) {
+      const empty = richText(resolveReferences(section.emptyText, c), context);
+      raw.tiers = (section.tiers ?? [])
+        .filter((t) => t.visible)
+        .map((t) =>
+          render(
+            template('sponsor-tier'),
+            { name: t.name, heading: resolveReferences(t.heading, c), size: t.size || 'M' },
+            { empty },
+          ),
+        )
+        .join('\n');
+      const intro =
+        (section.eyebrow ? '<p class="text-pnsqc-cyan">{{eyebrow}}</p>' : '') +
+        (section.heading ? '<h2 class="text-2xl font-bold">{{heading}}</h2>' : '') +
+        (section.description ? '<p>{{description}}</p>' : '');
+      const help = section.helpText ? '<p>{{helpText}}</p>' : '';
+      source = source.replace(
+        '{{sponsorContent}}',
+        '<div class="space-y-8" data-sponsor-tier-list>' +
+          intro +
+          '{{tiers}}' +
+          help +
+          (raw.buttons ? '<div class="flex flex-wrap gap-4">{{buttons}}</div>' : '') +
+          '</div><div class="hidden" aria-hidden="true" data-sponsor-templates></div>',
+      );
+    } else source = source.replace('{{sponsorContent}}', () => template('sponsor-featured'));
+  }
   if (['recent-events', 'sponsors', 'newsletter'].includes(section.type))
     source = source.replace(
       '{{heading}}',

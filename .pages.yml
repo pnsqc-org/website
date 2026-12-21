@@ -122,6 +122,10 @@ content:
         blocks:
           - name: 'rich-text'
             component: 'rich-text-block'
+          - name: 'document-list'
+            component: document-list-block
+          - name: 'people-cards'
+            component: people-cards-block
           - name: 'call-to-action'
             component: 'call-to-action-block'
           - name: 'card-grid'
@@ -1369,6 +1373,10 @@ content:
             component: newsletter-block
           - name: 'rich-text'
             component: 'rich-text-block'
+          - name: 'document-list'
+            component: document-list-block
+          - name: 'people-cards'
+            component: people-cards-block
           - name: 'call-to-action'
             component: 'call-to-action-block'
           - name: 'card-grid'
@@ -1535,6 +1543,98 @@ content:
           min: 1
 
 components:
+
+  document-list-block:
+    label: Document List
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: heading, type: string }
+      - { name: anchor, type: string, description: 'Optional stable link anchor for the heading.' }
+      - { name: introduction, type: text }
+      - { name: showCount, label: Show document count, type: boolean, default: true }
+      - { name: countLabel, label: Text after the number, type: string }
+      - name: documents
+        component: document-entry
+        list:
+          collapsible:
+            summary: '{fields.title}'
+        default: []
+  document-entry:
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: title, type: string, required: true }
+      - { name: description, type: text }
+      - { name: filename, label: Displayed filename, type: string }
+      - { name: url, label: Document URL, type: string, description: 'Paste a public URL or select a document below. Use only one.' }
+      - name: file
+        label: Managed document
+        type: file
+        options: { media: documents, extensions: [pdf, docx, pptx] }
+      - { name: label, label: Link text, type: string }
+      - { name: newTab, label: Open in a new tab, type: boolean, default: true }
+  people-cards-block:
+    label: People Cards
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: heading, type: string }
+      - { name: anchor, type: string, description: 'Optional stable link anchor for the heading.' }
+      - { name: introduction, type: text }
+      - { name: presentation, type: select, default: profiles, options: { values: [profiles, roster] } }
+      - name: people
+        component: person-entry
+        list:
+          collapsible:
+            summary: '{fields.name}'
+        default: []
+      - { name: spaceBefore, type: select, options: { values: [compact, section] } }
+      - { name: closing, label: Closing paragraph, type: text }
+      - name: linkTargets
+        label: Biography link preferences
+        type: object
+        list: true
+        default: []
+        fields:
+          - { name: url, type: string, required: true }
+          - { name: newTab, type: boolean, default: false }
+  person-entry:
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: name, label: Display name, type: string, required: true }
+      - { name: role, label: Organizational role, type: string }
+      - { name: title, label: Professional title, type: string }
+      - { name: affiliation, type: string }
+      - { name: photo, component: page-image, required: false }
+      - name: bioRef
+        label: Existing biography
+        type: reference
+        required: false
+        options:
+          collection: author-bios
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: 'name,slug'
+      - name: biography
+        label: Biography for this group
+        type: text
+        description: 'Optional Markdown. When provided this replaces the referenced biography on this card only.'
+      - { name: url, label: Optional destination, type: string }
+      - { name: label, label: Link text, type: string }
+  sponsor-tier:
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: name, label: MeetingHand level name, type: string, required: true }
+      - { name: heading, label: Display heading, type: string, required: true }
+      - { name: size, label: Default logo size, type: select, default: M, options: { values: [S, M, L] } }
   recent-events-block:
     label: 'Recent events'
     type: object
@@ -1608,12 +1708,25 @@ components:
         pattern:
           regex: "^(?:[^<>]*\\S[^<>]*)?$"
           message: 'Enter nonblank plain text without HTML.'
+      - name: presentation
+        type: select
+        default: featured
+        options: { values: [featured, directory] }
+        description: 'Featured shows the Platinum panel. Directory shows the levels selected below.'
+      - { name: sourceYear, label: Sponsor data year, type: number, default: 2026, readonly: true }
+      - name: tiers
+        label: Directory levels
+        component: sponsor-tier
+        list:
+          collapsible:
+            summary: '{fields.heading}'
+        default: []
       - name: 'heading'
-        label: 'Heading'
+        label: 'Heading (required for featured)'
         type: 'string'
-        required: true
+        required: false
         pattern:
-          regex: "^[^<>]*\\S[^<>]*$"
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
           message: 'Enter nonblank plain text without HTML.'
       - name: 'description'
         label: 'Description'
@@ -2262,6 +2375,8 @@ components:
         type: 'text'
         required: false
         description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
+      - { name: layout, type: select, default: stacked, options: { values: [stacked, horizontal] } }
+      - { name: afterText, label: Text after buttons, type: text, description: 'Optional Markdown.' }
       - name: 'buttons'
         component: 'page-button'
         list: true

@@ -1,14 +1,15 @@
 # Website migration inventory
 
-The approved informational migration now has 17 records in `content/pages/`, alongside
+Website Pages now contains 22 managed records. The latest three reuse the shared header, calls to action, Document List, People Cards and Sponsors. Their original sources are available in Git history. Public paths are unchanged.
+
+The earlier informational migration added 17 records in `content/pages/`, alongside
 the existing Volunteer and Donate records. Their former source HTML is preserved in
 `tests/fixtures/pages/informational/` for regression comparisons. Public routes remain
 unchanged. The assessment and proposal below are retained as the pre-implementation
 inventory; the new Table block and shared presentation extensions were approved.
 
 Author Resources uses the explicitly approved centralized October 12–14 dates.
-Other existing annual wording and document versions are preserved. Board/Organization,
-Innovation Day speakers, student committee/ambassadors and news remain deferred.
+Other existing annual wording and document versions are preserved. Innovation Day speakers, student committee/ambassadors and news remain deferred.
 No production, hosting, dependency, commit or push changes are part of this work.
 
 Local baseline and comparison artifacts are under `.cache/informational-migration/`.
@@ -46,7 +47,7 @@ governance review permissions and preserve outgoing conference settings before r
 | `/`                                                    | Shared website component / specialized homepage editor | Retain existing homepage blocks and integrations                                    |
 | `/about/`                                              | General CMS candidate                                  | Initial text, image/text, cards and information lists; verify presentation          |
 | `/about/contact/`                                      | General CMS candidate                                  | Initial information lists and email links                                           |
-| `/about/board_organization/`                           | Specialized people collection candidate                | Future person-grid and biography support                                            |
+| `/about/board_organization/` | Website Pages | People Cards for roster and profiles, with optional biography references |
 | `/about/governance/cancellation-policy/`               | General CMS candidate                                  | Initial text blocks; preserve policy wording                                        |
 | `/about/governance/code-of-conduct/`                   | General CMS candidate                                  | Initial text blocks                                                                 |
 | `/about/governance/conflict-of-interest-policy/`       | General CMS candidate                                  | Requires reusable table support                                                     |
@@ -62,7 +63,7 @@ governance review permissions and preserve outgoing conference settings before r
 | `/conference/2026/keynotes-invited-speakers/`          | External integration                                   | Future approved program/person-directory block                                      |
 | `/conference/2026/paper-presenters/`                   | External integration                                   | Retain program/profile relationships                                                |
 | `/conference/2026/workshops/`                          | External integration                                   | Future approved program-directory block                                             |
-| `/conference/2026/sponsors/`                           | External integration                                   | Future approved sponsor-feed block                                                  |
+| `/conference/2026/sponsors/` | Website Pages | Sponsors directory backed by the 2026 MeetingHand feed |
 | `/conference/2026/at-a-glance/`                        | Developer application                                  | Schedule, filters, room map and modal behavior                                      |
 | `/conference/2026/author-resources/`                   | General CMS candidate                                  | Conference reference and resource/download support needed                           |
 | `/conference/2026/poster/`                             | General CMS candidate                                  | Conference reference and promotional presentation support needed                    |
@@ -72,7 +73,7 @@ governance review permissions and preserve outgoing conference settings before r
 | `/innovation-day/student-committee-and-ambassadors/`   | Specialized people collection candidate                | Future person-grid support                                                          |
 | `/innovation-day/sponsors/`                            | General CMS candidate                                  | Requires table support                                                              |
 | `/innovation-day/news/`                                | Specialized news collection candidate                  | Future news cards and dated-entry schema                                            |
-| `/archive/proceedings/`                                | Historical archive                                     | Preserve proceedings; future resource-list editor possible                          |
+| `/archive/proceedings/` | Website Pages | Document List with visible count and independent YouTube promotion |
 | `/archive/2025/at-a-glance/`                           | Historical archive                                     | Retain archive data and schedule application                                        |
 | `/archive/2025/paper-presenters/`                      | Historical archive                                     | Retain author/presentation collections and relationships                            |
 | `/_program-detail/`                                    | Developer utility                                      | Preserve program-detail template and routing                                        |

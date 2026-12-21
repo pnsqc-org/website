@@ -143,6 +143,18 @@
     "buttons": {
       "kind": "buttons",
       "required": false
+    },
+    "presentation": {
+      "kind": "sponsorMode",
+      "required": false
+    },
+    "sourceYear": {
+      "kind": "sponsorSource",
+      "required": false
+    },
+    "tiers": {
+      "kind": "tiers",
+      "required": false
     }
   },
   "newsletter": {

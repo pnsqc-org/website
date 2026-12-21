@@ -1,3 +1,5 @@
+import { documentList } from './page-documents.mjs';
+import { peopleCards } from './page-people.mjs';
 import { loadConference } from './conference.mjs';
 import { homepageFields, validateTemplate, renderTemplate } from './template-components.mjs';
 import {
@@ -142,7 +144,12 @@ function integration(type, scripts = []) {
       validateTemplate({ ...b, visible: c.visible }, c.conference || loadConference(), c);
     },
     render(b, c) {
-      const html = renderTemplate(b, c.conference || loadConference(), c.primaryNewsletter === b);
+      const html = renderTemplate(
+        b,
+        c.conference || loadConference(),
+        c.primaryNewsletter === b,
+        c,
+      );
       return type === 'recent-events' && !c.homepage
         ? html.replace('data-carousel-track', 'data-carousel-track data-event-feed')
         : html;
@@ -150,6 +157,8 @@ function integration(type, scripts = []) {
   };
 }
 export const blockRegistry = {
+  'document-list': documentList,
+  'people-cards': peopleCards,
   'recent-events': integration('recent-events', ['recent-events-carousel']),
   sponsors: integration('sponsors', ['details-modal', 'sponsor-directory']),
   newsletter: integration('newsletter'),
@@ -203,15 +212,19 @@ export const blockRegistry = {
     },
   },
   'call-to-action': {
-    fields: ['description', 'buttons', 'tone'],
+    fields: ['description', 'buttons', 'tone', 'afterText', 'layout'],
     validate(b, c) {
       if (b.description !== undefined && b.description !== '') richText(b.description, c);
 
+      if (b.layout !== undefined) approved(b.layout, ['stacked', 'horizontal'], 'action layout');
+      if (b.afterText !== undefined && b.afterText !== '') richText(b.afterText, c);
       if (b.tone !== undefined) approved(b.tone, ['gold', 'cyan'], 'call to action tone');
       validateButtons(b.buttons, c);
     },
     render(b, c) {
-      return `<section class="mb-12 p-6 ${b.tone === 'cyan' ? 'bg-pnsqc-cyan/10 border border-pnsqc-cyan/20' : 'bg-pnsqc-blue/10 border border-pnsqc-gold/30'} rounded-lg">${heading(b, 'text-2xl font-bold text-white mb-2')}${paragraph(b.description, 'text-pnsqc-slate text-lg leading-relaxed mb-4', c)}<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">${buttons(b.buttons)}</div></section>`;
+      if (b.layout === 'horizontal')
+        return `<section class="mb-10 rounded-2xl border border-white/10 bg-white/5 p-6 gold-readable-surface--tinted"><div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div>${heading(b, 'text-2xl font-semibold text-white')}${paragraph(b.description, 'mt-2 max-w-2xl text-pnsqc-slate', c)}</div><div class="flex flex-wrap gap-3">${buttons(b.buttons)}</div></div>${paragraph(b.afterText, 'mt-4 text-pnsqc-slate', c)}</section>`;
+      return `<section class="mb-12 p-6 ${b.tone === 'cyan' ? 'bg-pnsqc-cyan/10 border border-pnsqc-cyan/20' : 'bg-pnsqc-blue/10 border border-pnsqc-gold/30'} rounded-lg">${heading(b, 'text-2xl font-bold text-white mb-2')}${paragraph(b.description, 'text-pnsqc-slate text-lg leading-relaxed mb-4', c)}<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">${buttons(b.buttons)}</div>${paragraph(b.afterText, 'mt-4 text-pnsqc-slate text-lg', c)}</section>`;
     },
   },
   'card-grid': {
@@ -380,7 +393,16 @@ export function validateBlocks(blocks, context) {
       'heading',
       !b.visible ||
         context.visible === false ||
-        ['rich-text', 'table', 'card-grid', 'information-list', 'image-and-text'].includes(b.type),
+        (b.type === 'sponsors' && b.presentation === 'directory') ||
+        [
+          'rich-text',
+          'table',
+          'card-grid',
+          'information-list',
+          'image-and-text',
+          'document-list',
+          'people-cards',
+        ].includes(b.type),
     );
     if (b.headingTone !== undefined) approved(b.headingTone, ['gold', 'white'], 'heading tone');
     if (b.paired !== undefined)
@@ -461,7 +483,11 @@ export function renderBlocks(blocks, context) {
       b.presentation === 'prose';
     if (prose && !nextProse) html += '</article>\n';
     if (!prose && nextProse) html += '<article class="page-content mt-12">\n';
-    const rendered = blockRegistry[b.type].render(b, { ...context, linkTargets: b.linkTargets });
+    const rendered = blockRegistry[b.type].render(b, {
+      ...context,
+      heading,
+      linkTargets: b.linkTargets,
+    });
     html +=
       (b.spaceBefore
         ? `<div class="${b.spaceBefore === 'section' ? 'mt-14' : 'mt-6'}">${rendered}</div>`

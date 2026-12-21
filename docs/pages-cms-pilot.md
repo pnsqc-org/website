@@ -536,7 +536,7 @@ The complete matching-reference inventory is in
 `homepage.json` contains `schemaVersion` and an ordered `sections` array. Every
 section has a stable `id`, an allowlisted `type`, a boolean `visible` and the fields
 of its component. Hero, Explore and Poster are exclusive to the homepage.
-Both selectors reference the same ten reusable definitions in `.pages.yml`.
+Both selectors reference the same twelve reusable definitions in `.pages.yml`.
 Register shared renderers and validators once in `scripts/page-blocks.mjs`.
 Template-backed components use `scripts/template-components.mjs` and
 `scripts/homepage-fields.json`. Button lists use `page-button` and
@@ -927,3 +927,14 @@ expanded-modal axe violations, and no overflow for the tested collection sizes.
 The full-site audit passed all 72 page/theme combinations with zero violations.
 Desktop and mobile screenshots were visually reviewed. Hosted CMS saves remain a
 manual acceptance step; no commits, pushes or deployments were performed.
+
+## Resource blocks and sponsor data
+
+Both the Homepage and Website Pages selectors use the same Document List and People Cards definitions. The registry in `scripts/page-blocks.mjs` passes the shared heading renderer, identifier set and URL context to both. The horizontal Call to Action layout and optional text after its buttons are shared too.
+
+- `scripts/page-documents.mjs` counts visible entries in each list. A visible item uses one URL or managed file. File references use the Documents media library. Removing a list entry changes only the page record.
+- `scripts/page-people.mjs` validates biography slugs against the matching `content/bios/<slug>/about.json` record. Direct Markdown wins over referenced plain text. Only biography text is inherited. A reference must resolve even when direct text overrides it. The board biographies differ from archive biographies, so their original wording is stored locally.
+- `scripts/template-components.mjs` resolves the sponsor feed from an allowlisted source year. Existing blocks without a source year retain the 2026 feed. Featured and directory layouts share the same outer template, client fetch, grouping, sanitization and dialog behavior. One visible directory controller is allowed per page. Directory names match MeetingHand after whitespace and case normalization. The display heading is independent.
+- For a future rollover, capture and review a sanitized static snapshot of the outgoing year's public sponsor categories and logos. Preserve the response shape used by `src/js/sponsor-directory.js`. Map that year to its stable local source, then register a separate allowlisted source for the next edition and update only the intended new or active records. Verify archived pages with network access disabled. No snapshot or rollover has been performed. The current 2026 feed remains live and can change upstream.
+
+Run `npm run build`, `npm test`, `npm run audit:a11y -- --skip-build` and `node scripts/check-informational-pages.mjs /archive/proceedings/ /about/board_organization/ /conference/2026/sponsors/`. The regression suite uses synthetic editorial changes and mocked MeetingHand responses. Original counts and copy are migration evidence only.

@@ -8,6 +8,19 @@ import {
   safeUrl,
 } from './content-validation.mjs';
 
+// An unselected optional media group can round-trip through Pages CMS as {}.
+function hasImage(image) {
+  return (
+    image !== undefined &&
+    !(
+      image &&
+      typeof image === 'object' &&
+      !Array.isArray(image) &&
+      Object.keys(image).length === 0
+    )
+  );
+}
+
 export function validatePageHeader(header, context) {
   knownFields(
     header,
@@ -25,7 +38,7 @@ export function validatePageHeader(header, context) {
     header.details.forEach((detail) => plain(detail, 'header detail'));
   }
   if (header.description) richText(header.description, context);
-  if (header.image) validateImage(header.image, context);
+  if (hasImage(header.image)) validateImage(header.image, context);
   if (header.buttons !== undefined) {
     check(Array.isArray(header.buttons), 'header buttons must be a list');
     for (const button of header.buttons) {
@@ -39,7 +52,7 @@ export function validatePageHeader(header, context) {
 export function renderPageHeader(page, context) {
   const header = page.header;
   const picture = (cls) =>
-    header.image
+    hasImage(header.image)
       ? `<img src="${e(header.image.src)}" alt="${e(header.image.alt)}" class="${cls}">`
       : '';
   let title = header.titlePrefix

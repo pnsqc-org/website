@@ -4,7 +4,7 @@
 
 Choose **Website Pages** to edit About, Contact, governance policies, Become a Sponsor,
 Author Resources, Write & Present, Poster Papers, Innovation Day overview/sponsors/donations,
-Volunteer or Make a Donation. Filter by category or search the title or public URL. These pages share
+Volunteer, Make a Donation, Proceedings, Board & Organization or Conference Sponsors. Filter by category or search the title or public URL. These pages share
 the same reusable sections. Existing tracks, biographies, navigation, homepage and
 footer remain in their own editors.
 
@@ -13,7 +13,7 @@ footer remain in their own editors.
    before publishing. The editor generates permanent IDs and reserves your URL.
    File deletion and renaming are disabled.
 2. Under **Blocks**, add Rich Text, Call to Action, Card Grid, Information List,
-   Image and Text, Payment Links, or Table. Drag sections to reorder them. You may repeat
+   Image and Text, Payment Links, Table, Document List, People Cards, Recent Events, Sponsors or Newsletter. Drag sections to reorder them. You may repeat
    section types, remove sections, and add/reorder/remove cards, buttons and entries.
 3. Toggle **Visible** to hide or restore content. An empty section can still show
    its heading/panel, so hide the whole section when appropriate.
@@ -99,6 +99,32 @@ field or record through repository history, and ask the coordinator for help. Do
 restore retired source HTML beside its JSON record: duplicate routes fail validation.
 Never edit `dist/`. Hosted editor actions and Cloudflare preview review remain manual
 acceptance checks; a local build is not a deployment.
+
+### Proceedings, board membership and conference sponsors
+
+Use **Website Pages** for these three pages. Keep their current paths. Drag blocks or entries to reorder them. Turn off **Visible** to keep a draft in the list. Use a new entry for each membership, even when the person also belongs to another group. Keep the permanent IDs that Pages CMS generates.
+
+#### Add a proceedings document
+
+1. Open **Proceedings** and expand **Document List**. Add an entry anywhere in the list.
+2. Enter a title. Paste the public PDF URL, including an R2 link, or choose a file through **Managed document**. Use one destination per entry. Select **Documents** to upload a PDF, DOCX or PPTX.
+3. Optionally supply a description, displayed filename and link text. Choose whether the link opens in a new tab.
+4. Preview the list. The number counts visible documents in this block. The text after that number is editable. If the year range changes, update the page title, introduction and SEO fields too.
+5. Move, hide or remove the YouTube **Call to Action** independently. Removing a document entry leaves its file in storage.
+
+#### Change a group or biography
+
+**Board & Organization** has a compact roster and a separate profiles block. Update both when membership changes. They have independent ordering and display names. Add another **People Cards** block for a committee. Its optional heading names the group. Use **roster** for a list or **profiles** for individual cards.
+
+Enter a display name. Role, professional title, affiliation, photo, biography and destination are optional. Choose or upload a photo in **Images** and describe it in the alternative text. Select an existing biography to reuse its text, or enter Markdown in **Biography for this group**. Local text takes precedence. Clear it to use the referenced text again. Names, roles and photos stay local. Removing a membership leaves shared biographies and images intact.
+
+#### Update the sponsor directory
+
+Open **Sponsors** at `/conference/2026/sponsors/`. Edit the page header and the separate sponsorship **Call to Action**. Its optional text after the buttons contains the contact link. In the **Sponsors** block choose **directory** for multiple levels or **featured** for the Platinum panel.
+
+For each directory level, copy its name from MeetingHand. The public heading can differ. Drag levels to reorder them or hide a level. Default size applies when MeetingHand supplies no usable size. Directory empty-state text accepts Markdown links. Keep sponsor logos, descriptions and destinations in MeetingHand. The sponsor source year is maintained by the website team.
+
+Before publishing, preview mobile and desktop layouts in both themes. Check document links, portraits and sponsor detail dialogs. Check navigation before unpublishing a linked page.
 
 ## Existing content editors
 
@@ -208,7 +234,7 @@ freely. The first visible Hero supplies the main heading and countdown. Other He
 use secondary headings. Add any number of buttons, or leave the list empty.
 Images on Heroes are optional. Describe any image you add.
 
-Both editors offer Rich Text, Call to Action, Card Grid, Information List, Image and
+Both editors offer Document List, People Cards, Rich Text, Call to Action, Card Grid, Information List, Image and
 Text, Table, Payment Links, Recent Events, Sponsors and Newsletter. For text alone,
 choose Rich Text and leave links empty. Use Payment Links for approved payment
 destinations. Show at most one Recent Events and one Sponsors widget per page.

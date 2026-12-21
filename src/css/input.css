@@ -56,6 +56,8 @@
 @source '../../scripts/tracks.mjs';
 @source '../../scripts/track-styles.json';
 @source '../../scripts/page-blocks.mjs';
+@source '../../scripts/page-documents.mjs';
+@source '../../scripts/page-people.mjs';
 @source '../../scripts/pages.mjs';
 @source '../../scripts/page-header.mjs';
 
@@ -862,6 +864,11 @@ a.gold-readable--tinted:focus-visible {
 .button-gold:hover,
 .button-gold:focus-visible {
   background-color: var(--color-pnsqc-gold-light);
+}
+
+[data-theme='light'] .gold-readable-surface--tinted .button-gold-ghost {
+  --gold-ghost-button-text: #79501b;
+  --gold-ghost-button-text-hover: #664215;
 }
 
 .button-gold-ghost {

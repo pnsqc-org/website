@@ -205,7 +205,7 @@
       "id": "8cbf0000-0000-4000-8000-000000000020",
       "label": "Innovation Day",
       "type": "dropdown",
-      "visible": true,
+      "visible": false,
       "external": false,
       "newTab": false,
       "style": "gold",

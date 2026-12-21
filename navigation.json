@@ -451,7 +451,7 @@
       "label": "Register Now",
       "type": "cta",
       "href": "/register/",
-      "visible": true,
+      "visible": false,
       "external": false,
       "newTab": false,
       "style": "gold",

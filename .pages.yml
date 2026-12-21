@@ -212,42 +212,34 @@ content:
         type: 'text'
         required: false
         description: 'Plain text only; HTML and scripts are not allowed.'
-      - name: 'audience'
-        label: 'Intended audience'
-        type: 'text'
-        required: false
-        description: 'Plain text only; HTML and scripts are not allowed.'
-      - name: 'descriptionParagraphs'
-        label: 'Full description paragraphs'
-        type: 'text'
-        required: false
-        description: 'One paragraph per entry. Reorder entries as needed. Line breaks within a paragraph are preserved.'
-        list: true
       - name: 'topics'
         label: 'Card topic tags'
         type: 'string'
         required: false
         description: 'Add, remove or reorder the short tags displayed on the card.'
         list: true
-      - name: 'detailSections'
-        label: 'Expanded topic lists and examples'
-        type: 'object'
+      - name: 'blocks'
+        label: Expanded description
+        description: 'Read More shows visible blocks in order. Leave empty for a card without a dialog. Use year-specific text and links.'
+        type: block
+        blockKey: type
         list:
           collapsible:
-            summary: '{fields.heading}'
-        fields:
-          - name: 'heading'
-            label: 'Section heading'
-            type: 'string'
-            required: true
-            description: 'Plain text only; HTML and scripts are not allowed.'
-          - name: 'items'
-            label: 'List entries'
-            type: 'string'
-            required: false
-            description: 'Plain text only; HTML and scripts are not allowed.'
-            list: true
-        description: 'Preserve the expanded topics and example paper titles. Each section has an ordered list.'
+            summary: '{fields.type} {fields.heading}'
+        blocks:
+          - name: 'rich-text'
+            component: 'rich-text-block'
+          - name: 'information-list'
+            component: 'information-list-block'
+          - name: 'image-and-text'
+            component: 'image-and-text-block'
+          - name: 'call-to-action'
+            component: 'call-to-action-block'
+          - name: 'table'
+            component: 'page-table-block'
+          - name: 'card-grid'
+            component: 'card-grid-block'
+        default: []
       - name: 'style'
         label: 'Icon and color'
         type: 'select'
@@ -2512,7 +2504,7 @@ components:
         default: 'columns'
         options:
           values:
-            ['columns', 'facts', 'contacts', 'address', 'percentages', 'opportunities', 'topics']
+            ['columns', 'facts', 'contacts', 'address', 'percentages', 'opportunities', 'topics', 'bullets']
       - name: 'entries'
         component: 'page-information-entry'
         list: true

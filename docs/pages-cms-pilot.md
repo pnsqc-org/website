@@ -820,17 +820,31 @@ breaks equal-order ties by UUID, independent of title and filesystem enumeration
 | `anchor`                | Optional protected legacy identifier; new tracks derive one from UUID          |
 | `order`, `visible`      | Nonnegative integer ordering and whole-track visibility                        |
 | `summary`               | Existing card description                                                      |
-| `audience` | Optional opening paragraph |
-| `descriptionParagraphs` | Optional ordered paragraphs. A summary-only card has no empty dialog. |
+| `blocks` | Optional ordered Rich Text, Information List, Image and Text, Call to Action, Table and Card Grid blocks |
 | `topics`                | Optional ordered card tags; missing/empty lists are supported                  |
-| `detailSections`        | Optional ordered heading/items objects for expanded topics and examples        |
 | `style`                 | Controlled gold/processor, cyan/people, purple/lightbulb or emerald/gear style |
 | `chair`                 | Optional object with visible, bioRef, name override, photo, photoAlt and title |
 
-The full descriptions include all original explanatory paragraphs, expanded topics
-and example paper titles. These are escaped plain text and structured lists, not
-HTML or Markdown. Paragraph line breaks are preserved. Invalid records, including
-hidden records, fail with their year/ID or filename; none are silently skipped.
+The track block selector points at the same six component definitions used by
+Website Pages and the homepage. The shared Information List now includes a
+**bullets** presentation. Rich Text in prose mode accepts Markdown. The migration
+preserved the audience and paragraph boundaries, including a hard line break.
+There is no required audience, list heading, sequence or number of blocks.
+
+`scripts/tracks.mjs` checks the allowed block types, builds a local entry map
+for category references, and calls `validateBlocks` and `renderBlocks`. The
+production build passes the published route map so links can target generated
+pages. IDs for blocks and nested items share the year's identity set. Anchors
+are checked within each track and generated HTML IDs are prefixed with the track
+UUID. The embed context shifts headings below the dialog's H3, up to H6.
+Modal grid layouts use the available container width. The existing scroll region
+contains wide tables, and Tab and Shift+Tab cycle within the open dialog.
+
+The editor's optional image and button groups can arrive as empty objects on a
+card. These placeholders are ignored. Supplied values still pass through the
+shared media and URL checks. Track blocks reject active conference substitutions
+at any depth. New year collections can reuse the same component references and
+validation path. A summary-only track has no Read More control or empty template.
 
 A chair may be absent, hidden, or shown without a photo. A visible chair needs a
 name override or a valid reference to `content/bios/<slug>/about.json`. The native
@@ -903,7 +917,7 @@ announcement dates is outside this extraction and needs a separate decision.
 Run `npm run build`, `npm test`, `node scripts/check-tracks.mjs`, lint, formatting
 and `npm run audit:a11y -- --skip-build`. Track checks use the current records
 and synthetic lists to verify responsive columns, focus return, scrolling,
-long names and overlap at five widths in both themes. The original fixture
+long names, all six shared block types and overlap at six widths in both themes. The original fixture
 is retained only for historical review.
 
 Archive tests retain their existing assertions but are scoped to biographies and
@@ -919,7 +933,7 @@ Use the automated reference-deletion test instead of deliberately breaking a
 protected record in a shared preview. This implementation does not commit, push,
 merge, deploy or modify production infrastructure.
 
-Track extraction verification: all 236 regression tests passed, including 30 track
+Historical track extraction results follow. At that point all 236 regression tests passed, including 30 track
 tests. The final targeted rerun passed all 55 track/archive checks. Production build,
 lint, formatting and diff whitespace checks passed. Browser checks passed at all
 five widths in both themes, with unchanged initial card geometry, zero page or

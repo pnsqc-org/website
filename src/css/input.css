@@ -23,6 +23,33 @@
   padding-bottom: 0;
 }
 
+/* Embedded blocks respond to the dialog width, including on wide screens. */
+.cms-modal-blocks {
+  container-type: inline-size;
+}
+.cms-modal-blocks :where(.grid > *, .flex > *) {
+  min-width: 0;
+}
+.cms-modal-blocks .cms-table {
+  overflow-wrap: normal;
+}
+.cms-modal-blocks .cms-table :is(th, td) {
+  min-width: 8rem;
+}
+@container (width < 36rem) {
+  .cms-modal-blocks .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-modal-blocks .grid > * {
+    order: initial;
+  }
+}
+@container (36rem <= width < 56rem) {
+  .cms-modal-blocks .grid:is(.lg\:grid-cols-3, .lg\:grid-cols-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cms-table-scroll {
   max-width: 100%;
   overflow-x: auto;

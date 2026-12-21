@@ -324,14 +324,28 @@ task before volunteer rollout. A failed build can leave an older preview visible
 Choose **Conference — 2026 Track Descriptions** on `pages-cms-pilot`. Each entry
 is a separate file in `content/tracks/2026/`; the list shows readable track names.
 
-1. Choose **New Entry**, supply the name, summary and a supported style. Audience,
-   paragraphs and expanded lists are optional. Read More appears when detail is
-   available. A permanent
-   ID and filename are generated automatically. Do not edit them. Saving a new track
-   requires no website code or configuration changes.
-2. Edit **Card topic tags** to add, remove or reorder the short tags. Use **Expanded
-   topic lists and examples** for the longer lists shown after Read More. Add one
-   paragraph or list entry at a time; use plain text, not HTML or Markdown.
+1. Choose **New Entry**, supply the name, card description and style. Pages CMS
+   generates the permanent ID and filename. Leave both unchanged. The card works
+   on its own. **Read More** appears when the expanded description has visible
+   content.
+2. Edit **Card topic tags** for short labels on the card. Under **Expanded
+   description**, add any of the following blocks in the order you want.
+   Drag to reorder, toggle **Visible** to hide or restore, or remove a block.
+   You can repeat any of these blocks.
+
+   | Block | How to use it |
+   | --- | --- |
+   | Rich Text | Use prose for the intended audience and description. Separate paragraphs with a blank line. Markdown emphasis and links are supported. |
+   | Information List | Use **bullets** for topics or example titles. Each item has a label and its own visibility control. |
+   | Image and Text | Choose an image, provide meaningful alternative text and add optional explanatory copy. |
+   | Call to Action | Enter a heading and any supporting copy. Add buttons only when you need them. |
+   | Table | Add columns and corresponding cells. Supply a heading, caption or accessible label. Check horizontal scrolling on a phone. |
+   | Card Grid | Add cards with their own titles. Use a panel layout for examples without links. |
+
+   Use the default heading level for a section. The dialog adjusts it below the
+   track title. Use the conference year's actual dates and links so historical
+   descriptions remain accurate. Do not use active conference placeholders or HTML.
+   When removing a list entry, first update any cards that use it as a category.
 3. Leave the chair empty or turn **Show chair** off if none is assigned. To assign
    one later, turn it on and select an existing biography, or enter a display name.
    A display-name override takes precedence over the biography's name. A title or

@@ -27,9 +27,10 @@ const newTrack = (order = 50) => ({
   visible: true,
   style: 'gold',
   summary: 'Overview',
-  descriptionParagraphs: ['Detail'],
+  blocks: [
+    { id: randomUUID(), visible: true, type: 'rich-text', presentation: 'prose', body: 'Detail' },
+  ],
   topics: ['Sample'],
-  detailSections: [{ heading: 'Topics', items: ['Demo'] }],
   id: randomUUID(),
   anchor: '',
   name: 'New track',
@@ -42,7 +43,6 @@ const save = (dir, track) =>
 test('minimal new entries support omitted optional lists and safely escaped editorial text', () => {
   const track = newTrack();
   delete track.topics;
-  delete track.detailSections;
   track.name = 'Quality "today" & tomorrow';
   const after = render([track], { references: [] });
   assert.equal(after.querySelector('h2').textContent, track.name);
@@ -71,13 +71,20 @@ function examples() {
 }
 test('summary-only tracks omit empty dialogs and restore controls with details', () => {
   const t = newTrack();
-  delete t.descriptionParagraphs;
-  delete t.detailSections;
+  delete t.blocks;
   const markup = () => render([t], { references: [] });
   assert.equal(markup().querySelector('button,template'), null);
-  t.audience = 'Beginners';
+  t.blocks = [
+    {
+      id: randomUUID(),
+      visible: true,
+      type: 'rich-text',
+      presentation: 'prose',
+      body: 'Beginners',
+    },
+  ];
   assert.ok(markup().querySelector('button'));
-  assert.equal(markup().querySelector('template').content.textContent.trim(), t.audience);
+  assert.equal(markup().querySelector('template').content.textContent.trim(), t.blocks[0].body);
 });
 test('current track cards follow configured order, visibility and copy', () => {
   const records = loadTracks(2026);
@@ -185,12 +192,12 @@ for (const [name, change] of [
   ['duplicate IDs', (t) => (t[1].id = t[0].id)],
   ['duplicate anchors', (t) => (t[1].anchor = t[0].anchor)],
   ['missing name', (t) => delete t[0].name],
-  ['malformed description', (t) => (t[0].descriptionParagraphs = 'bad')],
+  ['malformed description', (t) => (t[0].blocks = 'bad')],
   ['fractional order', (t) => (t[0].order = 1.5)],
   ['invalid visibility', (t) => (t[0].visible = 'yes')],
   ['invalid topic', (t) => (t[0].topics = [{}])],
   ['injected name', (t) => (t[0].name = '<script>alert(1)</script>')],
-  ['injected description', (t) => (t[0].descriptionParagraphs = ['<img src=x onerror=alert(1)>'])],
+  ['injected description', (t) => (t[0].blocks[0].body = '<img src=x onerror=alert(1)>')],
   ['unsafe photo', (t) => (t[0].chair.photo = 'javascript:alert(1)')],
   ['missing photo', (t) => (t[0].chair.photo = '/images/missing.png')],
   ['missing photo alt', (t) => (t[0].chair.photoAlt = '')],
@@ -270,10 +277,7 @@ test('generated Read More controls use the existing modal, Escape and focus retu
       document.querySelector('[data-details-modal] [data-details-modal-title]').textContent,
       button.dataset.detailsModalTitle,
     );
-    assert.equal(
-      document.querySelector('[data-details-modal-body] li').textContent.length > 0,
-      true,
-    );
+    assert.equal(document.querySelector('[data-details-modal-body] p').textContent, 'Detail');
     document.activeElement.dispatchEvent(
       new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
     );

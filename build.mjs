@@ -921,8 +921,8 @@ async function main() {
   // Fail before touching dist/ when editorial navigation is invalid.
   const pageRecords = loadPages();
   const homepage = prepareHomepage({ renderedPages: pageRouteStubs(pageRecords) });
-  const trackPages = prepareTrackPages();
   const genericPages = preparePages(pageRecords, { renderedPages: homepage.renderedPages });
+  const trackPages = prepareTrackPages({ renderedPages: genericPages.renderedPages });
   validateHomepage(homepage.homepage, homepage.conference, {
     renderedPages: genericPages.renderedPages,
   });

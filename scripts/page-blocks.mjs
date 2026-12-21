@@ -28,8 +28,10 @@ export const payments = JSON.parse(
   readFileSync(new URL('./payment-links.json', import.meta.url), 'utf8'),
 );
 const decorations = JSON.parse(readFileSync(new URL('./page-icons.json', import.meta.url), 'utf8'));
+const emptyGroup = (value) =>
+  value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0;
 const image = (value) =>
-  value
+  value && !emptyGroup(value)
     ? `<img class="w-full h-auto rounded-lg" src="${e(value.src)}" alt="${e(value.alt)}" loading="lazy">`
     : '';
 const heading = (b, cls = 'text-2xl font-bold text-white mb-3') =>
@@ -119,8 +121,8 @@ function validateItem(item, c, isCard) {
     item.addressLines.forEach((line) => plain(line, 'postal address line'));
   }
   if (item.icon) approved(item.icon, Object.keys(icons), 'icon');
-  if (item.image) validateImage(item.image, c);
-  if (item.link) validateButton(item.link, c);
+  if (item.image && !emptyGroup(item.image)) validateImage(item.image, c);
+  if (item.link && !emptyGroup(item.link)) validateButton(item.link, c);
   if (item.category) plain(item.category, 'category');
   if (item.categoryRef) {
     check(!item.category, 'choose a category label or reference, not both');
@@ -241,7 +243,9 @@ export const blockRegistry = {
       if (b.layout === 'links')
         b.cards
           .filter((i) => i.visible && c.visible !== false)
-          .forEach((i) => check(i.link, 'linked cards require a destination'));
+          .forEach((i) =>
+            check(i.link && !emptyGroup(i.link), 'linked cards require a destination'),
+          );
     },
     render(b, c) {
       if (b.layout === 'notices')
@@ -278,7 +282,16 @@ export const blockRegistry = {
     validate(b, c) {
       approved(
         b.presentation,
-        ['columns', 'facts', 'contacts', 'address', 'percentages', 'opportunities', 'topics'],
+        [
+          'columns',
+          'facts',
+          'contacts',
+          'address',
+          'percentages',
+          'opportunities',
+          'topics',
+          'bullets',
+        ],
         'list presentation',
       );
       plain(b.introduction, 'introduction', true, true);
@@ -292,8 +305,17 @@ export const blockRegistry = {
           ),
         );
     },
-    render(b) {
+    render(b, c) {
       const entries = b.entries.filter((i) => i.visible);
+      if (b.presentation === 'bullets') {
+        const items = entries
+          .map(
+            (i) =>
+              `<li>${icon(i.icon)}${e(i.label)}${i.description ? ' ' + e(i.description) : ''}${optionalLink(i.link)}</li>`,
+          )
+          .join('');
+        return `<section>${heading(b, c.listHeadingClass)}${b.introduction ? '<p>' + e(b.introduction) + '</p>' : ''}${items ? '<ul class="' + (c.listClass || 'rich-list') + '">' + items + '</ul>' : ''}</section>`;
+      }
       if (b.presentation === 'topics')
         return `${heading(b)}<ul class="cms-topic-grid mt-5 grid gap-3 md:grid-cols-2">${entries.map((i, index) => `<li class="border-l-2 ${index % 4 === 0 || index % 4 === 3 ? 'border-pnsqc-gold/70' : 'border-pnsqc-cyan/70'} bg-pnsqc-blue/10 px-4 py-3 text-pnsqc-slate">${e(i.label)}</li>`).join('')}</ul>`;
       if (b.presentation === 'opportunities')
@@ -483,11 +505,7 @@ export function renderBlocks(blocks, context) {
       b.presentation === 'prose';
     if (prose && !nextProse) html += '</article>\n';
     if (!prose && nextProse) html += '<article class="page-content mt-12">\n';
-    const rendered = blockRegistry[b.type].render(b, {
-      ...context,
-      heading,
-      linkTargets: b.linkTargets,
-    });
+    const rendered = renderBlock(b, context);
     html +=
       (b.spaceBefore
         ? `<div class="${b.spaceBefore === 'section' ? 'mt-14' : 'mt-6'}">${rendered}</div>`
@@ -495,4 +513,22 @@ export function renderBlocks(blocks, context) {
     prose = nextProse;
   }
   return html + (prose ? '</article>' : '') + (paired ? '</div>' : '');
+}
+
+// Embedded blocks share the same renderers. Scope generated IDs and heading
+// ranks to their host without changing the editor's stored values.
+function renderBlock(b, context) {
+  const html = blockRegistry[b.type].render(b, {
+    ...context,
+    heading,
+    linkTargets: b.linkTargets,
+  });
+  if (!context.embed) return html;
+  const { idPrefix, headingLevel } = context.embed;
+  return html
+    .replace(/(\sid=")([^"]+)"/g, (_, attr, id) => attr + e(idPrefix) + id + '"')
+    .replace(/<(\/?)h([2-6])(?=[\s>])/g, (_, closing, level) => {
+      const offset = Number(level) - (b.heading ? 2 : 3);
+      return '<' + closing + 'h' + Math.min(6, headingLevel + Math.max(0, offset));
+    });
 }

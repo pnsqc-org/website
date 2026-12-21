@@ -59,7 +59,7 @@ governance review permissions and preserve outgoing conference settings before r
 | `/become-a-sponsor/`                                   | General CMS candidate                                  | Requires table and hero presentations                                               |
 | `/cfp/`                                                | General CMS candidate                                  | Requires table/hero support and centralized conference references                   |
 | `/register/`                                           | External integration / developer application           | Preserve registration destinations and date-sensitive pricing; table adapter needed |
-| `/conference/2026/tracks/`                             | Specialized CMS collection                             | Retain existing year-organized track records and modal renderer                     |
+| `/conference/2026/tracks/` | Year-specific track collection | Structured cards and chair references with six shared block types in Read More |
 | `/conference/2026/keynotes-invited-speakers/`          | External integration                                   | Future approved program/person-directory block                                      |
 | `/conference/2026/paper-presenters/`                   | External integration                                   | Retain program/profile relationships                                                |
 | `/conference/2026/workshops/`                          | External integration                                   | Future approved program-directory block                                             |

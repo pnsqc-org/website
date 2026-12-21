@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
+import { sampleTrack } from '../tests/helpers/track-blocks.mjs';
 import { JSDOM } from 'jsdom';
-import { loadTracks, renderTracks } from './tracks.mjs';
+import { renderTracks } from './tracks.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(root, '.playwright-browsers');
 const { chromium } = await import('playwright');
@@ -22,22 +22,12 @@ const html = readFileSync(
 const browser = await chromium.launch();
 const results = [];
 const variants = (count) => {
-  const tracks = loadTracks(2026);
-  while (tracks.length < count)
-    tracks.push({
-      ...structuredClone(tracks[0]),
-      id: randomUUID(),
-      anchor: '',
-      order: tracks.length * 10,
-      chair: undefined,
-    });
-  tracks.forEach((track, i) => {
-    track.visible = i < count;
-  });
-  tracks[0].name = 'Long track name '.repeat(8) + 'Quality'.repeat(15);
-  tracks[0].topics = ['Long topic '.repeat(12), 'Automation'.repeat(25)];
-  delete tracks[0].chair;
-  const generated = renderTracks(tracks, 2026);
+  const tracks = Array.from({ length: count }, () => sampleTrack());
+  if (count) {
+    tracks[0].name = 'Long track name '.repeat(8) + 'Quality'.repeat(15);
+    tracks[0].topics = ['Long topic '.repeat(12), 'Automation'.repeat(25)];
+  }
+  const generated = renderTracks(tracks, 2026, { references: [] });
   const d = new JSDOM(html).window.document;
   d.querySelector('[data-track-grid],[data-tracks-empty]').outerHTML = generated.cards;
   d.querySelectorAll('template[id^="details-modal-template-"]').forEach((el) => el.remove());
@@ -45,7 +35,7 @@ const variants = (count) => {
   return d.documentElement.outerHTML;
 };
 try {
-  for (const width of [320, 390, 768, 1024, 1440])
+  for (const width of [320, 375, 390, 768, 1024, 1440])
     for (const theme of ['light', 'dark']) {
       const context = await browser.newContext({
         viewport: { width, height: 900 },
@@ -93,7 +83,11 @@ try {
         await page.keyboard.press('Enter');
         const modal = page.locator('[data-details-modal]');
         assert.ok(await modal.isVisible());
-        assert.ok((await modal.locator('[data-details-modal-body]').innerText()).trim());
+        assert.ok(
+          await modal
+            .locator('[data-details-modal-body]')
+            .evaluate((el) => Boolean(el.innerText.trim() || el.querySelector('img'))),
+        );
         if (!baseline) {
           const audit = await new AxeBuilder({ page }).include('[data-details-modal]').analyze();
           assert.deepEqual(audit.violations, [], `${width}/${theme} expanded track ${i}`);
@@ -134,6 +128,46 @@ try {
             false,
             `${count} tracks overflow at ${width}/${theme}`,
           );
+          if (count === 1) {
+            const trigger = page.locator('[data-details-modal-open]');
+            await trigger.click();
+            const modal = page.locator('[data-details-modal]');
+            const body = modal.locator('[data-details-modal-body]');
+            assert.ok(await body.evaluate((el) => el.scrollWidth <= el.clientWidth));
+            assert.ok(
+              await page.evaluate(() => {
+                const ids = [...document.querySelectorAll('[id]')].map((el) => el.id);
+                return ids.length === new Set(ids).size;
+              }),
+            );
+            const table = body.locator('.cms-table-scroll');
+            await table.focus();
+            assert.ok(await table.evaluate((el) => el === document.activeElement));
+            if (await table.evaluate((el) => el.scrollWidth > el.clientWidth)) {
+              await page.keyboard.press('ArrowRight');
+              await page.waitForFunction(
+                () => document.querySelector('.cms-table-scroll').scrollLeft > 0,
+                null,
+                { timeout: 3000 },
+              );
+            }
+            await page.keyboard.press('Tab');
+            assert.ok(
+              await modal
+                .locator('[data-details-modal-close]')
+                .evaluate((el) => el === document.activeElement),
+            );
+            await page.keyboard.press('Shift+Tab');
+            assert.ok(await table.evaluate((el) => el === document.activeElement));
+            const audit = await new AxeBuilder({ page }).include('[data-details-modal]').analyze();
+            assert.deepEqual(
+              audit.violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
+              [],
+              width + '/' + theme + ' shared blocks',
+            );
+            await page.keyboard.press('Escape');
+            assert.ok(await trigger.evaluate((el) => el === document.activeElement));
+          }
           if (count) {
             const boxes = await page.locator('[data-track-id]').evaluateAll((els) =>
               els.map((el) => {
@@ -160,7 +194,7 @@ try {
     JSON.stringify(results, null, 2) + '\n',
   );
   console.log(
-    `${baseline ? 'Captured baseline' : 'Verified tracks'}: five widths, both themes, all expanded descriptions${baseline ? '' : ', 0/1/3/5/6 tracks and long content'}.`,
+    `${baseline ? 'Captured baseline' : 'Verified tracks'}: six widths, both themes, all expanded descriptions${baseline ? '' : ', 0/1/3/5/6 tracks and long content'}.`,
   );
 } finally {
   await browser.close();

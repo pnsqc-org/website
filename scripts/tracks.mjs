@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml } from './navigation.mjs';
 import { plain } from './conference.mjs';
+import { validateBlocks, renderBlocks, checkRenderedIds } from './page-blocks.mjs';
+import { pageRouteStubs } from './pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -17,8 +19,40 @@ const fill = (html, values) =>
     if (!Object.hasOwn(values, key)) throw new Error(`Track template: missing ${key}`);
     return escapeHtml(String(values[key]));
   });
-const multiline = (text) => text.split(/\r?\n/).map(escapeHtml).join('<br />\n');
 export const trackAnchor = (track) => track.anchor || `track-${track.id}`;
+
+export const trackBlockTypes = [
+  'rich-text',
+  'information-list',
+  'image-and-text',
+  'call-to-action',
+  'table',
+  'card-grid',
+];
+
+function blockContext(track, options, ids) {
+  const entries = new Map();
+  for (const block of track.blocks ?? []) {
+    if (!trackBlockTypes.includes(block?.type))
+      throw new Error('Unsupported track block ' + block?.type);
+    if (block.type === 'information-list' && Array.isArray(block.entries)) {
+      for (const entry of block.entries) entries.set(entry.id, entry);
+    }
+  }
+  const style = trackStyles[track.style];
+  return {
+    srcDir: options.srcDir || path.join(root, 'src'),
+    renderedPages: options.renderedPages,
+    visible: track.visible,
+    ids,
+    anchors: new Set(),
+    entries,
+    document: true,
+    listHeadingClass: style.headingClass,
+    listClass: style.listClass,
+    embed: { idPrefix: 'track-content-' + track.id + '-', headingLevel: 4 },
+  };
+}
 
 function fields(value, required, optional, location) {
   if (
@@ -35,6 +69,7 @@ export function validateTracks(
   year,
   {
     references = trackReferences,
+    renderedPages = pageRouteStubs(),
     biosDir = path.join(root, 'content/bios'),
     srcDir = path.join(root, 'src'),
   } = {},
@@ -47,7 +82,7 @@ export function validateTracks(
   const text = (value, location) => {
     plain(value, location);
     // Track text is historical prose, not an active-conference template.
-    if (/\{\{?conference\./.test(value))
+    if (/(?:\{\{?|\[\[)conference\./.test(value))
       throw new Error(
         `${location}: conference substitutions are not allowed in year-specific track content.`,
       );
@@ -62,16 +97,7 @@ export function validateTracks(
     fields(
       track,
       ['id', 'order', 'visible', 'style'],
-      [
-        'anchor',
-        'chair',
-        'topics',
-        'detailSections',
-        'audience',
-        'descriptionParagraphs',
-        'name',
-        'summary',
-      ],
+      ['anchor', 'chair', 'topics', 'blocks', 'name', 'summary'],
       loc,
     );
     if (typeof track.id !== 'string' || !uuid.test(track.id) || ids.has(track.id))
@@ -91,19 +117,20 @@ export function validateTracks(
     for (const key of ['name', 'summary'])
       if (track.visible || (track[key] !== undefined && track[key] !== ''))
         text(track[key], `${loc}.${key}`);
-    if (track.audience !== undefined && track.audience !== '')
-      text(track.audience, `${loc}.audience`);
-    list(track.descriptionParagraphs ?? [], `${loc}.descriptionParagraphs`);
     list(track.topics ?? [], `${loc}.topics`);
-    if (!Array.isArray(track.detailSections ?? []))
-      throw new Error(`${loc}.detailSections: expected an ordered list.`);
-    (track.detailSections ?? []).forEach((section, i) => {
-      fields(section, ['heading'], ['items'], `${loc}.detailSections[${i}]`);
-      text(section.heading, `${loc}.detailSections[${i}].heading`);
-      list(section.items ?? [], `${loc}.detailSections[${i}].items`);
-    });
     if (typeof track.style !== 'string' || !Object.hasOwn(trackStyles, track.style))
       throw new Error(`${loc}.style: select a supported visual style.`);
+    if (track.blocks !== undefined && !Array.isArray(track.blocks))
+      throw new Error(loc + '.blocks: expected an ordered list.');
+    if (/(?:\{\{?|\[\[)conference\./.test(JSON.stringify(track.blocks ?? [])))
+      throw new Error(
+        loc + '.blocks: conference substitutions are not allowed in year-specific track content.',
+      );
+    try {
+      validateBlocks(track.blocks ?? [], blockContext(track, { srcDir, renderedPages }, ids));
+    } catch (error) {
+      throw new Error(loc + '.blocks: ' + error.message);
+    }
     if (track.chair != null) {
       const chair = track.chair;
       fields(chair, ['visible'], ['bioRef', 'name', 'photo', 'photoAlt', 'title'], `${loc}.chair`);
@@ -180,6 +207,7 @@ export function loadTracks(
 }
 
 export function renderTracks(tracks, year, options = {}) {
+  options = { ...options, renderedPages: options.renderedPages ?? pageRouteStubs() };
   validateTracks(tracks, year, options);
   const sorted = [...tracks].sort(
     (a, b) => a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
@@ -219,22 +247,22 @@ export function renderTracks(tracks, year, options = {}) {
           )
           .join('\n'),
       );
-    const paragraphs = [track.audience, ...(track.descriptionParagraphs ?? [])].filter(Boolean);
-    const sections = (track.detailSections ?? []).filter((section) => section.items?.length);
-    if (!paragraphs.length && !sections.length) {
+    const content = renderBlocks(track.blocks ?? [], blockContext(track, options, new Set()));
+    if (!content.replace(/<[^>]+>/g, '').trim() && !content.includes('<img ')) {
       cards.push(card.replace(/<button\b[^>]*>[\s\S]*?<\/button>/, ''));
       continue;
     }
+    checkRenderedIds(content);
     cards.push(card);
     details.push(
-      `<template id="details-modal-template-${anchor}"><div class="rich-content rich-content--compact space-y-6 wrap-anywhere">${paragraphs.map((p) => `<p>${multiline(p)}</p>`).join('\n')}${sections.map((section) => `<section><h4 class="${style.headingClass}">${escapeHtml(section.heading)}</h4><ul class="${style.listClass}">${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`).join('\n')}</div></template>`,
+      `<template id="details-modal-template-${anchor}"><div class="cms-modal-blocks rich-content rich-content--compact space-y-6 wrap-anywhere">${content}</div></template>`,
     );
   }
   return {
     cards: visible.length
       ? `<div class="grid md:grid-cols-2 gap-8" data-track-grid>${cards.join('\n')}</div>`
       : '<p class="text-center text-pnsqc-slate" data-tracks-empty>Track descriptions will be announced soon.</p>',
-    details: details.join('\n').replace(/></g, '>\n<'),
+    details: details.join('\n'),
   };
 }
 

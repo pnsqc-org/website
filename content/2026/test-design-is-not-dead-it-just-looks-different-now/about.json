@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5751",
+  "slug": "test-design-is-not-dead-it-just-looks-different-now",
+  "title": "Test Design Is Not Dead: It Just Looks Different Now",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p><span>Fireside Chat: AI generates tests. But does it generate the right tests? Stacy has opinions. Bring your own as Stacy Kirk argues the topic with the <strong>Smartesting </strong>team.</span></p>",
+  "speakerSlugs": [
+    "stacy-kirk"
+  ],
+  "presenterSpeakerSlugs": [
+    "stacy-kirk"
+  ],
+  "source": {
+    "presentationId": 5751,
+    "scheduleItemIds": [
+      11611
+    ]
+  }
+}

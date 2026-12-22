@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5267",
+  "slug": "tariq-king",
+  "name": "Tariq King",
+  "profession": "Executive Leader | Head | Test IO",
+  "avatar": "/images/archive/2026/speakers/e8d64b275a7e1a1bbcaebdf582849cee8831d6ab22dd2e475bda8b6ee873b466.png",
+  "linkedin": "https://www.linkedin.com/in/tariqking",
+  "bio": "Tariq King is a recognized thought-leader in software testing, engineering, DevOps, and AI/ML. He is currently the CEO and Head of Test IO, an EPAM company. Tariq has over fifteen years' professional experience in the software industry, and has formerly held positions including VP of Product-Services, Chief Scientist, Head of Quality, Quality Engineering Director, Software Engineering Manager, and Principal Architect.\n\nHe holds Ph.D. and M.S. degrees in Computer Science from Florida International University, and a B.S. in Computer Science from Florida Tech. He has published over 40 research articles in peer-reviewed IEEE and ACM journals, conferences, and workshops, and has written book chapters and technical reports for Springer, O'Reilly, Capgemini, Sogeti, IGI Global, and more. Tariq has been an international keynote speaker and trainer at leading software conferences in industry and academia, and serves on multiple conference boards and program committees.\n\nOutside of work, Tariq is an electric car enthusiast who enjoys playing video games and traveling the world with his wife and kids.",
+  "source": {
+    "id": 5267,
+    "publish": true,
+    "order": 6,
+    "firstname": "Tariq",
+    "lastname": "King"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 6
+}

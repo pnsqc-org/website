@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5260",
+  "slug": "paul-grizzaffi",
+  "name": "Paul Grizzaffi",
+  "avatar": "/images/archive/2026/speakers/90dd20e151024e4f89470692d85324ad458c8bee026f8abfa7fe467559d7655d.png",
+  "linkedin": "https://www.linkedin.com/in/paulgrizzaffi",
+  "homepage": "https://responsibleautomation.wordpress.com/",
+  "bio": "Paul Grizzaffi is following his passion for providing technology solutions to testing, QE, and QA organizations, including automation assessments, implementations, and through activities benefiting the broader testing community. An accomplished keynote speaker and writer, Paul has delivered keynote talks at both local and national conferences and meetings. He is a member of the Industry Advisory Board of the Advanced Research Center for Software Testing and Quality Assurance (STQA) at UT Dallas where he is a frequent guest lecturer. When not spouting 80s metal lyrics or helping raise his twins, Paul enjoys sharing his experiences and learnings from other testing professionals; his mostly cogent thoughts can be read on his blog.",
+  "source": {
+    "id": 5260,
+    "publish": true,
+    "order": 1,
+    "firstname": "Paul",
+    "lastname": "Grizzaffi"
+  },
+  "categoryId": 111,
+  "categorySlug": "keynote-speakers",
+  "sortOrder": 1
+}

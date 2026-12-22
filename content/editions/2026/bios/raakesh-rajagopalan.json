@@ -1,0 +1,15 @@
+{
+  "id": "author-61436",
+  "slug": "raakesh-rajagopalan",
+  "name": "Raakesh Rajagopalan",
+  "profession": "Software Engineer (AVP)",
+  "organization": "U.S. Bank",
+  "avatar": "/images/people/raakesh-rajagopalan.png",
+  "linkedin": "https://www.linkedin.com/in/raakesh-rajagopalan-a2296b63",
+  "homepage": "",
+  "bio": "<p>Raakesh Rajagopalan is a Software Engineer (AVP) at U.S. Bank with over 16 years of experience in enterprise financial systems. Based in Cincinnati, Ohio, he specializes in designing and implementing test automation frameworks for large-scale, high-concurrency banking applications, with an emphasis on improving reliability, scalability, and CI/CD efficiency.</p>\n<p>His current work focuses on advancing quality engineering practices through optimized test automation strategies and continuous integration improvements for microservice-based systems. He has contributed to approaches for reducing regression test execution overhead through deterministic, rule-based test selection techniques within CI/CD pipelines.</p>\n<p>In addition, he is exploring practical applications of AI-assisted techniques to improve code-to-test traceability in automation workflows, while maintaining a strong focus on deterministic and production-safe engineering approaches in enterprise environments.</p>",
+  "source": {
+    "profileSlug": "raakesh-rajagopalan"
+  },
+  "categorySlug": "paper-presenters"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "speaker-5495",
+  "slug": "dr-gwendolyn-avington",
+  "name": "Dr. Gwendolyn Avington",
+  "profession": "Founder/CEO, Avington Consulting, LLC",
+  "organization": "Avington Consulting",
+  "avatar": "/images/archive/2026/speakers/c9cc2d32345ba3f6f9161ad204087c4f262770372e695ae85e41f678daa9bea3.png",
+  "linkedin": "https://www.linkedin.com/in/gwendolyn-avington",
+  "homepage": "",
+  "bio": "Dr. Gwendolyn Avington is a systems-focused executive leader, author, educator, and consultant whose work spans healthcare operations, organizational quality, governance, and leadership development. Holding a Doctor of Health Administration (DHA), an MBA in Healthcare Management, and a foundation as a Medical Laboratory Scientist, she combines technical expertise with strategic leadership to drive organizational excellence. Throughout her career, she has led laboratory operations, strengthened quality and regulatory programs, and guided performance improvement initiatives across hospital systems, reference laboratories, and academic environments, bringing a comprehensive perspective from operational execution to executive decision-making.\n\nAs Founder and CEO of Avington Consulting, LLC, Dr. Avington developed 'The Avington Edge', a framework that helps organizations align communication, culture, and quality systems to achieve sustainable results. She also serves as a board leader and has held leadership roles with the Pacific Northwest Software Quality Conference (PNSQC), including Outreach Chair and Track Chair for Organizational Quality and Leadership. Dr. Avington is dedicated to developing leaders and advancing conversations at the intersection of quality, communication, equity, and organizational effectiveness. Her mission is to transform complexity into clarity and strategy into measurable outcomes that create lasting impact.",
+  "source": {
+    "profileSlug": "gwendolyn-avington",
+    "id": 5495,
+    "publish": true,
+    "order": 8,
+    "title": "Dr.",
+    "firstname": "Gwendolyn",
+    "lastname": "Avington",
+    "profileProfession": "Founder/CEO",
+    "profileAvatar": "/images/people/gwendolyn-avington.png"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 8
+}

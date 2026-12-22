@@ -1,0 +1,15 @@
+{
+  "id": "author-61751",
+  "slug": "brittany-stewart",
+  "name": "Brittany Stewart",
+  "profession": "Quality Engineer",
+  "organization": "QualityWorks Consulting Group",
+  "avatar": "/images/people/brittany-stewart.png",
+  "linkedin": "https://www.linkedin.com/in/brittanybstewart",
+  "homepage": "",
+  "bio": "<p>Brittany Stewart is a Senior QA Specialist and Quality Engineer at QualityWorks Consulting Group with over eight years of experience across fintech, eCommerce, entertainment, EdTech, and public sector clients. Her work focuses on how QA engineers can collaborate with AI tools without losing the judgment that makes them effective. She specializes in Cypress and BDD test automation and has been developing a practice she calls Centaur Mode, a human-led approach to AI-augmented quality work.</p>\n<p>She is a recurring international conference speaker at venues including Agile Testing Days Germany, TestBash, SauceCon, and InnovateQA. She was named one of Agile Testing Days' Top 100 Women in Tech and recognized by BrowserStack as an Icon of Quality in 2025.</p>\n<p>Brittany writes at brittanystewart.tech and shares the honest version of her AI-augmented QA practice on LinkedIn. She works from Kingston, Jamaica.</p>",
+  "source": {
+    "profileSlug": "brittany-stewart"
+  },
+  "categorySlug": "paper-presenters"
+}

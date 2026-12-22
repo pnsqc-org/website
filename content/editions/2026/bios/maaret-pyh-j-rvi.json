@@ -1,0 +1,18 @@
+{
+  "id": "speaker-5261",
+  "slug": "maaret-pyh-j-rvi",
+  "name": "Maaret Pyhäjärvi",
+  "avatar": "/images/archive/2026/speakers/323842844b092398f94f8e9978e943c733e990e854bea39ae0188334a70e606f.png",
+  "linkedin": "https://www.linkedin.com/in/maaret",
+  "bio": "Maaret Pyhäjärvi is a Tester Extraordinaire and Director of AI-Enhanced Application Testing at CGI. A practitioner, change agent, and tester of products and organizations, she brings a rare combination of exploratory testing expertise, polyglot programming, and strategic quality leadership to every context she works in. Speaker, author, mentor, and conference designer, Maaret has a strong theoretical background through research and teaching in software testing - and a track record of delivering on time, with quality.\n\nA passionate advocate for pair and ensemble testing, she believes the fastest-learning teams are the highest-performing teams, and that the best insights emerge from working together rather than in isolation. Maaret specializes in combining hands-on craft with strategic quality management and teaching others what she does - making her the ideal guide for this exploration of social software testing approaches.",
+  "source": {
+    "id": 5261,
+    "publish": true,
+    "order": 2,
+    "firstname": "Maaret",
+    "lastname": "Pyhäjärvi"
+  },
+  "categoryId": 111,
+  "categorySlug": "keynote-speakers",
+  "sortOrder": 2
+}

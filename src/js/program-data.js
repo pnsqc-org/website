@@ -374,9 +374,9 @@
       .sort(compareMeetingHandPresentations);
   }
 
-  function extractAbstractMapWithDom(html) {
-    if (typeof DOMParser === 'undefined') return null;
-    const parser = new DOMParser();
+  function extractAbstractMapWithDom(html, Parser = globalThis.DOMParser) {
+    if (!Parser) return null;
+    const parser = new Parser();
     const doc = parser.parseFromString(String(html || ''), 'text/html');
     const children = Array.from(doc.body.children);
     const map = new Map();
@@ -416,8 +416,8 @@
     return map;
   }
 
-  function extractAbstractMap(html) {
-    return extractAbstractMapWithDom(html) || extractAbstractMapWithRegex(html);
+  function extractAbstractMap(html, Parser) {
+    return extractAbstractMapWithDom(html, Parser) || extractAbstractMapWithRegex(html);
   }
 
   function extractMeetingHandAbstractHtml(presentation) {
@@ -767,7 +767,10 @@
         const sessionLocation = normalizeSpace(session?.location || '');
         const sessionTitle = normalizeSpace(session?.title || '');
         const isPanelSession = titleMatches(sessionTitle, [PANELS_SESSION_TITLE]);
-        const sessionAbstractMap = extractAbstractMap(session?.description || '');
+        const sessionAbstractMap = extractAbstractMap(
+          session?.description || '',
+          options.DOMParser,
+        );
 
         asArray(session?.items).forEach((item) => {
           const rawPresentation = item?.presentation;
@@ -939,7 +942,9 @@
       name: normalizeSpace(speaker?.name || '') || 'Presenter',
       profession: normalizeSpace(speaker?.profession || ''),
       organization: normalizeSpace(speaker?.organization || ''),
-      avatar: normalizeSpace(speaker?.avatar || '') || fallbackAvatar,
+      avatar:
+        normalizeSpace(speaker?.avatar || '') ||
+        (options.preserveMissingAvatar ? '' : fallbackAvatar),
       linkedin: normalizeSpace(speaker?.linkedin || ''),
       homepage: normalizeSpace(speaker?.homepage || ''),
       email: normalizeSpace(speaker?.email || ''),
@@ -957,6 +962,37 @@
     };
   }
 
+  // Edition snapshots retain ordered authors independently of display sorting.
+  function editionPresentation(value) {
+    if (!value?.source?.scheduleItemIds) return {};
+    const {
+      authors,
+      objectives,
+      objectivesHtml,
+      submissionBiography,
+      trackId,
+      scheduleSessionTitle,
+      presenterSpeakerSlugs,
+      additionalAuthors,
+    } = value;
+    return {
+      authors,
+      objectives,
+      objectivesHtml,
+      submissionBiography,
+      trackId,
+      scheduleSessionTitle,
+      presenterSpeakerSlugs,
+      additionalAuthors,
+    };
+  }
+
+  function editionResources(value) {
+    if (!value?.conference) return {};
+    const { conference, schedule, sponsors, tracks } = value;
+    return { conference, schedule, sponsors, tracks };
+  }
+
   function normalizeArchivePresentation(presentation, index, options = {}) {
     const slug =
       normalizeSpace(presentation?.slug || presentation?.id || '') || `presentation-${index + 1}`;
@@ -965,6 +1001,7 @@
     return {
       id: normalizeSpace(String(presentation?.id ?? slug)),
       slug,
+      ...editionPresentation(presentation),
       title: normalizeSpace(presentation?.title || '') || 'Presentation TBA',
       topic: normalizeSpace(presentation?.topic || ''),
       abstract: normalizeSpace(abstract),
@@ -1017,6 +1054,7 @@
     );
 
     const program = {
+      ...editionResources(payload),
       source: 'archive',
       year,
       categories,
@@ -1053,6 +1091,7 @@
       asArray(presentation.presenterSpeakers).map(toSpeakerSummary),
     );
     const summary = compactRecord({
+      ...editionPresentation(presentation),
       id: presentation.id,
       slug: presentation.slug,
       title: presentation.title,
@@ -1166,6 +1205,7 @@
       asArray(presentation?.presenterSpeakers).map(serializeSpeakerSummary),
     );
     const serialized = compactRecord({
+      ...editionPresentation(presentation),
       id: presentation?.id,
       slug: presentation?.slug,
       title: presentation?.title,
@@ -1192,8 +1232,12 @@
     return serialized;
   }
 
-  function serializeSpeaker(speaker) {
+  function serializeSpeaker(speaker, edition) {
     const serialized = serializeSpeakerSummary(speaker);
+    if (edition) {
+      const { source, categoryId, categorySlug, sortOrder } = speaker;
+      Object.assign(serialized, { source, categoryId, categorySlug, sortOrder });
+    }
     serialized.presentationRefs = asArray(speaker?.presentationRefs)
       .map((ref) =>
         compactRecord({
@@ -1223,10 +1267,13 @@
 
   function serializeProgram(program) {
     return {
+      ...editionResources(program),
       year: normalizeSpace(String(program?.year ?? '')),
       source: normalizeSpace(program?.source || ''),
       categories: asArray(program?.categories).map(serializeCategory),
-      speakers: asArray(program?.speakers).map(serializeSpeaker),
+      speakers: asArray(program?.speakers).map((speaker) =>
+        serializeSpeaker(speaker, program.conference),
+      ),
       presentations: asArray(program?.presentations).map(serializePresentation),
     };
   }

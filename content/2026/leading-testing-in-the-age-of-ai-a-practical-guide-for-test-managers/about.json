@@ -1,0 +1,39 @@
+{
+  "id": "submission-30270",
+  "slug": "leading-testing-in-the-age-of-ai-a-practical-guide-for-test-managers",
+  "title": "Leading Testing in the Age of AI: A Practical Guide for Test Managers",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>AI is quickly becoming part of how teams build and test software, but most adoption starts at the individual level—engineers experimenting with tools to generate tests, data, or automation. What is often missing is how these practices scale within an organization and how they impact overall quality, particularly for test managers and leads responsible for defining strategy and ensuring quality outcomes.</p>\n<p>In practice, the challenge is less about using AI and more about managing its impact within an organization. As adoption grows, questions emerge around tool selection, safe usage of data, consistency of generated tests, and how these outputs are reviewed and maintained. Without clear processes, teams evolve their own approaches, leading to fragmented practices and uneven quality.</p>\n<p>This paper takes a practical view of how test managers and leads navigate these challenges. It starts with building team capability through training and enablement so engineers become responsible users of AI. It then examines how processes evolve, including managing prompt files alongside code, introducing versioning and review mechanisms for AI-generated test cases, and incorporating AI into pull request reviews. With these foundations in place, the paper explores how AI tools—such as copilots, GPT-based assistants, and MCP-style integrations—are selected within a rapidly expanding vendor landscape.</p>\n<p>The paper presents a practical guide to introducing AI as a human-controlled capability for productivity augmentation while maintaining compliance, regulatory alignment, and quality outcomes.</p>",
+  "speakerSlugs": [
+    "swati-seela"
+  ],
+  "presenterSpeakerSlugs": [
+    "swati-seela"
+  ],
+  "source": {
+    "presentationId": 30270,
+    "local_id": 28,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9860
+    ]
+  },
+  "submissionId": "30270",
+  "trackId": 4851,
+  "objectives": "<p>The learning objectives of this paper are:</p>\n<ul>\n<li>Understand what actually breaks when AI usage in testing grows beyond individual experimentation and starts scaling within an organization.</li>\n<li>Learn how to evaluate and select AI tools—such as copilots, GPT-based assistants, and similar platforms—based on how well they fit into existing testing workflows.</li>\n<li>See how teams manage AI usage in practice, including handling prompt files in source control, introducing review steps, and using AI in pull request workflows.</li>\n<li>Recognize where risks show up when using AI in testing, especially around data privacy, compliance, and uneven test quality across teams.</li>\n<li>Understand how training and enablement help teams use AI effectively while still owning the quality of what gets built and tested.</li>\n</ul>",
+  "submissionBiography": "<p><strong>Swati Seela</strong> is a software quality engineering professional with over 20 years of experience in test automation, framework design, and quality practices across complex systems. She has authored over 100 articles on software testing and has trained engineers across multiple regions on practical approaches to improving software quality. Her work focuses on applying Quality Engineering principles beyond traditional application testing, including infrastructure, automation strategy, and scalable validation practices.</p>",
+  "authors": [
+    {
+      "id": 60993,
+      "slug": "swati-seela",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Quality Engineering Sense"
+      ]
+    }
+  ]
+}

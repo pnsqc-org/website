@@ -1,0 +1,49 @@
+{
+  "id": "submission-30587",
+  "slug": "together-apart-building-a-qa-community-of-practice-in-a-decentralized-organization",
+  "title": "Together Apart: Building a QA Community of Practice in a Decentralized Organization",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>As a mass restructuring decentralized a previously centralized QA team, leadership acted in parallel by mandating a QA Community of Practice, aiming to prevent the fragmentation and quality risks often introduced by decentralization. This paper shares our journey of how an initially mandated initiative, met with skepticism and begrudging acceptance by QA, evolved through grassroots engagement into a community‑run, community‑owned, and self‑sustaining force for improving and sustaining quality across teams. This paper examines why Communities of Practice matter in distributed environments, how this one began as a top-down requirement, and how practitioners ultimately took ownership. Strategies include earning leadership buy-in and fostering engagement across teams that differ in autonomy, maturity, and management style, while balancing governance with community autonomy. The result: a quality culture built on connection, enabling shared standards, continuous learning, and resilience as both software and organizational systems scale.</p>",
+  "speakerSlugs": [
+    "rebecca-long",
+    "lauren-magnacca"
+  ],
+  "presenterSpeakerSlugs": [
+    "rebecca-long"
+  ],
+  "source": {
+    "presentationId": 30587,
+    "local_id": 74,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9880
+    ]
+  },
+  "submissionId": "30587",
+  "trackId": 4851,
+  "objectives": "<p>After engaging with this paper, participants will be able to:</p>\n<ul>\n<li>\n<p>Identify common quality risks introduced by decentralizing QA organizations and explain why Communities of Practice are an effective countermeasure in distributed environments.</p>\n</li>\n<li>\n<p>Assess how an initially mandated QA Community of Practice can evolve into a community‑run, self‑sustaining model, even when early adoption is skeptical or reluctant.</p>\n</li>\n<li>\n<p>Apply strategies for earning practitioner engagement and leadership buy‑in across teams with differing levels of autonomy, maturity, and management style.<a href=\"https://pnsqc.org/\">&nbsp;</a></p>\n</li>\n<li>Evaluate approaches for balancing governance with community autonomy to support shared standards, continuous learning, and organizational resilience at scale.</li>\n</ul>",
+  "submissionBiography": "<p><strong>Rebecca Long</strong> most recently served as Director of Software Engineering at ENGIE Impact in Spokane, Washington, where she led quality engineering practice and organizational change across a distributed digital organization. She brings 19+ years of experience in software engineering, with deep expertise in quality assurance and DevOps, and holds undergraduate and master’s degrees in computer science. A long‑time leader in the regional tech community, Rebecca founded and continues to run SpoQuality, an established QA user group, and previously founded and led the nonprofit Future Ada, focused on advancing diversity and inclusion in STEAM. She also serves as Vice Chair of the Eastern Washington University Computer Science and Cybersecurity Professional Advisory Board. She lives with two cats, who are the true rulers of the household.</p>\n<p><strong>Lauren Magnacca</strong> is a Senior Software Quality Engineer at Arcadia (formerly ENGIE Impact), specializing in test automation and building scalable, high‑quality software delivery practices. She has played a key leadership role in advancing quality across the organization, including serving as a core leader of the ENGIE Impact QA Community of Practice and helping shape its collaborative, shared‑leadership model. Lauren is widely recognized for her ability to partner effectively with both QA engineers and developers, meeting teams where they are and elevating collective ownership of product quality. She is located in Westerville, Ohio along with her two Shiba Inus, who have developed their own dedicated following among colleagues and friends.</p>",
+  "authors": [
+    {
+      "id": 61938,
+      "slug": "rebecca-long",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "SpoQuality"
+      ]
+    },
+    {
+      "id": 61939,
+      "slug": "lauren-magnacca",
+      "order": 2,
+      "presenter": false,
+      "institutions": [
+        "Arcadia (previously ENGIE Impact)"
+      ]
+    }
+  ]
+}

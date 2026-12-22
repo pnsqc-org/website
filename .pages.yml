@@ -1534,6 +1534,134 @@ content:
           multiple: true
           min: 1
 
+  - name: archive-2026-presentations
+    label: Historical archives - 2026 presentations
+    type: collection
+    path: content/2026
+    format: json
+    subfolders: true
+    operations: false
+    view:
+      primary: title
+      fields: [title, presentationType]
+      search: [title, abstract]
+    fields:
+      - { name: slug, type: string, readonly: true }
+      - { name: title, type: string, required: true }
+      - { name: presentationType, type: string, readonly: true }
+      - { name: abstract, type: text, label: Abstract (HTML) }
+      - { name: objectives, type: text, label: Learning objectives (HTML) }
+      - name: submissionBiography
+        label: Original submission biography (HTML)
+        type: text
+        description: May describe multiple authors. Update individual historical profiles separately.
+      - name: speakerSlugs
+        label: Authors and speakers
+        type: reference
+        readonly: true
+        options:
+          collection: archive-2026-people
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          multiple: true
+
+  - name: archive-2026-people
+    label: Historical archives - 2026 people
+    type: collection
+    path: content/editions/2026/bios
+    format: json
+    operations: false
+    view:
+      primary: name
+      fields: [name, organization]
+      search: [name, organization]
+    fields:
+      - { name: slug, type: string, readonly: true }
+      - { name: name, type: string, required: true }
+      - { name: profession, type: string }
+      - { name: organization, type: string }
+      - { name: bio, label: Historical biography (text or HTML), type: text }
+      - { name: avatar, label: Local photograph path, type: string }
+      - { name: linkedin, type: string }
+      - { name: homepage, type: string }
+
+  - name: archive-2026-edition
+    label: Historical archives - 2026 conference
+    type: file
+    path: content/editions/2026/about.json
+    format: json
+    fields:
+      - name: conference
+        type: object
+        fields:
+          - { name: short_name, type: string }
+          - { name: long_name, type: string }
+      - name: tracks
+        type: object
+        list: true
+        fields:
+          - { name: id, type: number, readonly: true }
+          - { name: name, type: string }
+      - name: schedule
+        type: object
+        list: true
+        fields:
+          - { name: id, type: number, readonly: true }
+          - { name: date, type: string, readonly: true }
+          - name: sessions
+            type: object
+            list: true
+            fields:
+              - { name: id, type: number, readonly: true }
+              - { name: title, type: string }
+              - { name: start, type: string }
+              - { name: end, type: string }
+              - { name: location, type: string }
+              - { name: description, type: text, label: Session description (HTML) }
+              - { name: event_program_day_id, type: number, readonly: true }
+              - { name: is_break, type: boolean, readonly: true }
+              - { name: is_timeless_items, type: boolean, readonly: true }
+              - { name: color, type: string, readonly: true }
+              - name: items
+                type: object
+                list: true
+                fields:
+                  - { name: id, type: number, readonly: true }
+                  - { name: type, type: string, readonly: true }
+                  - { name: text, type: text }
+                  - { name: duration, type: number }
+                  - { name: order, type: number }
+                  - { name: presentationSlug, type: string, readonly: true }
+                  - { name: speakerSlug, type: string, readonly: true }
+                  - { name: presentationId, type: number, readonly: true }
+                  - { name: participant_submission_id, type: number, readonly: true }
+                  - { name: event_speaker_presentation_id, type: number, readonly: true }
+      - name: sponsors
+        label: Sponsor categories
+        type: object
+        list: true
+        fields:
+          - { name: id, type: number, readonly: true }
+          - { name: name, type: string }
+          - { name: order, type: number }
+          - { name: size, type: string, readonly: true }
+          - name: sponsors
+            type: object
+            list: true
+            fields:
+              - { name: id, type: number, readonly: true }
+              - { name: title, type: string }
+              - { name: description, type: text }
+              - { name: website, type: string }
+              - { name: logo, type: string, label: Local logo path }
+              - { name: event_sponsor_category_id, type: number, readonly: true }
+              - { name: publish, type: boolean, readonly: true }
+              - { name: order, type: number }
+              - { name: linkedin, type: string }
+              - { name: facebook, type: string }
+              - { name: twitter, type: string }
+              - { name: youtube, type: string }
+
 components:
 
   document-list-block:

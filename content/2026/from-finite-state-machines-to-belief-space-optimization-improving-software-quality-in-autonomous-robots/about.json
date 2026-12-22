@@ -1,0 +1,69 @@
+{
+  "id": "submission-30545",
+  "slug": "from-finite-state-machines-to-belief-space-optimization-improving-software-quality-in-autonomous-robots",
+  "title": "From Finite State Machines to Belief Space Optimization: Improving Software Quality in Autonomous Robots",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Modern autonomous robotic systems are increasingly expected to operate reliably in dynamic environments, adapt to changing task demands, and make decisions under uncertainty using incomplete and noisy sensor inputs. These expectations introduce software engineering challenges that are as critical as the underlying control and planning algorithms. In practice, robotics teams frequently encounter familiar software quality issues—brittle logic, escalating debugging effort, limited observability, and fragile behavior under edge conditions—yet these issues are amplified in autonomous systems operating within dynamic physical environments.</p>\n<p>We present a novel methodology that addresses several limitations of traditional robotic software architectures. We applied this methodology while developing an advanced robot with specific requirements, characterized by strict hardware constraints, limited development time, and high variability in operating conditions. Autonomous robotic environment provides a realistic testbed for examining the relationship between software architecture and software quality. Robot faces real world dynamic environment, and the problem and solutions are applicable to general systems. &nbsp;Teams must iteratively develop, test, and deploy autonomous behaviors under real-time constraints, where failures are costly and rapid diagnosis is essential.</p>\n<p>Traditional robotics software architectures commonly rely on discrete abstractions such as finite state machines, command-based programming models, and locally recursive decision logic. While these approaches are effective for simple systems, we observed that as behavioral complexity increased, the resulting systems became significantly more difficult to maintain, debug, and extend. Logic became fragmented across state transitions and callbacks, implicit coupling increased across subsystems, and fault tolerance mechanisms often introduced additional brittle special cases.</p>\n<p>Under these architectures, we observed recurring software quality failure modes, including state explosion, hidden dependencies, and limited runtime diagnosability. Failures frequently manifested as emergent behaviors rather than isolated defects, requiring substantial effort to reconstruct control flow and system state during debugging. These conditions reduced confidence when making changes and increased overall software quality risk throughout the development cycle.</p>\n<p>To address these challenges, we transitioned to a continuous decision-making architecture that models robot state as a belief distribution over uncertainty rather than as a single discrete mode. Decisions are framed as global optimization objectives—such as minimizing expected cost or maximizing task success—evaluated over a continuously updated belief state. This approach replaces recursive command selection with a more explicit formulation of intent. For example, instead of iteratively deciding which task to complete next after finishing a previous one, a single trajectory flow may be generated to enable successful execution of all robot tasks in the most precise order. Furthermore, augmenting this controller with finite-horizon, simulation-based predictive modeling of state evolution allows real-time adaptation to change in both the environment and internal robot dynamics, enabling reasoning over future states to inform decisions in the present.</p>\n<p>From a software quality perspective, this architectural shift reduced brittle branching logic and improved modularity by clearly separating estimation, decision-making, and execution concerns. System behavior became easier to reason about because objectives and constraints were expressed explicitly, and degradation under uncertainty occurred gradually rather than through abrupt state transitions.</p>\n<p>The architecture also significantly improved observability by exposing internal belief confidence, objective cost components, constraint satisfaction metrics, and selected robot actions as first-class runtime signals. These signals provided actionable diagnostic context during failures, enabling faster identification of root causes without requiring reconstruction of implicit state-machine transitions.</p>\n<p>To further improve testability, we incorporated AI-assisted test generation to exercise autonomy logic across a broader range of operating conditions. We evaluated multiple AI tools and generated test cases using different tools to compare accuracy and coverage. AI-generated tests proposed variations in sensor noise, latency, initial pose error, and conflicting objectives — conditions that are difficult to anticipate manually. Generated tests were filtered using physical plausibility constraints and validated against behavioral invariants to ensure relevance.</p>\n<p>Evaluation focused on measurement-based indicators appropriate for robotics environments, including consistency of autonomous behavior across runs, ease of diagnosing failures, and perceived regression risk as the system evolved. We consistently observed improved maintainability and diagnosability compared to prior discrete state-machine architectures. Failures became easier to analyze due to increased observability, and regressions were less disruptive as features were added or modified.</p>\n<p>While additional quantitative analysis is planned as the system continues to evolve, the results reported here reflect practical outcomes observed under real-world constraints typical of autonomous and embedded software development. Although grounded in competitive robotics, the architectural lessons presented are transferable to a wide range of autonomous and cyber-physical systems in which uncertainty, limited resources, and software quality are primary concerns.</p>\n<p>In summary, this work demonstrates that treating decision-making as a quality-critical subsystem — supported by continuous belief-based models, explicit optimization objectives, and AI-assisted testing—can significantly improve software quality outcomes in autonomous robotic systems.</p>",
+  "speakerSlugs": [
+    "havish-sripada",
+    "jayden-mei",
+    "thilan-wijeratne",
+    "sophia-lee"
+  ],
+  "presenterSpeakerSlugs": [
+    "havish-sripada"
+  ],
+  "source": {
+    "presentationId": 30545,
+    "local_id": 66,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9875
+    ]
+  },
+  "submissionId": "30545",
+  "trackId": 4849,
+  "objectives": "<p>After attending this presentation, participants will gain practical, experience-based insights into how software architecture and testing strategies directly influence the quality of autonomous systems.</p>\n<p>1. <strong>Identifying software quality failure modes in traditional robotics architectures</strong></p>\n<p>Participants will learn to identify common software quality failure modes that arise in robotics systems built using finite state machines and command-based control. Drawing from real deployment experience, this objective focuses on recognizing symptoms such as brittle branching logic, state explosion, hidden coupling between subsystems, and difficulty diagnosing intermittent failures. Attendees will gain an understanding of how these issues emerge as behavioral complexity increases and why they often surface first as software quality problems rather than obvious algorithmic defects.</p>\n<p>2. <strong>Recognizing when discrete state-based designs no longer scale</strong></p>\n<p>Participants will learn how to recognize practical indicators that discrete, state-based architectures are reaching their scalability limits. These indicators include rapidly increasing debugging effort, declining observability of internal system behavior, higher regression risk during feature updates, and reduced confidence in system correctness after changes. This objective equips attendees with concrete decision signals they can use to evaluate whether an existing architecture is still appropriate or whether a structural redesign is warranted.</p>\n<p>3. <strong>Understanding how belief-based decision models improve software quality</strong></p>\n<p>Participants will gain a conceptual and practical understanding of how continuous belief-based decision models and global optimization objectives can improve software quality in autonomous systems. Rather than focusing on theoretical control formulations, this objective emphasizes software engineering outcomes such as improved modularity, clearer separation of concerns, reduced complexity in decision logic, and more graceful degradation under uncertainty. Attendees will understand why expressing intent as objectives over belief state can make autonomous behavior easier to reason about, maintain, and evolve.</p>\n<p>4. <strong>Applying observability and diagnosability principles to autonomous robotic software</strong></p>\n<p>Participants will learn architectural principles for improving observability and diagnosability in autonomous robotic software by exposing internal decision-making signals as first-class runtime data. This includes making belief confidence, objective cost components, constraint violations, and selected actions visible for debugging and analysis. Attendees will leave with actionable ideas for designing autonomous systems that are easier to inspect, troubleshoot, and explain—capabilities that directly reduce mean time to resolution when failures occur.</p>\n<p>5. <strong>Leveraging AI-assisted test generation for autonomy and decision logic</strong></p>\n<p>Participants will learn how AI-assisted test generation can be applied to complex autonomous robotic software to improve test coverage and fault detection beyond what is achievable with manually authored tests alone. This objective covers how AI tools can surface edge cases involving uncertainty, degraded sensing, and conflicting objectives, as well as how to constrain and validate generated tests to ensure relevance and physical plausibility. Attendees will understand how these techniques support higher software quality under tight resource and schedule constraints.</p>\n<p>6. <strong>Transferring lessons learned to broader autonomous and cyber-physical systems</strong></p>\n<p>Participants will learn how the architectural and testing lessons presented extend beyond competitive robotics to a wider class of autonomous, embedded, and cyber-physical systems. This objective focuses on translating experience from a constrained, real-world environment into generalizable practices for improving reliability, maintainability, and testability in production systems. Attendees will gain guidance on how to apply these principles within their own domains while accounting for differing constraints and operational requirements.</p>",
+  "submissionBiography": "<p><em>The authors are dedicated high school students from Revamped Robotics, a FIRST Tech Challenge (FTC) </em><em>team from Portland, Oregon, competing at state and world championship levels with distinction. Over eight years, they have advanced to the FTC World Championships six times, earning recognition for innovative designs, programming excellence, and community impact. In 2026, again, they were selected to represent Oregon at FTC World Championship and Multi-National Tech Invitational. Their success comes from a refined design and build process that balances speed, efficiency, and top-tier software quality. Beyond competitions, they inspire future STEM leaders through outreach, mentoring, hands-on education, and driving innovation in their community. &nbsp;</em></p>",
+  "authors": [
+    {
+      "id": 61803,
+      "slug": "havish-sripada",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "student"
+      ]
+    },
+    {
+      "id": 61804,
+      "slug": "jayden-mei",
+      "order": 2,
+      "presenter": false,
+      "institutions": [
+        "student"
+      ]
+    },
+    {
+      "id": 61805,
+      "slug": "thilan-wijeratne",
+      "order": 3,
+      "presenter": false,
+      "institutions": [
+        "student"
+      ]
+    },
+    {
+      "id": 61806,
+      "slug": "sophia-lee",
+      "order": 4,
+      "presenter": false,
+      "institutions": [
+        "student"
+      ]
+    }
+  ]
+}

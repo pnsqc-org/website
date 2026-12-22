@@ -1,0 +1,20 @@
+{
+  "id": "speaker-5266",
+  "slug": "jason-arbon",
+  "name": "Jason Arbon",
+  "profession": "CEO founder, testers.ai",
+  "avatar": "/images/archive/2026/speakers/fdaa476f6b03be3b66d31d3c3c0275ac5019e03f333a376ea94eef48f4e40106.png",
+  "linkedin": "https://www.linkedin.com/in/jasonarbon",
+  "homepage": "https://testers.ai/",
+  "bio": "Jason Arbon has spent his career working at the cutting edge of the most complex and demanding software testing challenges in the industry. He has led and contributed to testing efforts for large-scale, high-risk systems including Microsoft Windows, Bing, Google Chrome, and Google Search—environments where correctness, relevance, performance, and user trust must operate at global scale and under constant change.\n\nJason was among the earliest practitioners applying AI to software testing, helping pioneer AI-driven quality approaches at Applause and later founding Test.ai, an AI-first testing company funded by Google. At Test.ai, he focused on using machine learning to test dynamic, user-facing systems where traditional scripted testing failed. Today, as founder and CEO of Testers.AI, Jason continues to push the boundaries of quality engineering by building AI-driven testing systems that evaluate modern software across personalization, generative experiences, accessibility, trust, and real-world user behavior.\n\nThroughout his career, Jason has consistently worked where testing is hardest—at scale, under uncertainty, and ahead of established best practices—making him uniquely qualified to address the challenges of testing the next generation of AI-based software.",
+  "source": {
+    "id": 5266,
+    "publish": true,
+    "order": 3,
+    "firstname": "Jason",
+    "lastname": "Arbon"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 3
+}

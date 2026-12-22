@@ -1,0 +1,22 @@
+{
+  "id": "author-60459",
+  "slug": "sophia-mckeever",
+  "name": "Sophia McKeever",
+  "profession": "Senior Software Development Engineer in Test",
+  "organization": "",
+  "avatar": "/images/people/sophia-mckeever.png",
+  "linkedin": "https://www.linkedin.com/in/sophiamckeever",
+  "homepage": "",
+  "bio": "<p>Sophia McKeever is a self taught Software Development Engineer in Test and has been in the industry for over twelve years. She has a passion for test automation and has built test automation in both front end and back end applications. She got her start at DataSphere Technologies Inc., a start up in the advertising space, moving from a Customer Service role into a Software Test Engineer role, and worked her way into being a vendor with Microsoft Azure building their UI Automation frameworks for the Signup and management portals. She then went to The Pokémon Company International building test automation for Pokemon.com and their Game Studio Backend team before taking a role at Apple's Apple Media Services team writing UI automation for iOS and macOS. A year later she returned to Pokémon to help redesign the automation architecture for the Organized Play team. In 2023 she achieved the Top Paper Award at the Pacific Northwest Software Quality Conference for her paper and presentation, Art in Code and Quality, which explored the creative aspects of software engineering and how quality engineers can use that knowledge to build relationships.</p>",
+  "source": {
+    "profileSlug": "sophia-mckeever",
+    "previousPresentations": [
+      {
+        "year": "2025",
+        "slug": "quality-with-hearts-aligned-bolstering-your-qualit"
+      }
+    ],
+    "profileBio": "Sophia McKeever (She/Her) is a self taught Senior Software Development Engineer in Test with an extensive background in test automation and tooling. Her work history includes a small start up, DataSphere Technologies Inc., larger technology companies, both Microsoft Azure and Apple Inc., and, currently, The Pokémon Company International. She is an award winning writer and presenter for her paper, Art In Code and Quality, presented at the forty-first annual Pacific Northwest Software Quality Conference in 2023. She has a passion for software quality and strives to bring others along with her as a practitioner of Shine Theory. She holds a certificate in Python Programming from the University of Washington and is well versed in multiple object oriented programming languages."
+  },
+  "categorySlug": "paper-presenters"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "submission-31526",
+  "slug": "autonomous-together-psychological-policy-design-for-creative-healthy-human-human-and-human-ai-teams",
+  "title": "Autonomous Together: Psychological Policy Design for Creative, Healthy Human–Human and Human–AI Teams",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Autonomous teams have become the software industry standard for how the work of producing software is done.&nbsp; Whether from the adoption of Agile methodologies, the broader SAFe framework, SCRUM practices, the DevOps movement, or simply managerial monkey-see, monkey-do aping of the competition the Autonomous team is central <span>to</span><span> </span><span>productive,</span><span> </span><span>creative</span><span> </span><span>development</span>.&nbsp; There are, however, a broad spectrum of what constitutes autonomy in a working team, what the limits are on that autonomy, and how workplace culture and management preference can impact overall team health and happiness.&nbsp; I aim to use empirical findings from organizational psychology and human-computer interactions to identify better practices for bringing out the creativity and of teams composed of humans or humans and AI agents while also identifying worse practices that disrupt team unity and interfere with the usual benefits of team work.&nbsp;&nbsp;</p>",
+  "speakerSlugs": [
+    "nick-bonnichsen"
+  ],
+  "presenterSpeakerSlugs": [
+    "nick-bonnichsen"
+  ],
+  "source": {
+    "presentationId": 31526,
+    "local_id": 117,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9887
+    ]
+  },
+  "submissionId": "31526",
+  "trackId": 4851,
+  "objectives": "<p>Identify what constitutes a well-performing and healthy Human-Human team in software development and what are the key policies that need to be in place to gain maximum benefits from team autonomoy.</p>\n<p>Identify control mechanisms that allow for teams to operate in a broader company context successfully without diverging from other teams to the extent they can no longer competently function.</p>\n<p>Identify practices to avoid that actively erode the benefits of an autonomous team and lead to team dysfunction.</p>\n<p>Find and disseminate ways in which team autonomy can be expanded to include autonomous AI agents.</p>",
+  "submissionBiography": "<p>A 20+ year veteran of the QA trenches now working on the next chapter in life.&nbsp; I've spent many years testing data applications and eventually advising QA policy and practices in a continual effort to build trustworthy software. Husband, Father, Grandfather, sometime rabble-rouser, international traveller, local backpacker, entusiastic reader and gamer. Occasionally a presenter of papers.&nbsp; &nbsp;</p>",
+  "authors": [
+    {
+      "id": 65050,
+      "slug": "nick-bonnichsen",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "PNSQC"
+      ]
+    }
+  ]
+}

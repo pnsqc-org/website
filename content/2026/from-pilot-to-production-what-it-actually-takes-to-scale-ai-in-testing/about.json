@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5749",
+  "slug": "from-pilot-to-production-what-it-actually-takes-to-scale-ai-in-testing",
+  "title": "From Pilot to Production: What It Actually Takes to Scale AI in Testing",
+  "presentationType": "keynote",
+  "categorySlug": "keynote-speakers",
+  "categoryId": 111,
+  "abstract": "Fireside Chat: Most AI testing pilots look great in a demo. Jonathon has seen what happens next. With <strong>Tricentis</strong>, come find out what breaks, what survives, and what nobody puts in the case study.",
+  "speakerSlugs": [
+    "jonathon-wright"
+  ],
+  "presenterSpeakerSlugs": [
+    "jonathon-wright"
+  ],
+  "source": {
+    "presentationId": 5749,
+    "scheduleItemIds": [
+      11606
+    ]
+  }
+}

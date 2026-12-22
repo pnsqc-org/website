@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5756",
+  "slug": "quality-signals-catching-problems-before-they-become-disasters",
+  "title": "Quality Signals: Catching Problems Before They Become Disasters",
+  "presentationType": "invited",
+  "categorySlug": "invited-speakers",
+  "categoryId": 104,
+  "abstract": "<p>Join Kristine O'Connor as she chats with Gabe Kaplan from XRay / OMG about catching quality problems before they become irreversible.</p>\n<p>&nbsp;</p>",
+  "speakerSlugs": [
+    "kristine-o-connor"
+  ],
+  "presenterSpeakerSlugs": [
+    "kristine-o-connor"
+  ],
+  "source": {
+    "presentationId": 5756,
+    "scheduleItemIds": [
+      11621
+    ]
+  }
+}

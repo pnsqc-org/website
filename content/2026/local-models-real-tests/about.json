@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5759",
+  "slug": "local-models-real-tests",
+  "title": "Local Models, Real Tests",
+  "presentationType": "session",
+  "categorySlug": "sessions",
+  "categoryId": null,
+  "abstract": "<p>Harold, from the Covert Coders collective, presents a method for turning user-story acceptance criteria into Gherkin test cases with a locally hosted LLM: no cloud, no API keys, no token bill.</p>",
+  "speakerSlugs": [
+    "harold-wilson"
+  ],
+  "presenterSpeakerSlugs": [
+    "harold-wilson"
+  ],
+  "source": {
+    "presentationId": 5759,
+    "scheduleItemIds": [
+      11639
+    ]
+  }
+}

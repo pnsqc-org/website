@@ -1,0 +1,39 @@
+{
+  "id": "submission-31484",
+  "slug": "ml-test-intelligence-in-regulated-environments-what-fintech-taught-us-about-building-trustworthy-pipelines",
+  "title": "ML Test Intelligence in Regulated Environments: What Fintech Taught Us About Building Trustworthy Pipelines",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Machine learning promises to transform test intelligence, predicting failures, prioritizing coverage, and reducing cycle time. But deploying ML-driven test pipelines in regulated industries like financial services exposes critical gaps that generic implementations ignore: models whose decisions cannot be explained to auditors, false negative costs that dwarf those in less-regulated domains, and regulatory environments that treat black-box quality gates as compliance liabilities. This paper presents an end-to-end ML test intelligence pipeline developed and pressure-tested in a fintech context, examining where the pipeline succeeded, where it failed, and why those failure modes matter beyond financial services. Drawing on real implementation experience with gradient boosting models for test prioritization and anomaly detection for test log analysis, the paper identifies three primary breakdown points, explainability gaps, false negative exposure, and regulatory resistance to opaque automation and offers concrete architectural and process-level responses to each. Critically, the constraints that make fintech the hardest environment for ML test intelligence are the same constraints that maturing engineering organizations across healthcare, enterprise SaaS, and regulated government systems will inevitably face. The paper concludes with a domain-agnostic maturity model for ML test intelligence adoption, helping practitioners assess their pipeline's trustworthiness before regulators or production failures do it for them.</p>",
+  "speakerSlugs": [
+    "tanvi-mittal"
+  ],
+  "presenterSpeakerSlugs": [
+    "tanvi-mittal"
+  ],
+  "source": {
+    "presentationId": 31484,
+    "local_id": 91,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11625
+    ]
+  },
+  "submissionId": "31484",
+  "trackId": 4849,
+  "objectives": "<p><strong>Learning Objectives:</strong></p>\n<p>Attendees will leave with the ability to:</p>\n<ol>\n<li>Identify the three highest-risk failure modes in ML-driven test pipelines operating under regulatory or audit scrutiny, explainability gaps, false negative exposure, and black-box resistance and articulate why each represents a systemic risk, not just a technical one.</li>\n<li>Apply a structured architectural framework for building explainable, auditable ML test intelligence pipelines, including model selection criteria, human-in-the-loop checkpoints, and CI/CD integration patterns that satisfy compliance requirements without sacrificing pipeline performance.</li>\n<li>Use a domain-agnostic ML test intelligence maturity model to evaluate their organization's current pipeline against trustworthiness criteria, and prioritize the next steps most likely to reduce risk and increase stakeholder confidence.</li>\n</ol>",
+  "submissionBiography": "<p>Tanvi Mittal is a Test Automation Lead and Senior SDET at U.S. Bancorp with over 15 years of enterprise software quality engineering experience. She specializes in AI-driven test engineering, ML-integrated CI/CD pipelines, and enterprise automation architecture in regulated financial environments. Tanvi is an IEEE Senior Member and an invited speaker at international quality and testing conferences including TIC Malaysia 2026, DoSCI 2026, and WCSC 2026. She is the creator of LogMiner-QA, a privacy-preserving AI test generation tool with a USPTO provisional patent, and PromptArmor, a prompt injection testing library. Tanvi serves as a technical program committee reviewer for ITU Kaleidoscope 2026 and IEEE GAISS 2026, and is a peer-reviewed author in IEEE I3TCON 2026 and IEEE ICEEI 2025.</p>",
+  "authors": [
+    {
+      "id": 64963,
+      "slug": "tanvi-mittal",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "US bancorp"
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import {
 import { createRequire } from 'module';
 import path, { join, relative } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { loadEdition } from './scripts/conference-archive.mjs';
 import { marked } from 'marked';
 import { loadNavigation, renderNavigation } from './scripts/navigation.mjs';
 import { prepareHomepage, validateHomepage } from './scripts/homepage.mjs';
@@ -683,6 +684,8 @@ function formatCategoryName(slug) {
 }
 
 function loadArchiveProgramDataForYear(year, sharedProfiles) {
+  if (existsSync(join(CONTENT, 'editions', year, 'about.json')))
+    return loadEdition(CONTENT, year, SRC);
   const yearDir = join(CONTENT, year);
   const presentationDirs = readdirSync(yearDir, { withFileTypes: true }).filter((entry) =>
     entry.isDirectory(),
@@ -828,7 +831,6 @@ async function buildArchiveProgramData() {
   if (!existsSync(CONTENT)) return;
 
   const sharedProfiles = loadSharedAuthorBios();
-  if (!sharedProfiles.size) return;
 
   const remoteAvatarStats = await fetchRemoteAuthorAvatars(sharedProfiles);
   if (remoteAvatarStats.total) {

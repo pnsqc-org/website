@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5441",
+  "slug": "kevin-pyles",
+  "name": "Kevin Pyles",
+  "profession": "Lead Software Architect - NiCE",
+  "avatar": "/images/archive/2026/speakers/7600dd9b4e1a3554fb3eac1e91ad2d0f85c3d284841ee976cbef9503ef9c2f3f.png",
+  "linkedin": "https://linkedin.com/in/kevin-pyles",
+  "bio": "Kevin Pyles works for FamilySearch as an AI/ML SDET where he is testing test AI with AI. He has been in the QA industry now for over 15 years with project, product, and management roles throughout. Kevin worked previously for test.ai where he was the Head of Product. Kevin also served on the board for QA at the Point (a local testing meetup), and is an award-winning international speaker. Kevin believes AI and Python are the future of testing.\nKevin enjoys golf, attending soccer games, and watching college football. He loves spending time with his family including his wife and 6 kids. He loves Brazilian food and pepperoni pizza, and can’t help himself when there is ice cream.",
+  "source": {
+    "id": 5441,
+    "publish": true,
+    "order": 7,
+    "firstname": "Kevin",
+    "lastname": "Pyles"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 7
+}

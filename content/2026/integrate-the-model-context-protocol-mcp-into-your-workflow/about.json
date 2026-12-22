@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5404",
+  "slug": "integrate-the-model-context-protocol-mcp-into-your-workflow",
+  "title": "Integrate The Model Context Protocol (MCP) into your workflow",
+  "presentationType": "workshop",
+  "categorySlug": "workshops",
+  "categoryId": 133,
+  "abstract": "<p><em>Harness the power of MCP to connect AI systems with your tools and dramatically expand your test coverage.</em></p>\n<p>The Model Context Protocol (MCP) defines a standardized framework for integrating AI systems with external data sources and tools. &nbsp;MCP enables developers to expose their data via MCP servers or to develop AI applications—referred to as MCP clients—that connect to these servers.</p>\n<p>In this workshop Joe presents an overview of using this AI-driven methodology to accelerate the testing process and enhance test coverage by identifying and addressing edge cases that manual testing might overlook.</p>",
+  "speakerSlugs": [
+    "joe-petsche"
+  ],
+  "presenterSpeakerSlugs": [
+    "joe-petsche"
+  ],
+  "source": {
+    "presentationId": 5404,
+    "scheduleItemIds": [
+      9345
+    ]
+  }
+}

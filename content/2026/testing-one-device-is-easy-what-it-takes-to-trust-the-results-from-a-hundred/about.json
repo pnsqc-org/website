@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5755",
+  "slug": "testing-one-device-is-easy-what-it-takes-to-trust-the-results-from-a-hundred",
+  "title": "Testing one device is easy. What it takes to trust the results from a hundred",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p><span>Testing on a few devices is straightforward. A handful of phones, a few chargers, a bench. You know exactly what happens to those.&nbsp;</span></p>\n<p><span>Repeating that same workflow reliably across ten, thirty or several hundred devices is a different engineering problem. And it's where most physical test environments quietly stop being trustworthy.&nbsp;</span></p>\n<p><span>When the setup stops holding up, the reason is rarely obvious. The symptoms look like software problems: intermittent failures, results that don't reproduce, tests that pass on the second attempt.&nbsp;</span></p>\n<p><span>This session follows what actually changes as a lab scales. Why thermal behaviour, power delivery and battery condition start affecting results. Why devices that report as connected can stop responding to commands. Why the ability to identify, control and monitor devices programmatically becomes the difference between a room full of hardware and a test environment you can rely on.&nbsp;</span></p>\n<p><span>It draws on first-hand lab experience and on teams running continuous testing across thousands of physical devices, delivering 700,000+ tests per day.&nbsp;</span></p>\n<p><span>You'll leave with a clearer view of where your own lab sits on that curve, and what to engineer before it becomes the variable in your results.</span></p>",
+  "speakerSlugs": [
+    "sponsored-by-cambrionix-with-ryan-hiltz"
+  ],
+  "presenterSpeakerSlugs": [
+    "sponsored-by-cambrionix-with-ryan-hiltz"
+  ],
+  "source": {
+    "presentationId": 5755,
+    "scheduleItemIds": [
+      11619
+    ]
+  }
+}

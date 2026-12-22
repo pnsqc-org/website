@@ -1,0 +1,39 @@
+{
+  "id": "submission-29925",
+  "slug": "from-autopilot-to-autonomous-how-agentic-testing-is-replacing-the-qa-playbook",
+  "title": "From Autopilot to Autonomous: How Agentic Testing Is Replacing the QA Playbook",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<div>In 2024, AI coding assistants crossed a threshold: tools like Cursor, Windsurf, and GitHub Copilot went from autocomplete helpers to full code generation engines. Engineering teams responded exactly as you would expect. They started shipping faster. What most did not anticipate was the second-order effect: a validation bottleneck that is now the single biggest constraint on AI-assisted development.<br><br></div>\n<div>The pattern is consistent across teams of every size. AI generates features quickly in isolation. Those features then spend disproportionate time in debugging, code review, and rework before they are stable enough to ship. The speed gain at the generation step gets partially or fully absorbed downstream. For the business, this means delayed releases, increased engineering costs, and a growing surface area for things to go wrong.<br><br></div>\n<div>This session introduces agentic testing as the answer to that bottleneck. Not a faster version of traditional QA. A fundamentally different approach in which AI agents autonomously write tests, execute them, diagnose failures, and propose fixes via natural-language commands. The speaker will demonstrate how this works in practice, drawing on real-world results from 50,000+ developers across companies ranging from Google, Apple, and Adobe to lean startup teams shipping their first product.</div>",
+  "speakerSlugs": [
+    "yunhao-jiao"
+  ],
+  "presenterSpeakerSlugs": [
+    "yunhao-jiao"
+  ],
+  "source": {
+    "presentationId": 29925,
+    "local_id": 14,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9848
+    ]
+  },
+  "submissionId": "29925",
+  "trackId": 4850,
+  "objectives": "<p>• Why AI-generated code breaks traditional testing assumptions (including the 40% error rate problem with unverified AI output)<br>• How agentic testing works end-to-end: from specification to autonomous test generation, execution, and failure diagnosis<br>• Integration strategies for CI/CD pipelines and AI IDEs that teams can implement immediately<br>• Real metrics: how teams have cut testing cycles from days to minutes while improving code quality from 42% to 93% accuracy<br>• Why smaller, AI-native teams are adopting agentic testing fastest, and what enterprise teams can learn from their approach<br>• The emerging standard: how \"specify first, then build\" is becoming the discipline that separates teams shipping reliably from teams shipping recklessly</p>\n<p>This is not theoretical. The speaker will share live examples and case studies from teams already shipping production-ready code at AI speed. Whether attendees use AI coding tools daily or evaluate them for their team, they will leave with a clear framework for solving the validation bottleneck holding back the AI coding revolution.</p>",
+  "submissionBiography": "<p><span>Yunhao Jiao, a Yale University graduate with a master’s degree. He has nearly five years of experience at AWS, where he served as a Senior Software Engineer. During his time at Amazon, he played a crucial role in building the Contract Tests framework for AWS CloudFormation, ensuring that resource types operated as expected throughout their lifecycle. Since 2015, Yunhao has been actively involved in NLP research, publishing his first AI paper as the lead author in 2017. He also contributed to education as the Chinese High School Artificial Intelligence Textbook editor. After his tenure at Amazon, Yunhao founded TestSprite and participates in the Techstars Miami and YC China accelerator programs.</span></p>",
+  "authors": [
+    {
+      "id": 60122,
+      "slug": "yunhao-jiao",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "TestSprite, Inc."
+      ]
+    }
+  ]
+}

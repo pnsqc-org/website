@@ -1,0 +1,15 @@
+{
+  "id": "author-64944",
+  "slug": "gabrielle-josephson",
+  "name": "Gabrielle Josephson",
+  "profession": "Senior Software Engineer in Test",
+  "organization": "Okta",
+  "avatar": "/images/people/gabrielle-josephson.png",
+  "linkedin": "https://www.linkedin.com/in/gabjosephson",
+  "homepage": "",
+  "bio": "<p></p>\n<p>Gabrielle is a Senior Software Engineer in Test at Okta with five years of experience. She specializes in scaling quality practices within large, distributed systems by using automation and data and has contributed to testing frameworks and CI/CD pipelines. She transitioned into software after obtaining a degree in linguistics and working in education. She is based in Portland, Oregon.</p>",
+  "source": {
+    "profileSlug": "gabrielle-josephson"
+  },
+  "categorySlug": "paper-presenters"
+}

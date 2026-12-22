@@ -1,0 +1,39 @@
+{
+  "id": "submission-30535",
+  "slug": "security-compliance-and-the-sdlc-how-regulations-are-expanding-the-scope-of-quality-engineering",
+  "title": "Security Compliance and the SDLC:  How regulations are expanding the scope of Quality Engineering",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Software quality engineering has evolved over the years, and grown to cover a much greater scope than just the basic functionality. I have covered different aspects of this evolution in my previous presentations at PNSQC in 2023 and 2024 conferences.&nbsp;</p>\n<p>The latest trend is to mandate cyber security as a part of the basic SDLC. At a simplistic level, we can look at the CIA triangle of cyber security: Confidentiality of data, Integrity of transactions, and Availability of the software for the end user.</p>\n<p>The GDPR standards focused attention on data privacy and security. Much of the work on software security architecture has looked at ensuring integrity of business flows.</p>\n<p>The upcoming EU CRA (European Union Cyber Resilience Act), with enforcement starting in 2027, looks at a completely different aspect, that of availbility of the product spanning the duration from concept to the uninstallation of the last instance. The new act assigns responsibility for following secure SDLC, secure deployment, upgrades, patching, and finally removal from the market place to the product vendor. In the case of industrial IoT, this could cover a substantial period of multiple decades.</p>\n<p>The Cyber Trust Mark is a similar initiative, but it is voluntary, and does not carry either the legal weight of a regulation, or the government supported enforcement of it clauses. The intentions are similar, however, and industry is evaluating both to find the optimal path to provide end customers with secure products while remaining financially viable.</p>\n<p>The danger in moving towards a regulatory framework is that the intent of the intervention and the ideals with which the original concepts were defined are lost in the effort needed to achieve compliance. The letter overshadows the spirit of the law.</p>\n<p>As we evaluate how to support our customers in the journey towards CRA compliance, this presentation aims to provide an overview of the Act, basic processes that are easier sold to the corporate management for approval and adoption. We will also share some tips and traps, especially with the background of the current rapidly evolving capabilities of AI which is drastically changing effort estimations for repeated work items.</p>\n<p>&nbsp;</p>",
+  "speakerSlugs": [
+    "vivek-mathur"
+  ],
+  "presenterSpeakerSlugs": [
+    "vivek-mathur"
+  ],
+  "source": {
+    "presentationId": 30535,
+    "local_id": 61,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11423
+    ]
+  },
+  "submissionId": "30535",
+  "trackId": 4850,
+  "objectives": "<ol>\n<li>Awareness of the EU CRA and the timelines that need to be adhered to</li>\n<li>Discussion on the broader movement towards mandated software development processes and evolution of testing as compliance</li>\n<li>Tips and traps to achieve the objectives of CRA in letter and spirit.&nbsp;</li>\n</ol>",
+  "submissionBiography": "<p><em>Vivek S Mathur started his IT career in 1997. With 30+ years of varied work experience ranging from the Government to software product and service companies, his focus has always been on setting up robust processes, and seeing their impact on the quality of deliverables and productivity. Making changes that delivery teams internalize and adopt, and add value to the organization.</em></p>\n<p><em>Vivek has set up core software development processes for product and service companies like McAfee, Intelligroup &amp; Altisource Labs, and has set up and led large delivery teams for multiple customers while at Indium, Infosys, and LTM.</em></p>\n<p><em>Vivek has always tried to give back to the community, and has been associated with STeP-IN Forum (</em><a href=\"http://www.stepinforum.org/\"><em>www.stepinforum.org</em></a><em>) actively for the past 14 years. He is currently the President, STeP-IN Forum</em></p>\n<p><em>Experienced in Information Security and Software Quality, and in leveraging these to achieve highest productivity and predictable project delivery while leveraging the partner ecosystem.</em></p>",
+  "authors": [
+    {
+      "id": 61775,
+      "slug": "vivek-mathur",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "LTM Limited"
+      ]
+    }
+  ]
+}

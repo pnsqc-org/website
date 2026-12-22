@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5401",
+  "slug": "ai-agentic-testing-ai-augmented-testing",
+  "title": "AI Agentic Testing: AI Augmented Testing",
+  "presentationType": "workshop",
+  "categorySlug": "workshops",
+  "categoryId": 111,
+  "abstract": "<p><em>Move beyond AI-assisted testing and learn to deploy autonomous agents that can verify and validate AI systems independently.</em></p>\n<p>The fast spread of autonomous agentic AI systems has created an unprecedented crisis of trust because traditional testing methods fail to solve the software quality problems which result from this transformation. Organizations need to address their 20-30% value gap between AI system capabilities and their current organizational readiness because 8 out of 10 businesses will need AI governance solutions during the next four years.&nbsp;</p>\n<p>The workshop provides QA professionals and testers and developers and quality engineers with functional methods to achieve AI Assurance which involves verifying the trustworthiness and reliability and compliance of systems that use artificial intelligence. The program will teach participants to transition from AI-assisted testing methods which use AI tools with human involvement to AI-based testing which uses autonomous agents to maintain quality independently.&nbsp;</p>\n<p>The program includes practical activities and live presentations and actual examples from Fortune 500 organizations which demonstrate how to apply new concepts. The program includes Computer Use Agents (CUA) and Large Vision Models (LLaVA) and Large Action Models (LAM) and Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication and necessary governance frameworks for ISO 42001 compliance.&nbsp;</p>\n<p><strong>What You’ll Learn</strong></p>\n<p>By the end of the workshop, participants will be able to:</p>\n<ul>\n<li>Master AI Assurance Principles: Understand the fundamental shift from traditional QA to AI assurance, including the core trust attributes that define trustworthy AI systems.</li>\n<li>Implement AI Governance Frameworks: Apply practical governance frameworks aligned with ISO 42001, NIST AI RMF (inc. GCR 26-69), and EU AI Act requirements for compliant AI testing programs.</li>\n<li>Execute Vibe Testing Techniques: Leverage prompt engineering and AI-augmented approaches to dramatically accelerate test design and execution while maintaining quality standards.</li>\n<li>Deploy AI-Agentic Testing: Configure and utilize autonomous testing agents including Computer Use Agents, Large Action Models, and multi-agent orchestration frameworks.</li>\n<li>Evaluate AI Systems by Modality: Apply appropriate testing frameworks for generative AI, RAG systems, and agentic AI based on their unique failure modes and quality attributes.&nbsp;</li>\n<li>Establish Continuous AI Quality: Implement production monitoring, drift detection, and observability practices for ongoing AI system validation.&nbsp;</li>\n</ul>\n<p><strong>Who Should Attend</strong></p>\n<ul>\n<li>Software testers and SDETs</li>\n<li>Quality engineers and test leads</li>\n<li>Developers working with AI-assisted tools</li>\n<li>Engineering managers and technical product leaders</li>\n<li>Anyone concerned about the future of testing in AI-augmented teams</li>\n</ul>",
+  "speakerSlugs": [
+    "jonathon-wright"
+  ],
+  "presenterSpeakerSlugs": [
+    "jonathon-wright"
+  ],
+  "source": {
+    "presentationId": 5401,
+    "scheduleItemIds": [
+      9342
+    ]
+  }
+}

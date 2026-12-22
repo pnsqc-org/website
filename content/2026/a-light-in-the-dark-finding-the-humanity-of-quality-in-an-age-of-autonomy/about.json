@@ -1,0 +1,39 @@
+{
+  "id": "submission-30116",
+  "slug": "a-light-in-the-dark-finding-the-humanity-of-quality-in-an-age-of-autonomy",
+  "title": "A Light in the Dark – Finding the Humanity of Quality in an Age of Autonomy",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>In this era of agentic systems, self-healing pipelines, and AI driven testing, we often hear the tale that quality is a dying field.&nbsp; That it is soon our skills and expertise will be the realm of an agentic AI or an AI driven app.&nbsp; We see agents design and generate systems, testing agents validate them, loops of optimization converging on solutions faster than seemingly any human can.&nbsp; On the surface, we seem to have ‘solved quality’.&nbsp; While this is encouraging to see, something is quietly being optimized away.</p>\n<p>The spark of humanity.</p>\n<p>As engineers, we often find ways automate away the toil- after all, the going saying is ‘a good engineer is a lazy engineer’.&nbsp; The kind of engineer who will automate any of the mundane to focus on the extraordinary.&nbsp; And yet, what we’re overlooking these days is our ethical responsibility to ensure that there is a human element to our work.&nbsp; We see this with how many companies lay off teams while replacing them with AI- that human spark is being lost.</p>\n<p>What if we need to rethink our current strategy?&nbsp; What if there is something we’re failing to realize- that quality, itself, is art?</p>\n<p>This talk continues the sojourn we started with <em>Art in Code and Quality</em>, pushing us further past the communication techniques in <em>Quality with Hearts Aligned</em> to bring the concept of Quality back into the realm of the humanities.&nbsp; It seeks to challenge the idea that AI is the only remaining bastion of quality and asks us to remember one fundamental truth- that quality is everyone’s job.&nbsp; It brings the idea that humans and AI can work side by side, hand in hand while working towards a common goal, ensuring quality is maintained, improved, and upheld ethically.</p>",
+  "speakerSlugs": [
+    "sophia-mckeever"
+  ],
+  "presenterSpeakerSlugs": [
+    "sophia-mckeever"
+  ],
+  "source": {
+    "presentationId": 30116,
+    "local_id": 21,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9858
+    ]
+  },
+  "submissionId": "30116",
+  "trackId": 4851,
+  "objectives": "<p>This talk has the following learning objectives:</p>\n<ul>\n<li>The importance of the human element to quality\n<ul>\n<li>An exploration of why the human eye is important to quality standards</li>\n<li>We'll focus on the idea of 'quality from the heart', where a human can understand things na AI cant</li>\n</ul>\n</li>\n<li>The importance of implementing AI in an ethical manner.\n<ul>\n<li>We'll look at the ways AI can be implemented without compromising our ethical responsibility to humanity or the environment</li>\n</ul>\n</li>\n<li>Human in the loop ideology\n<ul>\n<li>Exploring the importance of humans having the final say.&nbsp; How AI can help provide humans the correct data to make a sound decision.</li>\n</ul>\n</li>\n<li>Accountability in an age of autonomy\n<ul>\n<li>Who watches the watchmen?&nbsp; Who takes accountability when the AI makes a mistake?&nbsp; When a human makes a mistake?&nbsp; We will explore the ethical way to hold ourselves accountable with AI in the loop.</li>\n</ul>\n</li>\n<li>Humans and AI - hand in hand\n<ul>\n<li>An exploration of the idea that you cannot trust a system validated by AI without first knowing how the system works</li>\n<li>Further exploring the concept that neither AI or a human is better than the other, nor is either the enemy.&nbsp; Rather, both can work together to improve the quality of an project.</li>\n</ul>\n</li>\n</ul>",
+  "submissionBiography": "<p>Sophia McKeever is a self taught Software Development Engineer in Test and has been in the industry for over twelve years. She has a passion for test automation and has built test automation in both front end and back end applications. She got her start at DataSphere Technologies Inc., a start up in the advertising space, moving from a Customer Service role into a Software Test Engineer role, and worked her way into being a vendor with Microsoft Azure building their UI Automation frameworks for the Signup and management portals. She then went to The Pokémon Company International building test automation for Pokemon.com and their Game Studio Backend team before taking a role at Apple's Apple Media Services team writing UI automation for iOS and macOS. A year later she returned to Pokémon to help redesign the automation architecture for the Organized Play team. In 2023 she achieved the Top Paper Award at the Pacific Northwest Software Quality Conference for her paper and presentation, Art in Code and Quality, which explored the creative aspects of software engineering and how quality engineers can use that knowledge to build relationships.</p>",
+  "authors": [
+    {
+      "id": 60459,
+      "slug": "sophia-mckeever",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "The Pokémon Company International"
+      ]
+    }
+  ]
+}

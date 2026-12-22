@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5343",
+  "slug": "with-great-judgement-comes-great-responsibility",
+  "title": "With Great Judgement Comes Great Responsibility",
+  "presentationType": "keynote",
+  "categorySlug": "keynote-speakers",
+  "categoryId": 111,
+  "abstract": "<p>History has passed judgment on Pyrrhus of Epirus, cementing his legacy with a term based on his name, the definition of which casts Pyrrhus as irresponsible. With the passage of time and the value of hindsight, we can make our own judgments as to whether he was acting responsibly. We can make similar judgments on other figures from our history and our own careers.</p>\n<p>In software development, testing, and delivery, being responsible means exercising good judgment. Despite this, however, we often eschew good judgment and embark on quixotic quests for “complete, end-to-end automation”, “automate at all cost”, and \"AI will do all this for us\".</p>\n<p>These quests can distract us from providing value while we build unsustainable Rube Goldberg machines of automation and technology sadness. These are not responsible approaches. It is incumbent on us to undertake mechanized testing endeavors in a responsible, value-based way. This value can take many forms, but to capitalize on that value we must be aware of many factors that affect it.</p>\n<p><strong>Takeaways:</strong></p>\n<ul>\n<li>Don’t be Pyrrhus, beware of being Rube</li>\n<li>Focus on providing value and being appropriate, regardless of technology</li>\n<li>Treat automation as software, even “AI stuff”</li>\n<li>Judicious application of technology to help humans; focus on value</li>\n<li>AI can be valuable, be responsible!</li>\n</ul>",
+  "speakerSlugs": [
+    "paul-grizzaffi"
+  ],
+  "presenterSpeakerSlugs": [
+    "paul-grizzaffi"
+  ],
+  "source": {
+    "presentationId": 5343,
+    "scheduleItemIds": [
+      9118
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "author-64963",
+  "slug": "tanvi-mittal",
+  "name": "Tanvi Mittal",
+  "profession": "Test Automation Lead and Senior SDET",
+  "organization": "U.S. Bancorp",
+  "avatar": "/images/people/tanvi-mittal.png",
+  "linkedin": "https://www.linkedin.com/in/tanvi-mittal-7305091a",
+  "homepage": "",
+  "bio": "<p>Tanvi Mittal is a Test Automation Lead and Senior SDET at U.S. Bancorp with over 15 years of enterprise software quality engineering experience. She specializes in AI-driven test engineering, ML-integrated CI/CD pipelines, and enterprise automation architecture in regulated financial environments. Tanvi is an IEEE Senior Member and an invited speaker at international quality and testing conferences including TIC Malaysia 2026, DoSCI 2026, and WCSC 2026. She is the creator of LogMiner-QA, a privacy-preserving AI test generation tool with a USPTO provisional patent, and PromptArmor, a prompt injection testing library. Tanvi serves as a technical program committee reviewer for ITU Kaleidoscope 2026 and IEEE GAISS 2026, and is a peer-reviewed author in IEEE I3TCON 2026 and IEEE ICEEI 2025.</p>",
+  "source": {
+    "profileSlug": "tanvi-mittal"
+  },
+  "categorySlug": "paper-presenters"
+}

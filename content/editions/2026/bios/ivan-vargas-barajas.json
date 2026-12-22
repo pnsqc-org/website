@@ -1,0 +1,15 @@
+{
+  "id": "author-61171",
+  "slug": "ivan-vargas-barajas",
+  "name": "Ivan Vargas Barajas",
+  "profession": "CEO + Co-Founder",
+  "organization": "MuukTest",
+  "avatar": "/images/people/ivan-vargas-barajas.png",
+  "linkedin": "https://www.linkedin.com/in/ivanbarajasvargas",
+  "homepage": "",
+  "bio": "<p>Ivan Vargas Barajas hasn't just witnessed the evolution of Software QA over the last 20 years… he has actively driven it. From SQA/ Test engineering to test architect, Ivan has built and scaled QA strategies for startups across the United States, Denmark, and Mexico.</p>\n<p>Frustrated by the crippling AI bottleneck QA faced and the challenges of traditional Software QA automation, Ivan saw the future early. Seven years ago, using his combined engineering expertise and his MBA from the University of North Carolina at Chapel Hill, he founded MuukTest. MuukTest is an AI-powered test automation platform that leverages AI agents to design and automate rapid, efficient tests, revolutionizing software testing and easing companies' burdens.</p>",
+  "source": {
+    "profileSlug": "ivan-vargas-barajas"
+  },
+  "categorySlug": "paper-presenters"
+}

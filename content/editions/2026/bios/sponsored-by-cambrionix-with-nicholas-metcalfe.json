@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5625",
+  "slug": "sponsored-by-cambrionix-with-nicholas-metcalfe",
+  "name": "Sponsored by Cambrionix with Nicholas Metcalfe",
+  "profession": "Head of Technical Sales Engineering",
+  "avatar": "/images/archive/2026/speakers/52ecda0503a3c64e6550a1869db5546f5c76801520d1f82d7150a3a4f84b08ce.png",
+  "bio": "Nick leads Cambrionix’s global Technical Sales Engineering team, bringing ten years of experience in technical sales engineering and hands-on customer support.\n\nWorking closely with SQA and engineering teams, Nick helps customers design, build and optimise real-device testing environments. His work spans lab architecture, hardware integration, automation scripts and APIs, as well as integrating device infrastructure into existing CI/CD pipelines. He also provides hands-on troubleshooting at the physical layer, helping teams identify when hardware, connectivity or device behaviour is affecting the reliability of their test results.\n\nSupporting customers across a wide range of lab sizes and testing requirements gives Nick a broad understanding of how real-device testing environments behave at scale, the common challenges SQA teams encounter, and the practices that help create reliable, repeatable and maintainable test infrastructure.\n\nNick combines this technical experience with a strong ability to simplify complex information, delivering technical guidance, product demonstrations, training and on-site support to help customers successfully integrate Cambrionix solutions into their existing test environments.",
+  "source": {
+    "id": 5625,
+    "publish": true,
+    "order": 1,
+    "title": "Sponsored by Cambrionix with",
+    "firstname": "Nicholas",
+    "lastname": "Metcalfe"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 1
+}

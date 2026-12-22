@@ -1,0 +1,39 @@
+{
+  "id": "submission-30513",
+  "slug": "when-small-changes-cost-millions-assessing-software-maintainability-without-reading-the-code",
+  "title": "When Small Changes Cost Millions: Assessing Software Maintainability Without Reading the Code",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Software systems often look acceptable from the outside while maintainability has already collapsed internally. This becomes visible when seemingly small change requests receive unexpectedly large cost estimates. This paper presents a practical method for assessing maintainability and future change risk without first reading a codebase manually in full. The approach combines automated anti-pattern detection, static analysis, and visual representations of architecture, dependencies, complexity, and other maintainability signals to reveal hidden technical debt. Using real assessment experience, the paper shows how these techniques help explain extreme change costs, identify modernization priorities, and communicate software quality risks to both engineers and management. It also discusses the limits of automation and the lessons learned when applying visual software analysis in real-world systems.</p>",
+  "speakerSlugs": [
+    "marcus-lucero"
+  ],
+  "presenterSpeakerSlugs": [
+    "marcus-lucero"
+  ],
+  "source": {
+    "presentationId": 30513,
+    "local_id": 52,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9870
+    ]
+  },
+  "submissionId": "30513",
+  "trackId": 4850,
+  "objectives": "<p>Participants will learn how to assess software maintainability and future change risk without full code review, and how to communicate those risks clearly to both engineers and decision-makers.</p>",
+  "submissionBiography": "<p><span>Marcus Lucero is a Principal Analyst at Bitsea.us with previous experience at Flexera and Palamida. He has over 18 years of experience in the world of open-source software due diligence with a background in library information science and historic preservation. As a veteran in his field, he first helped build the world’s largest publicly accessible digital library while working with The Internet Archive. Joining Palamida in 2008 and Bitsea.us in 2025; he has worked everywhere from senior data analyst, QA engineer, code analyst, and product trainer. Marcus is one of Bitsea’s most trusted global product trainers and OS product advisors.</span></p>",
+  "authors": [
+    {
+      "id": 61725,
+      "slug": "marcus-lucero",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Bitsea.us"
+      ]
+    }
+  ]
+}

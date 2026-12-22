@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5623",
+  "slug": "stacy-kirk",
+  "name": "Stacy Kirk",
+  "profession": "Tech CEO/Founder | Powering Lean Teams with Smarter, Faster Testing | Building AI and Tech for Social Good",
+  "avatar": "/images/archive/2026/speakers/3d38edc1fdce5bb76c1817ecb8a693f4485d8cd255eb5533c3dae3899fa2c233.png",
+  "linkedin": "https://www.linkedin.com/in/stacynkirk/",
+  "bio": "",
+  "source": {
+    "id": 5623,
+    "publish": true,
+    "order": 1,
+    "firstname": "Stacy",
+    "lastname": "Kirk"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 1
+}

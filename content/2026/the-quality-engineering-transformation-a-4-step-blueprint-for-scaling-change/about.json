@@ -1,0 +1,39 @@
+{
+  "id": "submission-31504",
+  "slug": "the-quality-engineering-transformation-a-4-step-blueprint-for-scaling-change",
+  "title": "The Quality Engineering Transformation: A 4-Step Blueprint for Scaling Change",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Our company realized the need to transform from a Testing Center of Excellence to a Quality Engineering Group. Over the past three years, we have developed a proven methodology for upskilling testers and redefining quality ownership. In 2025, we expanded our Quality Engineering transformation program to our Asia IT teams. Leveraging our lessons learned and practical insights, we are enabling our testers to embark on their own journey towards achieving holistic quality.</p>\n<p>Through our Quality Engineering Transformation Program, we successfully transformed 100+ testers supporting over 100 applications into quality engineers, achieving remarkable results: 1200% improvement in cost avoidance, 40% increase in test artifact reusability, and maintaining defect leakage under 1%.</p>",
+  "speakerSlugs": [
+    "kulas-angeles"
+  ],
+  "presenterSpeakerSlugs": [
+    "kulas-angeles"
+  ],
+  "source": {
+    "presentationId": 31504,
+    "local_id": 102,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9857
+    ]
+  },
+  "submissionId": "31504",
+  "trackId": 4851,
+  "objectives": "<p>In this talk, you will learn about:</p>\n<p>• The anatomy of our QE Transformation Program - including the curriculum framework, competency model, and certification process that successfully upskilled 100+ testers</p>\n<p>• Our proven 4-Step approach - Assessment, Onboarding, Training/Coaching, Graduation with real examples from our implementation</p>\n<p>• Why coaching is the cornerstone of lasting transformation and how we structured our coaching model to drive behavioral change, overcome resistance, and maintain momentum beyond classroom training</p>\n<p>By sharing our 4-step approach, emphasizing the critical role of coaching, and detailing the components of our QE Transformation Program, we hope to inspire and guide other companies facing similar challenges. Whether you're struggling to gain executive buy-in, unsure how to measure transformation success, or trying to maintain momentum after initial training this session will equip you with practical strategies to overcome these obstacles.</p>",
+  "submissionBiography": "<p>Mark Nicholas Angeles, also known as Kulas, is a Software Quality Engineering Director at Sun Life based in Alberta, Canada, with over 18 years of experience in IT specializing in quality engineering and DevOps transformation. He has worked across financial and insurance organizations, driving transformation efforts and advocating quality through cultural, technological, and process shifts. Kulas holds a Master of Technology Management and a Bachelor of Science in Computer Science from the University of the Philippines, is currently pursuing a Doctorate in Engineering and Technology Management at Louisiana Tech University, and is a Professional Certified Coach (PCC) with the ICF, supporting life and career transitions.</p>",
+  "authors": [
+    {
+      "id": 65010,
+      "slug": "kulas-angeles",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Sun Life Financial"
+      ]
+    }
+  ]
+}

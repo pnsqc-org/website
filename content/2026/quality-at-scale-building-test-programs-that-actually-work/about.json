@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5540",
+  "slug": "quality-at-scale-building-test-programs-that-actually-work",
+  "title": "Quality at Scale: Building Test Programs That Actually Work",
+  "presentationType": "panel",
+  "categorySlug": "panels",
+  "categoryId": null,
+  "abstract": "Most QA conversations focus on tools and techniques. This one focuses on the harder problem. Tools are easy to buy. Getting a quality program to actually function across a large team, through organizational change, under pressure is definitely more difficult and nobody talks about enough. This panel brings together people who have built and broken real QA programs to talk about what actually moves the needle. Strategy, metrics, culture, and the decisions that are harder to automate than the tests themselves.\n<p>&nbsp;</p>\n<p><strong>Moderated by Diana Larsen</strong></p>\n<p><strong>Panelists</strong>:</p>\n<ul>\n<li>Ivan Filippov - Solution Architect, XRay</li>\n<li>Eleonora (Elly) Shein, Customer Success Manager, PractiTest</li>\n<li>Ryan Wilder, PlusQA</li>\n<li>Rebecca Long</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Some questions this panel will tackle:</strong></p>\n<p>• What separates a QA program that scales from one that just gets bigger?<br>• How do you measure quality in a way that actually influences engineering decisions rather than just producing reports?<br>• What's the hardest organizational challenge you've faced in building a quality culture, and what did you learn from it?</p>\n<p>&nbsp;</p>\n<p><strong>Who should attend:</strong> QA managers, directors, and anyone responsible for building or improving a quality program at scale. Also valuable for senior individual contributors who want to understand the organizational context their work lives in.</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>",
+  "speakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "presenterSpeakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "source": {
+    "presentationId": 5540,
+    "scheduleItemIds": [
+      11588
+    ]
+  }
+}

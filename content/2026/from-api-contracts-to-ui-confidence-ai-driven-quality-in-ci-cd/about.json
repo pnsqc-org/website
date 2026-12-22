@@ -1,0 +1,49 @@
+{
+  "id": "submission-30572",
+  "slug": "from-api-contracts-to-ui-confidence-ai-driven-quality-in-ci-cd",
+  "title": "From API Contracts to UI Confidence: AI-Driven Quality in CI/CD",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>In modern distributed architectures, the most disruptive defects are often the ones that live in the gaps between services. Contract violations—schema drift, breaking API changes, and consumer-provider mismatches—frequently bypass traditional test suites, only to cause catastrophic failures in the UI or downstream services after deployment.</p>\n<p>This session provides a technical blueprint for bridging the gap between <strong>API reliability and UI confidence</strong>. We will walk through a practical implementation of containerized CI/CD pipelines that utilize <strong>oasdiff</strong> and <strong>Docker</strong> to detect breaking changes before they hit production.</p>",
+  "speakerSlugs": [
+    "mohini-agarwal",
+    "rachana-menon"
+  ],
+  "presenterSpeakerSlugs": [
+    "mohini-agarwal"
+  ],
+  "source": {
+    "presentationId": 30572,
+    "local_id": 69,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9851
+    ]
+  },
+  "submissionId": "30572",
+  "trackId": 4850,
+  "objectives": "<ul>\n<li>\n<p><strong>Identify and Classify Contract Risks:</strong> Participants will learn how to recognize common \"gap defects,\" such as schema drift and breaking API changes, that typically bypass unit and integration tests.</p>\n</li>\n<li>\n<p><strong>Implement Automated Change Detection:</strong> Attendees will gain a practical understanding of how to integrate <strong>oasdiff</strong> into a containerized CI/CD pipeline to automatically flag incompatible API versions before deployment.</p>\n</li>\n<li>\n<p><strong>Bridge the API-UI Testing Gap:</strong> Participants will learn strategies to synchronize frontend expectations with backend realities, ensuring UI confidence through proactive contract validation.</p>\n</li>\n</ul>",
+  "submissionBiography": "<h3><strong>Mohini Agarwal</strong></h3>\n<p>Mohini Agarwal is a seasoned Quality Engineering professional with a focus on building robust automation frameworks and securing the Software Development Life Cycle (SDLC). With deep expertise in CI/CD pipeline architecture and containerization, Mohini specializes in integrating penetration testing and contract validation into automated workflows. She is passionate about bridging the gap between development and operations to ensure seamless, high-quality deployments in complex distributed systems.</p>\n<h3><strong>Rachana Menon</strong></h3>\n<p>Rachana Menon is a software quality expert dedicated to enhancing API reliability and system observability. Her work focuses on tackling \"gap defects\" through innovative tooling like Docker and oasdiff, ensuring that frontend expectations remain synchronized with backend changes. Rachana has a proven track record of implementing scalable testing strategies that prevent breaking changes in production, helping teams maintain UI confidence and high-velocity release cycles.</p>",
+  "authors": [
+    {
+      "id": 61902,
+      "slug": "mohini-agarwal",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Senior Software Engineer-Test"
+      ]
+    },
+    {
+      "id": 61903,
+      "slug": "rachana-menon",
+      "order": 2,
+      "presenter": false,
+      "institutions": [
+        "Senior Software Engineer-Test"
+      ]
+    }
+  ]
+}

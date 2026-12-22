@@ -1,0 +1,39 @@
+{
+  "id": "submission-31476",
+  "slug": "quantifying-quality-lessons-from-building-quality-metrics-at-okta",
+  "title": "Quantifying Quality: Lessons from Building Quality Metrics at Okta",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p></p>\n<p>Metrics provide a means for identifying areas of improvement, evaluating progress, and demonstrating organizational value. Quality assurance is a particularly valuable area for measurement because quality has implications in multiple parts of a system. Although metrics may serve as the initial motivation for collecting quality data, the infrastructure to support them provides opportunities for a broader data ecosystem for analysis, automation, and data-driven processes. This paper explores the development of a comprehensive quality data ecosystem, where an initiative initially focused on metrics evolved into a broader effort to collect and centralize data and utilize it beyond analytics in operational workflows and automation. The paper describes lessons learned from defining meaningful metrics, building supporting data infrastructure, and driving organizational adoption of data.</p>",
+  "speakerSlugs": [
+    "gabrielle-josephson"
+  ],
+  "presenterSpeakerSlugs": [
+    "gabrielle-josephson"
+  ],
+  "source": {
+    "presentationId": 31476,
+    "local_id": 89,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11636
+    ]
+  },
+  "submissionId": "31476",
+  "trackId": 4850,
+  "objectives": "<p></p>\n<p>Readers will be able to:</p>\n<ul>\n<li>Collaborate with stakeholders to define actionable quality metrics.</li>\n<li>Identify anti-patterns common in non-actionable metrics.</li>\n<li>Determine if their metric needs are more analytical (e.g. trend analysis) or operational (e.g. real-time triage) and choose the right technologies for the purpose.</li>\n<li>Describe some strategies to get various stakeholders (leadership, developers, etc.) to use quality metrics.</li>\n<li>Describe some ways to incorporate quality metrics into processes and automated workflows (PR gating, maturity models, etc.).</li>\n</ul>",
+  "submissionBiography": "<p></p>\n<p>Gabrielle is a Senior Software Engineer in Test at Okta with five years of experience. She specializes in scaling quality practices within large, distributed systems by using automation and data and has contributed to testing frameworks and CI/CD pipelines. She transitioned into software after obtaining a degree in linguistics and working in education. She is based in Portland, Oregon.</p>",
+  "authors": [
+    {
+      "id": 64944,
+      "slug": "gabrielle-josephson",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Okta"
+      ]
+    }
+  ]
+}

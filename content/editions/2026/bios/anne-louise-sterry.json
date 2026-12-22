@@ -1,0 +1,20 @@
+{
+  "id": "speaker-5268",
+  "slug": "anne-louise-sterry",
+  "name": "Anne-Louise Sterry",
+  "profession": "Audacious Joy Expert",
+  "avatar": "/images/archive/2026/speakers/920d6b5d1d32465f98b8d7dcfe17358f0bb7151ca73ff2b0b0395ea3e576e92c.png",
+  "linkedin": "https://www.linkedin.com/in/speakersingerstoryteller",
+  "homepage": "https://www.audaciousjoy.com/",
+  "bio": "Anne-Louise Sterry is an internationally recognized motivational speaker and performing artist, performing for over 400,000 people across America and Europe from infants to 90 year olds. Using her background in psychology, education, and nursing, Sterry combines speaking and original music to deliver her unforgettable ‘keynote concerts’ and performances that inspire, educate, and entertain.\n\nWith her profound understanding of the human mind and extensive performing arts repertoire, Sterry captivates audiences with her thought-provoking and humorous approach to living life with Audacious Joy.\n\nThroughout her career, Sterry has recorded and produced seven albums and has received multiple awards for her original songs. She is an award-winning Toastmaster, and author of a cookbook, Aunt Lena’s Cucina with her alter ego Aunt Lena; her latest book, Joy Unleashed: 30 days and 30 ways to Audacious Joy,will be released spring 2026.",
+  "source": {
+    "id": 5268,
+    "publish": true,
+    "order": 0,
+    "firstname": "Anne-Louise",
+    "lastname": "Sterry"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 0
+}

@@ -1,0 +1,39 @@
+{
+  "id": "submission-30305",
+  "slug": "closing-the-regulatory-interpretation-gap-in-enterprise-uat",
+  "title": "Closing the Regulatory Interpretation Gap in Enterprise UAT",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>In regulated multi-vendor enterprise environments, User Acceptance Testing repeatedly breaks down not because of poor execution, but because regulatory intent is interpreted differently across organizational and vendor boundaries — a structural failure I identify as the Regulatory Interpretation Gap. Over thirteen years leading UAT governance across healthcare and government enterprise systems, I developed the Acceptance Translation Layer — a governance construct that creates a shared, traceable interpretation framework linking regulatory requirements to acceptance conditions before a single test case is written. Unlike conventional UAT approaches that treat traceability as a post-execution activity, ATL resolves the interpretation disconnect upstream, making it applicable to any regulated environment where multiple vendors independently own different segments of the same compliance workflow. This paper presents the RIG construct, the ATL framework, and the governance implications for enterprise quality leaders managing release readiness across complex, multi-system regulated environments.</p>\n<p>&nbsp;</p>",
+  "speakerSlugs": [
+    "sreedhar-ailu"
+  ],
+  "presenterSpeakerSlugs": [
+    "sreedhar-ailu"
+  ],
+  "source": {
+    "presentationId": 30305,
+    "local_id": 33,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11600
+    ]
+  },
+  "submissionId": "30305",
+  "trackId": 4851,
+  "objectives": "<p>Attendees of this paper will be able to:</p>\n<p>Recognize the Regulatory Interpretation Gap as a structural governance failure distinct from test execution quality — one that exists specifically in multi-vendor, regulated enterprise environments where no single team owns the full compliance interpretation chain.</p>\n<p>Apply the Acceptance Translation Layer construct to their own UAT governance model by understanding how to establish a shared interpretation framework upstream of test case creation, connecting regulatory intent directly to decomposed acceptance conditions.</p>\n<p>Evaluate their current UAT governance approach against the ATL model to identify where interpretation accountability gaps exist across vendor boundaries and how to close them before they compound into release risk.</p>",
+  "submissionBiography": "<p>Sreedhar Ailu is a software quality governance professional with thirteen years of experience leading UAT strategy, release readiness oversight, and acceptance governance across complex enterprise systems in healthcare and government sectors. His work focuses on the structural challenges of multi-vendor regulated environments, where policy intent, system implementation, and compliance validation must be coordinated across organizational boundaries. He developed the Regulatory Interpretation Gap and Acceptance Translation Layer frameworks through direct governance work on large-scale state-level enterprise programs. His work has been formally documented through a publicly available research preprint with DOI, contributing to ongoing discourse in software quality governance.</p>\n<p>&nbsp;</p>",
+  "authors": [
+    {
+      "id": 61076,
+      "slug": "sreedhar-ailu",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "DW Matrix Inc"
+      ]
+    }
+  ]
+}

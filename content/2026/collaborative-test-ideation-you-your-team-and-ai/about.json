@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5738",
+  "slug": "collaborative-test-ideation-you-your-team-and-ai",
+  "title": "Collaborative Test Ideation: You, Your Team, and AI",
+  "presentationType": "workshop",
+  "categorySlug": "workshops",
+  "categoryId": 133,
+  "abstract": "Testing is an evaluation activity. We design tests that help us interact with software, observe what happens, and learn about its behavior, quality, risks, and fitness for purpose so that we can make informed decisions.<br>What we learn depends heavily on the ideas that guide our testing: what we might want to learn about, what we choose to examine, what questions we ask, what conditions we vary, what relationships we investigate, and what possibilities we consider.<br>This makes test ideation an essential testing skill.<br>In this workshop, we will practice methods for deliberately generating and expanding test ideas rather than stopping with the first ideas that come to mind.<br>We will use structured framing methods to focus attention and provoke ideas. We will begin by drawing on the different perspectives and experiences of other participants, then bring generative AI into the process to help uncover additional ideas, challenge what we have already considered, and expand the ways we frame our thinking.<br>Along the way, we will also explore how context impacts which ideas matter most.<br>You will leave with practical approaches to broaden your test ideation, collaborate more effectively with teammates and AI, and to focus on the ideas that are most likely to produce valuable learning.&nbsp;<br>We will collaborate in groups throughout the session, meaning an individual laptop is not strictly required for each person. That said, to gain the most value, we encourage attendees to bring a device capable of interacting with a generative AI model. Should you not have one available, you can readily partner with a teammate during the practical exercises.",
+  "speakerSlugs": [
+    "ben-simo"
+  ],
+  "presenterSpeakerSlugs": [
+    "ben-simo"
+  ],
+  "source": {
+    "presentationId": 5738,
+    "scheduleItemIds": [
+      11598
+    ]
+  }
+}

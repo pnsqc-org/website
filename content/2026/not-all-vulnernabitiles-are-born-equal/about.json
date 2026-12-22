@@ -1,0 +1,49 @@
+{
+  "id": "submission-31490",
+  "slug": "not-all-vulnernabitiles-are-born-equal",
+  "title": "Not all vulnernabitiles are born equal",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Modern cloud-native systems are subjected to a wide spectrum of security assessment techniques, from infrastructure and container scanning to static application security testing (SAST), dynamic analysis (DAST), interactive analysis (IAST), and manual penetration testing. While these tools collectively enhance visibility into system weaknesses, they also generate an overwhelming volume of vulnerability findings with little to no contextual relevance. This abundance creates a critical challenge for engineering and product teams: not all vulnerabilities are born equal, yet existing practices frequently treat them as such and then the firefighting phase to remediate them starts.</p>\n<p>This paper proposes a pragmatic, risk-informed framework for vulnerability prioritization and remediation in complex cloud and software environments. We argue that effective vulnerability management must move beyond isolated severity metrics (e.g., CVSS) and instead incorporate contextual dimensions such as exploitability, asset criticality, exposure surface, and the presence of compensating controls. By correlating findings, our approach enables organizations to identify “actionable vulnerabilities” that pose the highest real-world risk.</p>\n<p>We introduce a structured prioritization model that classifies vulnerabilities into operational tiers: immediate (war-front), scheduled remediation, and acceptable risk.</p>\n<p>To ensure sustainability, the paper further presents a governance model incorporating guardrails such as policy-as-code, secure coding baselines, and automated CI/CD enforcement mechanisms designed to prevent CVE regression and leakage into future releases. Finally, we describe an end-to-end remediation workflow that integrates developer feedback loops, risk acceptance protocols, and continuous monitoring.</p>\n<p>Through this approach, we demonstrate that strategic prioritization, rather than exhaustive remediation is essential for scalable and effective vulnerability management. By recognizing that not all vulnerabilities warrant equal attention, organizations can achieve meaningful risk reduction while maintaining development velocity in modern cloud ecosystems.</p>",
+  "speakerSlugs": [
+    "vittalkumar-mirajkar",
+    "sneha-mirajkar"
+  ],
+  "presenterSpeakerSlugs": [
+    "vittalkumar-mirajkar"
+  ],
+  "source": {
+    "presentationId": 31490,
+    "local_id": 96,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11595
+    ]
+  },
+  "submissionId": "31490",
+  "trackId": 4850,
+  "objectives": "<p>Visibility into multi-dimensional vulnerability assessment for cloud software.</p>\n<p>Effective CVE vulnerability management.</p>\n<p>Practical approach to remediation of vulnerabilities based on the critical path 1st.</p>\n<p>Framework to deal with vulnerability addressable and mitigation controls.</p>\n<p>Audit ready</p>",
+  "submissionBiography": "<p><strong>Vittalkumar Mirajkar</strong></p>\n<p>Vittalkumar Mirajkar has a Degree in Electronics and Communication Engineering. <br>He has been in the Security Industry for over 2 decades.<br>He has been with the McAfee India team since 2006 and has experience across different domains covering Tech Support, Research, and Testing.</p>\n<p>He has led effective CVE detection and remediation efforts, having an organisation-wide impact.<br></p>\n<p><strong>Sneha Mirajkar</strong></p>\n<p>Sneha has 10+ years of leadership experience in software testing, technology, project leadership role and successful delivery experience .</p>\n<p>She is technically sophisticated with a career reflecting different stages of QA life cycle, aspiring leadership qualities, coupled with hands-on experience in automation over a span of 10+ years such as, using PYTHON, Selenium, PERL, QTP, VBscript, Web Application/Web services testing and functional testing. She also has experience in cloud testing (SAAS) and IAAS, AWS Applications, and testing Android applications. Shena has proven track record in working on product portfolios with diverse technologies.&nbsp;</p>\n<p>Sneha has strong hands on experience in all gamuts of functional and Non functional testing like UNIT testing and performance. Sneha has successfully used Agile and Lean methodologies to drive efficiency in Testing projects.</p>",
+  "authors": [
+    {
+      "id": 64971,
+      "slug": "vittalkumar-mirajkar",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "NA"
+      ]
+    },
+    {
+      "id": 64972,
+      "slug": "sneha-mirajkar",
+      "order": 2,
+      "presenter": false,
+      "institutions": [
+        "NA"
+      ]
+    }
+  ]
+}

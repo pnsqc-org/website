@@ -1,0 +1,49 @@
+{
+  "id": "submission-31515",
+  "slug": "vector-space-anomaly-detection-protecting-enterprise-rag",
+  "title": "Vector-Space Anomaly Detection (Protecting Enterprise RAG)",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Enterprise adoption of Retrieval-Augmented Generation (RAG) has exposed a massive blind spot in standard data engineering: context poisoning. While current data pipelines are highly optimized for validating syntax and structure, they are entirely blind to semantic intent. When a garbled API feed, an irrelevant document, or a malicious prompt injection slips into a corporate vector database, the LLM treats it as ground truth. The result isn't just a bad query—it compromises the reliability of the entire system.</p>\n<p>This paper outlines a practical approach to semantic data quality using Vector-Space Anomaly Detection. It details how to build a pre-ingestion \"circuit breaker\" that mathematically evaluates the semantic density of unstructured data. By converting incoming text into embeddings and measuring their Cosine Distance against a baseline \"Enterprise Knowledge Centroid,\" the framework acts as a real-time semantic firewall.</p>\n<p>Using a distributed Proof of Concept, the paper demonstrates how to quarantine out-of-domain text injections with minimal latency overhead on standard streaming workloads. The session provides a reproducible blueprint for building \"Zero-Trust\" ingestion pipelines, giving engineering teams a concrete method to keep their vector databases secure and uncorrupted.</p>",
+  "speakerSlugs": [
+    "harish-kotha",
+    "venkata-guru-sai-srikanth-vemulakonda"
+  ],
+  "presenterSpeakerSlugs": [
+    "harish-kotha"
+  ],
+  "source": {
+    "presentationId": 31515,
+    "local_id": 109,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9873
+    ]
+  },
+  "submissionId": "31515",
+  "trackId": 4849,
+  "objectives": "<p><em>By the end of this session, attendees will be able to:</em></p>\n<ol>\n<li>\n<p><strong>Map</strong> how context poisoning and semantic drift easily bypass traditional structural ETL checks in enterprise RAG pipelines.</p>\n</li>\n<li>\n<p><strong>Calculate</strong> an \"Enterprise Knowledge Centroid\" and flag out-of-domain text payloads before ingestion.</p>\n</li>\n<li>\n<p><strong>Build</strong> a real-time semantic circuit breaker using latest technological frameworks and lightweight embedding models.</p>\n</li>\n<li>\n<p><strong>Engineer</strong> low-latency, real-time validation layers that secure high-throughput streaming workloads against semantic drift.</p>\n</li>\n</ol>",
+  "submissionBiography": "<p><span><strong>Harish Kotha</strong> is a Lead Data Engineer and Architect</span><span>, bringing over 19 years of software engineering experience</span><span>, including a decade specializing in petabyte-scale distributed systems</span><span><sup></sup></span><span>. </span><span>With deep expertise in Apache Spark, Kafka, and modern Lakehouse architectures (Iceberg, Trino) </span><span><sup></sup></span><span>, he designs high-throughput streaming and batch pipelines that process millions of events per hour for global marketing and enterprise analytics</span><span><sup></sup><sup></sup><sup></sup><sup></sup></span><span>. Alongside his enterprise architecture work, Harish researches and develops novel safety protocols for AI systems reliability. He pioneers \"Zero-Trust\" data infrastructure, engineering deterministic, semantic validation layers designed to protect autonomous AI agents and enterprise RAG pipelines from context poisoning and logical drift. He is a passionate advocate for advancing data quality standards across the tech industry.</span></p>\n<p><strong>Venkata Guru Sai Srikanth Vemulakonda</strong> brings 17 years of enterprise software engineering experience to his role as a Lead Data Engineer, where he specialize in large-scale data architecture and real-time processing frameworks. He is instrumental in engineering robust, \"Zero-Trust\" data ecosystems capable of handling massive, complex datasets. In his independent research on AI reliability, Vemulakonda develops semantic circuit breakers and pre-ingestion validation frameworks designed to protect enterprise AI infrastructure. He is also passionate about establishing deterministic safety guardrails that enable organizations to scale Retrieval-Augmented Generation (RAG) deployments securely and reliably.</p>",
+  "authors": [
+    {
+      "id": 65033,
+      "slug": "harish-kotha",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Lead Data Engineer"
+      ]
+    },
+    {
+      "id": 65034,
+      "slug": "venkata-guru-sai-srikanth-vemulakonda",
+      "order": 2,
+      "presenter": false,
+      "institutions": [
+        "Lead Data Engineer"
+      ]
+    }
+  ]
+}

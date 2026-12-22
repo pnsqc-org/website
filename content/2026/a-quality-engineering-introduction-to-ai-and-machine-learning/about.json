@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5356",
+  "slug": "a-quality-engineering-introduction-to-ai-and-machine-learning",
+  "title": "A Quality Engineering Introduction to AI and Machine Learning",
+  "presentationType": "workshop",
+  "categorySlug": "workshops",
+  "categoryId": 133,
+  "abstract": "<p><em>Build the cross-disciplinary knowledge you need to test the unpredictable, adaptive behavior of modern AI and ML systems.</em></p>\n<p>Although there are several controversies and misunderstandings surrounding AI and machine learning, one thing is apparent — people have quality concerns about the safety, reliability, and trustworthiness of these types of systems. Not only are ML-based systems shrouded in mystery due to their largely black-box nature, they also tend to be unpredictable since they can adapt, learn, and generate new things at runtime. Validating ML systems is challenging and requires a cross-section of knowledge, skills, and experience from areas such as mathematics, data science, software engineering, cyber-security, and operations. &nbsp;Join Tariq King as he gives you a quality engineering introduction to testing AI and machine learning. You’ll learn AI and ML fundamentals, including how intelligent agents are modeled, trained and developed. Tariq then dives into approaches for validating ML models offline, prior to release, and online, continuously post-deployment. Engage with other participants to develop and execute test plans for ML-based systems, and experience the practical issues around building and testing AI-infused and AI native applications first-hand.</p>",
+  "speakerSlugs": [
+    "tariq-king"
+  ],
+  "presenterSpeakerSlugs": [
+    "tariq-king"
+  ],
+  "source": {
+    "presentationId": 5356,
+    "scheduleItemIds": [
+      9340
+    ]
+  }
+}

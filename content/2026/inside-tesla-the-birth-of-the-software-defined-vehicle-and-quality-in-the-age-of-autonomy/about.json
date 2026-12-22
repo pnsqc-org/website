@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5345",
+  "slug": "inside-tesla-the-birth-of-the-software-defined-vehicle-and-quality-in-the-age-of-autonomy",
+  "title": "Inside Tesla: The Birth of the Software-Defined Vehicle and Quality in the Age of Autonomy",
+  "presentationType": "keynote",
+  "categorySlug": "keynote-speakers",
+  "categoryId": 111,
+  "abstract": "<p>This keynote provides a first-hand view into how Tesla built and operated software for vehicles during the formative years of the Software-Defined Vehicle. It explains the processes, methods, tools, and mindset that enabled rapid iteration, continuous validation, and over-the-air deployment at vehicle level. Instead of treating quality as a final checkpoint, Tesla embedded validation into daily development, supported by automation, real-world data, and tight integration between teams. The session connects these practices to the broader shift toward autonomy, where software behavior, system integration, and feedback loops define product quality. Attendees will gain a clear understanding of how software, validation, and operations converge in modern vehicles and what this means for engineering organizations adapting to this paradigm.</p>",
+  "speakerSlugs": [
+    "florian-rohde"
+  ],
+  "presenterSpeakerSlugs": [
+    "florian-rohde"
+  ],
+  "source": {
+    "presentationId": 5345,
+    "scheduleItemIds": [
+      9338
+    ]
+  }
+}

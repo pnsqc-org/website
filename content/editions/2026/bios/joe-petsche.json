@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5319",
+  "slug": "joe-petsche",
+  "name": "Joe Petsche",
+  "profession": "Software Engineer, Coder, Coach.",
+  "avatar": "/images/archive/2026/speakers/8ee832453f28b6c8811e50011122e0ef0ce8a7876dc4d7e5e741fa3caab07e63.png",
+  "linkedin": "https://www.linkedin.com/in/joepetsche",
+  "bio": "Joe has been coming to PNSQC for many years. An engaging speaker, he's excited to share the advances of using AI for API testing.",
+  "source": {
+    "id": 5319,
+    "publish": true,
+    "order": 2,
+    "firstname": "Joe",
+    "lastname": "Petsche"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 2
+}

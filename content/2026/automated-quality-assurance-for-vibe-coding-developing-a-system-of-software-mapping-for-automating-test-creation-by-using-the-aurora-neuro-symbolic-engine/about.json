@@ -1,0 +1,39 @@
+{
+  "id": "submission-31407",
+  "slug": "automated-quality-assurance-for-vibe-coding-developing-a-system-of-software-mapping-for-automating-test-creation-by-using-the-aurora-neuro-symbolic-engine",
+  "title": "Automated Quality Assurance for Vibe Coding: Developing a system of software mapping for automating test creation by using the Aurora Neuro-Symbolic Engine",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>&nbsp; Quality Assurance professionals are finding it increasingly challenging to ensure software quality due to AI-assisted “vibe-coding”. &nbsp;&nbsp;AI could theoretically present a solution, but as of early 2026, most commercially available LLM models are tuned for the generation, rather than testing, of software. Grey-box testing offers some solutions for verifying software in this situation.<strong> &nbsp;This paper presents a novel Grey-Box mapping framework built on the Aurora neuro-symbolic architecture.</strong></p>\n<p>&nbsp;</p>\n<p>By integrating an LLM with a symbolic Prolog-based logic engine, this system creates a map of functionality based on the system source code. Aurora’s symbolic engine ensures that the mapping of the system is correct and not hallucinated. We evaluate the effectiveness and complexity of this system in preparing candidate test suites for QA professionals to prioritize and utilize for their daily work.</p>\n<p>&nbsp;</p>",
+  "speakerSlugs": [
+    "mitch-white"
+  ],
+  "presenterSpeakerSlugs": [
+    "mitch-white"
+  ],
+  "source": {
+    "presentationId": 31407,
+    "local_id": 86,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9877
+    ]
+  },
+  "submissionId": "31407",
+  "trackId": 4849,
+  "objectives": "<ul>\n<li>Learn about vide-coding and the effectiveness of traditional manual or hand-written automated tests have in the presence of rapidly generated code produced by LLM-based agents</li>\n</ul>\n<p>&nbsp;</p>\n<ul>\n<li>Learn about grey-box testing, a less used test paradigm in comparison to black-box and white/clear box testing</li>\n</ul>\n<p>&nbsp;</p>\n<ul>\n<li>Learn about Aurora, a neuro symbolic engine that can be used for AI applications wherin accuracy is highly important and tolerance for hallucinations is very low.</li>\n</ul>\n<p>&nbsp;</p>\n<ul>\n<li>Learn about AI-assisted QA as it may exist in professional workflows in the future, beyond basic LLM test generation based on images or written test plans.</li>\n</ul>\n<p>&nbsp;</p>",
+  "submissionBiography": "<p>Mitch White has been a software engineer, quality assurance engineer, and manager over 2 decades. He originally graduated from the Massachusetts Institute of Technology (MIT) before the dot-com boom and has participated in multiple parts of the software creation process throughout his career as both a leader and contributor.</p>\n<p>Mitch is based in the Portland, OR metro area and currently works remotely for Cornell University as an AI engineer. He enjoys studying AI in his spare time, and when away from the screen, enjoys music and family activities.</p>\n<p>&nbsp;</p>",
+  "authors": [
+    {
+      "id": 64710,
+      "slug": "mitch-white",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Cornell University"
+      ]
+    }
+  ]
+}

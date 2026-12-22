@@ -1,0 +1,30 @@
+{
+  "id": "speaker-5265",
+  "slug": "millan-kaul",
+  "name": "Millan Kaul",
+  "profession": "Engineering Leader",
+  "organization": "",
+  "linkedin": "https://www.linkedin.com/in/millankaul",
+  "homepage": "https://qualitywithmillan.github.io/",
+  "bio": "Millan is a Quality Engineering leader with experience delivering high quality systems across startups, scale-ups, and enterprise organizations on four continents. Across domains like banking, IoT, fuel analytics, and payments, he focuses on building engineering-first quality cultures, scaling teams, and driving outcomes with a strong business ownership mindset.\n\nHe owns the Total Cost of Ownership (TCO) for quality, balancing speed with control while ensuring sustainable delivery. In recent years, he has led practical AI initiatives by running LLMs locally, building MCP-based agents, and introducing trusted, organization-level guardrails for real-world AI use and aligned to real engineering needs.\n\nHis work brings together AI-driven and automation strategy, production excellence with observability, and clear executive communication to influence decisions at scale. He continues to learn, apply, and evolve these practices at both team and organizational levels.\n\nMillan is also a regular speaker at global conferences, sharing insights on Quality Engineering, AI in testing, and team optimization. He shares his knowledge through his blog.",
+  "avatar": "/images/archive/2026/speakers/6cf9d2cb6fae68a78ce602f0d4ccbb6a1afe6e10ba4dfe3838f66a9d60d88ff0.png",
+  "source": {
+    "profileSlug": "millan-kaul",
+    "id": 5265,
+    "publish": true,
+    "order": 2,
+    "firstname": "Millan",
+    "lastname": "Kaul",
+    "previousPresentations": [
+      {
+        "year": "2025",
+        "slug": "transforming-teams-and-chief-technology-officers-c"
+      }
+    ],
+    "profileProfession": "Quality Engineering (QE) leader",
+    "profileBio": "Millan Kaul is a Quality Engineering (QE) leader with hands-on experience of working with enterprise, mid-scale and start-ups across the globe. He has driven QE initiatives in multiple domains such as banking, IoT, fuel analytics and payments, with a persistent focus on accessibility, scalability and engineering excellence. Millan publishes his learnings in the form of easy to understand blogs at https://qualitywithmillan.github.io, he has also published Fitbit (now Google) smartwatch apps, created his own VS Code extension “Quality-with-Millan” as well as a npm package named allure-tldr. He is passionate about empowering teams through clarity, context and care."
+  },
+  "categoryId": 104,
+  "categorySlug": "invited-speakers",
+  "sortOrder": 2
+}

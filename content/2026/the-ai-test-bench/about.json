@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5752",
+  "slug": "the-ai-test-bench",
+  "title": "The AI Test Bench",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p><span>The AI coding agent tested the application. The checks passed. Would you ship it?</span></p>\n<br>\n<p><span>Bring your skepticism—and your testing experience. In this hands-on lab, you’ll explore an application before seeing an AI coding agent’s findings. Then we’ll compare: What did you find? What did the agent find? What did both overlook? What might AI never be able to catch?</span></p>\n<br>\n<p><span>Sessions run in 15–20-minute intervals with a maximum of eight participants at a time. The small-group format keeps the conversation human to human, with room to compare observations, question the results, and learn from each other. This is a focused, interactive lab where the group drives the conversation—not a lecture or a long boring tool demonstration.</span></p>\n<br>\n<p><span>Leave with practical prompts and a clearer sense of what to delegate to AI, what to challenge, and where your own judgment adds value. This isn’t a demonstration of why AI is amazing—or why it’s hopeless. It’s a lab for measuring where your expertise makes the difference.</span></p>\n<br>\n<p><em><span>Note: These are limited sessions. Signup is required and will be opened shortly before the conference. Limit 8 per session.</span></em></p>",
+  "speakerSlugs": [
+    "jason-arbon"
+  ],
+  "presenterSpeakerSlugs": [
+    "jason-arbon"
+  ],
+  "source": {
+    "presentationId": 5752,
+    "scheduleItemIds": [
+      11612
+    ]
+  }
+}

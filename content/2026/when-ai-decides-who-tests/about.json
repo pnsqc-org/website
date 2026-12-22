@@ -1,0 +1,49 @@
+{
+  "id": "submission-30083",
+  "slug": "when-ai-decides-who-tests",
+  "title": "When AI Decides, Who Tests?",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Agentic AI systems — those capable of autonomous decision-making, multi-step reasoning, and dynamic tool use — represent a fundamental shift in how software behaves. Unlike deterministic systems where every execution path can be anticipated, scripted, and verified, agentic AI chooses its own path to complete a goal. It browses the web, writes and executes code, chains API calls, and recovers from its own errors — often without a human in the loop. This is not the software quality assurance was designed to test.</p>\n<p>Today's QA methodologies, test design patterns, and quality roles were built on a foundational assumption: given the same inputs, a system produces the same outputs. Agentic AI breaks this assumption entirely, and in doing so, exposes a critical void in our discipline. There is no established process for defining \"done\" when execution paths are non-deterministic. There is no standard for containment testing — verifying that an agent stays within its intended operational boundaries. There is no quality contract that defines what a QA engineer owns versus what the agent owns.</p>\n<p>This paper proposes a new QA Charter for Agentic AI systems — a framework built from first-hand experience leading quality engineering efforts on production GenAI products. Drawing on real incident data, failure pattern analysis, and lessons learned from testing autonomous agents in live environments, the subject introduces three new process pillars that do not exist in current QA practice: Intent-Boundary Verification, Emergent Path Coverage, and Agent Containment Assurance. The paper further redefines the QA engineer's role in an agentic context — shifting from test script author to behavioral contract owner.</p>\n<p>The proposed framework is designed to be domain-agnostic and immediately applicable to any organization building or integrating agentic AI capabilities, whether in software development, healthcare, finance, or customer operations. As AI systems take on greater autonomy, this paper argues that quality assurance must evolve from a verification discipline into a governance discipline — and defines concretely what that evolution looks like.</p>",
+  "speakerSlugs": [
+    "darshan-shah",
+    "shripad-deshpande"
+  ],
+  "presenterSpeakerSlugs": [
+    "darshan-shah"
+  ],
+  "source": {
+    "presentationId": 30083,
+    "local_id": 20,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9615
+    ]
+  },
+  "submissionId": "30083",
+  "trackId": 4849,
+  "objectives": "<p>After reading this paper, attendees will be able to:</p>\n<p><strong>1.</strong> Identify and explain why traditional QA methodologies are structurally insufficient for agentic AI systems — and articulate the specific assumptions about determinism, repeatability, and observability that agentic AI invalidates.</p>\n<p><strong>2.</strong> Classify agentic AI failures using a new production-derived taxonomy that covers failure modes — including boundary transgression, goal drift, context poisoning, and emergent compliance violations — that do not exist in any current defect framework.</p>\n<p><strong>3.</strong> Design and implement the three pillars of the QA Charter for Agentic AI: Intent-Boundary Verification to formalize behavioral contracts, Emergent Path Coverage to replace code coverage with decision-space coverage, and Agent Containment Assurance to bound and test agent blast radius before production deployment.</p>\n<p><strong>4.</strong> Redefine the QA engineer's role within their organization — shifting from test script author to behavioral contract owner — and build a concrete plan to close the skills gap that transition requires.</p>\n<p><strong>5.</strong> Transition their organization's quality function from point-in-time verification to continuous behavioral governance, including Behavioral SLAs, provider update protocols, and a dedicated agentic incident classification system.</p>",
+  "submissionBiography": "<p>Darshan is a QA Engineering Lead with more than a decade of experience in software quality engineering, currently focused on Generative AI products. He has led quality assurance initiatives across the full AI product lifecycle — from foundational model integration to production agentic systems — developing testing frameworks and quality processes for environments where traditional QA methodologies fall short. His work sits at the intersection of classical software testing discipline and the emerging demands of non-deterministic AI systems. This paper represents his first formal contribution to the QA community's growing body of knowledge on quality engineering for agentic AI.</p>",
+  "authors": [
+    {
+      "id": 60354,
+      "slug": "darshan-shah",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Darshan Shah"
+      ]
+    },
+    {
+      "id": 60416,
+      "slug": "shripad-deshpande",
+      "order": 2,
+      "presenter": false,
+      "institutions": [
+        "Shripad Deshpande"
+      ]
+    }
+  ]
+}

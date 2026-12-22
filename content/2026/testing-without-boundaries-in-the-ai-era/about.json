@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5737",
+  "slug": "testing-without-boundaries-in-the-ai-era",
+  "title": "Testing Without Boundaries in the AI Era",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p>A few years ago, generative AI stood before the software testing community like a defendant on trial. Would it replace testers, transform quality engineering, collapse the boundaries between human judgment and machine execution, or become another overhyped tool in software delivery? Today, the verdict is more nuanced. AI has not eliminated the need for testing but it has transformed what testing can become. It is dissolving boundaries between manual and automated testing, technical and non-technical contributors, requirements and executable checks, and quality as a late-stage activity versus a continuous intelligence layer. But not every prediction has aged well. Some organizations misjudged AI as a replacement for testers, while others confused faster output for real productivity improvements.<br>Join Tariq King as he brings a practical lens to what quality professionals need to understand about AI now. He will explore how AI is redrawing the boundaries of testing, where it can expand human capability, and where human judgment remains irreplaceable. He will examine how testing must evolve when systems are no longer just coded, but generated, adapted, recommended, and reasoned through. Tariq provides a grounded way to think about new risks introduced by AI-based applications and autonomous agents so that attendees can leave with a clear view of how to use AI responsibly and lead quality efforts as the boundaries continue to shift.</p>\n<blockquote>\n<p>&nbsp;</p>\n</blockquote>",
+  "speakerSlugs": [
+    "tariq-king"
+  ],
+  "presenterSpeakerSlugs": [
+    "tariq-king"
+  ],
+  "source": {
+    "presentationId": 5737,
+    "scheduleItemIds": [
+      11591
+    ]
+  }
+}

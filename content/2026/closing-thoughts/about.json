@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5663",
+  "slug": "closing-thoughts",
+  "title": "Closing Thoughts",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p>We'll be wrapping up the conference with our award presentations, announcing various raffle winners, and posing for a group photo to commenorate this year's conference! We typically also go out for drinks/food one last time once things wrap up.</p>",
+  "speakerSlugs": [
+    "philip-lew"
+  ],
+  "presenterSpeakerSlugs": [
+    "philip-lew"
+  ],
+  "source": {
+    "presentationId": 5663,
+    "scheduleItemIds": [
+      9894
+    ]
+  }
+}

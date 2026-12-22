@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "7bc7e5e5-cbfb-4aff-8e18-686d560491b0",
+  "title": "Whistle Blower Policy",
+  "path": "/about/governance/whistle-blower-policy/",
+  "status": "published",
+  "presentation": "document",
+  "seo": {
+    "title": "Whistle Blower Policy - Governance - About - PNSQC",
+    "description": "PNSQC's whistle blower policy provides protection and procedures for reporting concerns about ethical or legal violations.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "01ae3fb0-a1d4-4d25-a747-eb156afeaaee",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "Version 1.1 dated 19 July 2008"
+    },
+    {
+      "id": "35c42591-ef62-4940-8862-37c36356a29f",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "General",
+      "headingLevel": 2,
+      "body": "The Pacific Northwest Software Quality Conference requires board members, officers, volunteers, and contractors to observe high standards of business and personal ethics in the conduct of their duties and responsibilities. As representatives of the Pacific Northwest Software Quality Conference (PNSQC), they must practice honesty and integrity in fulfilling their responsibilities and comply with all applicable laws and regulations."
+    },
+    {
+      "id": "dde8c7d6-41b3-4ecf-9efb-1c386835af1f",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Reporting Responsibility",
+      "headingLevel": 2,
+      "body": "It is the responsibility of all board members, officers, volunteers, and contractors to comply with the law and to report violations or suspected violations in accordance with this Whistle Blower Policy."
+    },
+    {
+      "id": "115afe01-b91c-4b4b-9cad-4bb59e4a6d6e",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "No Retaliation",
+      "headingLevel": 2,
+      "body": "This Whistle Blower Policy is intended to encourage and enable members to raise serious concerns within the organization prior to seeking resolution outside the organization. No member, board member, officer, volunteer, or contractor who in good faith reports a violation shall suffer harassment, retaliation, or adverse consequence. If such retaliation occurs, the board shall ensure that the offending person is removed from any contract position or position of authority within the organization."
+    },
+    {
+      "id": "ce4bc9f4-c83a-40d1-aac5-4397f5ed9f08",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Reporting Violations",
+      "headingLevel": 2,
+      "body": "Pacific Northwest Software Quality Conference has an open door policy and suggests that members share their questions, concerns, suggestions, or complaints with someone who can address them properly. In most cases the committee chairman for each of the conference committees is in the best position to address an area of concern. However, if the member is not comfortable speaking with the chairperson or is not satisfied with their response, the member is encouraged to report the matter to a member of the board whom the member is comfortable in approaching, and a board member so approached is required to report promptly to both the Compliance Officer and to the full board, preserving the complainant's anonymity to the extent possible. For suspected fraud, or when individuals are not satisfied or are uncomfortable with following the organization's open door policy, individuals should contact the organization's Compliance Officer directly."
+    },
+    {
+      "id": "6d6af5b8-7779-45ff-afd8-2882ce46e9f8",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Compliance Officer",
+      "headingLevel": 2,
+      "body": "The organization's Compliance Officer is responsible for investigating and resolving all reported complaints and allegations concerning illegal or unethical conduct and, at his or her discretion, shall advise the President and or the audit committee. The Compliance Officer has direct access to the audit committee of the board of directors and is required to report to the audit committee at least annually on compliance activity. The organization's Compliance Officer is the chair of the audit committee."
+    },
+    {
+      "id": "cfe27041-7383-4d62-b2e0-1b573183e792",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Accounting and Auditing Matters",
+      "headingLevel": 2,
+      "body": "The audit committee for PNSQC shall address all reported concerns or complaints regarding corporate accounting practices, internal controls, or auditing. The Compliance Officer shall immediately notify the audit committee of any such complaint and work with the committee until the matter is resolved."
+    },
+    {
+      "id": "3256627c-a588-40d9-b92d-9392d699ebec",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Acting in Good Faith",
+      "headingLevel": 2,
+      "body": "Anyone filing a complaint concerning a violation or suspected illegal or unethical conduct must be acting in good faith and have reasonable grounds for believing the information disclosed indicates a violation. Any allegations that prove not to be substantiated and which prove to have been made maliciously or knowingly to be false will be viewed as a disciplinary offense."
+    },
+    {
+      "id": "ee2f3029-44e7-4db7-bbcf-a4a3d236a65a",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Internal Controls",
+      "headingLevel": 2,
+      "body": "PNSQC has established systems, standards, controls, and records for accountability in authorizing, executing, and recording transactions involving assets, liabilities, and compliance with internal policies, laws, and regulations, collectively known as internal controls. No PNSQC representative will engage in any activity that circumvents PNSQC's system of internal controls. Administrative and accounting internal controls will be in place to assure that financial, operational, and other reports are accurately and reliably prepared, and fully and fairly disclose pertinent information."
+    },
+    {
+      "id": "5536de70-fda5-4684-8942-2ecd51d55212",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Confidentiality",
+      "headingLevel": 2,
+      "body": "Violations or suspected violations may be submitted on a confidential basis by the complainant or may be submitted anonymously. Reports of violations or suspected violations will be kept confidential to the extent possible, consistent with the need to conduct an adequate investigation."
+    },
+    {
+      "id": "ebae7de5-c4a1-430e-868a-7788d9d050d4",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Handling of Reported Violations",
+      "headingLevel": 2,
+      "body": "The Compliance Officer will notify the sender and acknowledge receipt of the reported violation or suspected violation within one month. All reports will be promptly investigated and appropriate corrective action will be taken if warranted by the investigation."
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "category": "Governance"
+}

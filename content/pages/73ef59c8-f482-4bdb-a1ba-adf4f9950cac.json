@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "id": "73ef59c8-f482-4bdb-a1ba-adf4f9950cac",
+  "title": "[[conference.year]] Innovation Day",
+  "path": "/innovation-day/",
+  "status": "published",
+  "category": "Innovation Day",
+  "conferenceYear": 2026,
+  "presentation": "sections",
+  "seo": {
+    "title": "[[conference.year]] Innovation Day - PNSQC",
+    "description": "PNSQC Innovation Day brings students, educators, parents, and community members together to explore emerging technologies through student projects, robotics demonstrations, and educational seminars.",
+    "image": "/images/innovation-day/innovation-day-overview.png",
+    "imageAlt": "Student presentations, robotics demonstrations, and seminars at PNSQC Innovation Day."
+  },
+  "blocks": [
+    {
+      "id": "5eafbb1e-df4a-4c08-ac1f-3cf3cc6d37f2",
+      "visible": true,
+      "section": 1,
+      "surface": "gradient-out",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Student Presentations",
+      "headingLevel": 2,
+      "body": "Showcase ideas, research, and innovations in a professional conference-style environment. Students can present projects in STEM, artificial intelligence, software, cybersecurity, engineering, science, and related fields. Educators, industry professionals, and community leaders will be on-hand to provide feedback and encouragement.",
+      "headingTone": "gold"
+    },
+    {
+      "id": "8eb793d6-3b02-4cb6-aa30-09045e880bfc",
+      "visible": true,
+      "section": 1,
+      "surface": "gradient-out",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Student Robotics",
+      "headingLevel": 2,
+      "body": "Demonstrate teamwork, engineering, and problem-solving through design, development and testing of their robots. Students will have the opportunity to showcase their robots, share their insights, and participate in demonstrations and competition activities with peers from across the region.",
+      "headingTone": "gold"
+    },
+    {
+      "id": "6cd3f6c4-5994-4c0a-b0fa-f2852a7cd902",
+      "visible": true,
+      "section": 1,
+      "surface": "gradient-out",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Education",
+      "headingLevel": 2,
+      "body": "Attend practical discussions about artificial intelligence, emerging technologies, and their impact on education, careers, and everyday life. Designed for educators, parents, professionals, and community members seeking to better understand a rapidly changing technology landscape.\n\nStudents who would still like to present should email [outreach@pnsqc.org](mailto:outreach@pnsqc.org).",
+      "headingTone": "gold"
+    },
+    {
+      "id": "ff16a857-8603-4e56-b569-c8e3268fd34d",
+      "visible": true,
+      "section": 2,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "image-and-text",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/innovation-day/innovation-day-overview.png",
+        "alt": "Innovation Day scenes showing student presentations, robotics demonstrations, and seminars"
+      },
+      "imageSize": "full"
+    },
+    {
+      "id": "d671bcb6-f062-4e69-81f5-fe8a1cd2cd9c",
+      "visible": true,
+      "section": 3,
+      "surface": "gradient-in",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "Our Vision"
+    },
+    {
+      "id": "33d88b3a-d84a-4592-a547-6017542def8c",
+      "visible": true,
+      "section": 3,
+      "surface": "gradient-in",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Why We Created This",
+      "headingLevel": 2,
+      "body": "We believe every student deserves a chance to explore technology, share what they’ve built, and discover where it can take them. Innovation Day creates a supportive space where students can learn from professionals, educators, parents, and peers while building confidence in their ideas."
+    },
+    {
+      "id": "11aff739-8a38-47a5-86d1-db2d705193de",
+      "visible": true,
+      "section": 3,
+      "surface": "gradient-in",
+      "sectionSpacing": "normal",
+      "type": "card-grid",
+      "layout": "three",
+      "cards": [
+        {
+          "id": "d250bdac-6c96-4f5e-8213-7720edb01f68",
+          "visible": true,
+          "title": "Expand Access to Technology Learning",
+          "description": "",
+          "tone": "white",
+          "decoration": "expand-access-to-technology-learning"
+        },
+        {
+          "id": "eaaa8596-689b-4d07-b6e2-f4308b5b5698",
+          "visible": true,
+          "title": "Build a Community That Inspires",
+          "description": "",
+          "tone": "white",
+          "decoration": "build-a-community-that-inspires"
+        },
+        {
+          "id": "9ce4b25d-9845-4f0e-94ef-2a08abb30b99",
+          "visible": true,
+          "title": "Open Pathways from Curiosity to Career",
+          "description": "",
+          "tone": "white",
+          "decoration": "open-pathways-from-curiosity-to-career"
+        }
+      ]
+    },
+    {
+      "id": "6c4e6899-635c-4af5-afb5-3ea4174565ab",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "The Experience"
+    },
+    {
+      "id": "1e5cdea9-439d-4215-8e71-5ec911697775",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "card-grid",
+      "layout": "panels",
+      "heading": "What to Expect",
+      "headingLevel": 2,
+      "cards": [
+        {
+          "id": "7604bf99-cc6b-4846-be19-d1cd49b23af1",
+          "visible": true,
+          "title": "Student Project Displays",
+          "body": "Students share posters, demos, research, and prototypes with judges, educators, and community attendees.",
+          "tone": "white"
+        },
+        {
+          "id": "993fd3eb-fd93-48cf-8219-ac2a1263069d",
+          "visible": true,
+          "title": "Robotics Demonstrations",
+          "body": "Robotics teams demonstrate design, build, testing, teamwork, and competition skills.",
+          "tone": "white"
+        },
+        {
+          "id": "ab762f57-5380-4178-9efd-5d21602c4d22",
+          "visible": true,
+          "title": "Educational Seminars",
+          "body": "Practical sessions help parents, educators, professionals, and students understand emerging technologies and their real-world impact.",
+          "tone": "white"
+        },
+        {
+          "id": "212394a6-f730-4f12-a1d1-aabaca77a161",
+          "visible": true,
+          "title": "Community Connections",
+          "body": "Attendees meet students, mentors, sponsors, and technology professionals who care about the workforce of tomorrow.",
+          "tone": "white"
+        }
+      ]
+    },
+    {
+      "id": "c9e0e774-ed42-4247-a569-c9246c4e9fa2",
+      "visible": true,
+      "section": 5,
+      "surface": "gradient-in",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "Community Support"
+    },
+    {
+      "id": "30563b0e-04ea-4670-b56f-9ca6562041ab",
+      "visible": true,
+      "section": 5,
+      "surface": "gradient-in",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Innovation Day Sponsors",
+      "headingLevel": 2,
+      "body": "Interested in supporting future innovators? Sponsorship and partnership opportunities are available for Innovation Day."
+    },
+    {
+      "id": "d481691b-de68-4f16-be1f-33cf86fce251",
+      "visible": true,
+      "section": 5,
+      "surface": "gradient-in",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "buttons",
+      "body": "",
+      "links": [
+        {
+          "id": "109c1837-49a5-434f-a644-0ba0c2cebf7e",
+          "visible": true,
+          "label": "Become a Sponsor",
+          "url": "/innovation-day/sponsors/",
+          "newTab": false,
+          "style": "gold"
+        }
+      ]
+    },
+    {
+      "id": "b6fc1423-2b59-44d6-8c4a-cb9f6d508088",
+      "visible": true,
+      "section": 6,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "See It in Action"
+    },
+    {
+      "id": "246e4d68-874e-4b72-a033-3900f445e18c",
+      "visible": true,
+      "section": 6,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Highlights from 2025",
+      "headingLevel": 2,
+      "body": "Thank you to all the teams from the 2025 season who joined us from all over the world — here’s a look at what they built together."
+    },
+    {
+      "id": "b5b0afe7-5315-4dff-b145-097598918da2",
+      "visible": true,
+      "section": 6,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "image-and-text",
+      "placement": "gallery",
+      "images": [
+        {
+          "src": "/images/flags/oregon.png",
+          "alt": "Oregon"
+        },
+        {
+          "src": "/images/flags/washington.png",
+          "alt": "Washington"
+        },
+        {
+          "src": "/images/flags/dominican-republic.png",
+          "alt": "Dominican Republic"
+        },
+        {
+          "src": "/images/flags/republic-of-the-congo.png",
+          "alt": "Republic of The Congo"
+        },
+        {
+          "src": "/images/flags/mauritius.png",
+          "alt": "Mauritius"
+        }
+      ],
+      "imageSize": "flags"
+    },
+    {
+      "id": "02690249-14b1-4c6f-9f29-1ac62f3430d0",
+      "visible": true,
+      "section": 6,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "buttons",
+      "body": "",
+      "links": [
+        {
+          "id": "c69ec39e-15ce-41fe-8a10-ba6965bc2e5c",
+          "visible": true,
+          "label": "Watch the 2025 Highlights Video",
+          "url": "https://drive.google.com/file/d/1s_tVCMOX0Wq9CfSfBkoon5DmELGR2JEW/view",
+          "newTab": true,
+          "style": "gold"
+        }
+      ]
+    },
+    {
+      "id": "bbc46c5b-4b5c-499e-8169-457fe5212d74",
+      "visible": true,
+      "section": 6,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "This video opens on Google Drive in a new tab."
+    }
+  ],
+  "header": {
+    "style": "campaign",
+    "description": "The PNSQC Innovation Day brings students, educators, parents, and community members together to explore emerging technologies through student projects, robotics demonstrations, and educational seminars. By combining student innovation with community learning, the event creates an environment where attendees can interact with each other on topics such as artificial intelligence, robotics, automation, and other technologies shaping our future. Innovation Day will be held the Sunday October 11th, immediately preceding the PNSQC Software Quality conference.",
+    "buttons": [
+      {
+        "label": "RSVP",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSdxNtA0KmZM5lXrGPwpxgcnrtRPaKEV9iNCE_QOdVRIAiig4g/viewform",
+        "newTab": true
+      }
+    ],
+    "details": [
+      "Sunday, October 11, 2026 • 1:00 PM – 5:30 PM",
+      "Portland, Oregon — University Place Hotel"
+    ]
+  }
+}

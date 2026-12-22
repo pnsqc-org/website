@@ -44,7 +44,7 @@ test('generated slugs append ids only for collisions', () => {
 test('archive program data is generated for every content year', () => {
   const sharedProfiles = loadSharedAuthorBios();
   const years = readdirSync(CONTENT, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name !== 'bios' && entry.name !== 'speakers')
+    .filter((entry) => entry.isDirectory() && /^\d{4}$/.test(entry.name))
     .map((entry) => entry.name);
 
   assert.ok(years.length > 0);

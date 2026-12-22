@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "db5cfebb-b948-4544-b119-612be0e13a10",
+  "title": "Volunteer",
+  "path": "/volunteer/",
+  "status": "published",
+  "seo": {
+    "title": "Volunteer - PNSQC",
+    "description": "Learn how to volunteer with PNSQC, explore committees, sample roles, and volunteer benefits.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC conference attendees and volunteers gathered together."
+  },
+  "blocks": [
+    {
+      "id": "37bc4dfa-51dc-4908-bb96-f02b29a3225c",
+      "type": "rich-text",
+      "visible": true,
+      "heading": "",
+      "body": "PNSQC is owned and operated exclusively by volunteers. Our volunteers help produce the annual conference and year-round community events, keeping PNSQC affordable and community focused. We're always looking for more help, so read on to learn how you can contribute!",
+      "presentation": "intro"
+    },
+    {
+      "id": "e89b8a7f-0b01-447a-a746-10a1e0217af5",
+      "type": "call-to-action",
+      "visible": true,
+      "heading": "Interested in volunteering?",
+      "description": "Complete our **Volunteer Interest Form** or contact the Volunteer Management team, and we will help you explore opportunities that match your skills, interests, and schedule.",
+      "buttons": [
+        {
+          "id": "52f08a5b-9f46-4b25-ac0e-0665d0184740",
+          "label": "Find Your Volunteer Role - Interest Form",
+          "url": "https://forms.gle/fC1zan9ZQsXvBJYg6",
+          "style": "text",
+          "icon": "document",
+          "visible": true,
+          "newTab": false
+        },
+        {
+          "id": "ea365f1b-bc95-4fc8-bf11-b670ca7ac804",
+          "label": "Email volunteer-management@pnsqc.org",
+          "url": "mailto:volunteer-management@pnsqc.org",
+          "style": "text",
+          "icon": "email",
+          "visible": true,
+          "newTab": false
+        }
+      ]
+    },
+    {
+      "id": "11369fbe-ef04-4188-b858-ae768e528471",
+      "type": "rich-text",
+      "visible": true,
+      "heading": "About PNSQC",
+      "body": "The Pacific Northwest Software Quality Conference is a volunteer-led nonprofit community for people who care about building better software. We host an annual conference and year-round programs where practitioners share papers, talks, workshops, and practical lessons from the software quality field.",
+      "presentation": "panel",
+      "links": [
+        {
+          "id": "ceb1f2a6-b9ac-4013-aa59-5232a9cb8bfd",
+          "label": "Learn more about PNSQC",
+          "url": "/about/",
+          "style": "inline",
+          "visible": true,
+          "newTab": false
+        }
+      ]
+    },
+    {
+      "id": "af729af3-52ef-43f8-a888-5dee267403c6",
+      "type": "information-list",
+      "visible": true,
+      "heading": "How PNSQC Is Organized",
+      "introduction": "PNSQC divides its work across committee-formed departments. Each group is led by a chair, who coordinates volunteers, keeps work moving, and communicates with other chairs so the organization stays aligned. Our board members oversee all our committees and pitch in where help is needed.",
+      "presentation": "columns",
+      "entries": [
+        {
+          "id": "2740ef76-268c-4186-8664-0f47afd396c0",
+          "label": "Community Outreach",
+          "description": "Builds relationships with schools, companies, and community groups to broaden who participates as attendees, speakers, authors, volunteers, and leaders.",
+          "visible": true
+        },
+        {
+          "id": "a0e559b5-4905-49ec-ae07-6d1dadab2c57",
+          "label": "Marketing",
+          "description": "Promotes content about PNSQC through a variety of different mediums, including email, social media, newsletters, blogs, videos, and podcasts.",
+          "visible": true
+        },
+        {
+          "id": "1e819705-30bd-4c25-8fcf-d4670b6dab43",
+          "label": "Program",
+          "description": "Shapes conference and Meetup content through the oversight of our keynotes, invited speakers, technical papers and posters and their review process, workshops, and the tracks these all fit under.",
+          "visible": true
+        },
+        {
+          "id": "088039af-a68d-49da-9419-07f027eaa5d0",
+          "label": "Operations",
+          "description": "Keeps the organization's operations running smoothly with tools, technology, project boards, website administration, and internal support systems and processes.",
+          "visible": true
+        },
+        {
+          "id": "963e3873-6c8c-41f4-a57f-71ef423a2302",
+          "label": "Volunteer Management",
+          "description": "Recruits, welcomes, matches, trains, communicates with, and recognizes the volunteers who make PNSQC possible.",
+          "visible": true
+        },
+        {
+          "id": "828a1944-7d8e-4a63-bc96-2befb1269703",
+          "label": "Sponsorships",
+          "description": "Builds sponsor and donor relationships, tracks outreach, coordinates commitments, and helps partners get value from supporting PNSQC.",
+          "visible": true
+        },
+        {
+          "id": "1b166a1f-35b5-4a8a-b378-704d1b8d71f2",
+          "label": "Conference Management",
+          "description": "Coordinates venue details, materials, registration, food, room support, setup, teardown, and the on-site attendee experience.",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "3dc082f7-5ef7-41db-bb99-3125c0d5a20c",
+      "type": "card-grid",
+      "visible": true,
+      "heading": "Benefits of Volunteering for PNSQC",
+      "introduction": "Volunteer incentives vary by type and level of contribution, but PNSQC offers a mix of practical event benefits, public recognition, career growth, and community access.",
+      "layout": "grouped",
+      "cards": [
+        {
+          "id": "8333f1e7-4a55-4c69-841c-c4ae3fd36dde",
+          "title": "Conference Access",
+          "description": "Volunteers can receive discounted or complimentary admission, early conference content access, volunteer lounge access, and reserved seating.",
+          "visible": true
+        },
+        {
+          "id": "d8e7390c-fa09-4b15-aff6-2242b1e5fbe2",
+          "title": "Professional Network",
+          "description": "Meet software quality practitioners, speakers, sponsors, board members, and partner organizations through conference work, meetups, and volunteer-only gatherings.",
+          "visible": true
+        },
+        {
+          "id": "5bcb8ae8-9760-47fa-a396-2012ef6f611a",
+          "title": "Career Development",
+          "description": "Build visible experience in event planning, program curation, outreach, marketing, sponsorships, project management, website operations, and nonprofit leadership.",
+          "visible": true
+        },
+        {
+          "id": "629dda77-10a4-4925-a36c-2beb4b26a100",
+          "title": "Recognition",
+          "description": "Active volunteers will be recognized through newsletter mentions, chair shout-outs, conference slides, proceedings acknowledgments, website call-outs, and special long-time contributor badge accents.",
+          "visible": true
+        },
+        {
+          "id": "3ebae9a9-f0aa-45ea-adf0-0f7f20dbb54a",
+          "title": "Mentorship and Leadership",
+          "description": "Volunteers can receive mentorship from chairs and board members, request professional recommendations when appropriate, and grow toward chair or board-level leadership.",
+          "visible": true
+        },
+        {
+          "id": "a332d4a8-b794-496b-b568-08e2855bfea6",
+          "title": "Appreciation and Support",
+          "description": "PNSQC appreciates all the work our volunteers do with personalized thank-you notes, appreciation gifts, certificates or awards, expense reimbursements, and communication tools for active volunteers.",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "2f3a2ef7-523e-40df-893e-3c85586c576c",
+      "type": "card-grid",
+      "visible": true,
+      "heading": "Example Volunteer Roles",
+      "introduction": "These are not the only ways to help, but are some of the more popular ways to help PNSQC so you can see the range of work available.",
+      "layout": "panels",
+      "cards": [
+        {
+          "id": "1b00a974-0993-4c5b-b90b-22c00220cf60",
+          "title": "Outreach Specialist",
+          "description": "Build relationships with companies, schools, and community groups that can connect more people to PNSQC. This role is a good fit if you like meeting new people and helping new communities find a place in software quality.",
+          "categoryRef": "2740ef76-268c-4186-8664-0f47afd396c0",
+          "visible": true
+        },
+        {
+          "id": "43f3a66e-617b-4efa-abce-b33d533835ce",
+          "title": "Social Media Creator",
+          "description": "Draft and publish content for professional and community platforms, promote meetups and conference news, and help volunteers, speakers, and attendees engage with PNSQC online.",
+          "categoryRef": "a0e559b5-4905-49ec-ae07-6d1dadab2c57",
+          "visible": true
+        },
+        {
+          "id": "2ff49052-b864-4acc-aee2-467aba75d556",
+          "title": "Technical Paper Reviewer",
+          "description": "Review one to three papers during the conference preparation season and give authors thoughtful feedback on clarity, structure, and how well their ideas come through.",
+          "categoryRef": "1e819705-30bd-4c25-8fcf-d4670b6dab43",
+          "visible": true
+        },
+        {
+          "id": "8bd47fbf-d924-4f3e-81c2-215f23c2aa61",
+          "title": "Website Developer",
+          "description": "Help keep the PNSQC website current by turning approved updates into clean web content, improving existing pages, and translating practical ideas into a better visitor experience.",
+          "categoryRef": "088039af-a68d-49da-9419-07f027eaa5d0",
+          "visible": true
+        },
+        {
+          "id": "54cb3479-ecef-4096-b476-2a14b35b0703",
+          "title": "Volunteer Engagement Specialist",
+          "description": "Welcome new volunteers, learn what they want to do, match them with the right chair or role, and help them understand time commitment, expectations, and next steps.",
+          "categoryRef": "963e3873-6c8c-41f4-a57f-71ef423a2302",
+          "visible": true
+        },
+        {
+          "id": "d34b16aa-2c9e-429f-8965-65cac9e53824",
+          "title": "Sponsor Relations Manager",
+          "description": "Build relationships with companies, track outreach, coordinate commitments, and make sure sponsors have the details they need before and during the conference.",
+          "categoryRef": "828a1944-7d8e-4a63-bc96-2befb1269703",
+          "visible": true
+        },
+        {
+          "id": "a1e0eef2-5f01-4192-9300-6e286ab86974",
+          "title": "Attendee Experience Specialist",
+          "description": "Be part of the in-person team that helps the conference feel smooth and welcoming by supporting check-in, attendee questions, food timing, social events, and same-day logistics.",
+          "categoryRef": "1b166a1f-35b5-4a8a-b378-704d1b8d71f2",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+<!-- meta
+title: Pacific Northwest Software Quality Conference - PNSQC
+description: PNSQC is a nonprofit software quality conference built by the community, for the community. Join practitioners in the Pacific Northwest for talks, workshops, and networking.
+og_image: /images/events/conference/2025/group_photo.jpg
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="icon" type="image/jpg" href="/images/brand/pnsqc-logo.jpg" />
+  </head>
+  <body class="bg-pnsqc-navy text-white antialiased has-fixed-header">
+    <!-- ============================================================
+       HEADER (from src/_partials/header.html)
+       ============================================================ -->
+    <header></header>
+
+    <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+    <section class="relative flex items-center">
+      <div class="relative home-container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <!-- Left: Text Content -->
+          <div class="order-2 lg:order-1">
+            <h1 class="font-bold leading-tight text-center">
+              <span class="block text-2xl sm:text-3xl text-white tracking-wider mb-2"
+                >Announcing</span
+              >
+              <span
+                style="padding-bottom: 0.14em"
+                class="block text-5xl sm:text-6xl lg:text-6xl italic bg-gradient-to-r from-pnsqc-gold to-pnsqc-gold-light bg-clip-text text-transparent glow-text-gold"
+              >
+                The 44<sup class="text-pnsqc-gold" style="font-size: 0.6em">th</sup> ANNUAL PNSQC
+              </span>
+            </h1>
+
+            <!-- Location & Date -->
+            <div
+              class="mt-4 flex flex-col sm:flex-row flex-wrap justify-center items-center gap-2 sm:gap-4 text-pnsqc-cyan"
+            >
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <span class="text-lg font-medium">Portland, Oregon</span>
+              </div>
+              <span class="text-pnsqc-slate hidden sm:inline">&bull;</span>
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+                <span class="text-lg font-medium">October 12&ndash;14, 2026</span>
+              </div>
+            </div>
+
+            <p class="mt-4 text-lg sm:text-xl text-pnsqc-slate text-center leading-relaxed">
+              The Pacific Northwest's premier software quality conference brings together
+              practitioners, researchers, and leaders to share real-world knowledge and build a
+              stronger quality community.
+            </p>
+
+            <div class="mt-6 flex flex-wrap justify-center gap-4">
+              <a
+                href="/register/"
+                class="inline-flex items-center gap-2 px-6 py-3 border border-pnsqc-cyan/50 bg-pnsqc-cyan/10 text-white font-medium rounded-lg hover:bg-pnsqc-cyan/20 transition-colors"
+              >
+                Register to Attend
+              </a>
+              <a
+                href="/conference/2026/poster/"
+                class="inline-flex items-center gap-2 px-6 py-3 border border-pnsqc-gold/50 bg-pnsqc-gold/10 text-white font-medium rounded-lg hover:bg-pnsqc-gold/20 transition-colors"
+              >
+                Submit a Poster Paper
+              </a>
+            </div>
+
+            <!-- Registration Countdown (progressive enhancement) -->
+            <div class="mt-6">
+              <div
+                class="rounded-xl bg-pnsqc-navy/70 border border-white/10 px-5 py-4"
+                data-countdown
+                data-countdown-expired-text="PNSQC 2026 has begun!"
+                data-countdown-stages='[
+                  {
+                    "deadline": "2026-06-30T23:59:59-07:00",
+                    "label": "Super Early Bird registration ends:",
+                    "timeText": "June 30, 2026",
+                    "timeDateTime": "2026-06-30",
+                    "srLabel": "Super Early Bird registration ends"
+                  },
+                  {
+                    "deadline": "2026-09-15T23:59:59-07:00",
+                    "label": "Early Bird registration ends:",
+                    "timeText": "September 15, 2026",
+                    "timeDateTime": "2026-09-15",
+                    "srLabel": "Early Bird registration ends"
+                  },
+                  {
+                    "deadline": "2026-10-12T00:00:00-07:00",
+                    "label": "PNSQC 2026 begins:",
+                    "timeText": "October 12, 2026",
+                    "timeDateTime": "2026-10-12",
+                    "srLabel": "PNSQC 2026 begins"
+                  }
+                ]'
+              >
+                <p class="text-sm text-pnsqc-slate text-center">
+                  <span data-countdown-label>Registration countdown:</span>
+                  <time class="text-white font-semibold" data-countdown-date hidden></time>
+                </p>
+                <div class="mt-3 grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+                  <div
+                    class="flex min-w-0 flex-col items-center rounded-lg bg-white/5 border border-white/10 px-1 py-2 text-center sm:px-3"
+                  >
+                    <div
+                      class="w-full text-center text-2xl sm:text-3xl font-extrabold tabular-nums text-white"
+                      data-countdown-days
+                    >
+                      —
+                    </div>
+                    <div class="text-[11px] uppercase tracking-widest text-pnsqc-slate">Days</div>
+                  </div>
+                  <div
+                    class="flex min-w-0 flex-col items-center rounded-lg bg-white/5 border border-white/10 px-1 py-2 text-center sm:px-3"
+                  >
+                    <div
+                      class="w-full text-center text-2xl sm:text-3xl font-extrabold tabular-nums text-white"
+                      data-countdown-hours
+                    >
+                      —
+                    </div>
+                    <div class="text-[11px] uppercase tracking-widest text-pnsqc-slate">Hours</div>
+                  </div>
+                  <div
+                    class="flex min-w-0 flex-col items-center rounded-lg bg-white/5 border border-white/10 px-1 py-2 text-center sm:px-3"
+                  >
+                    <div
+                      class="w-full text-center text-2xl sm:text-3xl font-extrabold tabular-nums text-white"
+                      data-countdown-minutes
+                    >
+                      —
+                    </div>
+                    <div class="text-[11px] uppercase tracking-widest text-pnsqc-slate">
+                      Minutes
+                    </div>
+                  </div>
+                  <div
+                    class="flex min-w-0 flex-col items-center rounded-lg bg-white/5 border border-white/10 px-1 py-2 text-center sm:px-3"
+                  >
+                    <div
+                      class="w-full text-center text-2xl sm:text-3xl font-extrabold tabular-nums text-white"
+                      data-countdown-seconds
+                    >
+                      —
+                    </div>
+                    <div class="text-[11px] uppercase tracking-widest text-pnsqc-slate">
+                      Seconds
+                    </div>
+                  </div>
+                  <p class="sr-only" data-countdown-sr aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Hero Image -->
+          <div class="relative block order-1 lg:order-2">
+            <div
+              class="rounded-2xl overflow-hidden border border-pnsqc-gold/20 shadow-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50"
+            >
+              <img
+                src="/images/events/conference/2025/group_photo.jpg"
+                alt="Software quality professionals collaborating"
+                class="w-full h-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       PNSQC 2026 HUB
+       ============================================================ -->
+    <section class="relative py-12">
+      <div class="home-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-pnsqc-gold text-sm font-medium uppercase tracking-widest gold-readable"
+            >PNSQC 2026</span
+          >
+          <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white">
+            Explore the 2026 Conference
+          </h2>
+          <div
+            class="mt-4 mx-auto w-24 h-1 bg-gradient-to-r from-pnsqc-gold to-pnsqc-cyan rounded-full"
+          ></div>
+          <p class="mt-6 text-pnsqc-slate max-w-3xl mx-auto">
+            Keynotes, invited speakers, workshops, venue details, and author resources in one place.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a
+            href="/conference/2026/keynotes-invited-speakers/"
+            class="group rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/60 to-pnsqc-navy border border-pnsqc-gold/20 p-6 hover:border-pnsqc-gold/40 transition-all"
+          >
+            <p class="text-xs font-semibold uppercase tracking-widest text-pnsqc-gold/80 mb-3">
+              Speakers
+            </p>
+            <h3 class="text-lg font-bold text-white mb-2">Keynotes &amp; Invited Speakers</h3>
+            <p class="text-sm text-pnsqc-slate">Meet the 2026 keynote lineup and special guests.</p>
+            <span
+              class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-pnsqc-gold"
+            >
+              View speakers
+              <svg
+                class="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </span>
+          </a>
+
+          <a
+            href="/conference/2026/workshops/"
+            class="group rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/60 to-pnsqc-navy border border-pnsqc-cyan/20 p-6 hover:border-pnsqc-cyan/40 transition-all"
+          >
+            <p class="text-xs font-semibold uppercase tracking-widest text-pnsqc-cyan/80 mb-3">
+              Workshops
+            </p>
+            <h3 class="text-lg font-bold text-white mb-2">Hands-On Sessions</h3>
+            <p class="text-sm text-pnsqc-slate">
+              Explore workshop topics, instructors, and details.
+            </p>
+            <span
+              class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-pnsqc-cyan"
+            >
+              View workshops
+              <svg
+                class="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </span>
+          </a>
+
+          <a
+            href="/register/#venue"
+            class="group rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/60 to-pnsqc-navy border border-emerald-400/20 p-6 hover:border-emerald-400/40 transition-all"
+          >
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-300/80 mb-3">
+              Venue
+            </p>
+            <h3 class="text-lg font-bold text-white mb-2">Location &amp; Travel</h3>
+            <p class="text-sm text-pnsqc-slate">Plan your trip and get venue information.</p>
+            <span
+              class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300"
+            >
+              View venue
+              <svg
+                class="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </span>
+          </a>
+
+          <a
+            href="/conference/2026/author-resources/"
+            class="group rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/60 to-pnsqc-navy border border-purple-400/20 p-6 hover:border-purple-400/40 transition-all"
+          >
+            <p class="text-xs font-semibold uppercase tracking-widest text-purple-300/80 mb-3">
+              Authors
+            </p>
+            <h3 class="text-lg font-bold text-white mb-2">Author Resources</h3>
+            <p class="text-sm text-pnsqc-slate">Guidelines, FAQs, and speaker resources.</p>
+            <span
+              class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300"
+            >
+              View resources
+              <svg
+                class="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       POSTER PAPER CALL
+       ============================================================ -->
+    <section class="relative py-8 bg-gradient-to-b from-pnsqc-navy to-pnsqc-blue-dark/30">
+      <div class="home-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+          <!-- Left: Illustration -->
+          <div>
+            <div class="max-w-sm sm:max-w-md lg:max-w-lg mx-auto">
+              <div
+                class="rounded-2xl overflow-hidden border border-pnsqc-gold/20 shadow-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50"
+              >
+                <img
+                  src="/images/poster-papers/poster-papers-2.jpg"
+                  alt="A sample PNSQC poster paper displayed on an easel"
+                  class="w-full h-auto"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Content -->
+          <div>
+            <div
+              class="inline-block px-4 py-2 rounded-full bg-pnsqc-gold/10 border border-pnsqc-gold/20 mb-4"
+            >
+              <span class="text-pnsqc-gold text-sm font-semibold uppercase tracking-wider"
+                >Call for Poster Papers &mdash; PNSQC 2026</span
+              >
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">
+              Share your software quality idea in a
+              <span class="text-pnsqc-gold">visual, conversational format</span>
+            </h2>
+
+            <div class="space-y-4 text-pnsqc-slate mb-6">
+              <p class="text-lg leading-relaxed">
+                Poster Papers are PNSQC's lower-pressure path for first-time speakers and
+                practitioners who want to explore an idea with the community. Authors display a
+                compact visual poster in a prominent networking area and talk casually with
+                attendees about lessons, questions, and work in progress.
+              </p>
+              <p class="text-lg leading-relaxed">
+                Bring a topic you are passionate about, field-test an early technical paper concept,
+                or invite focused feedback from people who care deeply about software quality.
+              </p>
+              <p class="text-lg leading-relaxed">
+                <strong
+                  >Proposals are accepted on a rolling basis until all spots are filled or September
+                  22, whichever comes first.</strong
+                >
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-pnsqc-navy/70 border border-pnsqc-gold/30 mb-6">
+              <h3 class="text-xl font-bold text-white mb-3">Bring your idea to the conference</h3>
+              <p class="text-lg leading-relaxed text-pnsqc-slate mb-3">
+                Poster Paper authors share ideas in a relaxed atmosphere of peer engagement and
+                review, making the format a strong fit for brainstorming, lessons learned, and
+                practical problem solving.
+              </p>
+            </div>
+
+            <div class="mb-6">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-pnsqc-gold mb-3">
+                Benefits of writing a poster paper:
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-white/5 border border-white/10 min-h-16"
+                >
+                  <div class="w-2 h-2 shrink-0 rounded-full bg-pnsqc-cyan mt-0"></div>
+                  <span class="text-pnsqc-slate text-sm"
+                    >Build confidence in a lower-pressure speaking format</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-white/5 border border-white/10 min-h-16"
+                >
+                  <div class="w-2 h-2 shrink-0 rounded-full bg-purple-400 mt-0"></div>
+                  <span class="text-pnsqc-slate text-sm"
+                    >Get focused peer feedback on an idea or work in progress</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-white/5 border border-white/10 min-h-16"
+                >
+                  <div class="w-2 h-2 shrink-0 rounded-full bg-emerald-400 mt-0"></div>
+                  <span class="text-pnsqc-slate text-sm"
+                    >Meet quality practitioners through informal conversations</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-white/5 border border-white/10 min-h-16"
+                >
+                  <div class="w-2 h-2 shrink-0 rounded-full bg-pnsqc-gold mt-0"></div>
+                  <span class="text-pnsqc-slate text-sm"
+                    >Receive 50% off conference admission if selected</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <a
+                href="/conference/2026/poster/"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 border border-pnsqc-gold/50 bg-pnsqc-gold/10 text-white font-medium rounded-lg hover:bg-pnsqc-gold/20 transition-colors text-center"
+              >
+                Learn More About Poster Papers
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       RECENT PNSQC EVENTS
+       ============================================================ -->
+    <section
+      id="recent-events"
+      class="relative overflow-x-hidden py-12 bg-gradient-to-r from-pnsqc-gold/10 via-pnsqc-cyan/10 to-pnsqc-gold/10 border-y border-pnsqc-gold/20"
+    >
+      <div class="home-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center"
+          data-carousel="recent-events"
+        >
+          <div class="md:w-1/2 shrink-0 mb-4 md:mb-0 self-center">
+            <div
+              class="aspect-[16/9] rounded-xl overflow-hidden border border-pnsqc-gold/20 shadow-lg bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50"
+            >
+              <img
+                src="/images/events/conference/2025/social.jpg"
+                alt="PNSQC 2025 conference gathering"
+                class="h-full w-full object-cover"
+                data-event-featured-image
+                data-fallback-src="/images/events/conference/2025/social.jpg"
+                data-fallback-alt="PNSQC 2025 conference gathering"
+              />
+            </div>
+          </div>
+
+          <!-- Carousel Container -->
+          <div class="flex-1 min-w-0 w-full">
+            <div class="flex items-center justify-between mb-6">
+              <h2
+                id="recent-events-heading"
+                class="inline-flex items-center gap-2 text-pnsqc-gold text-sm font-semibold uppercase tracking-widest"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                Recent PNSQC Events
+              </h2>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-pnsqc-navy/70 text-white/80 hover:text-white hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-pnsqc-gold/40 disabled:opacity-40 disabled:cursor-not-allowed"
+                  aria-label="Previous event"
+                  data-carousel-prev
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-pnsqc-navy/70 text-white/80 hover:text-white hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-pnsqc-gold/40 disabled:opacity-40 disabled:cursor-not-allowed"
+                  aria-label="Next event"
+                  data-carousel-next
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="recent-events-track flex gap-0 overflow-x-auto scroll-smooth snap-x snap-mandatory"
+              id="recent-events-track"
+              role="region"
+              tabindex="0"
+              aria-labelledby="recent-events-heading"
+              data-carousel-track
+              data-recent-events-state="loading"
+            >
+              <!-- Recent event cards are injected at request time by Cloudflare Pages Functions -->
+              <article
+                class="recent-event-card snap-start shrink-0 w-full rounded-xl bg-pnsqc-navy/90 border border-pnsqc-gold/30 p-6 transition-colors glow-gold"
+                data-carousel-slide
+                aria-hidden="true"
+              >
+                <div class="flex items-start justify-between mb-4 gap-4">
+                  <h3 class="text-lg font-bold text-white leading-snug">Loading...</h3>
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/75"
+                  >
+                    Fetching...
+                  </span>
+                </div>
+
+                <div class="space-y-2 text-sm text-pnsqc-slate">
+                  <p>Loading...</p>
+                </div>
+
+                <div class="mt-5 rounded-lg bg-white/5 border border-white/10 p-4">
+                  <p class="text-xs text-white/80 font-semibold uppercase tracking-wider mb-2">
+                    Fetching details...
+                  </p>
+                  <p class="text-sm text-pnsqc-slate">
+                    Data is being fetched from our servers. Recent events will appear here shortly.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div
+              class="mt-4 flex items-center justify-center gap-2"
+              role="group"
+              aria-label="Recent events pagination"
+              data-carousel-dots
+            ></div>
+          </div>
+        </div>
+        <p class="mt-6 text-sm text-pnsqc-slate text-center">
+          If your company wants to co-host meetups, please contact:
+          <a
+            href="mailto:program@pnsqc.org"
+            class="text-pnsqc-gold hover:text-pnsqc-gold-light transition-colors underline underline-offset-2"
+            >program@pnsqc.org</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <div
+      id="recent-events-description-modal"
+      class="fixed inset-0 z-50 hidden"
+      data-event-description-modal
+    >
+      <div class="modal-backdrop" data-event-description-modal-backdrop></div>
+      <div class="modal-shell">
+        <div
+          class="modal-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="recent-events-description-modal-title"
+          tabindex="-1"
+          data-event-description-modal-panel
+        >
+          <div class="modal-header">
+            <div>
+              <p class="modal-label" data-event-description-modal-label>Upcoming Meetup Event</p>
+              <h3
+                id="recent-events-description-modal-title"
+                class="modal-title"
+                data-event-description-modal-title
+              >
+                Event Details
+              </h3>
+            </div>
+            <button
+              type="button"
+              class="modal-close"
+              aria-label="Close event details"
+              data-event-description-modal-close
+            >
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body" data-event-description-modal-body></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+       PLATINUM SPONSORS
+       ============================================================ -->
+    <div
+      data-sponsor-directory
+      data-sponsor-endpoint="https://api.meetinghand.com/api/events/pnsqc-2026"
+      data-sponsor-fallback-logo="/images/brand/pnsqc-logo.jpg"
+    >
+      <p class="sr-only" role="status" aria-live="polite" data-sponsor-status></p>
+
+      <section
+        id="platinum-sponsors"
+        class="relative overflow-hidden border-y border-pnsqc-gold/20 bg-gradient-to-br from-pnsqc-blue-dark/35 via-pnsqc-navy to-pnsqc-gold/10 py-12 sm:py-16"
+        aria-labelledby="platinum-sponsors-title"
+        data-sponsor-tier="Platinum"
+        data-sponsor-default-size="L"
+        hidden
+      >
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-4xl bg-gradient-to-r from-transparent via-pnsqc-gold/70 to-transparent"
+          aria-hidden="true"
+        ></div>
+
+        <div class="home-container relative mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-3xl text-center">
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-pnsqc-gold/30 bg-pnsqc-gold/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-pnsqc-gold gold-readable--tinted"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="m12 3 2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 15.24l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L12 3Z"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              PNSQC 2026
+            </span>
+            <h2 id="platinum-sponsors-title" class="mt-5 text-3xl font-bold text-white sm:text-4xl">
+              Our Platinum Sponsors for PNSQC 2026
+            </h2>
+            <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pnsqc-slate sm:text-lg">
+              We gratefully recognize our top organizations supporting PNSQC 2026, helping the
+              software quality community learn, connect, and grow.
+            </p>
+          </div>
+
+          <div
+            class="glow-gold mx-auto mt-10 max-w-6xl rounded-3xl border border-pnsqc-gold/25 bg-pnsqc-navy/65 p-5 shadow-2xl backdrop-blur-sm sm:p-8 lg:p-10"
+          >
+            <div class="flex flex-wrap justify-center gap-6" data-sponsor-grid></div>
+            <p class="mt-6 text-center text-sm text-pnsqc-slate">
+              Select a sponsor to learn more and visit their website.
+            </p>
+          </div>
+
+          <div class="mt-8 text-center">
+            <a
+              href="/conference/2026/sponsors/"
+              class="inline-text-link inline-flex items-center gap-2 text-sm font-semibold"
+            >
+              View all 2026 sponsors
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <p class="text-pnsqc-slate text-lg italic text-center mt-6" data-sponsor-empty hidden>
+            Platinum sponsors will be announced soon.
+          </p>
+          <div class="hidden" aria-hidden="true" data-sponsor-templates></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+       NEWSLETTER CTA
+       ============================================================ -->
+    <section class="relative py-12">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div
+          class="rounded-2xl bg-gradient-to-br from-pnsqc-blue/50 to-pnsqc-navy border border-white/5 p-12 glow-blue"
+        >
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Stay in the Loop</h2>
+          <p class="text-pnsqc-slate mb-4 max-w-lg mx-auto">
+            Get updates on upcoming events, call for proposals, and community news. No
+            spam&mdash;just quality content.
+          </p>
+          <p class="text-sm text-pnsqc-slate/80 mb-8">
+            We send our newsletter via Substack.
+            <a
+              href="https://newsletter.pnsqc.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-pnsqc-gold hover:text-pnsqc-gold-light transition-colors underline underline-offset-2"
+              >Read previous letters</a
+            >
+          </p>
+          <form
+            action="https://newsletter.pnsqc.org/api/v1/free?nojs=true"
+            method="post"
+            target="_blank"
+            class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto"
+            data-substack-form
+          >
+            <label for="email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+              class="flex-1 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-pnsqc-slate focus:outline-none focus:border-pnsqc-gold/50 focus:ring-2 focus:ring-pnsqc-gold/20 transition-colors"
+            />
+            <button
+              type="submit"
+              class="button-gold px-6 py-3 font-semibold rounded-lg transition-colors shadow-lg whitespace-nowrap"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p class="mt-3 text-xs text-pnsqc-slate/60" data-substack-msg>Powered by Substack</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+	       FOOTER (from src/_partials/footer.html)
+	       ============================================================ -->
+    <footer></footer>
+
+    <script src="/js/countdown.js" defer></script>
+    <script src="/js/details-modal.js" defer></script>
+    <script src="/js/recent-events-carousel.js" defer></script>
+    <script src="/js/sponsor-directory.js" defer></script>
+    <!-- Mobile menu + theme toggle are handled in src/_partials/header.html -->
+  </body>
+</html>

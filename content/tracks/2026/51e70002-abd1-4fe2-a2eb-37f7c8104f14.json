@@ -1,0 +1,134 @@
+{
+  "id": "51e70002-abd1-4fe2-a2eb-37f7c8104f14",
+  "name": "Tools & Productivity",
+  "anchor": "track-4",
+  "order": 40,
+  "visible": true,
+  "summary": "Practical tools, frameworks, and techniques that improve the productivity and effectiveness of quality engineering teams. For practitioners and tool builders demonstrating how work actually gets done.",
+  "topics": [
+    "Test Automation Platforms",
+    "CI/CD Test Infrastructure",
+    "AI-Assisted Testing",
+    "Developer Testing Workflows"
+  ],
+  "style": "emerald",
+  "blocks": [
+    {
+      "id": "9f3d2051-2ded-4a1a-a74b-ccefb72b6a6c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "For practitioners and tool builders demonstrating how work actually gets done, with concrete workflows and lessons learned. Papers will show conditions before vs after, and will mention what doesn't work."
+    },
+    {
+      "id": "8c964c2c-eb18-43a9-a073-3cd9ff4da14c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "This track focuses on practical tools, frameworks, and techniques that improve the productivity and effectiveness of quality engineering teams. Submissions should emphasize real-world experience, engineering insights, and lessons learned from building, integrating, or applying tools in modern software development environments.\n\nSubmissions should focus on technical insights and practical experience rather than product demonstrations or sales presentations.\\\nTools may be referenced, but talks should provide lessons and techniques that other teams can apply."
+    },
+    {
+      "id": "c79edea3-4ee5-4bc5-a8da-b5fcb0b5600e",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Topics May Include",
+      "presentation": "bullets",
+      "entries": [
+        {
+          "id": "d2d24295-0f0c-4e1a-8693-873877648be3",
+          "visible": true,
+          "label": "Test automation platforms and frameworks"
+        },
+        {
+          "id": "d7afce60-9920-4d24-add9-604016c40296",
+          "visible": true,
+          "label": "Developer productivity and testing workflows"
+        },
+        {
+          "id": "292d5300-761e-46cd-bf93-c683c568c7fe",
+          "visible": true,
+          "label": "Observability, diagnostics, and debugging tools"
+        },
+        {
+          "id": "d1c75118-7c50-4961-a3e8-0044d9cd7aef",
+          "visible": true,
+          "label": "CI/CD testing infrastructure"
+        },
+        {
+          "id": "7d6291fd-4c70-4229-a14d-5811cdf50c40",
+          "visible": true,
+          "label": "Managing flaky tests and test reliability"
+        },
+        {
+          "id": "5bdfae3a-2c34-49ba-931d-600b01dce7e9",
+          "visible": true,
+          "label": "AI-assisted testing tools and practices"
+        },
+        {
+          "id": "bceff22b-c093-4a8d-9471-ef5bad421b5c",
+          "visible": true,
+          "label": "Toolchains for modern quality engineering"
+        },
+        {
+          "id": "12db6ff8-6a1e-4475-a28a-a3d64f5f0cc9",
+          "visible": true,
+          "label": "Integrating testing into developer workflows"
+        },
+        {
+          "id": "491feff9-627f-449c-af22-5bb75bc29345",
+          "visible": true,
+          "label": "Scaling test automation in large systems"
+        }
+      ]
+    },
+    {
+      "id": "044f5db9-3e67-4fa9-9f22-46ad808d637b",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Example Paper Titles",
+      "presentation": "bullets",
+      "entries": [
+        {
+          "id": "9b0de273-c27f-4ee8-b8b4-b9f95b4b937c",
+          "visible": true,
+          "label": "Lessons Learned Building AI-Generated Test Suites"
+        },
+        {
+          "id": "dab909bc-c69e-49c5-ac35-fa3a61f6c139",
+          "visible": true,
+          "label": "Managing Flaky Tests in CI at Scale"
+        },
+        {
+          "id": "225c0f1e-6801-48a0-9632-2a752c017636",
+          "visible": true,
+          "label": "Using Observability Data to Diagnose Test Failures"
+        },
+        {
+          "id": "6e4e6099-0446-4223-a04f-1398f0e2310c",
+          "visible": true,
+          "label": "Integrating Quality Signals into Developer Workflows"
+        },
+        {
+          "id": "300bd470-6b4e-4757-856b-4e0bbcb58b71",
+          "visible": true,
+          "label": "Tooling Strategies for Testing Microservices"
+        },
+        {
+          "id": "21456272-f7a1-4489-a622-48f23503f569",
+          "visible": true,
+          "label": "Improving Test Feedback Loops for Developers"
+        },
+        {
+          "id": "ccc4eb15-1a14-4595-8614-a7b1c48b7dc6",
+          "visible": true,
+          "label": "Reducing Test Execution Time in Large CI Pipelines"
+        },
+        {
+          "id": "3c140dac-fc15-4490-83a0-2bfc0698f1a6",
+          "visible": true,
+          "label": "Making Test Automation Maintainable Over Time"
+        }
+      ]
+    }
+  ]
+}

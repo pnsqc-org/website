@@ -1,5 +1,100 @@
 @import 'tailwindcss';
 
+.cms-formatted ul,
+.cms-formatted ol {
+  padding-left: 1.5rem;
+  margin-block: 0.75rem;
+  color: var(--color-pnsqc-slate);
+}
+
+.cms-formatted ul {
+  list-style: disc;
+}
+
+.cms-formatted ol {
+  list-style: decimal;
+}
+
+.cms-formatted li + li {
+  margin-top: 0.4rem;
+}
+
+.page-section.cms-joined-header {
+  padding-bottom: 0;
+}
+
+/* Embedded blocks respond to the dialog width, including on wide screens. */
+.cms-modal-blocks {
+  container-type: inline-size;
+}
+.cms-modal-blocks :where(.grid > *, .flex > *) {
+  min-width: 0;
+}
+.cms-modal-blocks .cms-table {
+  overflow-wrap: normal;
+}
+.cms-modal-blocks .cms-table :is(th, td) {
+  min-width: 8rem;
+}
+@container (width < 36rem) {
+  .cms-modal-blocks .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-modal-blocks .grid > * {
+    order: initial;
+  }
+}
+@container (36rem <= width < 56rem) {
+  .cms-modal-blocks .grid:is(.lg\:grid-cols-3, .lg\:grid-cols-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cms-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1.5rem;
+}
+.cms-table-scroll:focus-visible {
+  outline: 2px solid var(--color-pnsqc-gold);
+  outline-offset: 4px;
+}
+.cms-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.cms-table th,
+.cms-table td {
+  padding: 0.75rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-pnsqc-slate);
+  overflow-wrap: anywhere;
+}
+.cms-table--comparison thead {
+  background: var(--color-pnsqc-blue-dark);
+}
+@source '../../scripts/navigation.mjs';
+@source '../../scripts/homepage.mjs';
+@source '../../scripts/template-components.mjs';
+@source '../../scripts/page-buttons.mjs';
+@source '../../scripts/template-components.mjs';
+@source '../../scripts/page-buttons.mjs';
+@source '../../scripts/tracks.mjs';
+@source '../../scripts/track-styles.json';
+@source '../../scripts/page-blocks.mjs';
+@source '../../scripts/page-documents.mjs';
+@source '../../scripts/page-people.mjs';
+@source '../../scripts/pages.mjs';
+@source '../../scripts/page-header.mjs';
+
+.cms-page {
+  overflow-wrap: anywhere;
+}
+.cms-page a {
+  min-height: 44px;
+}
+
 @theme {
   /* PNSQC Brand Colors - warm, community-focused palette */
   --color-pnsqc-gold: #e5a850;
@@ -217,6 +312,30 @@ html {
   letter-spacing: 0.01em;
   background-color: transparent;
   transition: color 0.2s ease;
+}
+
+/* Menus share pointer and keyboard state; Escape must close a hovered menu too. */
+[data-dropdown-menu],
+[data-submenu-menu] {
+  /* Visibility must change synchronously before keyboard focus enters the menu. */
+  transition-property: opacity;
+}
+
+[data-nav-open='true'] > [data-dropdown-menu],
+[data-nav-open='true'] > [data-submenu-menu] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Retain desktop hover navigation if JavaScript is unavailable. */
+#main-header:not([data-nav-ready])
+  [data-dropdown-root]:is(:hover, :focus-within)
+  > [data-dropdown-menu],
+#main-header:not([data-nav-ready])
+  [data-submenu-root]:is(:hover, :focus-within)
+  > [data-submenu-menu] {
+  visibility: visible;
+  opacity: 1;
 }
 
 .header-nav-item-desktop {
@@ -693,6 +812,15 @@ h1 {
   margin-top: 0;
 }
 
+.cms-page .cms-topic-grid {
+  list-style: none;
+  padding-left: 0;
+}
+
+.cms-page .cms-topic-grid > li {
+  margin-top: 0;
+}
+
 .page-content a {
   color: var(--gold-readable);
   text-decoration: none;
@@ -763,6 +891,11 @@ a.gold-readable--tinted:focus-visible {
 .button-gold:hover,
 .button-gold:focus-visible {
   background-color: var(--color-pnsqc-gold-light);
+}
+
+[data-theme='light'] .gold-readable-surface--tinted .button-gold-ghost {
+  --gold-ghost-button-text: #79501b;
+  --gold-ghost-button-text-hover: #664215;
 }
 
 .button-gold-ghost {
@@ -1296,3 +1429,6 @@ a.gold-readable--tinted:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer column counts are selected at build time after visibility filtering. */
+@source inline("grid-cols-1 grid-cols-2 lg:grid-cols-3 lg:grid-cols-4");

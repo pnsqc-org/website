@@ -70,7 +70,10 @@ function isHttpUrl(value) {
 }
 
 test('archive source content uses only about.json files', () => {
-  const unexpectedFiles = listFiles(CONTENT)
+  // Track collections have their own UUID-file schema and validation tests.
+  const archiveRoots = listDirs(CONTENT).filter((name) => name === 'bios' || /^\d{4}$/.test(name));
+  const unexpectedFiles = archiveRoots
+    .flatMap((name) => listFiles(join(CONTENT, name)))
     .filter((filePath) => path.basename(filePath) !== 'about.json')
     .map(relativePath);
 

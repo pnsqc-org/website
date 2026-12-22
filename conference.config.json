@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "annualNumber": 44,
+  "theme": "",
+  "status": "unspecified",
+  "startDate": "2026-10-12",
+  "endDate": "2026-10-14",
+  "timezone": "America/Los_Angeles",
+  "venue": {
+    "name": "University Place Hotel & Conference Center",
+    "address": "310 SW Lincoln Street",
+    "city": "Portland",
+    "region": "Oregon",
+    "postalCode": "97201",
+    "mapUrl": "https://www.google.com/maps?q=University+Place+Hotel+%26+Conference+Center+310+SW+Lincoln+Street+Portland+OR+97201"
+  },
+  "registration": {
+    "status": "promoted",
+    "pageUrl": "/register/",
+    "url": "https://meetinghand.com/e/pnsqc-2026/registration",
+    "superEarlyBirdDeadline": "2026-06-30T23:59:59-07:00",
+    "earlyBirdDeadline": "2026-09-15T23:59:59-07:00",
+    "salesEndDate": "2026-10-11"
+  },
+  "cfp": {
+    "status": "closed",
+    "deadline": "",
+    "pageUrl": "/cfp/",
+    "url": "https://meetinghand.com/e/pnsqc-2026/abstract"
+  },
+  "poster": {
+    "status": "promoted",
+    "deadline": "2026-09-22",
+    "rollingUntilFull": true,
+    "pageUrl": "/conference/2026/poster/",
+    "url": "https://meetinghand.com/e/pnsqc-2026/abstract"
+  },
+  "countdown": {
+    "visible": true,
+    "target": "2026-10-12T00:00:00-07:00",
+    "initialLabel": "Registration countdown:",
+    "expiredText": "PNSQC {conference.year} has begun!",
+    "stages": [
+      {
+        "id": "super-early-bird",
+        "target": "registration.superEarlyBirdDeadline",
+        "label": "Super Early Bird registration ends:"
+      },
+      {
+        "id": "early-bird",
+        "target": "registration.earlyBirdDeadline",
+        "label": "Early Bird registration ends:"
+      },
+      {
+        "id": "conference",
+        "target": "countdown.target",
+        "label": "PNSQC {conference.year} begins:"
+      }
+    ]
+  }
+}

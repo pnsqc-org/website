@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "56d81823-571f-4c8f-b8be-0cbf8b2ddc25",
+      "visible": true,
+      "heading": "Recent PNSQC Events",
+      "fallbackImage": "/images/events/conference/2025/social.jpg",
+      "fallbackAlt": "PNSQC 2025 conference gathering",
+      "contactText": "If your company wants to co-host meetups, please contact:",
+      "contactLabel": "program@pnsqc.org",
+      "contactUrl": "mailto:program@pnsqc.org",
+      "type": "recent-events"
+    },
+    {
+      "id": "2418e328-b264-4fd0-9378-d56d633c9ffc",
+      "visible": false,
+      "heading": "Phil's special thing",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "image": {
+        "src": "/images/Jetsons.gif",
+        "alt": "george jetson"
+      },
+      "placement": "left",
+      "buttons": [],
+      "imageSize": "portrait",
+      "images": [],
+      "paired": false,
+      "linkTargets": [],
+      "type": "image-and-text"
+    },
+    {
+      "id": "a1a5c33d-6643-4ca6-942c-8c8d0ac9d87c",
+      "visible": true,
+      "intro": "Announcing",
+      "description": "The Pacific Northwest's premier software quality conference brings together practitioners, researchers, and leaders to share real-world knowledge and build a stronger quality community.",
+      "image": "/images/events/conference/2025/group_photo.jpg",
+      "imageAlt": "Software quality professionals collaborating",
+      "buttons": [
+        {
+          "id": "290966fe-6801-426c-b887-0265e69911cf",
+          "visible": true,
+          "label": "Register to Attend",
+          "url": "{conference.registrationUrl}",
+          "style": "heroCyan",
+          "icon": "none",
+          "newTab": false
+        },
+        {
+          "id": "162d806d-588d-4dff-9dc2-2b0be0c9767e",
+          "visible": true,
+          "label": "Submit a Poster Paper",
+          "url": "{conference.posterUrl}",
+          "style": "heroGold",
+          "icon": "none",
+          "newTab": false
+        }
+      ],
+      "type": "hero"
+    },
+    {
+      "id": "d5b458d3-e091-4f51-a95c-7ed726c1e80b",
+      "visible": true,
+      "eyebrow": "PNSQC {conference.year}",
+      "heading": "Explore the {conference.year} Conference",
+      "description": "Keynotes, invited speakers, workshops, venue details, and author resources in one place.",
+      "cards": [
+        {
+          "id": "36f8366d-0cb8-4d4a-8124-e5ee30955318",
+          "visible": true,
+          "variant": "gold",
+          "eyebrow": "Speakers",
+          "heading": "Keynotes & Invited Speakers",
+          "description": "Meet the {conference.year} keynote lineup and special guests.",
+          "label": "View speakers",
+          "url": "/conference/{conference.year}/keynotes-invited-speakers/"
+        },
+        {
+          "id": "62b3d0e9-4712-49c1-8ac2-e803aeea4bc2",
+          "visible": true,
+          "variant": "cyan",
+          "eyebrow": "Workshops",
+          "heading": "Hands-On Sessions",
+          "description": "Explore workshop topics, instructors, and details.",
+          "label": "View workshops",
+          "url": "/conference/{conference.year}/workshops/"
+        },
+        {
+          "id": "706b9e1e-256e-4dc5-bb34-3320ad023cac",
+          "visible": true,
+          "variant": "emerald",
+          "eyebrow": "Venue",
+          "heading": "Location & Travel",
+          "description": "Plan your trip and get venue information.",
+          "label": "View venue",
+          "url": "/register/#venue"
+        },
+        {
+          "id": "1d764d89-a7ca-46e1-b64e-038a1504e64b",
+          "visible": true,
+          "variant": "purple",
+          "eyebrow": "Authors",
+          "heading": "Author Resources",
+          "description": "Guidelines, FAQs, and speaker resources.",
+          "label": "View resources",
+          "url": "/conference/{conference.year}/author-resources/"
+        }
+      ],
+      "type": "explore"
+    },
+    {
+      "id": "05ff97e1-07cf-430f-b0cc-fee113542454",
+      "visible": true,
+      "image": "/images/poster-papers/poster-papers-2.jpg",
+      "imageAlt": "A sample PNSQC poster paper displayed on an easel",
+      "eyebrow": "Call for Poster Papers — PNSQC {conference.year}",
+      "heading": "Share your software quality idea in a",
+      "headingHighlight": "visual, conversational format",
+      "introduction": "Poster Papers are PNSQC's lower-pressure path for first-time speakers and practitioners who want to explore an idea with the community. Authors display a compact visual poster in a prominent networking area and talk casually with attendees about lessons, questions, and work in progress.",
+      "description": "Bring a topic you are passionate about, field-test an early technical paper concept, or invite focused feedback from people who care deeply about software quality.",
+      "deadline": "Proposals are accepted on a rolling basis until all spots are filled or {conference.posterDeadline}, whichever comes first.",
+      "calloutHeading": "Bring your idea to the conference",
+      "calloutDescription": "Poster Paper authors share ideas in a relaxed atmosphere of peer engagement and review, making the format a strong fit for brainstorming, lessons learned, and practical problem solving.",
+      "benefitsHeading": "Benefits of writing a poster paper:",
+      "buttons": [
+        {
+          "id": "71883416-0568-432d-9eff-3ff0c73d99e4",
+          "visible": true,
+          "label": "Learn More About Poster Papers",
+          "url": "{conference.posterUrl}",
+          "style": "posterGold",
+          "icon": "none",
+          "newTab": false
+        }
+      ],
+      "benefits": [
+        {
+          "id": "bd154534-a2eb-4bc1-b79c-5df596292cfc",
+          "text": "Build confidence in a lower-pressure speaking format"
+        },
+        {
+          "id": "03a42fff-67d2-49b7-8c0a-a2067ad7feb3",
+          "text": "Get focused peer feedback on an idea or work in progress"
+        },
+        {
+          "id": "d04c6df7-35b5-4a31-85c6-25b70d397f3a",
+          "text": "Meet quality practitioners through informal conversations"
+        },
+        {
+          "id": "fce8c878-5344-49d0-aa91-412f23a3e117",
+          "text": "Receive 50% off conference admission if selected"
+        }
+      ],
+      "type": "poster"
+    },
+    {
+      "id": "4193371d-ce8b-4eeb-b088-10bd90065699",
+      "visible": true,
+      "eyebrow": "PNSQC {conference.year}",
+      "presentation": "featured",
+      "sourceYear": 2026,
+      "tiers": [],
+      "heading": "Our Platinum Sponsors for PNSQC {conference.year}",
+      "description": "We gratefully recognize our top organizations supporting PNSQC {conference.year}, helping the software quality community learn, connect, and grow.",
+      "helpText": "Select a sponsor to learn more and visit their website.",
+      "buttons": [
+        {
+          "id": "d6641351-e4ec-480b-ad2a-195b6ddf945f",
+          "visible": true,
+          "label": "View all {conference.year} sponsors",
+          "url": "/conference/{conference.year}/sponsors/",
+          "style": "sponsorLink",
+          "icon": "none",
+          "newTab": false
+        }
+      ],
+      "emptyText": "Platinum sponsors will be announced soon.",
+      "type": "sponsors"
+    },
+    {
+      "id": "4878d2d0-2c8e-44db-9c1e-cf30e8e5c822",
+      "visible": true,
+      "heading": "Stay in the Loop",
+      "description": "Get updates on upcoming events, call for proposals, and community news. No spam—just quality content.",
+      "disclosure": "We send our newsletter via Substack.",
+      "archiveLabel": "Read previous letters",
+      "emailLabel": "Email address",
+      "placeholder": "you@example.com",
+      "buttonLabel": "Subscribe",
+      "message": "Powered by Substack",
+      "type": "newsletter"
+    }
+  ]
+}

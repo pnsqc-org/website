@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "43c18bf6-932b-4ba5-a8d1-d0bce9cb94ca",
+  "title": "Generative AI Policy",
+  "path": "/about/governance/generative-ai-policy/",
+  "status": "published",
+  "presentation": "document",
+  "seo": {
+    "title": "Generative AI Policy - Governance - About - PNSQC",
+    "description": "PNSQC's policy on appropriate use of generative AI in conference submissions and participation, synthesizing best practices from leading institutions.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "538ee82c-4e16-4f0d-964e-6300517494d6",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "PNSQC Policy on the Use of Generative AI in Papers, Presentations, and Workshop Materials\n\nLast Updated May 2026"
+    },
+    {
+      "id": "02bb5cdd-0ff4-47d9-84ed-82133ce8f443",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Introduction",
+      "headingLevel": 2,
+      "body": "Generative Artificial Intelligence (GenAI) and AI-assisted technologies are increasingly used in professional and technical writing. These tools can help authors improve readability, organize ideas, summarize information, and accelerate portions of the writing process. At the same time, the use of AI raises important questions related to originality, intellectual property, accuracy, authorship, and the authenticity of professional experience.\n\nPNSQC is a practitioner-focused conference built around the sharing of real-world software quality experiences, lessons learned, experimentation, failures, tradeoffs, and original insights. The purpose of this policy is not to prohibit the use of AI-assisted tools, but to preserve the integrity, credibility, and practitioner value of the conference while encouraging transparency and responsible use of emerging technologies.\n\nThis policy applies to papers, presentations, workshops, abstracts, and related materials submitted to PNSQC."
+    },
+    {
+      "id": "9240e699-3a82-450a-9bf1-568c033635f3",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "A. General Considerations for Authors and Authorship",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "0d0313bf-32cc-4b02-93ce-5aae7ccacd73",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "1. Responsibility for Submitted Work",
+      "headingLevel": 3,
+      "body": "Authors remain fully responsible and accountable for the accuracy, originality, integrity, and defensibility of all submitted work, regardless of whether AI-assisted tools were used during the preparation process.\n\nDefensibility is the standard. It means you can stand at the podium, take questions from a technical audience, and speak to every claim, conclusion, and recommendation in your submission. AI tools may assist preparation. They cannot stand in for the author.\n\nAuthors are expected to verify technical accuracy, validate claims, review generated content with a critical eye, and ensure that submissions reflect their own understanding, experiences, analysis, and professional judgment."
+    },
+    {
+      "id": "3656291c-38e2-4b3e-be6c-3552a6c121fa",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "2. Originality and Practitioner Contribution",
+      "headingLevel": 3,
+      "body": "PNSQC values submissions grounded in meaningful practitioner contributions. This includes:\n\n\n\n- Real-world implementation experience\n- Case studies and applied lessons\n- Experiments and observations\n- Failures and unexpected outcomes\n- Tradeoffs and decision-making processes\n- Original analysis and synthesis\n- Practical insights relevant to software quality\n\nSubmissions consisting primarily of generic AI-generated summaries, lightly modified public information, or synthetic content lacking meaningful original contribution are inconsistent with the goals and spirit of PNSQC."
+    },
+    {
+      "id": "8170ccf3-4ea8-41ad-baf9-ba2af97feec2",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "3. Intellectual Property and Plagiarism",
+      "headingLevel": 3,
+      "body": "Authors should understand that generative AI tools may produce content derived from publicly available or copyrighted material. The use of AI-assisted technologies does not remove an author’s responsibility to avoid plagiarism, provide appropriate attribution, and respect intellectual property rights.\n\nAuthors are responsible for ensuring that submitted work does not improperly reproduce or infringe on third-party content."
+    },
+    {
+      "id": "68061ddf-5fad-4a8e-a4f1-d1f3e916b016",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "4. Human Oversight",
+      "headingLevel": 3,
+      "body": "AI-generated content should be reviewed carefully by the author. Generative AI systems may produce inaccurate, incomplete, misleading, biased, or fabricated information while presenting it in a confident and authoritative manner.\n\nAuthors are expected to exercise human oversight, technical judgment, and editorial review throughout the preparation process."
+    },
+    {
+      "id": "b9a81ed0-25f7-4d96-9838-038d8b0cf042",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "B. Policy for Authors",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "667bcaf5-f87a-4149-85af-0860354d453c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "1. Acceptable Uses of AI-Assisted Technologies",
+      "headingLevel": 3,
+      "body": "PNSQC permits the responsible use of AI and AI-assisted technologies to support the preparation of papers, presentations, and workshop materials. Examples may include:\n\n\n\n- Improving grammar and readability\n- Assisting with language translation\n- Organizing or restructuring content\n- Brainstorming ideas or outlines\n- Summarizing notes or research materials\n- Assisting with formatting or editing\n\nAI-assisted tools should support the authoring process, not replace the author’s original experiences, expertise, analysis, conclusions, or professional insights."
+    },
+    {
+      "id": "05714f0b-5e8c-43ab-bc8c-7faf1d3e64e4",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "2. Unacceptable Uses",
+      "headingLevel": 3,
+      "body": "The following uses are discouraged or may be grounds for rejection:\n\n\n\n- Submitting AI-generated content with minimal human contribution or review\n- Presenting AI-generated expertise that the author cannot explain or defend\n- Submitting generic or synthetic content lacking meaningful practitioner insight\n- Using AI-generated content that contains fabricated references, results, citations, or experiences\n- Misrepresenting AI-generated material as original lived experience or research"
+    },
+    {
+      "id": "df2c4139-a03d-4283-87da-9f4a4383213d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "3. Presentation and Discussion Expectations",
+      "headingLevel": 3,
+      "body": "Authors presenting at PNSQC should be prepared to discuss, explain, and defend the ideas, methods, conclusions, and experiences described in their submissions during peer review, presentations, workshops, and audience discussion.\n\nPNSQC values authentic professional dialogue and practitioner engagement as core elements of the conference experience."
+    },
+    {
+      "id": "9a63c3a9-e80c-40d5-8f33-42851f01ec1d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "4. Disclosure of AI Use",
+      "headingLevel": 3,
+      "body": "Authors are encouraged to be intellectually honest and disclose significant use of AI and AI-assisted technologies when such tools materially contributed to drafting, summarization, restructuring, or content generation.\n\nDisclosure supports transparency and trust between authors, reviewers, readers, attendees, and the broader PNSQC community.\n\nWhere appropriate, authors may include a “Disclosure & Acknowledgment” section prior to the References section describing the use of AI-assisted tools during the preparation process."
+    },
+    {
+      "id": "52516947-232a-4b0d-80d4-d6c9d2df5f34",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "5. AI Technologies Cannot Be Listed as Authors",
+      "headingLevel": 3,
+      "body": "AI and AI-assisted technologies may not be listed as authors or co-authors of submissions.\n\nAuthorship carries responsibilities that can only be fulfilled by humans, including accountability for accuracy, originality, integrity, ethical conduct, and approval of submitted work."
+    },
+    {
+      "id": "0014d97b-e182-44c7-ac4b-52c9949f797d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "C. Use of AI in Figures, Images, and Artwork",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "df831dc1-ca9a-47a6-af1f-c48d4756af3e",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "1. AI-Generated Images and Visual Materials",
+      "headingLevel": 3,
+      "body": "PNSQC discourages the use of AI-generated or AI-altered images, figures, or visual materials when such content could misrepresent data, experimental results, observations, or technical findings.\n\nMinor adjustments to brightness, contrast, cropping, or formatting are acceptable provided they do not alter or obscure the meaning of the original material."
+    },
+    {
+      "id": "414db2f3-0690-4931-8598-2de95a525454",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "2. Exceptions",
+      "headingLevel": 3,
+      "body": "If AI-assisted image generation or analysis is itself part of the subject matter, research method, or technical discussion, authors should clearly describe in the references or acknowledgments section of their paper:\n\n\n\n- How AI tools were used\n- Which tools or models were used\n- The purpose of their use\n- Any limitations or known constraints"
+    },
+    {
+      "id": "eb72b905-72cf-40bc-8985-3d25d8c1db61",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "3. Legal and Ethical Compliance",
+      "headingLevel": 3,
+      "body": "All submitted materials must comply with applicable laws and ethical standards, regardless of whether AI-assisted technologies were used. All materials – including figures, images, and visual materials – must not violate U.S. copyright laws. Compliance with applicable laws is the responsibility of authors, presenters, or workshop instructors and is not the responsibility of the Board of PNSQC or its volunteers."
+    },
+    {
+      "id": "aee66006-1331-4d97-96cd-48826640fffe",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "D. Ongoing Review of This Policy",
+      "headingLevel": 2,
+      "body": "Generative AI technologies continue to evolve rapidly. PNSQC will continue monitoring developments in this area and may revise this policy over time as technologies, professional expectations, and community standards evolve."
+    },
+    {
+      "id": "a57c0baf-9932-4580-9fb7-4000da49876b",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "E. Acknowledgements",
+      "headingLevel": 2,
+      "body": "This policy was informed in part by guidance from academic institutions, publishers, and professional organizations related to generative AI and authorship. In developing this policy, we have used AI and AI-assisted technologies to draft and structure it.\n\nPNSQC has adapted these concepts to align with its mission as a practitioner-focused software quality conference centered on authentic professional contribution, community learning, and diffusion of knowledge. The Board of PNSQC is committed to intellectual honesty, intellectual property rights, and the acceptable use of AI and all technologies in accordance with applicable laws and regulations of the USA and the state of Oregon."
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "category": "Governance"
+}

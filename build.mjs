@@ -14,6 +14,12 @@ import { createRequire } from 'module';
 import path, { join, relative } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { marked } from 'marked';
+import { loadNavigation, renderNavigation } from './scripts/navigation.mjs';
+import { prepareHomepage, validateHomepage } from './scripts/homepage.mjs';
+import { loadFooter, renderFooter } from './scripts/footer.mjs';
+import { prepareTrackPages } from './scripts/tracks.mjs';
+import { preparePages, loadPages, pageRouteStubs } from './scripts/pages.mjs';
+import { renderConferenceReferences } from './scripts/conference.mjs';
 
 const require = createRequire(import.meta.url);
 const programData = require('./src/js/program-data.js');
@@ -215,7 +221,7 @@ function escAttr(s) {
 
 // ── Inject partials ─────────────────────────────────────────────────
 
-function injectPartials(html, filePath, baseDir) {
+function injectPartials(html, filePath, baseDir, navigation, footer) {
   const partials = [
     { tag: 'header', label: 'HEADER', file: 'src/_partials/header.html' },
     { tag: 'footer', label: 'FOOTER', file: 'src/_partials/footer.html' },
@@ -234,8 +240,11 @@ function injectPartials(html, filePath, baseDir) {
       const headerLogo = getHeaderLogoForPage(filePath, baseDir);
       partialContent = partialContent
         .replaceAll(HEADER_LOGO_SRC_PLACEHOLDER, headerLogo.src)
-        .replaceAll(HEADER_LOGO_ALT_PLACEHOLDER, headerLogo.alt);
+        .replaceAll(HEADER_LOGO_ALT_PLACEHOLDER, headerLogo.alt)
+        .replace('<!-- DESKTOP_NAVIGATION -->', () => navigation.desktop)
+        .replace('<!-- MOBILE_NAVIGATION -->', () => navigation.mobile);
     }
+    if (tag === 'footer') partialContent = footer.trimEnd();
 
     // Match from the marker comment through the closing tag
     const markerRe = new RegExp(
@@ -833,7 +842,7 @@ async function buildArchiveProgramData() {
   writeConferencePaperPresenterProfiles(sharedProfiles);
 
   const yearDirs = readdirSync(CONTENT, { withFileTypes: true }).filter(
-    (entry) => entry.isDirectory() && entry.name !== 'bios' && entry.name !== 'speakers',
+    (entry) => entry.isDirectory() && /^\d{4}$/.test(entry.name),
   );
 
   for (const entry of yearDirs) {
@@ -860,7 +869,7 @@ function generateSitemap(files, config, targetDir) {
     return rel !== '404.html' && !rel.split('/').some((segment) => segment.startsWith('_'));
   });
   const urls = sitemapFiles.map((file) => {
-    const rel = relative(targetDir, file);
+    const rel = relative(targetDir, file).split(path.sep).join('/');
     const urlPath = '/' + rel.replace(/index\.html$/, '').replace(/\.html$/, '');
     const lastmod = statSync(file).mtime.toISOString().split('T')[0];
     return `  <url>\n    <loc>${config.baseUrl}${urlPath}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
@@ -909,9 +918,28 @@ function assembleDist() {
 // ── Main ────────────────────────────────────────────────────────────
 
 async function main() {
+  // Fail before touching dist/ when editorial navigation is invalid.
+  const pageRecords = loadPages();
+  const homepage = prepareHomepage({ renderedPages: pageRouteStubs(pageRecords) });
+  const genericPages = preparePages(pageRecords, { renderedPages: homepage.renderedPages });
+  const trackPages = prepareTrackPages({ renderedPages: genericPages.renderedPages });
+  validateHomepage(homepage.homepage, homepage.conference, {
+    renderedPages: genericPages.renderedPages,
+  });
+  const navigationOptions = { renderedPages: genericPages.renderedPages };
+  const footer = renderFooter(loadFooter(), homepage.conference, navigationOptions);
+  const navigation = renderNavigation(
+    loadNavigation(undefined, navigationOptions),
+    navigationOptions,
+  );
   // Step 1: Copy src/ to dist/
   console.log('\nbuild.mjs -> assembling dist/\n');
   assembleDist();
+  for (const [output, html] of genericPages.pages) {
+    const destination = join(DIST, output);
+    mkdirSync(path.dirname(destination), { recursive: true });
+    writeFileSync(destination, html);
+  }
 
   console.log('build.mjs -> generating archive program data\n');
   await buildArchiveProgramData();
@@ -924,10 +952,17 @@ async function main() {
 
   for (const file of files) {
     let html = readFileSync(file, 'utf8');
+    html = html.replace('<!-- HOMEPAGE_CONTENT -->', () => homepage.html);
     const meta = parseMeta(html);
     const relFile = relative(DIST, file);
+    const tracks = trackPages.get(relFile.replaceAll('\\', '/'));
+    if (tracks)
+      html = html
+        .replace('<!-- TRACK_CARDS -->', () => tracks.cards)
+        .replace('<!-- TRACK_DETAILS -->', () => tracks.details);
 
-    html = injectPartials(html, file, DIST);
+    html = injectPartials(html, file, DIST, navigation, footer);
+    html = renderConferenceReferences(html, homepage.conference);
     html = wrapPrimaryContentInMain(html);
     html = injectHead(html, meta, config, file, DIST); // Pass DIST as baseDir
     html = injectGoogleTag(html, config);

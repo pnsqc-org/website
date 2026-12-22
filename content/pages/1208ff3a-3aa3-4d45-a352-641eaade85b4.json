@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "id": "1208ff3a-3aa3-4d45-a352-641eaade85b4",
+  "title": "Call for Papers (CFP) Write & Present at PNSQC",
+  "path": "/cfp/",
+  "status": "published",
+  "category": "Conference",
+  "conferenceYear": 2026,
+  "presentation": "sections-narrow",
+  "seo": {
+    "title": "Call for Papers (CFP) Write & Present at PNSQC - PNSQC",
+    "description": "The PNSQC [[conference.year]] call for proposals is closed. Poster paper proposals are still being accepted.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "blocks": [
+    {
+      "id": "7ea29394-e989-4693-8f5d-79baef2a3777",
+      "visible": true,
+      "section": 1,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "image-and-text",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/events/conference/2025/presentation_far.jpg",
+        "alt": "Presentation at PNSQC conference"
+      },
+      "imageSize": "full"
+    },
+    {
+      "id": "354e79bc-6ef6-43c9-a6f2-325fb23dfe15",
+      "visible": true,
+      "section": 1,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "announcement",
+      "heading": "[[conference.year]] CFP Closed",
+      "body": "The call for proposals for PNSQC [[conference.year]] is closed, but we are still accepting [poster paper proposals](/conference/[[conference.year]]/poster/) on a rolling basis until all spots are filled or [[conference.posterDeadline]], whichever comes first.\n\n The details below remain available as a record of the [[conference.year]] paper submission process.",
+      "headingLevel": 2
+    },
+    {
+      "id": "d9d2bbb7-9e01-4ce9-b166-6a952add9cdc",
+      "visible": true,
+      "section": 1,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Share Your Experience with the Software Quality Community",
+      "headingLevel": 2,
+      "body": "For more than 40 years, PNSQC has provided a platform for practitioners and researchers to share real-world experience improving software quality.\n\nUnlike many conferences, PNSQC papers are **peer-reviewed and published in our annual proceedings**, contributing to the body of knowledge for the software quality profession."
+    },
+    {
+      "id": "2ef9f8be-a5de-4c68-a6f3-3a0c14379234",
+      "visible": true,
+      "section": 1,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "image-and-text",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/events/conference/2025/proposal_lifecycle.png",
+        "alt": "Paper Proposal Lifecycle: start with an idea, submit 3-4 sentences and  title. If your idea is accepted PNSQC will work with you to develop a short whitepaper."
+      },
+      "imageSize": "full"
+    },
+    {
+      "id": "a0090596-2d33-43ea-a524-917e339fa840",
+      "visible": true,
+      "section": 1,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "table",
+      "presentation": "comparison",
+      "accessibleLabel": "Who we welcome and what we value in submissions",
+      "columns": [
+        {
+          "id": "83ff8835-8afa-4896-b6e9-7ea88d0ccd5a",
+          "label": "We welcome submissions from"
+        },
+        {
+          "id": "752ce944-787b-4a2b-81ef-b48fe91c6d7c",
+          "label": "We prioritize submissions that"
+        }
+      ],
+      "showColumnHeadings": true,
+      "firstColumnIsRowHeader": false,
+      "rows": [
+        {
+          "id": "634d4b44-a980-415f-a967-f01912c775f1",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "83ff8835-8afa-4896-b6e9-7ea88d0ccd5a",
+              "body": "Practitioners working in industry"
+            },
+            {
+              "columnId": "752ce944-787b-4a2b-81ef-b48fe91c6d7c",
+              "body": "Share real-world experience over theory"
+            }
+          ]
+        },
+        {
+          "id": "463895f2-393b-40a5-a5ac-2e0613509919",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "83ff8835-8afa-4896-b6e9-7ea88d0ccd5a",
+              "body": "Engineering leaders and architects"
+            },
+            {
+              "columnId": "752ce944-787b-4a2b-81ef-b48fe91c6d7c",
+              "body": "Include lessons learned or failures"
+            }
+          ]
+        },
+        {
+          "id": "76edbe44-ab14-4314-be70-168736298f55",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "83ff8835-8afa-4896-b6e9-7ea88d0ccd5a",
+              "body": "Researchers and academics"
+            },
+            {
+              "columnId": "752ce944-787b-4a2b-81ef-b48fe91c6d7c",
+              "body": "Apply to real teams, not just ideal scenarios"
+            }
+          ]
+        },
+        {
+          "id": "abed9cdb-bfb1-4312-9aa7-edef46c90b38",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "83ff8835-8afa-4896-b6e9-7ea88d0ccd5a",
+              "body": "First-time conference authors"
+            },
+            {
+              "columnId": "752ce944-787b-4a2b-81ef-b48fe91c6d7c",
+              "body": "Help others make better decisions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "99c2cc62-b9bd-488c-8aa1-0c7a6e119315",
+      "visible": true,
+      "section": 1,
+      "surface": "plain",
+      "sectionSpacing": "normal",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "If you have learned something valuable solving a real quality problem in the software engineering domain, the community would benefit from hearing your experience."
+    },
+    {
+      "id": "8b9fcc12-9a6b-4637-8a4e-ed14edf52492",
+      "visible": true,
+      "section": 2,
+      "surface": "gradient-in",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Explore the Conference Tracks",
+      "headingLevel": 2,
+      "body": "PNSQC papers span a range of topics related to software quality engineering, organizational practices, and emerging technologies.\n\nIf you are considering submitting a paper, reviewing the conference tracks can help you determine where your topic best fits."
+    },
+    {
+      "id": "40b86bf0-6838-4c2e-83f8-352db8ea4681",
+      "visible": true,
+      "section": 2,
+      "surface": "gradient-in",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "buttons",
+      "body": "",
+      "links": [
+        {
+          "id": "ebe1cf4f-8bc0-4c59-a47e-6a3d16b6132a",
+          "visible": true,
+          "label": "View Track Descriptions",
+          "url": "/conference/2026/tracks/",
+          "newTab": false,
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "id": "23390066-f69d-4b0f-99cf-e5f083284312",
+      "visible": true,
+      "section": 2,
+      "surface": "gradient-in",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "body": "The track descriptions also include **example paper topics** to help authors frame their ideas."
+    },
+    {
+      "id": "c799983d-1c0e-4b71-92e7-777c02763342",
+      "visible": true,
+      "section": 3,
+      "surface": "gradient-out",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "First-Time Authors Are Welcome",
+      "headingLevel": 2,
+      "body": "Many PNSQC authors submit their **first conference paper** here.\n\nYou don’t need a perfect story. You need a real one. PNSQC reviewers provide you with feedback and help shape accepted talks. The goal is not only to produce a strong paper, but also to help authors develop their ideas and communication skills.\n\nOver the years, a number of well-known voices in the software quality community first presented their work at PNSQC before going on to speak at conferences around the world. For many authors, presenting at PNSQC becomes the **starting point for a broader speaking and publishing journey**. Many presentations started from basic ideas:\n\n\n\n- *\"How we decide what NOT to test in a large system\"*\n- *\"A quality failure that changed how our team works\"*\n- *\"How product, UX, and QA disagreed—and what we learned\"*\n\nEach year PNSQC recognizes outstanding contributions with **three Best Paper Awards**. Award winners are typically invited to return the following year as **invited speakers**, where they present their work to the conference and receive an honorarium.\n\nTo help reduce the barrier to participation, PNSQC also provides a **travel stipend to all speakers** to help offset the cost of attending the conference.\n\nIf you have never published a conference paper before, we encourage you to submit."
+    },
+    {
+      "id": "0dc55d8c-9b0d-42f8-9a66-cceb8b8e62ad",
+      "type": "image-and-text",
+      "visible": true,
+      "heading": "",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/people/jason-tariq.jpg",
+        "alt": "Jason Tariq"
+      },
+      "imageSize": "full",
+      "section": 4,
+      "sectionSpacing": "compact"
+    },
+    {
+      "id": "123c3c2a-d867-468a-b774-56ddfc699cf8",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Why Authors Choose PNSQC",
+      "headingLevel": 2,
+      "body": "For more than four decades, PNSQC has been a place where practitioners and researchers have shared meaningful insights on software quality. Authors choose PNSQC because the conference emphasizes thoughtful technical work and real-world experience, not marketing or trend-driven talks.\n\nSeveral aspects make PNSQC unique:"
+    },
+    {
+      "id": "8833d88c-e6ec-4134-9f56-81de81a132b0",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Published Proceedings",
+      "headingLevel": 3,
+      "body": "Accepted papers are published in the official PNSQC conference proceedings, contributing to the long-standing body of knowledge in software quality engineering."
+    },
+    {
+      "id": "754b466e-613f-4857-9b15-f4c2df881fa4",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Technical Depth",
+      "headingLevel": 3,
+      "body": "PNSQC is known for presentations that go beyond high-level trends to explore engineering practices, research, and lessons learned from real systems."
+    },
+    {
+      "id": "15b6adf3-3762-4727-907b-1336c59d706b",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Constructive Peer Review",
+      "headingLevel": 3,
+      "body": "Authors receive feedback from experienced reviewers who help strengthen the clarity, structure, and impact of the paper."
+    },
+    {
+      "id": "a0701d13-6c0f-44cf-aac2-79a5f9f30377",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Recognition and Awards",
+      "headingLevel": 3,
+      "body": "Outstanding papers are recognized each year with Best Paper Awards, highlighting exceptional contributions to the field."
+    },
+    {
+      "id": "c321b7cb-edd6-4e76-95e6-a149a037dcdf",
+      "visible": true,
+      "section": 4,
+      "surface": "plain",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "A Community of Practitioners",
+      "headingLevel": 3,
+      "body": "PNSQC brings together engineers, researchers, leaders, and practitioners who care deeply about advancing software quality.\n\nFor many authors, presenting at PNSQC becomes the beginning of ongoing involvement in the conference and the broader software quality community.\n\nIf you have an idea, experience, or lesson that could help others improve software quality, we encourage you to submit an abstract and share your insights with the community."
+    },
+    {
+      "id": "bbc68949-2753-47f0-b820-22449d1d96fb",
+      "visible": true,
+      "section": 5,
+      "surface": "gradient-in",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "What Makes a Strong PNSQC Paper",
+      "headingLevel": 2,
+      "body": "PNSQC papers are known for depth, clarity, and practical relevance. Strong submissions typically focus on real problems and the lessons learned from solving them.\n\nSuccessful papers often include:\n\n\n\n- A clearly defined problem or challenge\n- Context from a real system or organization\n- An approach, method, or experiment used to address the problem\n- Data, evidence, or results supporting the conclusions\n- Lessons learned from successes or failures\n- Practical insights or guidance that others can apply\n\nWe encourage papers that go beyond describing tools or industry trends and instead focus on what was learned and why it matters.\n\nSubmissions that focus primarily on product promotion or high-level commentary without technical depth are unlikely to be accepted."
+    },
+    {
+      "id": "a5f81fb0-84fe-4380-a927-1194d3668501",
+      "visible": true,
+      "section": 6,
+      "surface": "gradient-out",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "section",
+      "heading": "Author Guidelines",
+      "headingLevel": 2,
+      "body": "Everything you need to prepare and submit a PNSQC paper, including abstract requirements, paper structure, templates, and formatting instructions."
+    },
+    {
+      "id": "57b81af6-83fe-4907-98c3-a07d87bc3926",
+      "visible": true,
+      "section": 6,
+      "surface": "gradient-out",
+      "sectionSpacing": "compact",
+      "type": "rich-text",
+      "presentation": "buttons",
+      "body": "",
+      "links": [
+        {
+          "id": "ba40266f-42af-4aa5-bc5c-b51dd55c5839",
+          "visible": true,
+          "label": "Author Resources",
+          "url": "/conference/2026/author-resources/",
+          "newTab": false,
+          "style": "gold"
+        }
+      ]
+    }
+  ],
+  "header": {
+    "style": "plain",
+    "titlePrefix": "Call for Papers (CFP)"
+  }
+}

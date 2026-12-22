@@ -59,6 +59,20 @@
     modal.addEventListener('click', (event) => !panel.contains(event.target) && closeModal());
 
     modal.addEventListener('keydown', (event) => {
+      if (event.key === 'Tab') {
+        const controls = [
+          ...panel.querySelectorAll('a[href], button, input, select, textarea, [tabindex]'),
+        ].filter((el) => el.tabIndex >= 0 && !el.disabled && !el.closest('[hidden], .hidden'));
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (first && event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (last && !event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
       if (event.key === 'Escape') {
         event.preventDefault();
         closeModal();

@@ -1,0 +1,38 @@
+{
+  "gold": {
+    "cardClass": "group card-hover rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/50 to-pnsqc-navy border border-pnsqc-gold/20 p-8 hover:border-pnsqc-gold/40 transition-all",
+    "iconClass": "w-12 h-12 rounded-lg bg-pnsqc-gold/10 flex items-center justify-center",
+    "buttonClass": "shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-pnsqc-gold px-2.5 py-1.5 rounded bg-pnsqc-gold/10 hover:bg-pnsqc-gold/15 hover:text-pnsqc-gold-light transition-colors",
+    "photoClass": "h-9 w-9 rounded-full object-cover ring-1 ring-pnsqc-gold/30",
+    "chairLabelClass": "text-[11px] font-medium uppercase tracking-[0.18em] text-pnsqc-gold/70",
+    "headingClass": "mb-3 text-xs font-semibold uppercase tracking-widest text-pnsqc-gold",
+    "listClass": "rich-list"
+  },
+  "cyan": {
+    "cardClass": "group card-hover rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/50 to-pnsqc-navy border border-pnsqc-cyan/20 p-8 hover:border-pnsqc-cyan/40 transition-all",
+    "iconClass": "w-12 h-12 rounded-lg bg-pnsqc-cyan/10 flex items-center justify-center",
+    "buttonClass": "shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-pnsqc-cyan px-2.5 py-1.5 rounded bg-pnsqc-cyan/10 hover:bg-pnsqc-cyan/15 hover:text-sky-300 transition-colors",
+    "photoClass": "h-9 w-9 rounded-full object-cover ring-1 ring-pnsqc-cyan/30",
+    "chairLabelClass": "text-[11px] font-medium uppercase tracking-[0.18em] text-pnsqc-cyan/70",
+    "headingClass": "mb-3 text-xs font-semibold uppercase tracking-widest text-pnsqc-cyan",
+    "listClass": "rich-list rich-list--cyan"
+  },
+  "purple": {
+    "cardClass": "group card-hover rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/50 to-pnsqc-navy border border-purple-400/20 p-8 hover:border-purple-400/40 transition-all",
+    "iconClass": "w-12 h-12 rounded-lg bg-purple-400/10 flex items-center justify-center",
+    "buttonClass": "shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-purple-300 px-2.5 py-1.5 rounded bg-purple-400/10 hover:bg-purple-400/15 hover:text-purple-200 transition-colors",
+    "photoClass": "h-9 w-9 rounded-full object-cover ring-1 ring-purple-400/30",
+    "chairLabelClass": "text-[11px] font-medium uppercase tracking-[0.18em] text-purple-300/80",
+    "headingClass": "mb-3 text-xs font-semibold uppercase tracking-widest text-purple-300",
+    "listClass": "rich-list rich-list--purple"
+  },
+  "emerald": {
+    "cardClass": "group card-hover rounded-2xl bg-gradient-to-br from-pnsqc-blue-dark/50 to-pnsqc-navy border border-emerald-400/20 p-8 hover:border-emerald-400/40 transition-all",
+    "iconClass": "w-12 h-12 rounded-lg bg-emerald-400/10 flex items-center justify-center",
+    "buttonClass": "shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-emerald-300 px-2.5 py-1.5 rounded bg-emerald-400/10 hover:bg-emerald-400/15 hover:text-emerald-200 transition-colors",
+    "photoClass": "h-9 w-9 rounded-full object-cover ring-1 ring-emerald-400/30",
+    "chairLabelClass": "text-[11px] font-medium uppercase tracking-[0.18em] text-emerald-300/80",
+    "headingClass": "mb-3 text-xs font-semibold uppercase tracking-widest text-emerald-300",
+    "listClass": "rich-list rich-list--emerald"
+  }
+}

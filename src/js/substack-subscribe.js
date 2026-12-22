@@ -62,11 +62,15 @@
         });
 
         // Request was sent — show success message
-        showMsg('Thanks! If you\u2019re a new subscriber, check your email to confirm.', 'success');
+        showMsg(
+          form.dataset.successMessage ||
+            'Thanks! If you\u2019re a new subscriber, check your email to confirm.',
+          'success',
+        );
         emailInput.value = '';
       } catch {
         // Network failure — let the user know
-        showMsg('Network error \u2014 please try again.', 'error');
+        showMsg(form.dataset.failureMessage || 'Network error \u2014 please try again.', 'error');
       } finally {
         setLoading(false);
       }

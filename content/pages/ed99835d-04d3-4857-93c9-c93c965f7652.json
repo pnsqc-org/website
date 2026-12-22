@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "ed99835d-04d3-4857-93c9-c93c965f7652",
+  "title": "Cancellation Policy",
+  "path": "/about/governance/cancellation-policy/",
+  "status": "published",
+  "category": "Governance",
+  "presentation": "standard-narrow",
+  "seo": {
+    "title": "Cancellation Policy - Governance - About - PNSQC",
+    "description": "PNSQC cancellation and refund policy for conference registrations, including refund timelines and transfer options.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "blocks": [
+    {
+      "id": "091be9e0-d329-46d1-b757-9acd4488362c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "intro",
+      "body": "Understanding refunds, transfers, and cancellation procedures for PNSQC registrations."
+    },
+    {
+      "id": "a34c3179-4455-4172-9ba1-556a9e5d4aa0",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "context",
+      "body": "PNSQC is a non-profit organization with limited financial resources, and we have to pay many fixed and non-refundable expenses, mostly well in advance of when the event occurs. Without the money our early registrants provide, PNSQC would not be possible."
+    },
+    {
+      "id": "68509d53-3326-42ae-8d4d-c00e1d231519",
+      "visible": true,
+      "type": "card-grid",
+      "layout": "notices",
+      "heading": "Refund Policy",
+      "cards": [
+        {
+          "id": "b69fcbf7-8366-41e8-8db4-a7db56bc89d5",
+          "visible": true,
+          "title": "60+ Days Before Conference",
+          "body": "Registrations canceled 60 days prior to the conference will receive a full refund, although we prefer that you transfer the registration to someone else within your organization. For a cancelation code, please email [events@pnsqc.org](mailto:events@pnsqc.org)",
+          "icon": "check",
+          "tone": "plain"
+        },
+        {
+          "id": "0fca1e40-3bf2-45d1-b822-136621ed525d",
+          "visible": true,
+          "title": "Less Than 60 Days Before Conference",
+          "body": "No portion of the registration fee will be returned for cancelations made less than 60 days prior to the conference, however the online proceedings and resources will be made available to the registrant. Substitutions may be made at any time.",
+          "icon": "warning",
+          "tone": "gold"
+        }
+      ]
+    },
+    {
+      "id": "f2385c0c-9594-41ab-8764-ab3d4a442c75",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "notice",
+      "heading": "Event Changes & Force Majeure",
+      "body": "PNSQC reserves the right to make changes to the event schedule, dates, locations, and accommodations and will make every effort to notify delegates within a reasonable period. However, PNSQC is not responsible for event changes, including cancelation, imposed by public health officials, government agencies, or other authorities. Also, PNSQC is not responsible for personal travel, accommodations, or other incidental expenses in connection with changes to an event."
+    },
+    {
+      "id": "23cd79d1-4b3a-4369-8e51-1795999834b0",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "notice",
+      "heading": "Questions or Concerns?",
+      "body": "For questions or concerns, please contact our Events team at",
+      "links": [
+        {
+          "id": "8b75c31e-425c-482d-9901-f11e969fb712",
+          "visible": true,
+          "label": "events@pnsqc.org",
+          "url": "mailto:events@pnsqc.org",
+          "style": "text",
+          "icon": "email",
+          "newTab": false
+        }
+      ]
+    }
+  ]
+}

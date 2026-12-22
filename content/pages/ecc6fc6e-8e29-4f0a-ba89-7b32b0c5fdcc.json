@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "id": "ecc6fc6e-8e29-4f0a-ba89-7b32b0c5fdcc",
+  "title": "Proceedings (1983-2025)",
+  "path": "/archive/proceedings/",
+  "status": "published",
+  "category": "General Information",
+  "seo": {
+    "title": "Proceedings (1983-2025) - Archive - PNSQC",
+    "description": "Browse archived PNSQC proceedings (1983-2025) PDFs.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "header": {
+    "style": "plain",
+    "eyebrow": "Archive",
+    "description": "Archived PNSQC proceedings PDFs (1983-2025). Links open in a new tab."
+  },
+  "blocks": [
+    {
+      "id": "0d935e2f-34bf-4412-a08a-400b4976c54a",
+      "visible": true,
+      "type": "call-to-action",
+      "heading": "PNSQC on YouTube",
+      "description": "Explore the PNSQC YouTube Channel with recordings of past conferences, meetups and more.",
+      "buttons": [
+        {
+          "id": "d1217e78-dd62-4c5e-8c30-2824a92023c5",
+          "visible": true,
+          "label": "PNSQC YouTube Channel",
+          "url": "https://www.youtube.com/@PNSQC",
+          "newTab": true,
+          "style": "outline",
+          "icon": "none"
+        }
+      ],
+      "spaceBefore": "section",
+      "layout": "horizontal"
+    },
+    {
+      "id": "1660a2a4-da47-4bda-a773-534aee1406c8",
+      "visible": true,
+      "type": "document-list",
+      "showCount": true,
+      "countLabel": "archived conference proceedings PDF files.",
+      "documents": [
+        {
+          "id": "7480df94-5099-4bd5-9af1-9d7488a3cf38",
+          "visible": true,
+          "title": "PNSQC 1983-84 Proceedings",
+          "filename": "pnsqc1983-84.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1983-84.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "74c27be2-0f3e-4744-b558-45bcb89bb095",
+          "visible": true,
+          "title": "PNSQC 1985 Proceedings",
+          "filename": "pnsqc1985.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1985.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "ba31f62d-f2f2-40af-8c46-0b24fa469ed8",
+          "visible": true,
+          "title": "PNSQC 1986 Proceedings",
+          "filename": "pnsqc1986.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1986.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "c4c0a20d-431e-46c8-98d6-e8ab1b84b478",
+          "visible": true,
+          "title": "PNSQC 1987 Proceedings",
+          "filename": "pnsqc1987.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1987.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "f7fb27d9-57dd-42d4-aea1-e6760c22bf37",
+          "visible": true,
+          "title": "PNSQC 1988 Proceedings",
+          "filename": "pnsqc1988.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1988.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "495955d7-1a87-46d7-ba37-6f72676b6da7",
+          "visible": true,
+          "title": "PNSQC 1989 Proceedings",
+          "filename": "pnsqc1989.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1989.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "992282c8-add6-467d-8c88-0b985843b9a2",
+          "visible": true,
+          "title": "PNSQC 1990 Proceedings",
+          "filename": "pnsqc1990.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1990.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "2bd6560c-82cf-486f-8fd4-e6e39fe4c587",
+          "visible": true,
+          "title": "PNSQC 1991 Proceedings",
+          "filename": "pnsqc1991.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1991.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "ddab6c8d-4314-4726-954d-4518988ab6e5",
+          "visible": true,
+          "title": "PNSQC 1992 Proceedings",
+          "filename": "pnsqc1992.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1992.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "a8da041c-952f-4a57-98ee-71df0e312105",
+          "visible": true,
+          "title": "PNSQC 1993 Proceedings",
+          "filename": "pnsqc1993.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1993.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "c76e9589-3c06-47d2-bf09-3245276a4a65",
+          "visible": true,
+          "title": "PNSQC 1994 Proceedings",
+          "filename": "pnsqc1994.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1994.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "7ef29aae-5756-4ea2-a549-d4e3a9807b6c",
+          "visible": true,
+          "title": "PNSQC 1995 Proceedings",
+          "filename": "pnsqc1995.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1995.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "ff754c77-5b48-494f-82cb-6c0c7a3b15f7",
+          "visible": true,
+          "title": "PNSQC 1996 Proceedings",
+          "filename": "pnsqc1996.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1996.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "1f10b5f7-5753-45da-860f-3d69a3807242",
+          "visible": true,
+          "title": "PNSQC 1997 Proceedings",
+          "filename": "pnsqc1997.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1997.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "598fddd4-dbdb-4176-bb10-64485f4904b8",
+          "visible": true,
+          "title": "PNSQC 1998 Proceedings",
+          "filename": "pnsqc1998.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1998.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "ea6fcefa-70e8-4e09-9786-60a7d8722b58",
+          "visible": true,
+          "title": "PNSQC 1999 Proceedings",
+          "filename": "pnsqc1999.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc1999.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "2a653314-e1d3-405e-a4a0-84af043cdc90",
+          "visible": true,
+          "title": "PNSQC 2000 Proceedings",
+          "filename": "pnsqc2000.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2000.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "702a19a2-3a62-490f-8b8e-4870bca2b667",
+          "visible": true,
+          "title": "PNSQC 2001 Proceedings",
+          "filename": "pnsqc2001.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2001.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "9f113041-a535-4688-99d8-23af0dfdcac1",
+          "visible": true,
+          "title": "PNSQC 2002 Proceedings",
+          "filename": "pnsqc2002.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2002.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "79255781-82b9-4303-bc91-0d489d7bdf52",
+          "visible": true,
+          "title": "PNSQC 2003 Proceedings",
+          "filename": "pnsqc2003.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2003.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "0443ea08-7363-4675-9877-4e445ecdaa04",
+          "visible": true,
+          "title": "PNSQC 2004 Proceedings",
+          "filename": "pnsqc2004.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2004.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "8b06c374-0fd5-4486-a0e6-4a3b8b57d6f7",
+          "visible": true,
+          "title": "PNSQC 2005 Proceedings",
+          "filename": "pnsqc2005.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2005.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "bd216991-b64d-4223-bbdc-5cdc5d3c5c71",
+          "visible": true,
+          "title": "PNSQC 2006 Proceedings",
+          "filename": "pnsqc2006.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2006.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "9b354607-9975-4abb-b17e-e49874947797",
+          "visible": true,
+          "title": "PNSQC 2007 Proceedings",
+          "filename": "pnsqc2007.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2007.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "ab9a8701-f51b-48da-9992-1043a4765510",
+          "visible": true,
+          "title": "PNSQC 2008 Proceedings",
+          "filename": "pnsqc2008.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2008.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "394cde35-b9c5-4c23-b062-17e0bcc70a5b",
+          "visible": true,
+          "title": "PNSQC 2009 Proceedings",
+          "filename": "pnsqc2009.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2009.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "8a70543f-f2a0-400e-884a-72a6d35903a2",
+          "visible": true,
+          "title": "PNSQC 2010 Proceedings",
+          "filename": "pnsqc2010.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2010.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "38d3e6e5-3ee0-400b-af63-338dfa7de146",
+          "visible": true,
+          "title": "PNSQC 2011 Proceedings",
+          "filename": "pnsqc2011.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2011.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "55c0860b-0608-4327-bb43-43a374cb4ae2",
+          "visible": true,
+          "title": "PNSQC 2012 Proceedings",
+          "filename": "pnsqc2012.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2012.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "c3fbd964-1fe5-4a50-a34e-a68b407e4cd7",
+          "visible": true,
+          "title": "PNSQC 2013 Proceedings",
+          "filename": "pnsqc2013.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2013.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "b72d64c1-3d05-4c68-9f41-0291ea392294",
+          "visible": true,
+          "title": "PNSQC 2014 Proceedings",
+          "filename": "pnsqc2014.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2014.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "b2e11017-d26f-44e5-b931-039d45fcf2ea",
+          "visible": true,
+          "title": "PNSQC 2015 Proceedings",
+          "filename": "pnsqc2015.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2015.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "87942d84-4202-48c4-9ade-1910a07703d6",
+          "visible": true,
+          "title": "PNSQC 2016 Proceedings",
+          "filename": "pnsqc2016.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2016.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "6db41b88-37dc-4d89-a47a-fd50c8e498ff",
+          "visible": true,
+          "title": "PNSQC 2017 Proceedings",
+          "filename": "pnsqc2017.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2017.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "931b7fd1-e9db-4c58-9ad0-641dc2c84ddd",
+          "visible": true,
+          "title": "PNSQC 2018 Proceedings",
+          "filename": "pnsqc2018.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2018.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "5d74ab65-fe5b-4242-b688-c735f849db75",
+          "visible": true,
+          "title": "PNSQC 2019 Proceedings",
+          "filename": "pnsqc2019.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2019.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "ca6662d8-dba9-4661-81e2-028e1a88571e",
+          "visible": true,
+          "title": "PNSQC 2020 Proceedings",
+          "filename": "pnsqc2020.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2020.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "d9b9da19-943f-4607-84eb-fbe64b3c32c3",
+          "visible": true,
+          "title": "PNSQC 2021 Proceedings",
+          "filename": "pnsqc2021.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2021.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "5c5ab97d-f75a-4827-abde-29288b5cfdea",
+          "visible": true,
+          "title": "PNSQC 2022 Proceedings",
+          "filename": "pnsqc2022.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2022.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "b1770b3d-0feb-4ec0-9008-0e9a4d269551",
+          "visible": true,
+          "title": "PNSQC 2023 Proceedings",
+          "filename": "pnsqc2023.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2023.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "0eb2b423-3504-4a75-a71e-0296ea2a2430",
+          "visible": true,
+          "title": "PNSQC 2024 Proceedings",
+          "filename": "pnsqc2024.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2024.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        },
+        {
+          "id": "17353704-3bd4-4574-a620-659521b10c97",
+          "visible": true,
+          "title": "PNSQC 2025 Proceedings",
+          "filename": "pnsqc2025.pdf",
+          "url": "https://pub-5e725122191f422092d6fb4c68bc26b3.r2.dev/archives/pnsqc2025.pdf",
+          "label": "Open PDF",
+          "newTab": true
+        }
+      ]
+    }
+  ],
+  "returnLink": {
+    "label": "Back to PNSQC home",
+    "url": "/"
+  }
+}

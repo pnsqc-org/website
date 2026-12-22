@@ -1,5 +1,11 @@
 # PNSQC Website
 
+General page content for Volunteer and Donate is managed through the native
+**Website Pages** collection in `content/pages/`, using one shared renderer and six
+reusable block types. See the [architecture guide](docs/website-page-architecture.md),
+[volunteer guide](docs/pages-cms-volunteer-guide.md), and
+[migration inventory](docs/website-migration-inventory.md).
+
 Official website for the Pacific Northwest Software Quality Conference (PNSQC).
 
 This repository is a static site built from plain HTML + Tailwind CSS, with a small Node build step that prepares deployable output. There are also various JS modules to help make the site interactive and pull data from third-party services we utilize.
@@ -123,6 +129,12 @@ cards canonical: false social: false
 ```
 
 ### 2) Keep partial placeholders empty
+
+Footer content is edited in `footer.json` or the Pages CMS **Footer** editor.
+The build validates it and renders developer-owned templates in
+`src/_partials/footer/` into the shared `src/_partials/footer.html` shell.
+See [the volunteer guide](docs/pages-cms-volunteer-guide.md#footer) for editing,
+visibility and newsletter integration details.
 
 In files under `src/`, use the header/footer markers with empty tags:
 
@@ -255,3 +267,29 @@ the filename, then copied into `dist/images/people/` during `npm run build`.
 
 During `npm run build`, the files under `content/` remain the source of truth. The canonical
 browser-facing archive payload is `dist/data/archive/<year>/program.json`.
+
+Conference track descriptions use the native Pages CMS **Conference — 2026 Track
+Descriptions** collection, with one UUID-named JSON file per track under
+`content/tracks/2026/`. The build discovers records automatically, preserving the
+page's conference year. See the [volunteer guide](docs/pages-cms-volunteer-guide.md#conference-track-descriptions)
+for creating, ordering, hiding and safely deleting tracks, and the
+[implementation guide](docs/pages-cms-pilot.md#conference-track-collections) for schema and validation.
+
+## CMS regression checks
+
+Use the [editing guide](docs/pages-cms-volunteer-guide.md) and the
+[implementation guide](docs/pages-cms-pilot.md). Current published records determine
+copy, order, visibility and collection size. The previous migration snapshots in
+`tests/fixtures/` are retained for historical review only. Independent records in
+`tests/helpers/editorial.mjs` exercise changes and invalid inputs without editing live copy.
+
+Run `npm run build` before `npm test` because integration tests inspect the built
+pages. Then run `npm run lint`, `npm run format` and `npm run audit:a11y -- --skip-build`.
+For responsive checks, run `node scripts/check-homepage.mjs`, `node scripts/check-navigation.mjs`,
+`node scripts/check-footer.mjs`, `node scripts/check-tracks.mjs` and `node scripts/check-pages.mjs`.
+Run `node scripts/check-informational-pages.mjs /volunteer/` for a specific managed route.
+
+Publication still requires safe links, valid public targets, stable identities,
+accessible names and compatible components. Review long lists at narrow widths.
+Keep the existing governance approval process for policy changes and use only approved
+payment groups. A successful local test cannot grant approval or confirm hosted CMS behavior.

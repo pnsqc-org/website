@@ -1,0 +1,461 @@
+{
+  "items": [
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000001",
+      "label": "Home",
+      "type": "link",
+      "href": "/",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": []
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000002",
+      "label": "2026 Conference",
+      "type": "dropdown",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": [
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000003",
+          "label": "Register",
+          "type": "link",
+          "href": "/register/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000004",
+          "label": "Sponsors",
+          "type": "link",
+          "href": "/conference/2026/sponsors/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000005",
+          "label": "Program",
+          "type": "dropdown",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": [
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000006",
+              "label": "Schedule",
+              "type": "link",
+              "href": "/conference/2026/at-a-glance/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000007",
+              "label": "Keynotes & Invited Speakers",
+              "type": "link",
+              "href": "/conference/2026/keynotes-invited-speakers/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000008",
+              "label": "Workshops",
+              "type": "link",
+              "href": "/conference/2026/workshops/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000009",
+              "label": "Paper Presenters",
+              "type": "link",
+              "href": "/conference/2026/paper-presenters/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000010",
+              "label": "Track Descriptions",
+              "type": "link",
+              "href": "/conference/2026/tracks/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000011",
+          "label": "Speakers",
+          "type": "dropdown",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": [
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000012",
+              "label": "Write & Present at PNSQC",
+              "type": "link",
+              "href": "/cfp",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000013",
+              "label": "Poster Papers",
+              "type": "link",
+              "href": "/conference/2026/poster/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000014",
+              "label": "Author Resources",
+              "type": "link",
+              "href": "/conference/2026/author-resources/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000015",
+      "label": "Events",
+      "type": "link",
+      "href": "/#recent-events",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": []
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000016",
+      "label": "Blog",
+      "type": "link",
+      "href": "https://newsletter.pnsqc.org",
+      "visible": true,
+      "external": true,
+      "newTab": true,
+      "style": "gold",
+      "children": []
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000017",
+      "label": "Get Involved",
+      "type": "dropdown",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": [
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000018",
+          "label": "Volunteer",
+          "type": "link",
+          "href": "/volunteer/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000019",
+          "label": "Become a Sponsor",
+          "type": "link",
+          "href": "/become-a-sponsor/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000020",
+      "label": "Innovation Day",
+      "type": "dropdown",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": [
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000021",
+          "label": "Register",
+          "type": "link",
+          "href": "/innovation-day/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000022",
+          "label": "2026 Speakers",
+          "type": "link",
+          "href": "/innovation-day/2026-speakers/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000023",
+          "label": "Sponsor",
+          "type": "link",
+          "href": "/innovation-day/sponsors/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000024",
+          "label": "Donations",
+          "type": "link",
+          "href": "/innovation-day/donations/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000025",
+          "label": "Student Ambassador",
+          "type": "link",
+          "href": "/innovation-day/student-committee-and-ambassadors/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000026",
+      "label": "Archive",
+      "type": "dropdown",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": [
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000027",
+          "label": "Speakers By Year",
+          "type": "dropdown",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": [
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000028",
+              "label": "2025",
+              "type": "link",
+              "href": "/archive/2025/paper-presenters/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000029",
+          "label": "Proceedings (1983-2025)",
+          "type": "link",
+          "href": "/archive/proceedings/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000030",
+      "label": "About",
+      "type": "dropdown",
+      "href": "/about/",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": [
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000031",
+          "label": "Board & Organization",
+          "type": "link",
+          "href": "/about/board_organization/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000032",
+          "label": "Governance",
+          "type": "dropdown",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": [
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000033",
+              "label": "Code of Conduct",
+              "type": "link",
+              "href": "/about/governance/code-of-conduct/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000034",
+              "label": "Cancellation Policy",
+              "type": "link",
+              "href": "/about/governance/cancellation-policy/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000035",
+              "label": "Generative AI Policy",
+              "type": "link",
+              "href": "/about/governance/generative-ai-policy/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000036",
+              "label": "Conflict of Interest Policy",
+              "type": "link",
+              "href": "/about/governance/conflict-of-interest-policy/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000037",
+              "label": "Document Retention Policy",
+              "type": "link",
+              "href": "/about/governance/document-retention-policy/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000038",
+              "label": "Privacy & Compliance Policy",
+              "type": "link",
+              "href": "/about/governance/privacy-compliance-policy/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000039",
+              "label": "Whistle Blower Policy",
+              "type": "link",
+              "href": "/about/governance/whistle-blower-policy/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
+              "id": "8cbf0000-0000-4000-8000-000000000040",
+              "label": "Financial Policy",
+              "type": "link",
+              "href": "/about/governance/financial-policy/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            }
+          ]
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000041",
+          "label": "Donate",
+          "type": "link",
+          "href": "/about/donate/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        },
+        {
+          "id": "8cbf0000-0000-4000-8000-000000000042",
+          "label": "Contact Us",
+          "type": "link",
+          "href": "/about/contact/",
+          "visible": true,
+          "external": false,
+          "newTab": false,
+          "style": "gold",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "8cbf0000-0000-4000-8000-000000000043",
+      "label": "Register Now",
+      "type": "cta",
+      "href": "/register/",
+      "visible": true,
+      "external": false,
+      "newTab": false,
+      "style": "gold",
+      "children": []
+    }
+  ]
+}

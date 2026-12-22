@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "c1bc9935-88e0-49e0-a759-4d253744ea42",
+  "title": "About PNSQC",
+  "path": "/about/",
+  "status": "published",
+  "category": "General Information",
+  "seo": {
+    "title": "About PNSQC - PNSQC",
+    "description": "Learn about PNSQC, a volunteer-led nonprofit software quality community founded in 1982 with a mission of Enabling Quality Through Community.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "header": {
+    "style": "split-logo",
+    "eyebrow": "Pacific NW Software Quality Conference",
+    "subtitle": "Enabling Quality Through Community",
+    "description": "The Pacific Northwest Software Quality Conference is an all-volunteer nonprofit organization dedicated to bringing quality best practices to anyone interested in learning. We bring people together through our annual conference, workshops, and monthly community events.",
+    "image": {
+      "src": "/images/brand/pnsqc-logo.jpg",
+      "alt": "PNSQC logo"
+    },
+    "buttons": [
+      {
+        "label": "Meet the Board",
+        "url": "/about/board_organization/",
+        "newTab": false
+      },
+      {
+        "label": "Contact PNSQC",
+        "url": "/about/contact/",
+        "newTab": false
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "73795e9d-747c-41bc-91e4-6e6fcbbb28bb",
+      "visible": true,
+      "type": "card-grid",
+      "heading": "Quick Facts",
+      "layout": "facts",
+      "cards": [
+        {
+          "id": "c8440b11-9576-4cca-a99e-a57e6e2ad1a1",
+          "visible": true,
+          "category": "Founded",
+          "title": "1982 (44 years old)",
+          "body": "PNSQC was founded as a 501(c)(3) nonprofit Oregon corporation.  \n**Tax ID**: 91-1084551"
+        },
+        {
+          "id": "8ff87539-4c4f-4f26-b287-a6c54321f8b4",
+          "visible": true,
+          "category": "Location",
+          "title": "Pacific Northwest",
+          "body": "Events occur in Portland, Seattle, and other locations within this USA region."
+        },
+        {
+          "id": "565e66c1-795e-4572-9bd4-bd6af510c525",
+          "visible": true,
+          "category": "Community",
+          "title": "All Volunteer",
+          "body": "Volunteers exclusively lead the organization and produce its events."
+        }
+      ],
+      "headingLevel": 2
+    },
+    {
+      "id": "d528ed53-c560-4b1e-bee1-e6238efae793",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "panel",
+      "heading": "Our Story",
+      "body": "PNSQC was founded in 1982 as a nonprofit Oregon corporation to help people learn from one another and improve the practice of software quality. Over the decades, the organization has grown through changes in technology, venues, volunteers, and the quality profession itself.\n\n The current mission, **Enabling Quality Through Community**, reflects what has remained central to PNSQC: people sharing practical experience, learning across organizations, and making quality knowledge easier to access.",
+      "spaceBefore": "section",
+      "headingLevel": 2
+    },
+    {
+      "id": "05f68d0a-cc0c-4abf-86f6-0bb99c2b4e09",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "panel",
+      "heading": "What We Do",
+      "body": "### Annual conference\n\n PNSQC brings practitioners, researchers, and leaders together for workshops, technical sessions, peer learning, and conversation about quality.\n\n   \n\n### Community learning events\n\n Monthly meetup events give the community a place to discuss current quality topics throughout the year.\n\n   \n\n### Knowledge sharing\n\n PNSQC has long supported published proceedings and practical experience reports so ideas can continue helping the quality community outside our events.",
+      "paired": true,
+      "headingLevel": 2
+    },
+    {
+      "id": "db555159-281e-4645-8576-c0adbe490661",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "panel",
+      "heading": "What We Value",
+      "body": "### Merit-based participation\n\n You do not need to know someone special, be famous, or be part of an in-crowd to speak at PNSQC. Good ideas and useful experience matter.\n\n   \n\n### Inclusive community\n\n Quality benefits from many viewpoints. PNSQC works to create a welcoming space for volunteers, speakers, and attendees.\n\n   \n\n### Volunteer stewardship\n\n The organization is sustained by volunteers who care about practical learning, professional connection, and the future of software quality.",
+      "paired": true,
+      "headingLevel": 2
+    },
+    {
+      "id": "67a608b4-175f-49bc-9eaf-5a7603a50cd5",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "panel",
+      "heading": "Diversity and Inclusion",
+      "body": "As an organization, we believe in bringing Quality Best Practices to anyone and everyone by creating a safe space for anyone and everyone to participate. PNSQC works to ensure that our board, volunteers, and conference attendees reflect the diverse reality of the world. In everything we do, we strive to ensure a quality experience for everyone, regardless of ability, age, cultural identity, education level, professional background, ethnicity, faith, gender, gender expression, gender identity, ideology, income, national origin, race, or sexual orientation.",
+      "spaceBefore": "section",
+      "headingLevel": 2
+    },
+    {
+      "id": "48145d3d-7054-4f69-85ca-3654aa9e233d",
+      "visible": true,
+      "type": "card-grid",
+      "layout": "links",
+      "heading": "Trust and Governance",
+      "introduction": "PNSQC is governed by a volunteer board and maintains public policies that support a credible, welcoming, and accountable community.",
+      "spaceBefore": "section",
+      "cards": [
+        {
+          "id": "9e63cd97-210c-4821-ac1d-524d157c86ab",
+          "visible": true,
+          "title": "Articles of Incorporation",
+          "description": "See PNSQC's Articles of Incorporation. PDF opens in a new window.",
+          "link": {
+            "id": "db7db718-ff39-43bc-b02e-06ae9dea75f0",
+            "visible": true,
+            "label": "Articles of Incorporation",
+            "url": "/docs/PNSQC_Articles_501_papers.pdf",
+            "newTab": true,
+            "style": "inline"
+          }
+        },
+        {
+          "id": "19d259b6-aaae-4ac6-99d1-5721786293d5",
+          "visible": true,
+          "title": "Bylaws of PNSQC",
+          "description": "See the current PNSQC bylaws. PDF opens in a new window.",
+          "link": {
+            "id": "ca36a9f3-72df-4445-9aa9-77fa352fafed",
+            "visible": true,
+            "label": "Bylaws of PNSQC",
+            "url": "/docs/Bylaws_of_PNSQC_V1.2.3.pdf",
+            "newTab": true,
+            "style": "inline"
+          }
+        },
+        {
+          "id": "d19fcab0-f6fb-4ad9-ac78-7851f0c11a81",
+          "visible": true,
+          "title": "Code of Conduct",
+          "description": "See the expectations that help make PNSQC events respectful and welcoming.",
+          "link": {
+            "id": "26cd75c0-afe7-4ff5-8c43-07a45614fed3",
+            "visible": true,
+            "label": "Code of Conduct",
+            "url": "/about/governance/code-of-conduct/",
+            "newTab": false,
+            "style": "inline"
+          }
+        },
+        {
+          "id": "611218eb-5e51-48e9-97ce-dac6bc550c70",
+          "visible": true,
+          "title": "Generative AI Policy",
+          "description": "Review guidance for using generative AI in PNSQC submissions and participation.",
+          "link": {
+            "id": "795e479a-7ac7-42c7-af62-1a08b825fce1",
+            "visible": true,
+            "label": "Generative AI Policy",
+            "url": "/about/governance/generative-ai-policy/",
+            "newTab": false,
+            "style": "inline"
+          }
+        },
+        {
+          "id": "34db2d16-c677-478c-afd0-be2531e04011",
+          "visible": true,
+          "title": "Conflict of Interest Policy",
+          "description": "Review the policy that supports independent, transparent decision making.",
+          "link": {
+            "id": "ae103ffd-2d55-4fcf-b6ee-859169780144",
+            "visible": true,
+            "label": "Conflict of Interest Policy",
+            "url": "/about/governance/conflict-of-interest-policy/",
+            "newTab": false,
+            "style": "inline"
+          }
+        },
+        {
+          "id": "ba46e71d-73cf-4ffb-9aba-d1ab5c35a773",
+          "visible": true,
+          "title": "Privacy Policy",
+          "description": "Read PNSQC's privacy and regulatory compliance policy.",
+          "link": {
+            "id": "bbc5e01e-1e99-4963-926e-19ee3e2ae82e",
+            "visible": true,
+            "label": "Privacy Policy",
+            "url": "/about/governance/privacy-compliance-policy/",
+            "newTab": false,
+            "style": "inline"
+          }
+        }
+      ],
+      "headingLevel": 2
+    },
+    {
+      "id": "b46682ae-be94-4ebf-8c06-1fae810633f2",
+      "visible": true,
+      "type": "call-to-action",
+      "heading": "Questions for the PNSQC team?",
+      "headingLevel": 3,
+      "tone": "cyan",
+      "description": "Use the Contact page to reach the right team for event, sponsorship, program, or partnership questions.",
+      "buttons": [
+        {
+          "id": "f8c8008d-02f1-4cc8-b450-c109a93b109f",
+          "visible": true,
+          "label": "Contact PNSQC",
+          "url": "/about/contact/",
+          "style": "cyan",
+          "newTab": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "a9bb30e4-02f0-4427-9665-f64182875664",
+  "title": "Sponsors",
+  "path": "/conference/2026/sponsors/",
+  "status": "published",
+  "category": "Sponsorship",
+  "seo": {
+    "title": "Sponsors - 2026 - Conference - PNSQC",
+    "description": "Sponsors and exhibitors supporting PNSQC 2026.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "header": {
+    "style": "plain",
+    "eyebrow": "PNSQC 2026 Conference",
+    "description": "PNSQC is grateful for the organizations that partner with us in our mission to strengthen the software quality profession. Their support makes this community possible."
+  },
+  "blocks": [
+    {
+      "id": "8c91ca93-34ef-4fb9-81b8-f80ebf65414f",
+      "visible": true,
+      "type": "call-to-action",
+      "heading": "Why Sponsor PNSQC?",
+      "description": "PNSQC is the only peer-reviewed software quality conference in the United States. Our attendees are QA engineers, SDETs, engineering managers, and directors -- practitioners who influence real tool and technology decisions every day.\n\nSponsors consistently report fewer but higher-quality conversations compared to large commercial conferences. This is a relationship-first community, not an expo floor.\n\nWe offer conference sponsorship at four levels -- Platinum, Gold, Silver, and Virtual -- as well as year-round community partnership options for organizations that want ongoing visibility with the software quality community.",
+      "buttons": [
+        {
+          "id": "3c8fd84d-59a5-4e27-bdfc-703836cd8c14",
+          "visible": true,
+          "label": "View Sponsorship Options",
+          "url": "/become-a-sponsor/",
+          "newTab": false,
+          "style": "gold",
+          "icon": "none"
+        }
+      ],
+      "afterText": "Questions? Email [sponsors@pnsqc.org](mailto:sponsors@pnsqc.org)",
+      "spaceBefore": "compact"
+    },
+    {
+      "id": "7c04eabc-1c2b-461a-ac3f-c835ec131e22",
+      "visible": true,
+      "type": "sponsors",
+      "presentation": "directory",
+      "sourceYear": 2026,
+      "emptyText": "Interested in sponsoring? [Check out how to sponsor here!](/become-a-sponsor/)",
+      "tiers": [
+        {
+          "id": "12fd66c5-4f3f-4bf5-9dff-624bc398fc22",
+          "visible": true,
+          "name": "Platinum",
+          "heading": "Platinum Sponsors",
+          "size": "L"
+        },
+        {
+          "id": "9a61241a-7786-474c-ae25-a873df686842",
+          "visible": true,
+          "name": "Gold",
+          "heading": "Gold Sponsors",
+          "size": "L"
+        },
+        {
+          "id": "abd4014e-7da4-4bf5-a0b0-e10831380c3c",
+          "visible": true,
+          "name": "Silver",
+          "heading": "Silver Sponsors",
+          "size": "M"
+        },
+        {
+          "id": "7268bedf-d258-4373-9e9f-5e7b64a4d491",
+          "visible": true,
+          "name": "Virtual",
+          "heading": "Virtual Sponsors",
+          "size": "S"
+        },
+        {
+          "id": "57d7e44c-a0f9-4bde-9bb5-42910446bce2",
+          "visible": true,
+          "name": "Community",
+          "heading": "Community Partners",
+          "size": "S"
+        }
+      ]
+    }
+  ],
+  "conferenceYear": 2026
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "1baf5594-3f7a-4223-be91-46b24f54e70a",
+  "title": "Conflict of Interest Policy",
+  "path": "/about/governance/conflict-of-interest-policy/",
+  "status": "published",
+  "presentation": "document",
+  "seo": {
+    "title": "Conflict of Interest Policy - Governance - About - PNSQC",
+    "description": "PNSQC's conflict of interest policy ensures transparency and ethical decision-making within the organization.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "aff8f984-8533-4006-a4c5-6b4568593e1e",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "Version 2 - March 9, 2022\n\n***PNSQC Secretary Note**: This version was approved by the Board of PNSQC on March 9, 2022. This version adds Policy 1 and renumbers existing policies.*"
+    },
+    {
+      "id": "74b1e32b-7f56-45cf-90d0-229bc41a427a",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "PURPOSE",
+      "headingLevel": 2,
+      "body": "The purpose of this policy is to prevent the personal interests of board members, employed staff members, and volunteers from interfering with the fulfillment of their duties to the Pacific Northwest Software Quality Conference (PNSQC), which could result in personal financial, professional, or political gain at the expense of PNSQC or its members, supporters, and other stakeholders."
+    },
+    {
+      "id": "67bfa63b-74a3-4066-80b0-3a17b3d1897f",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "DEFINITIONS",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "9414fbd2-f354-4ff9-89de-31a5236b6649",
+      "visible": true,
+      "type": "table",
+      "presentation": "prose",
+      "accessibleLabel": "Definitions",
+      "columns": [
+        {
+          "id": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+          "label": "Term"
+        },
+        {
+          "id": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+          "label": "Definition"
+        }
+      ],
+      "showColumnHeadings": true,
+      "firstColumnIsRowHeader": true,
+      "rows": [
+        {
+          "id": "f67fe9ad-b445-4cbd-bb1e-800db204c7cc",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+              "body": "Conflict of Interest (also Conflict)"
+            },
+            {
+              "columnId": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+              "body": "A conflict or the appearance of a conflict between the private interests and official responsibilities of a person in a position of trust. Persons in a position of trust include, but are not limited to, board members, officers, committee chairs, and staff members of the Pacific Northwest Software Quality Conference."
+            }
+          ]
+        },
+        {
+          "id": "4195c6f9-2e45-448b-85d0-dd2d25c3b39d",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+              "body": "Board of Directors"
+            },
+            {
+              "columnId": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+              "body": "The board elected by the members of the PNSQC."
+            }
+          ]
+        },
+        {
+          "id": "9a21178e-bf88-4b6b-b416-f73c806006e6",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+              "body": "Member"
+            },
+            {
+              "columnId": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+              "body": "A member of PNSQC which shall be a state association of nonprofit organizations that represent a statewide and multiple-sector or sub-sector 501(c)(3) constituency with a diverse range of corporate identities, or a regional association of nonprofit organizations that represent a specific region with a state or multi-state geographic area and a multi-sector or sub-sector constituency with a diverse range of corporate identities."
+            }
+          ]
+        },
+        {
+          "id": "fd48e1c7-064a-4314-a078-65e3b2e70b9d",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+              "body": "Officer"
+            },
+            {
+              "columnId": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+              "body": "An officer of the Board of Directors."
+            }
+          ]
+        },
+        {
+          "id": "a2f38181-368f-49b7-afcb-2d27f5fd54e5",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+              "body": "Staff Member"
+            },
+            {
+              "columnId": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+              "body": "A person who receives all or part of her or his income from the payroll of PNSQC."
+            }
+          ]
+        },
+        {
+          "id": "2552a015-fbf3-47bf-95b3-b78d55920a15",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+              "body": "Supporter"
+            },
+            {
+              "columnId": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+              "body": "A corporation, foundation, or individual, or other nonprofit organization who contributes anything of monetary value, including but not limited to, salary or other payments for services (consulting fees, honoraria), equity interests (stocks, stock options, or other ownership interests), and intellectual property rights (e.g., patents, copyrights, and royalties from such rights) to PNSQC."
+            }
+          ]
+        },
+        {
+          "id": "533a836e-ec47-45c1-aeda-c5719a3af557",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "b1531db8-da22-4e31-8c90-e2c90cefc620",
+              "body": "Volunteer"
+            },
+            {
+              "columnId": "0f99eed9-f173-47a8-b133-cd9e8ddeb640",
+              "body": "A person -- other than a board member but inclusive of committee chairs and other key volunteer roles -- who does not receive compensation for services and expertise provided to the PNSQC and retains a significant independent decisionmaking authority to commit resources of the organization (an example would be the Publicity Committee Chairperson)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "79c18bd2-6c23-4e07-a9fb-0cc008b026de",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "POLICY",
+      "headingLevel": 2,
+      "body": "1. Board members, employed staff members, and volunteers shall recuse themselves from PNSQC business for which actual or potential conflict of interest exists.\n2. Full disclosure, by notice in writing, shall be made by the specified parties to the full Board of Directors in all conflicts of interest, including but not limited to the following: \n   \n   - A board member is related to another board member or staff member by blood, marriage, or domestic partnership.\n   - A staff member in a supervisory capacity is related to another staff member whom she or he supervises.\n   - A board member, or board member's organization, relative, or domestic partner stands to benefit from a PNSQC transaction or a staff member of said organization receives payment from the PNSQC for any subcontract, goods, or services other than as part of her or his regular job responsibilities, or reimbursement for reasonable expenses incurred as provided in the bylaws and board policy.\n   - A board member's organization receives grant funding from the PNSQC.\n   - A board member or staff member is a member of the governing body of a contributor to the PNSQC.\n   - A volunteer working on behalf of PNSQC who meets any of the situations or criteria listed above.\n3. Following full disclosure of a possible conflict of interest or any condition listed above, the Board of Directors shall determine whether a conflict of interest exists, and if so, the Board shall vote to authorize or reject the transaction or take any other action deemed necessary to address the conflict and protect the best interest of PNSQC. Votes shall be by simple majority without counting the vote of any interested director, even if the disinterested directors are less than a quorum.\n4. A Board member who is considering employment with PNSQC must take a temporary leave of absence until the position is filled. Such a leave will be taken within the Board member's elected term which will not be extended because of the leave. The Board member who is considering employment with the PNSQC must submit a written request for a temporary leave of absence to the President of the PNSQC (unless it’s the President then the request will be made to the Vice President) indicating the time period of the leave. The President/Vice President will then inform the rest of the board of directors of such a request and will bring the request to the Board for action. The request and any action taken shall be reflected in the official minutes of the PNSQC.\n5. An interested Board member, officer, or staff member shall not vote on or be present for any discussion or debate of the Board of Directors, or of any committee or subcommittee thereof in which the subject of discussion is a contract, transaction, or situation in which there may be a perceived or actual conflict of interest. However, their presence may be requested to provide clarifying information in such a discussion or debate unless objected to by any present board or committee member.\n6. Anyone in a position to make decisions about spending the resources of the PNSQC (e.g., transactions such as purchases contracts) who also stands to benefit from that decision has a duty to disclose that conflict as soon as it arises (or becomes apparent); s/he shall not participate in any final decisions.\n7. A copy of this policy shall be given to all Board members, staff members, committee chairs and other key stakeholders upon commencement of such person's relationship with PNSQC or at the official adoption of stated policy. Each board member, officer, staff member, and volunteer shall sign and date the policy at the beginning of her/his term of service or employment. All signed forms are valid in perpetuity of active service to PNSQC until such time as individual circumstances may require further disclosure and an updated, signed conflict of interest form. Failure to sign does not nullify the policy.\n8. The PNSQC Secretary will file this policy annually and whenever it is amended by the Board of Directors."
+    },
+    {
+      "id": "36f9ee1a-5337-42d7-b331-b6a75e967f74",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "CONFLICT OF INTEREST DISCLOSURE",
+      "headingLevel": 2,
+      "body": ""
+    },
+    {
+      "id": "1881c629-1462-480b-bf58-9aebd741f5e8",
+      "visible": true,
+      "type": "image-and-text",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/governance/conflict_of_interest_form.jpg",
+        "alt": "Conflict of Interest Disclosure Form"
+      }
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "category": "Governance"
+}

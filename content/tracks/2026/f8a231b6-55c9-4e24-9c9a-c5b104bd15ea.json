@@ -1,0 +1,132 @@
+{
+  "id": "f8a231b6-55c9-4e24-9c9a-c5b104bd15ea",
+  "name": "Emerging Technologies & AI Systems",
+  "anchor": "track-3",
+  "order": 30,
+  "visible": true,
+  "summary": "Testing, evaluating, governing, and assuring trustworthy AI-enabled and intelligent technologies. For teams building or testing AI-enabled systems, or adapting quality practices in an AI-driven world.",
+  "topics": [
+    "AI Testing",
+    "Bias & Fairness",
+    "Explainability",
+    "Governance"
+  ],
+  "style": "purple",
+  "chair": {
+    "visible": true,
+    "bioRef": "",
+    "name": "Satish Kunchakuri",
+    "photo": "/images/people/satish-kunchakuri.jpeg",
+    "photoAlt": "Satish Kunchakuri avatar",
+    "title": ""
+  },
+  "blocks": [
+    {
+      "id": "8da160ec-c494-4e94-9b47-6d23e50fa6cb",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "For teams building or testing AI-enabled systems, or adapting quality practices in an AI-driven world."
+    },
+    {
+      "id": "4e3040fb-9c5a-4705-a5e3-95e12fa4d5f4",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "This track addresses quality challenges unique to AI-enabled and intelligent systems, including how such systems are evaluated, governed, and monitored in real-world use.\n\nSubmissions should emphasize practical testing and assessment techniques, governance and oversight approaches, and lessons learned from deployment and operation rather than speculative or promotional content."
+    },
+    {
+      "id": "d605581f-0a6a-49ee-8394-7dc3a7d9cc96",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Topics May Include",
+      "presentation": "bullets",
+      "entries": [
+        {
+          "id": "c47445e8-dd00-45c1-b731-ca47a99a6539",
+          "visible": true,
+          "label": "Testing AI-enabled features and systems"
+        },
+        {
+          "id": "64ab3457-884d-4526-8724-62aed6892ef8",
+          "visible": true,
+          "label": "Bias, fairness, explainability, and transparency"
+        },
+        {
+          "id": "3525902d-5f52-4bd3-a209-1dc7ba35ecdb",
+          "visible": true,
+          "label": "Reliability, safety, and validation of intelligent behavior"
+        },
+        {
+          "id": "891e1dce-e540-4ef9-bff8-2b33d05aede9",
+          "visible": true,
+          "label": "Human oversight and governance models"
+        },
+        {
+          "id": "f0ba299a-5f44-4a1a-b7cc-4b08afe1015e",
+          "visible": true,
+          "label": "Regulatory, ethical, and compliance considerations"
+        }
+      ]
+    },
+    {
+      "id": "4f83064d-c150-49df-b816-be9a9d8436a2",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Example Paper Titles",
+      "presentation": "bullets",
+      "entries": [
+        {
+          "id": "63417ca4-f98c-4cf5-a3e7-8ad10187f59f",
+          "visible": true,
+          "label": "Testing AI Features When Expected Results Aren't Deterministic"
+        },
+        {
+          "id": "87fb5abf-4e99-414c-8b40-abc3981aa386",
+          "visible": true,
+          "label": "What \"Good Enough\" Means for AI-Driven Decisions"
+        },
+        {
+          "id": "0b5870f7-06c3-4c93-90c0-346c58b8acc4",
+          "visible": true,
+          "label": "Introducing AI Testing into a Traditional QA Organization"
+        },
+        {
+          "id": "10f35b17-eeee-4a4f-ade0-ad81a7f3d369",
+          "visible": true,
+          "label": "Evaluating AI Systems Without a Data Science Background"
+        },
+        {
+          "id": "3696d0bd-a375-4560-9580-a7d026cdba2e",
+          "visible": true,
+          "label": "Bias, Risk, and Responsibility: A Tester's Perspective"
+        },
+        {
+          "id": "0b9a048d-c2d6-4cb8-bf6c-ab6868557f7f",
+          "visible": true,
+          "label": "Human Oversight Models That Actually Work for AI Systems"
+        },
+        {
+          "id": "26678932-b348-4032-a91c-ebdd11a2d43c",
+          "visible": true,
+          "label": "Validating Intelligent Behavior in Production Environments"
+        },
+        {
+          "id": "c260c323-f46e-495c-a19d-32b8dbe2ea2e",
+          "visible": true,
+          "label": "Lessons Learned Governing AI Features Under Real Constraints"
+        },
+        {
+          "id": "8fb1b9a9-2275-4f38-ba61-f64dc94e59b6",
+          "visible": true,
+          "label": "Trusting AI Outputs: What We Measure and Why"
+        },
+        {
+          "id": "9cf17c0c-0787-400d-9c6d-367817596f40",
+          "visible": true,
+          "label": "When AI Behaved Unexpectedly: How We Detected, Diagnosed, and Responded"
+        }
+      ]
+    }
+  ]
+}

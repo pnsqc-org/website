@@ -1,0 +1,180 @@
+<section
+  id="recent-events"
+  class="relative overflow-x-hidden py-12 bg-gradient-to-r from-pnsqc-gold/10 via-pnsqc-cyan/10 to-pnsqc-gold/10 border-y border-pnsqc-gold/20"
+>
+  <div class="home-container mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      class="flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center"
+      data-carousel="recent-events"
+    >
+      <div class="md:w-1/2 shrink-0 mb-4 md:mb-0 self-center">
+        <div
+          class="aspect-[16/9] rounded-xl overflow-hidden border border-pnsqc-gold/20 shadow-lg bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50"
+        >
+          <img
+            src="{{fallbackImage}}"
+            alt="{{fallbackAlt}}"
+            class="h-full w-full object-cover"
+            data-event-featured-image
+            data-fallback-src="{{fallbackImage}}"
+            data-fallback-alt="{{fallbackAlt}}"
+          />
+        </div>
+      </div>
+
+      <!-- Carousel Container -->
+      <div class="flex-1 min-w-0 w-full">
+        <div class="flex items-center justify-between mb-6">
+          <h2
+            id="recent-events-heading"
+            class="inline-flex items-center gap-2 text-pnsqc-gold text-sm font-semibold uppercase tracking-widest"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            {{heading}}
+          </h2>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-pnsqc-navy/70 text-white/80 hover:text-white hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-pnsqc-gold/40 disabled:opacity-40 disabled:cursor-not-allowed"
+              aria-label="Previous event"
+              data-carousel-prev
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-pnsqc-navy/70 text-white/80 hover:text-white hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-pnsqc-gold/40 disabled:opacity-40 disabled:cursor-not-allowed"
+              aria-label="Next event"
+              data-carousel-next
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="recent-events-track flex gap-0 overflow-x-auto scroll-smooth snap-x snap-mandatory"
+          id="recent-events-track"
+          role="region"
+          tabindex="0"
+          aria-labelledby="recent-events-heading"
+          data-carousel-track
+          data-recent-events-state="loading"
+        >
+          <!-- Recent event cards are injected at request time by Cloudflare Pages Functions -->
+          <article
+            class="recent-event-card snap-start shrink-0 w-full rounded-xl bg-pnsqc-navy/90 border border-pnsqc-gold/30 p-6 transition-colors glow-gold"
+            data-carousel-slide
+            aria-hidden="true"
+          >
+            <div class="flex items-start justify-between mb-4 gap-4">
+              <h3 class="text-lg font-bold text-white leading-snug">Loading...</h3>
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/75"
+              >
+                Fetching...
+              </span>
+            </div>
+
+            <div class="space-y-2 text-sm text-pnsqc-slate">
+              <p>Loading...</p>
+            </div>
+
+            <div class="mt-5 rounded-lg bg-white/5 border border-white/10 p-4">
+              <p class="text-xs text-white/80 font-semibold uppercase tracking-wider mb-2">
+                Fetching details...
+              </p>
+              <p class="text-sm text-pnsqc-slate">
+                Data is being fetched from our servers. Recent events will appear here shortly.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div
+          class="mt-4 flex items-center justify-center gap-2"
+          role="group"
+          aria-label="Recent events pagination"
+          data-carousel-dots
+        ></div>
+      </div>
+    </div>
+    <p class="mt-6 text-sm text-pnsqc-slate text-center">
+      {{contactText}}
+      <a
+        href="{{contactUrl}}"
+        class="text-pnsqc-gold hover:text-pnsqc-gold-light transition-colors underline underline-offset-2"
+        >{{contactLabel}}</a
+      >
+    </p>
+  </div>
+</section>
+
+<div
+  id="recent-events-description-modal"
+  class="fixed inset-0 z-50 hidden"
+  data-event-description-modal
+>
+  <div class="modal-backdrop" data-event-description-modal-backdrop></div>
+  <div class="modal-shell">
+    <div
+      class="modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="recent-events-description-modal-title"
+      tabindex="-1"
+      data-event-description-modal-panel
+    >
+      <div class="modal-header">
+        <div>
+          <p class="modal-label" data-event-description-modal-label>Upcoming Meetup Event</p>
+          <h3
+            id="recent-events-description-modal-title"
+            class="modal-title"
+            data-event-description-modal-title
+          >
+            Event Details
+          </h3>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Close event details"
+          data-event-description-modal-close
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" data-event-description-modal-body></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,132 @@
+{
+  "id": "bad02e41-1e25-42da-92d1-944b29177ab8",
+  "name": "Quality Engineering & Systems Reliability",
+  "anchor": "track-1",
+  "order": 10,
+  "visible": true,
+  "summary": "Engineering practices, architectures, metrics, and reliability techniques grounded in evidence and real-world experience. For engineers and practitioners working on real systems who want to share how quality actually holds up under change.",
+  "topics": [
+    "Test Design",
+    "Automation",
+    "Observability",
+    "Integration Testing"
+  ],
+  "style": "gold",
+  "chair": {
+    "visible": true,
+    "bioRef": "heather-wilcox",
+    "name": "",
+    "photo": "/images/people/heather-wilcox.jpeg",
+    "photoAlt": "Heather Wilcox avatar",
+    "title": ""
+  },
+  "blocks": [
+    {
+      "id": "533847a1-386d-46e1-bcf6-c23f1ff33b55",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "For engineers and practitioners working on real systems who want to share how quality actually holds up under change."
+    },
+    {
+      "id": "94c24311-55ff-4223-94f1-e927d07fc22e",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "This track focuses on how teams design, test, and sustain quality in software systems of all kinds, whether systems are built in-house, assembled from multiple components, or integrated with vendor-provided platforms.\n\nSubmissions may address human-driven testing, automation where appropriate, or combinations of both, with an emphasis on what actually works in practice to improve reliability and reduce risk."
+    },
+    {
+      "id": "020c8a67-df89-4684-8392-aaedfbd513d0",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Topics May Include",
+      "presentation": "bullets",
+      "entries": [
+        {
+          "id": "7faae4b3-ffe5-4570-bf9d-e1d6174fabd6",
+          "visible": true,
+          "label": "Test design, exploratory testing, and coverage strategies"
+        },
+        {
+          "id": "489e13b5-68e4-4419-bb94-85584349bb26",
+          "visible": true,
+          "label": "Automation approaches and long-term maintainability"
+        },
+        {
+          "id": "370142d9-229a-4718-8c6b-0e56d81d93d9",
+          "visible": true,
+          "label": "System, integration, and reliability testing"
+        },
+        {
+          "id": "db414785-c6d9-46ff-80be-452a55ba5372",
+          "visible": true,
+          "label": "Observability, metrics, and feedback loops"
+        },
+        {
+          "id": "0dabc71a-67f2-4a1f-8b41-d6e4b24a8380",
+          "visible": true,
+          "label": "Managing technical risk in complex or integrated systems"
+        }
+      ]
+    },
+    {
+      "id": "73b522c5-1b04-41b9-a063-7ce7364cb1ac",
+      "visible": true,
+      "type": "information-list",
+      "heading": "Example Paper Titles",
+      "presentation": "bullets",
+      "entries": [
+        {
+          "id": "41dbdbb5-34d8-41c3-862b-ed48544e0bc5",
+          "visible": true,
+          "label": "Exploratory Testing as a Reliability Signal, Not a Last Resort"
+        },
+        {
+          "id": "9282d3ae-db24-4efd-9f85-e9faeddfa3e8",
+          "visible": true,
+          "label": "What Actually Improved System Stability: Lessons from Production Defects"
+        },
+        {
+          "id": "ed2f3ed8-05d0-4dc3-aedf-23211e6cfe6f",
+          "visible": true,
+          "label": "Balancing Manual and Automated Testing in a Growing Product"
+        },
+        {
+          "id": "c2478376-2680-40e8-8d1d-fd2f66d2d816",
+          "visible": true,
+          "label": "Testing Integrations When You Don't Control All the Dependencies"
+        },
+        {
+          "id": "51fccda1-5f12-406c-a88e-0ced1ee6514e",
+          "visible": true,
+          "label": "Coverage Isn't Confidence: Rethinking What Our Tests Really Tell Us"
+        },
+        {
+          "id": "3e77512a-62fe-49b2-89a5-d550e3a650ef",
+          "visible": true,
+          "label": "Improving Reliability Without Adding More Tests"
+        },
+        {
+          "id": "80b721e4-5b4a-4f9e-b427-801bf1854fd2",
+          "visible": true,
+          "label": "How We Identified Risk Early Using Lightweight Testing Techniques"
+        },
+        {
+          "id": "3a3a181a-1178-48ae-9742-1a4f47341cbe",
+          "visible": true,
+          "label": "From Defects to Insights: Using Failures to Strengthen System Design"
+        },
+        {
+          "id": "9fbce1fb-1e95-40c9-a7c7-0bb86c5bb7cf",
+          "visible": true,
+          "label": "Designing Tests for Complex Systems with Limited Observability"
+        },
+        {
+          "id": "21f56a66-c749-4d62-b10e-daf612381a74",
+          "visible": true,
+          "label": "When Simpler Testing Approaches Outperformed Sophisticated Tooling"
+        }
+      ]
+    }
+  ]
+}

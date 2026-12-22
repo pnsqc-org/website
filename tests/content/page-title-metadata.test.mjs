@@ -1,3 +1,4 @@
+import { preparePages } from '../../scripts/pages.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path, { join, relative } from 'node:path';
@@ -5,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { JSDOM } from 'jsdom';
 import { test } from 'vitest';
+import { prepareHomepage } from '../../scripts/homepage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SRC = join(ROOT, 'src');
@@ -61,10 +63,7 @@ function hierarchyLabelsForFile(filePath) {
   const routeSegments =
     relativeSegments.at(-1) === 'index.html'
       ? relativeSegments.slice(0, -1)
-      : [
-          ...relativeSegments.slice(0, -1),
-          relativeSegments.at(-1).replace(/\.html$/i, ''),
-        ];
+      : [...relativeSegments.slice(0, -1), relativeSegments.at(-1).replace(/\.html$/i, '')];
 
   return routeSegments
     .slice(0, -1)
@@ -82,28 +81,39 @@ function readMetaTitle(html, filePath) {
   return titleMatch[1];
 }
 
-test('source page titles match the first h1, folder hierarchy, and PNSQC suffix', () => {
-  const htmlFiles = listHtmlFiles(SRC);
-  assert.ok(htmlFiles.length > 0, 'expected source HTML pages to exist');
+const htmlFiles = listHtmlFiles(SRC);
+assert.ok(htmlFiles.length > 0, 'expected source HTML pages to exist');
 
-  for (const filePath of htmlFiles) {
-    const html = readFileSync(filePath, 'utf8');
-    const metaTitle = readMetaTitle(html, filePath);
-    const { document } = new JSDOM(html).window;
-    const h1 = document.querySelector('h1');
-
-    assert.ok(h1, `${relativePath(filePath)} must include an h1`);
-
-    const h1Text = normalizeText(h1.textContent);
-    assert.notEqual(h1Text, '', `${relativePath(filePath)} h1 must not be empty`);
-    const expectedTitle =
-      TITLE_EXCEPTIONS[relativePath(filePath)] ||
-      [h1Text, ...hierarchyLabelsForFile(filePath), SITE_TITLE].join(' - ');
-
-    assert.equal(
-      metaTitle,
-      expectedTitle,
-      `${relativePath(filePath)} title metadata must match its h1 and route hierarchy`,
+// Each page gets its own timeout and failure label; slow parallel runs should not
+// put every source page's parsing work into one five-second test budget.
+test.each(htmlFiles.map((filePath) => [relativePath(filePath), filePath]))(
+  '%s title matches the first h1, folder hierarchy, and PNSQC suffix',
+  (_label, filePath) => {
+    const html = readFileSync(filePath, 'utf8').replace(
+      '<!-- HOMEPAGE_CONTENT -->',
+      () => prepareHomepage({ renderedPages: preparePages().renderedPages }).html,
     );
-  }
-});
+    const metaTitle = readMetaTitle(html, filePath);
+    const dom = new JSDOM(html);
+    try {
+      const { document } = dom.window;
+      const h1 = document.querySelector('h1');
+
+      assert.ok(h1, `${relativePath(filePath)} must include an h1`);
+
+      const h1Text = normalizeText(h1.textContent);
+      assert.notEqual(h1Text, '', `${relativePath(filePath)} h1 must not be empty`);
+      const expectedTitle =
+        TITLE_EXCEPTIONS[relativePath(filePath)] ||
+        [h1Text, ...hierarchyLabelsForFile(filePath), SITE_TITLE].join(' - ');
+
+      assert.equal(
+        metaTitle,
+        expectedTitle,
+        `${relativePath(filePath)} title metadata must match its h1 and route hierarchy`,
+      );
+    } finally {
+      dom.window.close();
+    }
+  },
+);

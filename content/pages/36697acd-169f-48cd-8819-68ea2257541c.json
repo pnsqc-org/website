@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "id": "36697acd-169f-48cd-8819-68ea2257541c",
+  "title": "Author Resources",
+  "path": "/conference/2026/author-resources/",
+  "status": "published",
+  "presentation": "document-wide",
+  "seo": {
+    "title": "Author Resources - 2026 - Conference - PNSQC",
+    "description": "Deadlines, submission instructions, templates, and FAQs for PNSQC 2026 authors.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "blocks": [
+    {
+      "id": "009d5a64-c6a2-4b3c-8381-f56986b10d92",
+      "visible": true,
+      "type": "image-and-text",
+      "placement": "standalone",
+      "image": {
+        "src": "/images/events/conference/2025/author_resources.jpg",
+        "alt": "Author resources"
+      }
+    },
+    {
+      "id": "25e89e98-0e60-414d-abdf-e61c84055865",
+      "visible": true,
+      "type": "table",
+      "presentation": "prose",
+      "accessibleLabel": "Author deadlines",
+      "columns": [
+        {
+          "id": "7e560444-dfc9-486c-801b-6313112ca16b",
+          "label": "Deadline"
+        },
+        {
+          "id": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+          "label": "Date"
+        }
+      ],
+      "showColumnHeadings": true,
+      "firstColumnIsRowHeader": false,
+      "rows": [
+        {
+          "id": "7ec257cd-06b2-4cdb-87bb-0ac2a70d8984",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Open Call for Papers, Open Registration"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "January 1"
+            }
+          ]
+        },
+        {
+          "id": "beaf495d-37a8-4d4e-b6d9-21b45f2f1280",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Call for Papers Closes"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "~~April 20~~ Extended to May 4!"
+            }
+          ]
+        },
+        {
+          "id": "5a4046cc-a1c1-4d3b-b103-fc252ed6fec4",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Accepted Authors Notified"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "May 18"
+            }
+          ]
+        },
+        {
+          "id": "897716f3-9ee8-4b3d-981a-a2a455b66e33",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "**First Draft for Review**"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "**June 29**"
+            }
+          ]
+        },
+        {
+          "id": "2301238a-3134-4a5a-9e0a-3d25c883ff5a",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Reviewer Feedback to Author"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "July 13"
+            }
+          ]
+        },
+        {
+          "id": "e59de8ad-cd1b-4421-8f92-cf2dcd70a8be",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Second Draft for Review"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "July 27"
+            }
+          ]
+        },
+        {
+          "id": "69b1586e-ea12-460b-a78a-15666ffc9314",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Reviewer Feedback to Author"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "August 10"
+            }
+          ]
+        },
+        {
+          "id": "8164b3ee-555e-45ba-a074-8f97861cd9f5",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Final Draft Due"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "August 24"
+            }
+          ]
+        },
+        {
+          "id": "bfd81835-a587-499d-9e56-c5bb4eb2c9c8",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Final Camera-Ready Version is Due"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "September 7"
+            }
+          ]
+        },
+        {
+          "id": "ef1f0079-d47d-4532-982d-5bd48daf9a2e",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "All Conference Presentations Due"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "October 1"
+            }
+          ]
+        },
+        {
+          "id": "b4f4467d-1b8e-4103-8681-20533eb6a147",
+          "visible": true,
+          "cells": [
+            {
+              "columnId": "7e560444-dfc9-486c-801b-6313112ca16b",
+              "body": "Conference"
+            },
+            {
+              "columnId": "17b9d815-d062-4d4b-894f-5a7b035f79fa",
+              "body": "[[conference.dateRangeHyphen]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2549df00-dbbf-4c26-a3fb-f6d648777253",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Instructions for Authors",
+      "headingLevel": 2,
+      "body": "PNSQC values practical information that can be applied directly to software engineering practices. Our conference attendees expect to get information from your technical paper and your presentation that they can bring back and use at their workplace following the conference. The primary Author of any paper receives free admission to the two-day technical conference. In most cases and as needed, PNSQC can assist with a modest travel/lodging stipend.",
+      "anchor": "instructions-for-authors"
+    },
+    {
+      "id": "473ecfaa-4be3-49e5-839b-98794400ca30",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "How Do I Submit My Proposal?",
+      "headingLevel": 3,
+      "body": "Authors first [submit a proposal abstract here](/cfp/). Your abstract will be reviewed by a selection committee, and if you have a great story to tell, you will be invited to write your paper and attend to present it. Please note that if your paper is accepted, you are expected to present your paper physically at the conference. **There are limited exceptions** for virtual remote presentations and prefer in-person attendance, as virtual presentations reduce the quality of the experience for everyone.\n\nNote that the program includes Keynote and Invited Speakers, Full Technical Papers, and Poster Papers.",
+      "anchor": "how-do-i-submit-my-proposal"
+    },
+    {
+      "id": "bbd5db31-745a-40a7-be2f-3c0b180ef60f",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "How Are Proposals Selected?",
+      "headingLevel": 3,
+      "body": "All proposals are reviewed by the Program Selection Committee. The program selection committee looks at the whole picture when reviewing your proposal:\n\n\n\n- How impactful will your paper be to the attendees?\n- What is the relevance of the problem you solved?\n- What is the reach of your technical contribution to the community?\n- Is your contribution applicable to other domains or organizations?\n\nWe also take into account the topic of your paper and its relationship to past conferences. The program selection committee also prepares for the inevitable by selecting backup technical papers, in case there is a cancellation.",
+      "anchor": "how-are-proposals-selected"
+    },
+    {
+      "id": "27e987bf-208e-4774-8b5d-d1b1d0f8b60e",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Acceptance And Review",
+      "headingLevel": 3,
+      "body": "The Program Committee Chair will then assign one or more reviewers to work with you on your technical paper. Reviewers assigned to you will make contact via email and our abstract submission portal. Technical papers must meet all conference deadlines before the event.\n\nPlease note that if you decide to write a technical paper, you will be the author. Our reviewers will work with you to ensure that your content is clear and that it meets the PNSQC standards. They are your resource to assist you in writing a professional paper and have been given specific [Reviewer Guidelines](/docs/PNSQC_Reviewer_Guidance_V2.0_2.pdf) on how to give you feedback and work with you towards this objective. However, they will not rewrite sentences, restructure content, or edit for grammar and vocabulary. If you are unsure about your abilities to deliver a technical paper that meets PNSQC standards, please arrange for reviewers, editors, or co-authors at your company to help you. If English is your second language, congratulations on stepping up to the challenge! You may want to have a native English speaker review your paper to help you with grammar, punctuation, and spelling. English isn‘t easy! Keep in mind that while you may use Generative AI to provide minimal assistance, it must be fully disclosed as per our [Generative AI Policy](/about/governance/generative-ai-policy/).\n\nAt any time, you may submit your revisions to an [existing proposal](/cfp/) by logging with the email and password used when first submitting.\n\nPapers that are approved by reviewers will be uploaded to the PNSQC website. The program committee has the final authority to reject a paper if it decides that the paper does not meet the PNSQC quality standards.",
+      "anchor": "acceptance-and-review"
+    },
+    {
+      "id": "64ebd6d7-c132-459f-baf3-38cf04abfa3a",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "How Do I Submit My Paper?",
+      "headingLevel": 3,
+      "body": "You may access your [existing proposal](/cfp/) through our abstract submission system. Once your abstract is accepted, you‘ll work with two reviewers toward a final camera-ready paper. You must submit your paper, presentation, or poster in the right format using the templates below. This is critical for our conference proceedings to look professional as all content will be consistent. Some important notes are:\n\n\n\n1. You are encouraged to use color in your drawings if you think it would add value to the visual aspect of the graphics.\n2. You must not change the margins on the left, right, top, and bottom of the template as this will affect our formatting for the proceedings.\n3. The maximum number of pages for your paper is 12 pages. We cannot accept anything over this page limit.",
+      "anchor": "how-do-i-submit-my-paper"
+    },
+    {
+      "id": "2003309c-3525-432f-b3d1-4166ad999e3c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Templates",
+      "headingLevel": 4,
+      "body": "- [PNSQC Paper Template (Doc)](/docs/PNSQC_Paper_Template.docx)\n- PNSQC Presentation Template [(Light)](https://docs.google.com/presentation/d/1gAN_7W5b7kNxYlp-fylBiT9nj-wk8fh4) or [(Dark)](https://docs.google.com/presentation/d/1hMPbaPqRAmGHJqe5gljILXLu02UrXZiI)\n- PNSQC Poster Template [(Portrait)](/docs/PNSQC-2026-Poster-Template-Portrait.pptx) or [(Landscape)](/docs/PNSQC-2026-Poster-Template-Landscape.pptx)",
+      "anchor": "templates"
+    },
+    {
+      "id": "8b171d76-a2f2-4c35-aad0-bbb49a23a07e",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Writing Resources",
+      "headingLevel": 4,
+      "body": "If you‘re new to writing technical papers, you may want to check out these for help getting started.\n\n\n\n- [How to Write an Abstract](/docs/PNSQC_How_to_Write_an_Abstract.pdf)\n- [Author Guidance for a High-Quality Paper](/docs/PNSQC_Author_Guidance_v1.0.pdf)\n- [Survival Skills for Scientific Writing in the Academic and Professional Environments](/docs/Survival_Skills_for_Scientific_Writing.pdf), a summary of best writing practices.\n- [On Writing Well: The Classic Guide to Writing Nonfiction by William Zinsser](https://dn790000.ca.archive.org/0/items/OnWritingWell/on-writing-well.pdf)\n- [The Elements of Style by William Strunk Jr. and E.B. White](https://archive.org/details/TheElementsOfStyle4thEdition)",
+      "anchor": "writing-resources"
+    },
+    {
+      "id": "38418a84-83c3-4bce-8e68-28a8a34676b2",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Do I Have To Be Present At The Conference?",
+      "headingLevel": 3,
+      "body": "**Yes.** To present your paper at the conference you must agree to attend the event. Although we waive your conference fees, presenters are responsible for presenting their papers in-person at the conference. While we do have some limited presentation slots for virtual presentations, we strongly encourage live in-person participation to maximize the experience for both authors and conference attendees. If you have a co-author, they can receive admission to the conference at 1/2 price, so encourage your co-authors to attend as well.",
+      "anchor": "do-i-have-to-be-present-at-the-conference"
+    },
+    {
+      "id": "7fdee8fb-0833-45c4-b4f0-cfc2a231fd2b",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "What If I Am A First-Time Presenter?",
+      "headingLevel": 3,
+      "body": "Great! PNSQC strongly encourages first-time presenters. Giving a talk can be scary if you are new to it, so we recommend that you practice in front of friends before the big day. If you have a good idea but are unsure how to begin, please reach out to us and we will help you get started! There are some great references above that will also help.",
+      "anchor": "what-if-i-am-a-first-time-presenter"
+    },
+    {
+      "id": "cc88d6df-90a8-4751-acc2-eaad2d0d11e9",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Winning A Presentation Award",
+      "headingLevel": 3,
+      "body": "The Program Committee values the professional presentation of content contributing to the body of knowledge for software quality. We take pride in ’growing our own‘ and, through attendee feedback, invite the top three presenters to return the following year as invited speakers. We hope that these speakers will join the field of QA professionals who feel comfortable standing up and sharing their knowledge and expertise.",
+      "anchor": "winning-a-presentation-award"
+    },
+    {
+      "id": "d102ffc1-b418-4a2b-977e-f6ba20524839",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Speaker Agreement",
+      "headingLevel": 3,
+      "body": "Download the [PNSQC Speaker-Author Agreement](/docs/PNSQC-Speaker-Author-Agreement-2025.docx)",
+      "anchor": "speaker-agreement"
+    },
+    {
+      "id": "fd10785a-d6c0-42d3-ab29-cadf82d687e5",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Video Tips & Recommendations",
+      "headingLevel": 3,
+      "body": "Download the [Video Tips & Recommendations PDF](/docs/PNSQC-Video-Kit-Final.pdf)",
+      "anchor": "video-tips--recommendations"
+    },
+    {
+      "id": "e32f5a27-12e9-4715-abbb-58a417878415",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Presentation Resources",
+      "headingLevel": 3,
+      "body": "- Lee Copeland's [Speaking 101: Tips and Tricks for Conference Speakers](/docs/Speaking_101_Lee_Copeland.pdf) is an excellent slide set on conference speaking for beginners\n- TED has several good videos on [public speaking](https://www.ted.com/playlists/226/before_public_speaking) and [guidelines for preparing presentations](https://www.ted.com/participate/organize-a-local-tedx-event/tedx-organizer-guide/speakers-program/prepare-your-speaker)\n- James Whittaker has a lot to say about presentations in this [Microsoft podcast](https://coachingforleaders.com/podcast/188/)",
+      "anchor": "presentation-resources"
+    },
+    {
+      "id": "739fc3a5-d5d3-4080-8516-451667f3b719",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Guide About Copyright",
+      "headingLevel": 2,
+      "body": "Copyright law allows presenters fair use of previous works. As long as the presenter follows normal writing style guidelines, there shouldn’t be an issue. PNSQC suggests the *Chicago Manual of Style*; see the [PNSQC Paper Template](/docs/PNSQC_Paper_Template.docx) or [PNSQC Presentation Template](https://docs.google.com/presentation/d/1gAN_7W5b7kNxYlp-fylBiT9nj-wk8fh4) for additional details. More care needs to be taken with songs, poems, and other artistic works. The presenter should take care when using these in either the paper or the presentation, especially if using the ‘whole’ item (e.g. a complete poem). The presenter should check with the source to make sure that appropriate permissions are obtained prior to publishing the paper/presentation.\n\nPNSQC is not a platform for any political ideology and the author should refrain from expressing political views.\n\nPresenters, by confirming that they will develop and present a paper, also confirm acceptance of the [PNSQC Author Copyright Agreement](/docs/PNSQC-Speaker-Author-Agreement-2025.docx) that indemnifies PNSQC from claims arising from copyright issues and gives PNSQC the right to publish your work, while also ensuring that the author retains the right of ownership for their work.\n\nWe suggest [Wikipedia's Copyright](https://en.wikipedia.org/wiki/Copyright_law%C2%A0#Fair_use_and_fair_deal) as a starting point for presenters looking for more information on fair use and copyright issues.",
+      "anchor": "guide-about-copyright"
+    }
+  ],
+  "category": "Author Resources",
+  "titleAnchor": "author-how-to--faq",
+  "conferenceYear": 2026
+}

@@ -1,0 +1,2745 @@
+# Pilot branch and access restrictions are configured in Pages CMS/GitHub, not here.
+# See docs/pages-cms-pilot.md before inviting editors.
+settings:
+  config: false
+  content:
+    merge: true
+
+media:
+  - name: images
+    label: Images
+    input: src/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif]
+  - name: documents
+    label: Documents
+    input: src/docs
+    output: /docs
+    extensions: [pdf, docx, pptx]
+
+content:
+  - name: 'website-pages'
+    label: 'Website Pages'
+    type: 'collection'
+    path: 'content/pages'
+    format: 'json'
+    subfolders: false
+    filename: '{fields.id}.json'
+    operations:
+      create: true
+      delete: false
+      rename: false
+    view:
+      primary: 'title'
+      fields:
+        - 'title'
+        - 'path'
+        - 'status'
+        - 'category'
+      sort:
+        - 'title'
+        - 'category'
+      search: [title, path, category]
+      default:
+        sort: 'title'
+        order: 'asc'
+    fields:
+      - name: 'schemaVersion'
+        type: 'number'
+        default: 1
+        readonly: true
+        required: true
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'title'
+        type: 'string'
+        required: false
+      - name: 'path'
+        type: 'string'
+        required: true
+        description: 'Unique lowercase path, such as /community/. Existing URL changes require a developer-reviewed redirect.'
+      - name: 'status'
+        type: 'select'
+        default: 'unpublished'
+        options:
+          values:
+            - 'unpublished'
+            - 'published'
+        required: true
+      - name: 'seo'
+        component: 'page-seo'
+        required: false
+      - name: presentation
+        type: select
+        default: standard
+        options:
+          values: [standard, standard-narrow, document, document-wide, sections, sections-narrow]
+        description: 'Use document for continuous policy prose; document-wide for wider author guides.'
+      - name: category
+        type: select
+        options:
+          values:
+            [
+              General Information,
+              Conference,
+              Governance,
+              Sponsorship,
+              Author Resources,
+              Innovation Day,
+            ]
+      - name: conferenceYear
+        type: number
+        description: 'Historical year for shared conference values. Keep 2026 pages set to 2026 during annual rollover.'
+      - name: titleAnchor
+        type: string
+        description: 'Existing bookmark for the page title. Preserve it when renaming the title.'
+      - name: breadcrumbs
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+      - name: returnLink
+        type: object
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+      - name: header
+        component: page-header
+        description: Optional reusable page introduction. Preserve the existing presentation preset.
+      - name: 'blocks'
+        type: 'block'
+        blockKey: 'type'
+        list: true
+        blocks:
+          - name: 'rich-text'
+            component: 'rich-text-block'
+          - name: 'document-list'
+            component: document-list-block
+          - name: 'people-cards'
+            component: people-cards-block
+          - name: 'call-to-action'
+            component: 'call-to-action-block'
+          - name: 'card-grid'
+            component: 'card-grid-block'
+          - name: 'information-list'
+            component: 'information-list-block'
+          - name: 'image-and-text'
+            component: 'image-and-text-block'
+          - name: 'payment-links'
+            component: 'payment-links-block'
+          - name: 'table'
+            component: 'page-table-block'
+          - name: 'recent-events'
+            component: recent-events-block
+          - name: 'sponsors'
+            component: sponsors-block
+          - name: 'newsletter'
+            component: newsletter-block
+        default: []
+  - name: 'conference-2026-tracks'
+    label: 'Conference — 2026 Track Descriptions'
+    type: 'collection'
+    path: 'content/tracks/2026'
+    format: 'json'
+    subfolders: false
+    filename: '{fields.id}.json'
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      primary: 'name'
+      fields:
+        - 'name'
+        - 'chair.name'
+        - 'visible'
+        - 'order'
+      sort:
+        - 'order'
+        - 'name'
+      search:
+        - 'name'
+        - 'summary'
+        - 'chair.name'
+      default:
+        sort: 'order'
+        order: 'asc'
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        type: 'uuid'
+        required: true
+        options:
+          editable: false
+          generate: false
+        description: 'Generated automatically for new tracks. Do not change IDs or filenames; relationships use this value.'
+      - name: 'name'
+        label: 'Track name'
+        type: 'string'
+        required: false
+        description: 'Plain text only; HTML and scripts are not allowed.'
+      - name: 'anchor'
+        label: 'Legacy anchor'
+        type: 'string'
+        required: false
+        description: 'Existing modal identifiers are preserved. New tracks automatically use their permanent ID.'
+        readonly: true
+      - name: 'order'
+        label: 'Display order'
+        type: 'number'
+        required: true
+        default: 50
+        options:
+          min: 0
+          step: 1
+        description: 'Smaller numbers appear first. Use 10, 20, 30 to leave room between tracks. Ties use permanent IDs.'
+      - name: 'visible'
+        label: 'Show this track'
+        type: 'boolean'
+        default: true
+        description: 'Turn off to temporarily hide the card and Read More content. Hide referenced tracks instead of deleting them.'
+      - name: 'summary'
+        label: 'Card description'
+        type: 'text'
+        required: false
+        description: 'Plain text only; HTML and scripts are not allowed.'
+      - name: 'topics'
+        label: 'Card topic tags'
+        type: 'string'
+        required: false
+        description: 'Add, remove or reorder the short tags displayed on the card.'
+        list: true
+      - name: 'blocks'
+        label: Expanded description
+        description: 'Read More shows visible blocks in order. Leave empty for a card without a dialog. Use year-specific text and links.'
+        type: block
+        blockKey: type
+        list:
+          collapsible:
+            summary: '{fields.type} {fields.heading}'
+        blocks:
+          - name: 'rich-text'
+            component: 'rich-text-block'
+          - name: 'information-list'
+            component: 'information-list-block'
+          - name: 'image-and-text'
+            component: 'image-and-text-block'
+          - name: 'call-to-action'
+            component: 'call-to-action-block'
+          - name: 'table'
+            component: 'page-table-block'
+          - name: 'card-grid'
+            component: 'card-grid-block'
+        default: []
+      - name: 'style'
+        label: 'Icon and color'
+        type: 'select'
+        required: true
+        default: 'gold'
+        options:
+          values:
+            - value: 'gold'
+              label: 'Gold — processor'
+            - value: 'cyan'
+              label: 'Cyan — people'
+            - value: 'purple'
+              label: 'Purple — lightbulb'
+            - value: 'emerald'
+              label: 'Emerald — gear'
+        description: 'Choose an existing visual style. Layout and icons are maintained by the website team.'
+      - name: 'chair'
+        label: 'Track chair (optional)'
+        type: 'object'
+        required: false
+        description: 'Leave empty or turn off visibility if no chair is assigned. A chair can be assigned later.'
+        fields:
+          - name: 'visible'
+            label: 'Show chair'
+            type: 'boolean'
+            default: false
+          - name: 'bioRef'
+            label: 'Existing biography (optional)'
+            type: 'reference'
+            required: false
+            options:
+              collection: 'author-bios'
+              value: '{fields.slug}'
+              label: '{fields.name}'
+              search: 'name,slug'
+            description: 'Reuse a biography name, or enter a display name below. Biography text is not displayed on track cards.'
+          - name: 'name'
+            label: 'Display name override'
+            type: 'string'
+            required: false
+            description: 'Preserves titles such as Dr. Gwen Avington. Required only when showing a chair without a biography reference.'
+          - name: 'photo'
+            label: 'Chair photograph'
+            type: 'image'
+            required: false
+            options:
+              media: 'images'
+            description: 'Select or upload a photograph. Leave empty when no photograph is available.'
+          - name: 'photoAlt'
+            label: 'Photograph alternative text'
+            type: 'string'
+            required: false
+            description: 'Required when a photograph is selected. Describe the person pictured.'
+          - name: 'title'
+            label: 'Title or affiliation (optional)'
+            type: 'string'
+            required: false
+            description: 'Plain text only; HTML and scripts are not allowed.'
+
+  - name: 'website-footer'
+    label: 'Footer'
+    type: 'file'
+    path: 'footer.json'
+    format: 'json'
+    operations: false
+    fields:
+      - name: 'schemaVersion'
+        label: 'Schema Version'
+        type: 'number'
+        required: true
+        readonly: true
+      - name: 'identity'
+        label: 'PNSQC Identity and Mission'
+        type: 'object'
+        required: false
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'logo'
+            label: 'PNSQC logo'
+            type: 'image'
+            required: true
+            options:
+              media: 'images'
+          - name: 'logoAlt'
+            label: 'Logo Alt'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Describe the logo for people who cannot see it.'
+          - name: 'logoUrl'
+            label: 'Logo Url'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Choose where the logo links, usually the homepage (/).'
+          - name: 'mission'
+            label: 'Mission'
+            type: 'text'
+            required: false
+            pattern:
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
+              message: 'Enter plain text without HTML.'
+            description: 'Plain text. Line breaks are preserved.'
+      - name: 'conference'
+        label: 'Conference Links'
+        type: 'object'
+        required: false
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'headingSuffix'
+            label: 'Heading Suffix'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'The conference year is added automatically from Conference Settings. Enter only the words after the year, such as Conference.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'destination'
+                label: 'Destination'
+                type: 'select'
+                required: true
+                default: 'custom'
+                description: 'Shared destinations follow Navigation URLs, independently of navigation visibility. Select Custom URL to enter your own destination.'
+                options:
+                  values:
+                    - value: 'custom'
+                      label: 'Custom URL'
+                    - value: '8cbf0000-0000-4000-8000-000000000007'
+                      label: 'Keynotes & Invited Speakers'
+                    - value: '8cbf0000-0000-4000-8000-000000000008'
+                      label: 'Workshops'
+                    - value: '8cbf0000-0000-4000-8000-000000000010'
+                      label: 'Track Descriptions'
+                    - value: '8cbf0000-0000-4000-8000-000000000018'
+                      label: 'Volunteer'
+                    - value: '8cbf0000-0000-4000-8000-000000000019'
+                      label: 'Become a Sponsor'
+                    - value: '8cbf0000-0000-4000-8000-000000000030'
+                      label: 'About'
+                    - value: '8cbf0000-0000-4000-8000-000000000031'
+                      label: 'Board & Organization'
+                    - value: '8cbf0000-0000-4000-8000-000000000042'
+                      label: 'Contact Us'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: false
+                default: ''
+                pattern:
+                  regex: '^[^<>]*$'
+                  message: 'Enter plain text without HTML.'
+                description: 'Leave empty for a shared destination. For Custom URL, enter an existing site path or https URL; {conference.posterUrl} follows Conference Settings.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+              - name: 'condition'
+                label: 'Show when'
+                type: 'select'
+                required: true
+                default: 'always'
+                description: 'Also requires Show this item. Uses Conference Settings status, never the clock. Open and Promoted statuses count as available.'
+                options:
+                  values:
+                    - value: 'always'
+                      label: 'Always (manual visibility only)'
+                    - value: 'poster-open'
+                      label: 'Poster submissions open or promoted'
+                    - value: 'cfp-open'
+                      label: 'Call for proposals open or promoted'
+                    - value: 'registration-open'
+                      label: 'Registration open or promoted'
+      - name: 'involved'
+        label: 'Get Involved Links'
+        type: 'object'
+        required: false
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'heading'
+            label: 'Heading'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'destination'
+                label: 'Destination'
+                type: 'select'
+                required: true
+                default: 'custom'
+                description: 'Shared destinations follow Navigation URLs, independently of navigation visibility. Select Custom URL to enter your own destination.'
+                options:
+                  values:
+                    - value: 'custom'
+                      label: 'Custom URL'
+                    - value: '8cbf0000-0000-4000-8000-000000000007'
+                      label: 'Keynotes & Invited Speakers'
+                    - value: '8cbf0000-0000-4000-8000-000000000008'
+                      label: 'Workshops'
+                    - value: '8cbf0000-0000-4000-8000-000000000010'
+                      label: 'Track Descriptions'
+                    - value: '8cbf0000-0000-4000-8000-000000000018'
+                      label: 'Volunteer'
+                    - value: '8cbf0000-0000-4000-8000-000000000019'
+                      label: 'Become a Sponsor'
+                    - value: '8cbf0000-0000-4000-8000-000000000030'
+                      label: 'About'
+                    - value: '8cbf0000-0000-4000-8000-000000000031'
+                      label: 'Board & Organization'
+                    - value: '8cbf0000-0000-4000-8000-000000000042'
+                      label: 'Contact Us'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: false
+                default: ''
+                pattern:
+                  regex: '^[^<>]*$'
+                  message: 'Enter plain text without HTML.'
+                description: 'Leave empty for a shared destination. For Custom URL, enter an existing site path or https URL; {conference.posterUrl} follows Conference Settings.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+              - name: 'condition'
+                label: 'Show when'
+                type: 'select'
+                required: true
+                default: 'always'
+                description: 'Also requires Show this item. Uses Conference Settings status, never the clock. Open and Promoted statuses count as available.'
+                options:
+                  values:
+                    - value: 'always'
+                      label: 'Always (manual visibility only)'
+                    - value: 'poster-open'
+                      label: 'Poster submissions open or promoted'
+                    - value: 'cfp-open'
+                      label: 'Call for proposals open or promoted'
+                    - value: 'registration-open'
+                      label: 'Registration open or promoted'
+      - name: 'about'
+        label: 'About Links'
+        type: 'object'
+        required: false
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'heading'
+            label: 'Heading'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'destination'
+                label: 'Destination'
+                type: 'select'
+                required: true
+                default: 'custom'
+                description: 'Shared destinations follow Navigation URLs, independently of navigation visibility. Select Custom URL to enter your own destination.'
+                options:
+                  values:
+                    - value: 'custom'
+                      label: 'Custom URL'
+                    - value: '8cbf0000-0000-4000-8000-000000000007'
+                      label: 'Keynotes & Invited Speakers'
+                    - value: '8cbf0000-0000-4000-8000-000000000008'
+                      label: 'Workshops'
+                    - value: '8cbf0000-0000-4000-8000-000000000010'
+                      label: 'Track Descriptions'
+                    - value: '8cbf0000-0000-4000-8000-000000000018'
+                      label: 'Volunteer'
+                    - value: '8cbf0000-0000-4000-8000-000000000019'
+                      label: 'Become a Sponsor'
+                    - value: '8cbf0000-0000-4000-8000-000000000030'
+                      label: 'About'
+                    - value: '8cbf0000-0000-4000-8000-000000000031'
+                      label: 'Board & Organization'
+                    - value: '8cbf0000-0000-4000-8000-000000000042'
+                      label: 'Contact Us'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: false
+                default: ''
+                pattern:
+                  regex: '^[^<>]*$'
+                  message: 'Enter plain text without HTML.'
+                description: 'Leave empty for a shared destination. For Custom URL, enter an existing site path or https URL; {conference.posterUrl} follows Conference Settings.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+              - name: 'condition'
+                label: 'Show when'
+                type: 'select'
+                required: true
+                default: 'always'
+                description: 'Also requires Show this item. Uses Conference Settings status, never the clock. Open and Promoted statuses count as available.'
+                options:
+                  values:
+                    - value: 'always'
+                      label: 'Always (manual visibility only)'
+                    - value: 'poster-open'
+                      label: 'Poster submissions open or promoted'
+                    - value: 'cfp-open'
+                      label: 'Call for proposals open or promoted'
+                    - value: 'registration-open'
+                      label: 'Registration open or promoted'
+      - name: 'social'
+        label: 'Social Media'
+        type: 'object'
+        required: false
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'label'
+            label: 'Label'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'links'
+            label: 'Links'
+            type: 'object'
+            list:
+              collapsible:
+                summary: '{fields.label}'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                type: 'uuid'
+                required: true
+                options:
+                  editable: false
+              - name: 'platform'
+                label: 'Social icon'
+                type: 'select'
+                required: true
+                options:
+                  values:
+                    - 'linkedin'
+                    - 'youtube'
+                    - 'meetup'
+                    - 'slack'
+                    - 'substack'
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+              - name: 'accessibleLabel'
+                label: 'Accessible label'
+                type: 'string'
+                required: true
+                description: 'Describe the destination for screen reader users.'
+              - name: 'url'
+                label: 'Url'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter plain text without HTML.'
+                description: 'Enter the full https URL for this social profile.'
+              - name: 'visible'
+                label: 'Show this item'
+                type: 'boolean'
+                default: true
+              - name: 'newTab'
+                label: 'Open in a new tab'
+                type: 'boolean'
+                default: false
+      - name: 'newsletter'
+        label: 'Newsletter / Substack'
+        type: 'object'
+        required: false
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'provider'
+            label: 'Provider'
+            type: 'string'
+            required: true
+            readonly: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Maintained by the website team together with the Substack script; do not change independently.'
+          - name: 'publicationUrl'
+            label: 'Publication Url'
+            type: 'string'
+            required: true
+            readonly: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+            description: 'Maintained by the website team together with the Substack script; do not change independently.'
+          - name: 'heading'
+            label: 'Heading'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'description'
+            label: 'Description'
+            type: 'text'
+            required: false
+            pattern:
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
+              message: 'Enter plain text without HTML.'
+            description: 'Plain text. Line breaks are preserved.'
+          - name: 'emailLabel'
+            label: 'Email Label'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'placeholder'
+            label: 'Placeholder'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
+              message: 'Enter plain text without HTML.'
+          - name: 'buttonLabel'
+            label: 'Button Label'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'attribution'
+            label: 'Attribution'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:[^<>]*\\S[^<>]*)?$"
+              message: 'Enter plain text without HTML.'
+          - name: 'successMessage'
+            label: 'Success message'
+            type: 'text'
+            required: true
+            description: 'Shown when the request is sent; Substack may still require email confirmation.'
+          - name: 'failureMessage'
+            label: 'Failure message'
+            type: 'text'
+            required: true
+            description: 'Shown when the network request fails.'
+      - name: 'copyright'
+        label: 'Copyright'
+        type: 'object'
+        required: false
+        fields:
+          - name: 'id'
+            label: 'Permanent identifier'
+            type: 'uuid'
+            required: true
+            options:
+              editable: false
+          - name: 'visible'
+            label: 'Show this item'
+            type: 'boolean'
+            default: true
+          - name: 'year'
+            label: 'Year'
+            type: 'number'
+            required: true
+            description: 'Copyright year only; this does not set the conference year.'
+          - name: 'organization'
+            label: 'Organization'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+          - name: 'rights'
+            label: 'Rights'
+            type: 'string'
+            required: true
+            pattern:
+              regex: "^[^<>]*\\S[^<>]*$"
+              message: 'Enter plain text without HTML.'
+
+  - name: 'conference-settings'
+    label: 'Conference Settings'
+    type: 'file'
+    path: 'conference.config.json'
+    format: 'json'
+    operations: false
+    fields:
+      - name: 'schemaVersion'
+        label: 'Schema Version'
+        type: 'number'
+        required: true
+        readonly: true
+      - name: 'year'
+        label: 'Year'
+        type: 'number'
+        required: true
+        description: 'Year rollover requires matching routes, navigation, API mappings and an administrator review. Do not change this alone.'
+      - name: 'annualNumber'
+        label: 'Annual Number'
+        type: 'number'
+        required: true
+      - name: 'theme'
+        label: 'Theme'
+        type: 'string'
+        required: false
+      - name: 'status'
+        label: 'Status'
+        type: 'select'
+        required: true
+        description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+        options:
+          values:
+            - 'unspecified'
+            - 'upcoming'
+            - 'in-progress'
+            - 'completed'
+      - name: 'startDate'
+        label: 'Start Date'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+          message: 'Use ISO format as shown; the build also validates calendar dates.'
+      - name: 'endDate'
+        label: 'End Date'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+          message: 'Use ISO format as shown; the build also validates calendar dates.'
+      - name: 'timezone'
+        label: 'Timezone'
+        type: 'string'
+        required: true
+      - name: 'venue'
+        label: 'Venue'
+        type: 'object'
+        fields:
+          - name: 'name'
+            label: 'Name'
+            type: 'string'
+            required: false
+          - name: 'address'
+            label: 'Address'
+            type: 'string'
+            required: false
+          - name: 'city'
+            label: 'City'
+            type: 'string'
+            required: false
+          - name: 'region'
+            label: 'Region'
+            type: 'string'
+            required: false
+          - name: 'postalCode'
+            label: 'Postal Code'
+            type: 'string'
+            required: false
+          - name: 'mapUrl'
+            label: 'Map Url'
+            type: 'string'
+            required: false
+      - name: 'registration'
+        label: 'Registration'
+        type: 'object'
+        fields:
+          - name: 'status'
+            label: 'Status'
+            type: 'select'
+            required: true
+            description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+            options:
+              values:
+                - 'unspecified'
+                - 'promoted'
+                - 'open'
+                - 'closed'
+          - name: 'pageUrl'
+            label: 'Page Url'
+            type: 'string'
+            required: false
+          - name: 'url'
+            label: 'Url'
+            type: 'string'
+            required: false
+          - name: 'superEarlyBirdDeadline'
+            label: 'Super Early Bird Deadline'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2})?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'earlyBirdDeadline'
+            label: 'Early Bird Deadline'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2})?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'salesEndDate'
+            label: 'Sales End Date'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:(?:\\d{4}-\\d{2}-\\d{2})?)?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+      - name: 'cfp'
+        label: 'Cfp'
+        type: 'object'
+        fields:
+          - name: 'status'
+            label: 'Status'
+            type: 'select'
+            required: true
+            description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+            options:
+              values:
+                - 'unspecified'
+                - 'promoted'
+                - 'open'
+                - 'closed'
+          - name: 'deadline'
+            label: 'Deadline'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2})?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'pageUrl'
+            label: 'Page Url'
+            type: 'string'
+            required: false
+          - name: 'url'
+            label: 'Url'
+            type: 'string'
+            required: false
+      - name: 'poster'
+        label: 'Poster'
+        type: 'object'
+        fields:
+          - name: 'status'
+            label: 'Status'
+            type: 'select'
+            required: true
+            description: 'Editorial state only; does not change MeetingHand availability or automatically hide content.'
+            options:
+              values:
+                - 'unspecified'
+                - 'promoted'
+                - 'open'
+                - 'closed'
+          - name: 'deadline'
+            label: 'Deadline'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:(?:\\d{4}-\\d{2}-\\d{2})?)?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'rollingUntilFull'
+            label: 'Rolling Until Full'
+            type: 'boolean'
+            required: true
+          - name: 'pageUrl'
+            label: 'Page Url'
+            type: 'string'
+            required: false
+          - name: 'url'
+            label: 'Url'
+            type: 'string'
+            required: false
+      - name: 'countdown'
+        label: 'Countdown'
+        type: 'object'
+        fields:
+          - name: 'visible'
+            label: 'Visible'
+            type: 'boolean'
+            required: true
+          - name: 'target'
+            label: 'Target'
+            type: 'string'
+            required: false
+            pattern:
+              regex: "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2})?$"
+              message: 'Use ISO format as shown; the build also validates calendar dates.'
+          - name: 'initialLabel'
+            label: 'Initial Label'
+            type: 'string'
+            required: false
+          - name: 'expiredText'
+            label: 'Expired Text'
+            type: 'string'
+            required: false
+          - name: 'stages'
+            label: 'Countdown stages'
+            type: 'object'
+            list:
+              min: 0
+              max: 3
+            fields:
+              - name: 'id'
+                type: 'string'
+                required: true
+                label: 'Stable identifier'
+              - name: 'target'
+                type: 'select'
+                required: true
+                options:
+                  values:
+                    - 'registration.superEarlyBirdDeadline'
+                    - 'registration.earlyBirdDeadline'
+                    - 'countdown.target'
+              - name: 'label'
+                label: 'Label'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+  - name: 'homepage'
+    label: 'Homepage'
+    type: 'file'
+    path: 'homepage.json'
+    format: 'json'
+    operations: false
+    fields:
+      - name: 'schemaVersion'
+        type: 'number'
+        readonly: true
+        required: true
+      - name: 'sections'
+        label: 'Homepage sections'
+        description: 'Heroes may repeat. The first visible Hero supplies the main heading and countdown. Show at most one Recent Events and Sponsors widget per page.'
+        type: 'block'
+        blockKey: 'type'
+        list:
+          collapsible:
+            summary: '{fields.type}'
+        blocks:
+          - name: 'hero'
+            label: 'Hero'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                component: page-permanent-id
+                required: true
+              - name: 'visible'
+                label: 'Show this section'
+                component: content-visible
+                default: true
+              - name: 'intro'
+                label: 'Intro'
+                type: 'string'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'image'
+                label: 'Image'
+                type: 'image'
+                required: false
+                options:
+                  media: 'images'
+              - name: 'imageAlt'
+                label: 'Image Alt'
+                type: 'string'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'buttons'
+                component: page-button
+                list: true
+                default: []
+          - name: 'explore'
+            label: 'Explore'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                component: page-permanent-id
+                required: true
+              - name: 'visible'
+                label: 'Show this section'
+                component: content-visible
+                default: true
+              - name: 'eyebrow'
+                label: 'Eyebrow'
+                type: 'string'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'heading'
+                label: 'Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'cards'
+                label: 'Conference cards'
+                type: 'object'
+                list:
+                  collapsible:
+                    summary: '{fields.heading}'
+                fields:
+                  - name: 'id'
+                    label: 'Permanent identifier'
+                    component: page-permanent-id
+                    required: true
+                  - name: 'visible'
+                    label: 'Show this card'
+                    component: content-visible
+                    default: true
+                  - name: 'variant'
+                    label: 'Approved card style'
+                    type: 'select'
+                    required: true
+                    default: 'gold'
+                    options:
+                      values:
+                        - 'gold'
+                        - 'cyan'
+                        - 'emerald'
+                        - 'purple'
+                  - name: 'eyebrow'
+                    label: 'Eyebrow'
+                    type: 'string'
+                    required: false
+                    pattern:
+                      regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'heading'
+                    label: 'Heading'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'description'
+                    label: 'Description'
+                    type: 'text'
+                    required: false
+                    pattern:
+                      regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'label'
+                    label: 'Label'
+                    type: 'string'
+                    required: false
+                    pattern:
+                      regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                      message: 'Enter nonblank plain text without HTML.'
+                  - name: 'url'
+                    label: 'Url'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+                    description: 'Use a public site path or https URL. Approved {conference.*} references resolve during the build.'
+          - name: 'poster'
+            label: 'Poster'
+            fields:
+              - name: 'id'
+                label: 'Permanent identifier'
+                component: page-permanent-id
+                required: true
+              - name: 'visible'
+                label: 'Show this section'
+                component: content-visible
+                default: true
+              - name: 'image'
+                label: 'Image'
+                type: 'image'
+                required: true
+                options:
+                  media: 'images'
+              - name: 'imageAlt'
+                label: 'Image Alt'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'eyebrow'
+                label: 'Eyebrow'
+                type: 'string'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'heading'
+                label: 'Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'headingHighlight'
+                label: 'Heading Highlight'
+                type: 'string'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'introduction'
+                label: 'Introduction'
+                type: 'text'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'description'
+                label: 'Description'
+                type: 'text'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'deadline'
+                label: 'Deadline'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'calloutHeading'
+                label: 'Callout Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'calloutDescription'
+                label: 'Callout Description'
+                type: 'text'
+                required: false
+                pattern:
+                  regex: "^(?:[^<>]*\\S[^<>]*)?$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'benefitsHeading'
+                label: 'Benefits Heading'
+                type: 'string'
+                required: true
+                pattern:
+                  regex: "^[^<>]*\\S[^<>]*$"
+                  message: 'Enter nonblank plain text without HTML.'
+              - name: 'buttons'
+                component: page-button
+                list: true
+                default: []
+              - name: 'benefits'
+                label: 'Benefits'
+                type: 'object'
+                list: true
+                fields:
+                  - name: 'id'
+                    label: 'Permanent identifier'
+                    component: page-permanent-id
+                    required: true
+                  - name: 'text'
+                    label: 'Text'
+                    type: 'string'
+                    required: true
+                    pattern:
+                      regex: "^[^<>]*\\S[^<>]*$"
+                      message: 'Enter nonblank plain text without HTML.'
+          - name: 'recent-events'
+            component: recent-events-block
+          - name: 'sponsors'
+            component: sponsors-block
+          - name: 'newsletter'
+            component: newsletter-block
+          - name: 'rich-text'
+            component: 'rich-text-block'
+          - name: 'document-list'
+            component: document-list-block
+          - name: 'people-cards'
+            component: people-cards-block
+          - name: 'call-to-action'
+            component: 'call-to-action-block'
+          - name: 'card-grid'
+            component: 'card-grid-block'
+          - name: 'information-list'
+            component: 'information-list-block'
+          - name: 'image-and-text'
+            component: 'image-and-text-block'
+          - name: 'payment-links'
+            component: 'payment-links-block'
+          - name: 'table'
+            component: 'page-table-block'
+  - name: website-navigation
+    label: Website Navigation
+    type: file
+    path: navigation.json
+    format: json
+    operations: false
+    fields:
+      - name: items
+        label: Main menu
+        component: navigation-level-one
+        description: Add, remove or reorder items here. Save on pages-cms-pilot and ask the coordinator to review the preview.
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}'
+
+  - name: site-settings
+    label: Website Settings
+    type: file
+    path: site.config.json
+    format: json
+    operations: false
+    fields:
+      - name: siteName
+        label: Website Name
+        type: string
+        required: true
+        description: Website identity used by generated social metadata.
+
+      - name: defaultDescription
+        label: Website Description
+        type: text
+        required: true
+        description: Fallback description for pages without their own description.
+
+      - name: defaultOgImage
+        label: Social Media Preview Image
+        type: image
+        required: true
+        description: Fallback social preview image. Individual pages can override this.
+        options:
+          media: images
+
+      - name: defaultOgImageAlt
+        label: Image Alternative Text
+        type: string
+        required: true
+        description: Describe the selected preview image for people who cannot see it.
+
+      - name: twitterSite
+        label: Social Media Account
+        type: string
+        required: true
+        description: Public account handle, including the leading @.
+        pattern:
+          regex: '^@[A-Za-z0-9_]{1,15}$'
+          message: Enter an account handle such as @PNSQC.
+
+  - name: author-bios
+    label: Speakers and author biographies
+    type: collection
+    path: content/bios
+    format: json
+    subfolders: true
+    operations: false
+    view:
+      primary: name
+      fields: [name, slug]
+      search: [name, bio]
+      sort: [name]
+      default: { sort: name, order: asc }
+    fields:
+      - name: slug
+        label: Permanent identifier
+        type: string
+        readonly: true
+        required: true
+        description: Used by archive links. Ask the website team about identity changes.
+      - name: name
+        label: Full name
+        type: string
+        required: true
+        pattern:
+          regex: '^[\s\S]*\S[\s\S]*$'
+          message: Enter a name containing more than spaces.
+      - name: bio
+        label: Biography
+        type: rich-text
+        required: true
+        description: Use paragraphs, emphasis and links. If blank, add a biography before saving. Contact the website team to remove a biography.
+        options:
+          format: markdown
+          media: false
+
+  - name: archive-2025-presentations
+    label: Historical archives - 2025 technical presentations
+    type: collection
+    path: content/2025
+    format: json
+    subfolders: true
+    operations: false
+    view:
+      primary: title
+      fields: [title, presentationType]
+      search: [title, abstract]
+      sort: [title]
+      default: { sort: title, order: asc }
+    fields:
+      - name: slug
+        label: Permanent identifier
+        type: string
+        readonly: true
+        required: true
+      - name: title
+        label: Presentation title
+        type: string
+        required: true
+        pattern:
+          regex: '^[\s\S]*\S[\s\S]*$'
+          message: Enter a title containing more than spaces.
+      - name: abstract
+        label: Abstract
+        type: rich-text
+        required: true
+        description: Preserve the historical meaning. Use paragraphs, emphasis and links.
+        options:
+          format: markdown
+          media: false
+      - name: presentationType
+        label: Presentation type
+        type: select
+        readonly: true
+        required: true
+        default: paper
+        options:
+          values:
+            - value: paper
+              label: Technical paper
+      - name: speakerSlugs
+        label: Authors
+        type: reference
+        readonly: true
+        required: true
+        description: Relationships are maintained by the website team in both directions.
+        options:
+          collection: author-bios
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: name,slug
+          multiple: true
+          min: 1
+
+components:
+
+  document-list-block:
+    label: Document List
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: heading, type: string }
+      - { name: anchor, type: string, description: 'Optional stable link anchor for the heading.' }
+      - { name: introduction, type: text }
+      - { name: showCount, label: Show document count, type: boolean, default: true }
+      - { name: countLabel, label: Text after the number, type: string }
+      - name: documents
+        component: document-entry
+        list:
+          collapsible:
+            summary: '{fields.title}'
+        default: []
+  document-entry:
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: title, type: string, required: true }
+      - { name: description, type: text }
+      - { name: filename, label: Displayed filename, type: string }
+      - { name: url, label: Document URL, type: string, description: 'Paste a public URL or select a document below. Use only one.' }
+      - name: file
+        label: Managed document
+        type: file
+        options: { media: documents, extensions: [pdf, docx, pptx] }
+      - { name: label, label: Link text, type: string }
+      - { name: newTab, label: Open in a new tab, type: boolean, default: true }
+  people-cards-block:
+    label: People Cards
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: heading, type: string }
+      - { name: anchor, type: string, description: 'Optional stable link anchor for the heading.' }
+      - { name: introduction, type: text }
+      - { name: presentation, type: select, default: profiles, options: { values: [profiles, roster] } }
+      - name: people
+        component: person-entry
+        list:
+          collapsible:
+            summary: '{fields.name}'
+        default: []
+      - { name: spaceBefore, type: select, options: { values: [compact, section] } }
+      - { name: closing, label: Closing paragraph, type: text }
+      - name: linkTargets
+        label: Biography link preferences
+        type: object
+        list: true
+        default: []
+        fields:
+          - { name: url, type: string, required: true }
+          - { name: newTab, type: boolean, default: false }
+  person-entry:
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: name, label: Display name, type: string, required: true }
+      - { name: role, label: Organizational role, type: string }
+      - { name: title, label: Professional title, type: string }
+      - { name: affiliation, type: string }
+      - { name: photo, component: page-image, required: false }
+      - name: bioRef
+        label: Existing biography
+        type: reference
+        required: false
+        options:
+          collection: author-bios
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: 'name,slug'
+      - name: biography
+        label: Biography for this group
+        type: text
+        description: 'Optional Markdown. When provided this replaces the referenced biography on this card only.'
+      - { name: url, label: Optional destination, type: string }
+      - { name: label, label: Link text, type: string }
+  sponsor-tier:
+    type: object
+    fields:
+      - { name: id, component: page-permanent-id }
+      - { name: visible, component: content-visible }
+      - { name: name, label: MeetingHand level name, type: string, required: true }
+      - { name: heading, label: Display heading, type: string, required: true }
+      - { name: size, label: Default logo size, type: select, default: M, options: { values: [S, M, L] } }
+  recent-events-block:
+    label: 'Recent events'
+    type: object
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        component: page-permanent-id
+        required: true
+      - name: 'visible'
+        label: 'Show this section'
+        component: content-visible
+        default: true
+      - name: 'heading'
+        label: 'Heading'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'fallbackImage'
+        label: 'Fallback Image'
+        type: 'image'
+        required: true
+        options:
+          media: 'images'
+      - name: 'fallbackAlt'
+        label: 'Fallback Alt'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'contactText'
+        label: 'Contact Text'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'contactLabel'
+        label: 'Contact Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'contactUrl'
+        label: 'Contact Url'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+
+  sponsors-block:
+    label: 'Sponsors'
+    type: object
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        component: page-permanent-id
+        required: true
+      - name: 'visible'
+        label: 'Show this section'
+        component: content-visible
+        default: true
+      - name: 'eyebrow'
+        label: 'Eyebrow'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: presentation
+        type: select
+        default: featured
+        options: { values: [featured, directory] }
+        description: 'Featured shows the Platinum panel. Directory shows the levels selected below.'
+      - { name: sourceYear, label: Sponsor data year, type: number, default: 2026, readonly: true }
+      - name: tiers
+        label: Directory levels
+        component: sponsor-tier
+        list:
+          collapsible:
+            summary: '{fields.heading}'
+        default: []
+      - name: 'heading'
+        label: 'Heading (required for featured)'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'description'
+        label: 'Description'
+        type: 'text'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'helpText'
+        label: 'Help Text'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'buttons'
+        component: page-button
+        list: true
+        default: []
+      - name: 'emptyText'
+        label: 'Empty Text'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+
+  newsletter-block:
+    label: 'Newsletter'
+    type: object
+    fields:
+      - name: 'id'
+        label: 'Permanent identifier'
+        component: page-permanent-id
+        required: true
+      - name: 'visible'
+        label: 'Show this section'
+        component: content-visible
+        default: true
+      - name: 'heading'
+        label: 'Heading'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'description'
+        label: 'Description'
+        type: 'text'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'disclosure'
+        label: 'Disclosure'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'archiveLabel'
+        label: 'Archive Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'emailLabel'
+        label: 'Email Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'placeholder'
+        label: 'Placeholder'
+        type: 'string'
+        required: false
+        pattern:
+          regex: "^(?:[^<>]*\\S[^<>]*)?$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'buttonLabel'
+        label: 'Button Label'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+      - name: 'message'
+        label: 'Message'
+        type: 'string'
+        required: true
+        pattern:
+          regex: "^[^<>]*\\S[^<>]*$"
+          message: 'Enter nonblank plain text without HTML.'
+
+  # Three finite levels without recursion
+  navigation-level-one:
+    type: object
+    fields:
+      - name: id
+        type: uuid
+        label: Permanent identifier
+        description: Generated automatically. Keep this identifier when renaming or reordering.
+        options:
+          editable: false
+          generate: false
+      - name: label
+        type: string
+        label: Menu label
+        required: true
+        pattern:
+          regex: '^[^<>\r\n]*[^<>\s][^<>\r\n]*$'
+          message: Enter a plain-text label without HTML.
+      - name: type
+        type: select
+        label: Item type
+        required: true
+        default: link
+        options:
+          values:
+            - { value: link, label: Link }
+            - { value: dropdown, label: Dropdown }
+            - { value: cta, label: Call to action }
+      - name: href
+        type: string
+        label: Destination URL
+        description: Required for links and calls to action. Use /about/ for this website or https:// for another website. Optional on dropdowns.
+        pattern:
+          regex: '^(?:/(?!/).*|https?://.+)?$'
+          message: Use a site path starting with / or a full http(s) URL.
+      - name: visible
+        type: boolean
+        label: Show this item
+        default: true
+        description: Hidden menus can be empty. Use safe URLs and restore public destinations before showing the menu.
+      - name: external
+        type: boolean
+        label: External link
+        default: false
+        description: Turn on for http(s) URLs. Leave off for paths on this website.
+      - name: newTab
+        type: boolean
+        label: Open in a new tab
+        default: false
+      - name: style
+        type: select
+        label: Call-to-action style
+        default: gold
+        description: Used only when the item type is Call to action.
+        options:
+          values:
+            - value: gold
+              label: Gold
+      - name: children
+        label: Child menu items
+        component: navigation-level-two
+        description: Only dropdowns can have children. Reorder within this list; cross-parent moves require recreating the item or help from the website team.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}'
+  navigation-level-two:
+    type: object
+    fields:
+      - name: id
+        type: uuid
+        label: Permanent identifier
+        description: Generated automatically. Keep this identifier when renaming or reordering.
+        options:
+          editable: false
+          generate: false
+      - name: label
+        type: string
+        label: Menu label
+        required: true
+        pattern:
+          regex: '^[^<>\r\n]*[^<>\s][^<>\r\n]*$'
+          message: Enter a plain-text label without HTML.
+      - name: type
+        type: select
+        label: Item type
+        required: true
+        default: link
+        options:
+          values:
+            - { value: link, label: Link }
+            - { value: dropdown, label: Dropdown }
+            - { value: cta, label: Call to action }
+      - name: href
+        type: string
+        label: Destination URL
+        description: Required for links and calls to action. Use /about/ for this website or https:// for another website. Optional on dropdowns.
+        pattern:
+          regex: '^(?:/(?!/).*|https?://.+)?$'
+          message: Use a site path starting with / or a full http(s) URL.
+      - name: visible
+        type: boolean
+        label: Show this item
+        default: true
+        description: Hidden menus can be empty. Use safe URLs and restore public destinations before showing the menu.
+      - name: external
+        type: boolean
+        label: External link
+        default: false
+        description: Turn on for http(s) URLs. Leave off for paths on this website.
+      - name: newTab
+        type: boolean
+        label: Open in a new tab
+        default: false
+      - name: style
+        type: select
+        label: Call-to-action style
+        default: gold
+        description: Used only when the item type is Call to action.
+        options:
+          values:
+            - value: gold
+              label: Gold
+      - name: children
+        label: Child menu items
+        component: navigation-level-three
+        description: Only dropdowns can have children. Reorder within this list; cross-parent moves require recreating the item or help from the website team.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}'
+  navigation-level-three:
+    type: object
+    fields:
+      - name: id
+        type: uuid
+        label: Permanent identifier
+        description: Generated automatically. Keep this identifier when renaming or reordering.
+        options:
+          editable: false
+          generate: false
+      - name: label
+        type: string
+        label: Menu label
+        required: true
+        pattern:
+          regex: '^[^<>\r\n]*[^<>\s][^<>\r\n]*$'
+          message: Enter a plain-text label without HTML.
+      - name: type
+        type: select
+        label: Item type
+        required: true
+        default: link
+        options:
+          values:
+            - { value: link, label: Link }
+            - { value: cta, label: Call to action }
+      - name: href
+        type: string
+        label: Destination URL
+        description: Required for links and calls to action. Use /about/ for this website or https:// for another website. Optional on dropdowns.
+        pattern:
+          regex: '^(?:/(?!/).*|https?://.+)?$'
+          message: Use a site path starting with / or a full http(s) URL.
+      - name: visible
+        type: boolean
+        label: Show this item
+        default: true
+        description: Hidden menus can be empty. Use safe URLs and restore public destinations before showing the menu.
+      - name: external
+        type: boolean
+        label: External link
+        default: false
+        description: Turn on for http(s) URLs. Leave off for paths on this website.
+      - name: newTab
+        type: boolean
+        label: Open in a new tab
+        default: false
+      - name: style
+        type: select
+        label: Call-to-action style
+        default: gold
+        description: Used only when the item type is Call to action.
+        options:
+          values:
+            - value: gold
+              label: Gold
+
+  page-permanent-id:
+    type: 'uuid'
+    required: true
+    options:
+      editable: false
+      generate: false
+    description: 'Permanent identity. Do not change after creation.'
+  content-visible:
+    type: 'boolean'
+    default: true
+    required: true
+  page-image:
+    type: 'object'
+    fields:
+      - name: 'src'
+        type: 'image'
+        required: true
+        options:
+          media: 'images'
+      - name: 'alt'
+        type: 'string'
+        required: true
+  page-seo:
+    type: 'object'
+    fields:
+      - name: 'title'
+        type: 'string'
+        required: false
+      - name: 'description'
+        type: 'text'
+        required: false
+      - name: 'image'
+        type: 'image'
+        options:
+          media: 'images'
+      - name: 'imageAlt'
+        type: 'string'
+        required: false
+        description: 'Required when an image is selected.'
+  page-button:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'label'
+        type: 'string'
+        required: true
+      - name: 'url'
+        type: 'string'
+        required: false
+        description: 'Site path, https URL or mailto address. Use Payment Links for Stripe.'
+      - name: 'style'
+        type: 'select'
+        default: 'inline'
+        options:
+          values: ['inline', 'text', 'gold', 'outline', 'cyan', 'heroCyan', 'heroGold', 'posterGold', 'sponsorLink']
+      - name: 'icon'
+        type: 'select'
+        default: 'none'
+        options:
+          values: ['none', 'document', 'email', 'check', 'warning']
+      - name: 'newTab'
+        type: 'boolean'
+        default: false
+        required: true
+      - {
+          'name': 'file',
+          'type': 'file',
+          'options': { 'media': 'documents', 'extensions': ['pdf', 'docx', 'pptx'] },
+          'description': 'Choose a document OR enter a destination URL, never both.',
+        }
+
+  page-card:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'title'
+        type: 'string'
+        required: true
+      - name: 'description'
+        type: 'text'
+        required: false
+      - name: 'category'
+        type: 'string'
+        required: false
+      - name: 'categoryRef'
+        type: 'string'
+        required: false
+        description: 'Optional permanent information-entry ID. Existing references update labels automatically. Clear this to use a custom category; new cross-page references currently need developer help.'
+      - name: 'icon'
+        type: 'select'
+        default: 'none'
+        options:
+          values: ['none', 'document', 'email', 'check', 'warning']
+      - name: 'image'
+        component: 'page-image'
+      - name: 'link'
+        component: 'page-button'
+      - {
+          'name': 'body',
+          'type': 'text',
+          'description': 'Optional formatted Markdown body; replaces the plain description when provided. No HTML.',
+        }
+      - {
+          'name': 'tone',
+          'type': 'select',
+          'options': { 'values': ['plain', 'gold', 'cyan', 'white'] },
+        }
+      - { 'name': 'anchor', 'type': 'string', 'description': 'Preserve existing bookmarks.' }
+      - {
+          'name': 'decoration',
+          'type': 'select',
+          'options':
+            {
+              'values':
+                [
+                  'expand-access-to-technology-learning',
+                  'build-a-community-that-inspires',
+                  'open-pathways-from-curiosity-to-career',
+                ],
+            },
+        }
+      - {
+          'name': 'symbol',
+          'type': 'string',
+          'description': 'Optional short decorative symbol, such as an emoji.',
+        }
+
+  page-information-entry:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'label'
+        type: 'string'
+        required: true
+      - name: 'description'
+        type: 'text'
+        required: false
+      - name: 'icon'
+        type: 'select'
+        default: 'none'
+        options:
+          values: ['none', 'document', 'email', 'check', 'warning']
+      - name: 'link'
+        component: 'page-button'
+      - { 'name': 'email', 'type': 'string' }
+      - { 'name': 'addressLines', 'type': 'string', 'list': true }
+      - {
+          'name': 'percentage',
+          'type': 'number',
+          'options': { 'min': 0, 'max': 100 },
+          'description': 'For percentage lists, set the description to this value followed by %.',
+        }
+
+  page-table-block:
+    type: object
+    fields:
+      - name: id
+        component: page-permanent-id
+      - name: visible
+        component: content-visible
+      - name: heading
+        type: string
+      - name: anchor
+        type: string
+        description: 'Preserve existing section links when editing a heading.'
+      - name: caption
+        type: string
+      - name: accessibleLabel
+        type: string
+        description: 'Describe the table when it has no visible heading or caption.'
+      - name: presentation
+        type: select
+        default: prose
+        options:
+          values: [prose, comparison]
+      - name: showColumnHeadings
+        type: boolean
+        default: true
+        required: true
+      - name: firstColumnIsRowHeader
+        type: boolean
+        default: false
+        required: true
+      - name: columns
+        type: object
+        list: true
+        required: true
+        fields:
+          - name: id
+            component: page-permanent-id
+          - name: label
+            type: string
+            description: 'Required when column headings are displayed.'
+      - name: rows
+        type: object
+        list: true
+        default: []
+        fields:
+          - name: id
+            component: page-permanent-id
+          - name: visible
+            component: content-visible
+          - name: cells
+            type: object
+            list: true
+            required: true
+            description: 'One cell per column. Keep the column identifier when reordering.'
+            fields:
+              - name: columnId
+                type: string
+                required: true
+                description: 'Permanent identifier of the column this cell belongs to.'
+              - name: body
+                type: text
+                description: 'Text, emphasis and links. Empty cells are allowed; HTML is not.'
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  rich-text-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: false
+      - name: headingLevel
+        type: number
+        default: 2
+        options:
+          min: 2
+          max: 6
+        description: '2 for sections, 3–6 for nested subsections. Keep the existing policy hierarchy.'
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'body'
+        type: 'text'
+        required: false
+        description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
+      - name: 'presentation'
+        type: 'select'
+        default: 'prose'
+        options:
+          values:
+            [
+              'prose',
+              'intro',
+              'intro-constrained',
+              'panel',
+              'notice',
+              'announcement',
+              'context',
+              'section',
+              'buttons',
+              'quote',
+            ]
+      - name: 'links'
+        component: 'page-button'
+        list: true
+        default: []
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  call-to-action-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: true
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'description'
+        type: 'text'
+        required: false
+        description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
+      - { name: layout, type: select, default: stacked, options: { values: [stacked, horizontal] } }
+      - { name: afterText, label: Text after buttons, type: text, description: 'Optional Markdown.' }
+      - name: 'buttons'
+        component: 'page-button'
+        list: true
+        default: []
+      - { 'name': 'tone', 'type': 'select', 'options': { 'values': ['gold', 'cyan'] } }
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  card-grid-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: false
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'introduction'
+        type: 'text'
+        required: false
+      - name: 'layout'
+        type: 'select'
+        default: 'panels'
+        options:
+          values: ['panels', 'grouped', 'three', 'stacked', 'links', 'facts', 'notices']
+      - name: 'cards'
+        component: 'page-card'
+        list: true
+        default: []
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  information-list-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: false
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'introduction'
+        type: 'text'
+        required: false
+      - name: 'presentation'
+        type: 'select'
+        default: 'columns'
+        options:
+          values:
+            ['columns', 'facts', 'contacts', 'address', 'percentages', 'opportunities', 'topics', 'bullets']
+      - name: 'entries'
+        component: 'page-information-entry'
+        list: true
+        default: []
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  image-and-text-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: false
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'description'
+        type: 'text'
+        required: false
+        description: 'Markdown paragraphs, bold, emphasis, lists and links. No HTML or embeds. Body subheadings start at ###.'
+      - name: 'image'
+        component: 'page-image'
+        required: false
+      - name: 'placement'
+        type: 'select'
+        default: 'left'
+        options:
+          values: ['left', 'right', 'standalone', 'gallery']
+      - name: 'buttons'
+        component: 'page-button'
+        list: true
+        default: []
+      - {
+          'name': 'imageSize',
+          'type': 'select',
+          'options': { 'values': ['full', 'content', 'portrait', 'flags', 'natural'] },
+        }
+      - {
+          'name': 'images',
+          'type': 'object',
+          'list': true,
+          'fields':
+            [
+              {
+                'name': 'src',
+                'type': 'image',
+                'required': true,
+                'options': { 'media': 'images' },
+              },
+              { 'name': 'alt', 'type': 'string', 'required': true },
+              { 'name': 'caption', 'type': 'text' },
+            ],
+          'description': 'Gallery images in display order. Each image needs alternative text.',
+        }
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  payment-links-block:
+    type: 'object'
+    fields:
+      - name: 'id'
+        component: 'page-permanent-id'
+      - name: 'visible'
+        component: 'content-visible'
+      - name: 'heading'
+        type: 'string'
+        required: true
+      - name: 'anchor'
+        type: 'string'
+        required: false
+        description: 'Optional stable link anchor. Leave blank to use the permanent identifier.'
+      - name: 'description'
+        type: 'text'
+        required: false
+      - name: 'paymentGroup'
+        type: 'select'
+        default: 'pnsqc-donations'
+        options:
+          values: ['pnsqc-donations', 'innovation-day-donations']
+      - name: 'explanation'
+        type: 'text'
+        required: true
+      - {
+          'name': 'headingLevel',
+          'type': 'number',
+          'options': { 'min': 2, 'max': 6 },
+          'description': 'Optional heading level; defaults to 2.',
+        }
+      - { 'name': 'headingTone', 'type': 'select', 'options': { 'values': ['gold', 'white'] } }
+      - {
+          'name': 'paired',
+          'type': 'boolean',
+          'description': 'Pair consecutive blocks on wider screens.',
+        }
+      - {
+          'name': 'section',
+          'type': 'number',
+          'options': { 'min': 1 },
+          'description': 'For sectioned pages, consecutive blocks with the same number share a section. Preserve existing grouping.',
+        }
+      - {
+          'name': 'surface',
+          'type': 'select',
+          'options': { 'values': ['plain', 'blue', 'gradient-in', 'gradient-out'] },
+        }
+      - {
+          'name': 'sectionSpacing',
+          'type': 'select',
+          'options': { 'values': ['compact', 'normal', 'large'] },
+        }
+      - { 'name': 'spaceBefore', 'type': 'select', 'options': { 'values': ['compact', 'section'] } }
+      - {
+          'name': 'linkTargets',
+          'type': 'object',
+          'list': true,
+          'description': 'Optional new-tab behavior for matching Markdown links.',
+          'fields':
+            [
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }
+
+  page-header:
+    type: object
+    fields:
+      - {
+          'name': 'style',
+          'type': 'select',
+          'options': { 'values': ['split-logo', 'centered', 'plain', 'photo', 'campaign'] },
+          'required': true,
+        }
+      - { 'name': 'eyebrow', 'type': 'string' }
+      - { 'name': 'subtitle', 'type': 'string' }
+      - {
+          'name': 'description',
+          'type': 'text',
+          'description': 'Markdown paragraphs, emphasis and links. No HTML.',
+        }
+      - { 'name': 'image', 'component': 'page-image' }
+      - {
+          'name': 'titlePrefix',
+          'type': 'string',
+          'description': 'Optional first part of the page title; must match its beginning exactly.',
+        }
+      - { 'name': 'details', 'type': 'string', 'list': true }
+      - {
+          'name': 'buttons',
+          'type': 'object',
+          'list': true,
+          'fields':
+            [
+              { 'name': 'label', 'type': 'string', 'required': true },
+              { 'name': 'url', 'type': 'string', 'required': true },
+              { 'name': 'newTab', 'type': 'boolean', 'required': true, 'default': false },
+            ],
+        }

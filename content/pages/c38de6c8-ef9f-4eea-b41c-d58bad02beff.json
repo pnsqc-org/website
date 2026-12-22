@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "c38de6c8-ef9f-4eea-b41c-d58bad02beff",
+  "title": "Document Retention Policy",
+  "path": "/about/governance/document-retention-policy/",
+  "status": "published",
+  "presentation": "document",
+  "seo": {
+    "title": "Document Retention Policy - Governance - About - PNSQC",
+    "description": "PNSQC's standards for managing, retaining, and disposing of organizational records in compliance with legal requirements.",
+    "image": "/images/events/conference/2025/group_photo.jpg",
+    "imageAlt": "PNSQC attendees gathered together at the 2025 Pacific Northwest Software Quality Conference."
+  },
+  "breadcrumbs": [
+    {
+      "label": "About PNSQC",
+      "url": "/about/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "c037baef-f0ef-489e-8e2d-34d3374355c7",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "body": "Version 2 - March 9, 2022\n\n***PNSQC Secretary Note**: This version was approved by the Board of PNSQC on March 9, 2022. Relative to Version 1, Version 2 changes document retention period of certain documents to seven years.*\n\nThis policy sets out the Pacific Northwest Software Quality Conference record retention policy. It specifies which records to keep and length of time to keep specific records to minimize expense by not keeping unnecessary records.\n\nGenerally, PNSQC keeps records as needed to:\n\n\n\n- Provide information and data needed for operations.\n- Comply with requests of internal or external auditors.\n- Comply with federal, state, and local laws.\n- Comply with tax or other regulations of administrative bodies.\n\nKeep only final copies to avoid confusion with drafts. Do not keep working copies in archival storage to reduce expenses."
+    },
+    {
+      "id": "ef843832-d280-4f8c-8496-00df048819e6",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "DEFINITIONS",
+      "headingLevel": 2,
+      "body": "- **Leaders:** Directors and committee chairpersons of PNSQC and contractors under the direction of PNSQC.\n- **President:** President of the board of directors of PNSQC."
+    },
+    {
+      "id": "524d0c4a-d4b7-40c0-b6aa-30d1a22bfe5d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "GENERAL PROCEDURES",
+      "headingLevel": 2,
+      "body": "The President shall:\n\n\n\n- Be accountable for storage and preservation of records listed herein, whether written or electronic or in other forms.\n- Maintain an index generally showing what records exist and which records have been destroyed. This index shall include by reference the index of electronic records.\n- Set retention periods for records not covered by this policy.\n- Obtain legal counsel if he or she has questions.\n\nRefer questions regarding retention periods for specific records to the President."
+    },
+    {
+      "id": "912c1f69-9280-40bf-b60b-c86c569c393d",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Record of Destruction",
+      "headingLevel": 3,
+      "body": "The President keeps a permanent record of the archival records destroyed and the method of disposition. When archival records are destroyed, the destruction will be reported to the President."
+    },
+    {
+      "id": "47fadc2f-e31f-44eb-9bd6-e58f5a4747b2",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Identification of Records",
+      "headingLevel": 3,
+      "body": "Each record shall have a unique identifier that, at a minimum, states the document name, version, and date of the last change, for example \"PNSQC Conflict of Interest Policy, V0.93, 5/23/2007.\""
+    },
+    {
+      "id": "036a8ac0-c14c-4fa8-acd5-47c00950692f",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Responsibilities",
+      "headingLevel": 3,
+      "body": "The Secretary is responsible for maintenance throughout the year of the following records:\n\n\n\n- Minutes of board meetings, annual meetings, and other meetings as directed by the President.\n- Votes as recorded in real or virtual meetings.\n- Bylaws.\n- Articles of Incorporation.\n- Proceedings of conferences.\n- Signed Conflict of Interest Disclosure statements.\n\nThe Treasurer is responsible for maintenance throughout the year of financial records.\n\nThe President is responsible for vendor contracts, formal complaints made by members, and background checks, if any.\n\nLeaders keep documents and backups on their own during the year and transfer them annually to independent archival storage."
+    },
+    {
+      "id": "1c258726-e25c-4dda-924c-e8f8ddd60a8e",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "Legal Interruption of Normal Operations",
+      "headingLevel": 3,
+      "body": "On occasion, the President may issue instructions to Leaders to retain specific records required for legal actions or proceedings. When such instructions are issued, the records shall be held until specific authorization is granted for their destruction. In addition, whenever it is known that there are pending controversies, claims, or disputes, the pertinent records shall be held until specific authorization is granted for their destruction. The President, with assistance of the Operations and Infrastructure chair, shall form a procedure for notifying all Leaders with dispatch if certain categories of documents are exempted from destruction by events such as pending, threatened, or reasonably foreseeable, litigation."
+    },
+    {
+      "id": "edfa8738-62a4-4fbe-a734-e4320f2f7a9c",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "RECORD RETENTION TIME PERIODS",
+      "headingLevel": 2,
+      "body": "Records are kept in either electronic or paper form and stored in the specified location as approved by the President and Operations and Infrastructure chair.\n\n\n\n- Keep plans, strategies, minutes of meetings of other committees or groups for a period of three years.\n- Maintain an ongoing record of all \"meeting of directors\" as defined in the bylaws.\n- File approved annual budget with the board minutes.\n- Keep 1099s, vendor invoices, and reports of audited invoices for seven years or after completion of an IRS audit, whichever is later.\n- Retained for seven years: Voucher copies or checks, approved travel expense records, bank statements of all accounts, record of voided checks, record of charge and bad checks returned from the bank, bank reconciliations, check requests, cash advances.\n- Keep internal audit papers for six years. This is in line with the standard seven-year requirement minus the year after in which the audit occurs.\n- Keep formal complaints and background checks for seven years.\n- Keep agreements, contracts, leases, permits, and insurance policies six years after expiration or termination of the agreement, whichever is later. One copy of each regulatory filing shall be kept as long as it is valid.\n\nMaintain the following seven years:\n\n\n\n- General ledgers.\n- Disbursements books.\n- Check support.\n- Annual reports, both financial statements and reports.\n\nAny financial records as required by the IRS shall be kept for the period specified by the IRS."
+    },
+    {
+      "id": "6b8937bc-ce9a-44c4-b68c-7b4bb31d7535",
+      "visible": true,
+      "type": "rich-text",
+      "presentation": "prose",
+      "heading": "LEGAL CLAIMS AGAINST PNSQC",
+      "headingLevel": 2,
+      "body": "Refer claims or threats of claims against the Pacific Northwest Software Quality Conference to the President. The President shall maintain these records for a period of time determined by the applicable statutes of limitation."
+    }
+  ],
+  "returnLink": {
+    "label": "Back to About PNSQC",
+    "url": "/about/"
+  },
+  "category": "Governance"
+}

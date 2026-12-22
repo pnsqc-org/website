@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "id": "3a6d95f3-0d54-42d7-979e-f6d461dbd8f6",
+    "visible": true,
+    "logo": "/images/brand/pnsqc-logo.jpg",
+    "logoAlt": "PNSQC — Pacific Northwest Software Quality Conference",
+    "logoUrl": "/",
+    "mission": "Enabling Quality Through Community. A 501(c)(3) nonprofit conference run entirely by volunteers: built by practitioners, for practitioners."
+  },
+  "conference": {
+    "id": "6bd0dcfc-5be5-4e8c-9c61-1beab3f7ce45",
+    "visible": true,
+    "headingSuffix": "Conference",
+    "links": [
+      {
+        "id": "08fe2270-b860-4334-be50-26fce175449b",
+        "label": "Keynotes & Invited Speakers",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000007"
+      },
+      {
+        "id": "08f7c1e6-f77e-482d-b7d2-8dd85f2ceb76",
+        "label": "Workshops",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000008"
+      },
+      {
+        "id": "06578acc-1c14-4f18-8449-9243dc1bf7f0",
+        "label": "Track Descriptions",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000010"
+      }
+    ]
+  },
+  "involved": {
+    "id": "6f467628-5637-44b4-8126-f3ca695d058b",
+    "visible": true,
+    "heading": "Get Involved",
+    "links": [
+      {
+        "id": "bb7be365-1278-41e6-bd85-fbfe378aec39",
+        "label": "Submit a Poster Paper",
+        "url": "{conference.posterUrl}",
+        "visible": true,
+        "newTab": false,
+        "condition": "poster-open",
+        "destination": "custom"
+      },
+      {
+        "id": "73533b7a-cbc1-43b1-b0d8-befe6ba184ef",
+        "label": "Volunteer",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000018"
+      },
+      {
+        "id": "0a5cdd8f-7106-4987-a976-0130ad3eb078",
+        "label": "Become a Sponsor",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000019"
+      }
+    ]
+  },
+  "about": {
+    "id": "53a71700-2d09-4edf-a8de-481bc01b9160",
+    "visible": true,
+    "heading": "About",
+    "links": [
+      {
+        "id": "01be118a-76b8-4d24-8b92-d0ddf16c8eb4",
+        "label": "About PNSQC",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000030"
+      },
+      {
+        "id": "7c5f7b11-b954-494d-992d-5b610998dcd7",
+        "label": "Board & Organization",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000031"
+      },
+      {
+        "id": "f1a3aafa-7afb-415e-81ae-0b035458d687",
+        "label": "Contact PNSQC",
+        "url": "",
+        "visible": true,
+        "newTab": false,
+        "condition": "always",
+        "destination": "8cbf0000-0000-4000-8000-000000000042"
+      }
+    ]
+  },
+  "social": {
+    "id": "6260e2c0-39c0-4850-9492-3aa63cfa6e27",
+    "visible": true,
+    "label": "Follow PNSQC",
+    "links": [
+      {
+        "id": "81d3c331-f5a1-45d6-bd85-9e2e7c0b118c",
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/company/pacific-northwest-software-quality-conference",
+        "visible": true,
+        "newTab": false,
+        "accessibleLabel": "LinkedIn"
+      },
+      {
+        "id": "d27aae14-ed19-4ee7-9696-b7245037bcd2",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@PNSQC",
+        "visible": true,
+        "newTab": false,
+        "accessibleLabel": "YouTube"
+      },
+      {
+        "id": "d4a94b09-35c6-4ffd-9eac-ac50c70dc9b2",
+        "platform": "meetup",
+        "label": "Meetup",
+        "url": "https://www.meetup.com/pnw-software-quality-professionals-pnsqc/",
+        "visible": true,
+        "newTab": false,
+        "accessibleLabel": "Meetup"
+      },
+      {
+        "id": "a7b99ca5-4e0a-4be9-9ce7-2cf8656ef351",
+        "platform": "slack",
+        "label": "Slack",
+        "url": "https://join.slack.com/t/pnsqc/shared_invite/zt-3qa2mbvwy-BYqF1~0UVg9vg3O2Q6qrmw",
+        "visible": true,
+        "newTab": false,
+        "accessibleLabel": "Slack"
+      },
+      {
+        "id": "2ce61ea0-8eb4-48df-b801-bc62bef1a806",
+        "platform": "substack",
+        "label": "PNSQC Newsletter on Substack",
+        "url": "https://newsletter.pnsqc.org",
+        "visible": true,
+        "newTab": false,
+        "accessibleLabel": "PNSQC Newsletter on Substack"
+      }
+    ]
+  },
+  "newsletter": {
+    "id": "3753dcf9-ffab-4828-a1eb-276ddae86156",
+    "visible": true,
+    "provider": "substack",
+    "publicationUrl": "https://newsletter.pnsqc.org",
+    "heading": "Stay in the Loop",
+    "description": "Get updates on upcoming events, call for proposals, and community news.\nNo spam—just quality content.",
+    "emailLabel": "Email address",
+    "placeholder": "you@example.com",
+    "buttonLabel": "Subscribe",
+    "attribution": "Powered by Substack",
+    "successMessage": "Thanks! If you’re a new subscriber, check your email to confirm.",
+    "failureMessage": "Network error — please try again."
+  },
+  "copyright": {
+    "id": "ff89850a-60e4-47a5-b42e-a0fe1c104aac",
+    "visible": true,
+    "year": 2026,
+    "organization": "Pacific NW Software Quality Conference",
+    "rights": "All rights reserved."
+  }
+}

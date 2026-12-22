@@ -460,7 +460,30 @@
   const init = () => {
     createDescriptionModalController();
     const carousels = Array.from(document.querySelectorAll('[data-carousel="recent-events"]'));
-    for (const carousel of carousels) initCarousel(carousel);
+    for (const carousel of carousels) {
+      const track = carousel.querySelector('[data-event-feed]');
+      if (!track) {
+        initCarousel(carousel);
+        continue;
+      }
+      // The homepage is rewritten at the edge. Other routes request the same rendered cards.
+      fetch('/api/recent-events', { redirect: 'error' })
+        .then(async (response) => {
+          if (!response.ok || !response.headers.get('content-type')?.includes('text/html'))
+            throw new Error('Event feed unavailable');
+          const fragment = document.createElement('template');
+          fragment.innerHTML = await response.text();
+          if (!fragment.content.querySelector('[data-carousel-slide]'))
+            throw new Error('Missing cards');
+          track.replaceChildren(fragment.content);
+          track.dataset.recentEventsState = 'ready';
+          initCarousel(carousel);
+        })
+        .catch(() => {
+          track.dataset.recentEventsState = 'error';
+          track.textContent = 'Recent events are temporarily unavailable.';
+        });
+    }
   };
 
   init();

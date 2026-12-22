@@ -286,6 +286,16 @@
           "style": "gold",
           "children": [
             {
+              "id": "9e2d4873-030f-40ec-a733-13f1e4c8246d",
+              "label": "2026",
+              "type": "link",
+              "href": "/archive/2026/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
+            },
+            {
               "id": "8cbf0000-0000-4000-8000-000000000028",
               "label": "2025",
               "type": "link",

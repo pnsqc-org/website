@@ -2,6 +2,7 @@ import { test, expect, vi } from 'vitest';
 import { join } from 'node:path';
 import fs from 'node:fs';
 import { loadEdition, validateEdition, checkedHtml } from '../../scripts/conference-archive.mjs';
+import { applyEditorialChanges, publicRecords } from '../../scripts/archive-editorial.mjs';
 import { importYear } from '../../scripts/import-conference-archive.mjs';
 import program from '../../src/js/program-data.js';
 
@@ -15,9 +16,14 @@ const source = {
     .map((file) => read(join(dir, 'bios', file))),
   presentations: fs
     .readdirSync('content/2026', { withFileTypes: true })
-    .filter((x) => x.isDirectory())
-    .map((x) => read(join('content/2026', x.name, 'about.json'))),
+    .filter((x) => x.isDirectory() || x.name.endsWith('.json'))
+    .map((x) =>
+      read(
+        x.isDirectory() ? join('content/2026', x.name, 'about.json') : join('content/2026', x.name),
+      ),
+    ),
 };
+applyEditorialChanges(source.edition, source.speakers, source.presentations);
 const load = () => loadEdition('content', '2026', 'src');
 const validate = (x) => validateEdition(x, '2026', 'src');
 
@@ -28,11 +34,13 @@ test('edition builds deterministically offline and survives the archive loader',
     expect(JSON.stringify(load())).toBe(JSON.stringify(payload));
     expect(fetch).not.toHaveBeenCalled();
     const result = program.normalizeProgramPayload(payload, { year: '2026' });
-    expect(result.schedule).toEqual(source.edition.schedule);
+    const copy = structuredClone(source);
+    const published = publicRecords(copy.edition, copy.speakers, copy.presentations);
+    expect(result.schedule).toEqual(copy.edition.schedule);
     expect(result.sponsors).toEqual(source.edition.sponsors);
-    expect(result.speakers).toHaveLength(source.speakers.length);
-    expect(result.presentations).toHaveLength(source.presentations.length);
-    for (const t of source.presentations) {
+    expect(result.speakers).toHaveLength(published.speakers.length);
+    expect(result.presentations).toHaveLength(published.presentations.length);
+    for (const t of published.presentations) {
       const record = result.presentationBySlug.get(t.slug);
       expect(record.speakerSlugs).toEqual(t.speakerSlugs);
       expect(record.presenterSpeakerSlugs).toEqual(t.presenterSpeakerSlugs);

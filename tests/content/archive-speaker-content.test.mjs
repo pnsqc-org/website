@@ -69,12 +69,16 @@ function isHttpUrl(value) {
   }
 }
 
-test('archive source content uses only about.json files', () => {
+test('archive source files use about.json or edition collection filenames', () => {
   // Track collections have their own UUID-file schema and validation tests.
   const archiveRoots = listDirs(CONTENT).filter((name) => name === 'bios' || /^\d{4}$/.test(name));
   const unexpectedFiles = archiveRoots
     .flatMap((name) => listFiles(join(CONTENT, name)))
-    .filter((filePath) => path.basename(filePath) !== 'about.json')
+    .filter((filePath) => {
+       const [year,file,...nested]=path.relative(CONTENT,filePath).split(path.sep);
+       if(!nested.length && /^\d{4}$/.test(year) && existsSync(path.join(CONTENT,'editions',year,'about.json')) && /^[a-z0-9-]+\.json$/.test(file))return false;
+       return path.basename(filePath)!=='about.json'
+    })
     .map(relativePath);
 
   assert.deepEqual(unexpectedFiles, []);

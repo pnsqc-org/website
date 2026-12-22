@@ -1,5 +1,31 @@
 # PNSQC volunteer content editing
 
+## Editing the 2026 conference archive
+
+Open **Archive → Speakers By Year → 2026** on a desktop or phone to review the results. The menu supports three levels. The year opens a landing page with links to the schedule, keynotes and invited speakers, workshops and paper presenters. The 2025 link remains alongside 2026.
+
+Use **Website Pages** to find `/archive/2026/` or any of its four directory or schedule URLs. Edit the header, introduction, SEO and standard blocks there. The landing page uses a Card Grid with four destinations. Keep those paths stable. Update incoming links before unpublishing a page. The structured program is generated separately.
+
+### Correct a person or presentation
+
+1. Open **Archive - 2026 speakers and authors**. Search by name. Correct the full name, professional title, affiliation or biography as they were in 2026. Choose a local photograph from Images. For a replacement, upload a new file under `images/archive/2026/speakers/`. Clearing a photo removes the reference only. Never overwrite a shared photo.
+2. Open **Archive - 2026 presentations and workshops**. Search by title. Correct the title, type, abstract and objectives. HTML fields support plain text, paragraphs, lists, emphasis and safe links. Leave unknown details blank. Keep combined biographies with the submission until individual attribution has been confirmed.
+3. Select **All authors and speakers in credit order** first. Select the people who actually spoke under **Presenters from the list above**. Coauthors belong only in the first list unless they also presented. These choices control directory membership and credits. Check the presentation and profile links after saving.
+4. Add a published paper, slides or recording only when a destination exists. Use a complete HTTPS URL or an existing local path under `/docs/`. Leave unavailable resources blank.
+5. Set **Directory order** to move a record within its group. Smaller numbers come first. Leaving it blank keeps normal sorting. Use **Show in archive** to hide or restore a person, presentation or session. A hidden session also hides talks that only appear in that session. Review surrounding prose for mentions of a hidden person. Visibility does not remove media files.
+
+### Add missing historical content
+
+Create the person first, then create a presentation in the same year. Enter a unique permanent lowercase slug such as `quality-in-practice`. Use letters, digits and single hyphens. The slug must keep matching the saved path. Never change an existing slug to correct a display name or title.
+
+Choose the presentation type, then add the appropriate people and presenters. For papers, copy the numeric track ID from **Archive - 2026 conference and schedule**. For a new talk, enter an existing session ID to include it in the schedule, or leave the ID blank for a directory-only addition. Imported talks retain their original session links. Use workshop sessions for workshops. Save and check the year page and corresponding detail links.
+
+### Correct the schedule
+
+In **Archive - 2026 conference and schedule**, open the relevant day and session. Edit the room, description or local times using 24-hour HH:MM values. Enter dates as YYYY-MM-DD and use the named conference time zone, normally `America/Los_Angeles`. Concurrent sessions may share times. Keep imported identifiers intact. Use order fields for items within a session.
+
+Renaming and deleting collection records are disabled. A build also rejects dangling references. Hide records for reversible corrections. For permanent removal, first resolve references and have the website team review the source change. Historical edits use local files and do not update MeetingHand, active conference settings or shared biographies.
+
 ## Website Pages
 
 Choose **Website Pages** to edit About, Contact, governance policies, Become a Sponsor,

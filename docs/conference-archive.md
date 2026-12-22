@@ -28,9 +28,11 @@ The 2026 import is already complete. The importer checks the manifest and SHA-25
 
 The build chooses the edition loader when an edition record exists. Legacy years such as 2025 continue using shared `content/bios/<slug>/about.json` records. An imported edition never looks up current profile values. Earlier presentation references are checked separately and never added to the current year's program.
 
-In Pages CMS, use the three **Historical archives - 2026** entries. Edit public text, local media paths, schedule details and sponsor information there. Preserve the historical slugs and IDs. For a replacement photograph, add a new file under the edition folder and update its path. Do not replace a shared file in place. Keep historical link changes under code review. CMS merge mode preserves other record fields.
+In Pages CMS, use the three **Archive - 2026** entries. Edit public text, local media paths, schedule details and sponsor information there. Preserve the historical slugs and IDs. For a replacement photograph, add a new file under the edition folder and update its path. Do not replace a shared file in place. Keep historical link changes under code review. CMS merge mode preserves other record fields.
 
 HTML fields retain the approved capture markup. Use paragraphs, lists, emphasis and ordinary HTTP or HTTPS links. Active markup, arbitrary attributes, credentials, unknown media paths and unpublished records fail validation. A blank optional biography or photo is allowed. The original submission biography is maintained separately from each individual profile.
+
+New CMS presentations use `content/<year>/<slug>.json` alongside imported folders. New people use the existing edition bios directory. The file or folder name must match the slug. For local records, the build derives permanent IDs from that slug. It validates hidden records before excluding them from public resources. CMS author and presenter selections determine published credits. Original submission author IDs remain attached to matching people. See the [volunteer guide](pages-cms-volunteer-guide.md).
 
 ## Relationships and output
 

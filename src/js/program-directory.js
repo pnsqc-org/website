@@ -18,8 +18,11 @@
     }) ||
     root.getAttribute('data-program-fallback-avatar') ||
     '/images/brand/pnsqc-logo.jpg';
+  const archiveYear = data.isEditionRoute?.(route) ? route.year : '';
+  let loadedProgram;
   const renderer = window.PNSQCProgramRenderer.createRenderer({
     fallbackAvatar,
+    archiveYear,
     bioFallbackText: route.source === 'archive' ? 'No bio was provided.' : undefined,
   });
   const statusEl = root.querySelector('[data-program-status]');
@@ -80,13 +83,14 @@
   });
 
   const shouldUsePresentationModalForSpeaker = (speaker) =>
-    route.source === 'conference' &&
+    (archiveYear || route.source === 'conference') &&
     config.slug === 'paper-presenters' &&
     data.asArray(speaker?.presentations).length === 1;
 
   const getSpeakerPresentationDetail = (speaker) => {
     const presentation = data.asArray(speaker?.presentations)[0] || null;
     if (!presentation) return null;
+    if (archiveYear) return loadedProgram.presentationBySlug.get(presentation.slug);
     const speakerSummary = getSpeakerSummary(speaker);
     return {
       ...presentation,
@@ -337,7 +341,26 @@
     templateRoot.replaceChildren();
     modalRecords.clear();
 
-    const selectedItems = data.selectProgramItems(program, config);
+    const search = root.querySelector('[data-archive-search]');
+    const query = search?.value.trim().toLowerCase();
+    const selectedItems = data
+      .selectProgramItems(program, config)
+      .filter(
+        (item) =>
+          !query ||
+          [item, ...data.asArray(item.presentations), ...data.asArray(item.speakers)].some(
+            (record) =>
+              [record.title, record.name, record.topic, record.organization, record.abstract].some(
+                (value) => value?.toLowerCase().includes(query),
+              ),
+          ),
+      );
+    if (search)
+      setStatus(
+        selectedItems.length
+          ? selectedItems.length + (selectedItems.length === 1 ? ' result' : ' results')
+          : 'No matching archived entries.',
+      );
     const sectionViews = new Map();
 
     data.asArray(config.sections).forEach((sectionConfig) => {
@@ -359,6 +382,7 @@
 
     sectionViews.forEach((sectionView) => {
       sectionView.empty.hidden = sectionView.count > 0;
+      if (search) sectionView.section.hidden = !sectionView.count;
     });
   };
 
@@ -371,10 +395,15 @@
         fallbackAvatar,
         categorySlug: route.category,
       });
-      renderProgram(program);
+      loadedProgram = program;
       setStatus('');
+      renderProgram(program);
+      root
+        .querySelector('[data-archive-search]')
+        ?.addEventListener('input', () => renderProgram(program));
     } catch {
       setStatus(config.errorText);
+      if (archiveYear) return;
       if (sectionsEl) {
         sectionsEl.replaceChildren();
         data.asArray(config.sections).forEach((sectionConfig) => {

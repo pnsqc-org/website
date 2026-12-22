@@ -1,3 +1,4 @@
+import { applyEditorialChanges, publicRecords } from './archive-editorial.mjs';
 import fs from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -70,7 +71,7 @@ export function validateEdition(
     assert(/^\d{4}-\d{2}-\d{2}(?:T00:00:00(?:\.0+)?Z?)?$/.test(stamp), 'Invalid conference date');
   const ids = index([...speakers, ...presentations]);
   const allItems = e.schedule.flatMap((d) => d.sessions.flatMap((s) => s.items));
-  index(presentations.map((t) => ({ id: t.source.presentationId })));
+  index(presentations.filter((t) => !t.source.local).map((t) => ({ id: t.source.presentationId })));
   index(speakers.filter((s) => s.source.id != null).map((s) => s.source));
   index(presentations.flatMap((t) => t.source.scheduleItemIds.map((id) => ({ id }))));
   const linked = new Set();
@@ -127,7 +128,7 @@ export function validateEdition(
         assert(
           t &&
             t.source.scheduleItemIds.includes(i.id) &&
-            (!i.speakerSlug || t.speakerSlugs.includes(i.speakerSlug)),
+            (!i.speakerSlug || people.has(i.speakerSlug)),
           'Invalid schedule link ' + i.id,
         );
         if (i.type === 'submission')
@@ -136,6 +137,7 @@ export function validateEdition(
               Number(t.submissionId) === i.presentationId,
             'Submission mismatch ' + i.id,
           );
+        else if (i.type === 'local') assert(t.source.local, 'Invalid local schedule item');
         else
           assert(
             i.presentationId === i.event_speaker_presentation_id,
@@ -180,15 +182,16 @@ export function validateEdition(
   );
   for (const t of presentations) {
     assert(
-      t.source.scheduleItemIds.some(
-        (id) => itemById.get(String(id))?.presentationId === t.source.presentationId,
-      ),
+      t.source.local ||
+        t.source.scheduleItemIds.some(
+          (id) => itemById.get(String(id))?.presentationId === t.source.presentationId,
+        ),
       'Missing historical presentation ID',
     );
     assert(
       t.source.scheduleItemIds.every((id) => linked.has(id)) &&
         t.title?.trim() &&
-        slots.has(t.slug),
+        (slots.has(t.slug) || t.source.local),
       'Invalid presentation ' + t.slug,
     );
     assert(
@@ -197,6 +200,11 @@ export function validateEdition(
       'Invalid speaker relationship ' + t.slug,
     );
     assert(new Set(t.speakerSlugs).size === t.speakerSlugs.length, 'Duplicate speaker link');
+    for (const url of [t.paperUrl, t.slidesUrl, t.recordingUrl])
+      if (url) {
+        if (url.startsWith('/docs/')) validateUrl(url, 'Archived document', { srcDir: src });
+        else link(url);
+      }
     if (t.trackId != null) assert(tracks.has(String(t.trackId)), 'Missing track');
     if (t.submissionId) {
       assert(
@@ -232,7 +240,9 @@ export function validateEdition(
       ),
       'Private archive field ' + k,
     );
-    if (['publish', 'published', 'visible'].includes(k)) assert(v === true, 'Unpublished record');
+    if (k === 'visible') assert(typeof v === 'boolean', 'Invalid visibility');
+    if (k === 'displayOrder' && v != null) assert(Number.isFinite(v), 'Invalid directory order');
+    if (['publish', 'published'].includes(k)) assert(v === true, 'Unpublished record');
     if (k === 'status') assert(v === 'accepted', 'Unpublished submission');
     if (typeof v === 'string') {
       if (['website', 'linkedin', 'homepage', 'twitter', 'facebook', 'youtube'].includes(k) && v)
@@ -249,7 +259,7 @@ export function loadEdition(content, year, src) {
   const root = join(content, 'editions', year),
     dir = join(content, year);
   const edition = read(join(root, 'about.json'));
-  const speakers = fs
+  const people = fs
     .readdirSync(join(root, 'bios'))
     .filter((x) => x.endsWith('.json'))
     .sort()
@@ -258,23 +268,26 @@ export function loadEdition(content, year, src) {
       assert.equal(s.slug + '.json', file);
       return s;
     });
-  const presentations = fs
+  const talks = fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter((x) => x.isDirectory())
-    .map((x) => x.name)
-    .sort()
-    .map((slug) => {
-      const t = read(join(dir, slug, 'about.json'));
-      assert.equal(t.slug, slug);
+    .filter((x) => x.isDirectory() || x.name.endsWith('.json'))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((x) => {
+      const slug = x.isDirectory() ? x.name : x.name.slice(0, -5);
+      const t = read(x.isDirectory() ? join(dir, slug, 'about.json') : join(dir, x.name));
+      assert.equal(t.slug, slug, 'Permanent presentation slug must match path');
+      if (x.isDirectory()) assert(t.id && t.source?.presentationId, 'Missing imported identity');
       return t;
     });
+  applyEditorialChanges(edition, people, talks);
   const { slots, tracks } = validateEdition(
-    { edition, speakers, presentations },
+    { edition, speakers: people, presentations: talks },
     year,
     src,
     new Map(),
     content,
   );
+  const { speakers, presentations } = publicRecords(edition, people, talks);
   for (const s of speakers) {
     s.presentationRefs = presentations
       .filter((t) => t.speakerSlugs.includes(s.slug))

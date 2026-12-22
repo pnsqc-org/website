@@ -177,6 +177,7 @@
       fallbackAvatar;
     renderer = window.PNSQCProgramRenderer.createRenderer({
       fallbackAvatar,
+      archiveYear: data.isEditionRoute?.(route) ? route.year : '',
       bioFallbackText: route.source === 'archive' ? 'No bio was provided.' : undefined,
     });
   };

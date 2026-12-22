@@ -468,7 +468,7 @@
         .sort((left, right) => (Number(left?.order) || 9999) - (Number(right?.order) || 9999))
         .forEach((item) => {
           const titleKey = TextUtils.normalizeCompareText(item?.presentation?.title);
-          const key = titleKey || `item-${item?.id || grouped.length}`;
+          const key = item?.presentationSlug || titleKey || `item-${item?.id || grouped.length}`;
           if (!groupMap.has(key)) {
             const clone = {
               ...item,
@@ -523,6 +523,7 @@
         eventMeta,
         eventIntro,
         templateRoot,
+        archiveYear,
         year,
         fallbackAvatar,
       }) {
@@ -535,7 +536,9 @@
         this.templateRoot = templateRoot || document.body;
         this.year = String(year || '');
         this.fallbackAvatar = fallbackAvatar || FALLBACK_AVATAR;
+        this.archiveYear = archiveYear;
         this.detailRenderer = rendererModule.createRenderer?.({
+          archiveYear,
           fallbackAvatar: this.fallbackAvatar,
           presentationFallbackText: 'Presentation details are coming soon.',
         });
@@ -586,7 +589,10 @@
       }
 
       isWorkshopDay(dateIso) {
-        return extractDateKey(dateIso) === programData.getWorkshopDate?.(this.year);
+        return (
+          extractDateKey(dateIso) ===
+          (this.program?.conference?.workshopDate || programData.getWorkshopDate?.(this.year))
+        );
       }
 
       formatDayBadgeLabel(index, dateIso) {
@@ -594,6 +600,7 @@
       }
 
       findProgramPresentation(item, dayIso, session) {
+        if (this.archiveYear) return this.program.presentationBySlug.get(item.presentationSlug);
         const titleKey = TextUtils.normalizeCompareText(item?.presentation?.title);
         if (!titleKey) return null;
         const candidates = asArray(this.program?.presentations).filter(
@@ -703,6 +710,7 @@
         this.timezoneToggle.querySelectorAll('[data-timezone-option]').forEach((option) => {
           const mode = option.getAttribute('data-timezone-option');
           const active = mode === this.displayTimeZone;
+          option.setAttribute('aria-pressed', String(active));
           option.className = active
             ? 'rounded-full border border-pnsqc-gold/40 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-pnsqc-gold'
             : 'rounded-full border border-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-pnsqc-slate transition-colors hover:border-white/30 hover:text-white';
@@ -742,7 +750,7 @@
             Dom.el(
               'span',
               'inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-pnsqc-slate',
-              'No schedule days published yet',
+              this.archiveYear ? 'No archived days' : 'No schedule days published yet',
             ),
           );
           return;
@@ -813,6 +821,7 @@
             ? 'session-card glow-gold rounded-xl border border-pnsqc-gold/30 bg-gradient-to-br from-pnsqc-gold/10 via-pnsqc-cyan/10 to-pnsqc-blue/50 px-4 py-4'
             : 'session-card gold-readable-surface rounded-lg border border-white/10 px-4 py-4';
         const card = Dom.el('div', `${cardClass} h-full`);
+        if (this.archiveYear) card.id = 'session-' + session.id;
 
         const timeWrapper = Dom.el(
           'div',
@@ -897,7 +906,7 @@
             dayIso,
             abstractMap,
           });
-          const submissionId = getScheduleItemSubmissionId(item);
+          const submissionId = this.archiveYear ? '' : getScheduleItemSubmissionId(item);
           const submissionLoaded = submissionId && this.submissionDetails.has(submissionId);
           const shouldLazyLoad =
             !!submissionId && !submissionLoaded && presentationNeedsSubmissionDetail(presentation);
@@ -922,6 +931,8 @@
             );
           }
 
+          if (this.archiveYear)
+            row.dataset.archiveItems = item._scheduleItems.map((entry) => entry.id).join(' ');
           const detail = Dom.el('div', 'space-y-1');
           if (isTextItem) {
             detail.appendChild(
@@ -994,7 +1005,13 @@
             'rounded-lg border border-pnsqc-gold/20 bg-pnsqc-blue/10 p-6',
           );
           emptyCard.appendChild(
-            Dom.el('p', 'text-lg text-pnsqc-slate', 'Schedule details are coming soon.'),
+            Dom.el(
+              'p',
+              'text-lg text-pnsqc-slate',
+              this.archiveYear
+                ? 'No schedule entries were archived.'
+                : 'Schedule details are coming soon.',
+            ),
           );
           this.root.appendChild(emptyCard);
           return;
@@ -1033,7 +1050,9 @@
               Dom.el(
                 'div',
                 'rounded-lg border border-white/10 p-4 text-pnsqc-slate',
-                'Sessions for this day are still being assigned.',
+                this.archiveYear
+                  ? 'No sessions were archived for this day.'
+                  : 'Sessions for this day are still being assigned.',
               ),
             );
           }
@@ -1116,6 +1135,7 @@
           timezoneLabel: container?.querySelector('[data-schedule-timezone-label]'),
           eventMeta: container?.querySelector('[data-schedule-event-meta]'),
           eventIntro: container?.querySelector('[data-schedule-event-intro]'),
+          archiveYear: this.source === 'archive' ? this.year : '',
           templateRoot: container?.querySelector('[data-schedule-templates]'),
           year: this.year,
           fallbackAvatar: this.fallbackAvatar,
@@ -1175,6 +1195,7 @@
       }
 
       async loadSubmissionDetails(trigger) {
+        if (this.source !== 'conference') return;
         const submissionId = trigger.getAttribute('data-schedule-submission-id');
         if (!submissionId || trigger.getAttribute('data-schedule-loading') === 'true') return;
         trigger.setAttribute('data-schedule-loading', 'true');
@@ -1258,11 +1279,19 @@
                 fallbackAvatar: this.fallbackAvatar,
               }),
           );
-          this.renderer.render(eventData);
+          this.renderer.render(
+            this.source === 'archive'
+              ? { ...eventData.conference, schedule: eventData.schedule }
+              : eventData,
+          );
+          if (this.source === 'archive' && /^#(?:day|session)-\d+$/.test(window.location.hash))
+            document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
         } catch (error) {
           console.error(error);
           this.renderError(
-            'The live schedule is temporarily unavailable. Please check back shortly.',
+            this.source === 'archive'
+              ? 'The archived schedule could not be loaded.'
+              : 'The live schedule is temporarily unavailable. Please check back shortly.',
           );
         }
       }

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "d78b04b4-fada-43f3-855a-2fd56f86ed2a",
+  "title": "Workshops",
+  "path": "/archive/2026/workshops/",
+  "status": "published",
+  "category": "Conference",
+  "seo": {
+    "title": "Workshops - 2026 - Archive - PNSQC",
+    "description": "Explore the workshops held on October 14, 2026, in Portland, Oregon.",
+    "image": "/images/brand/pnsqc-logo-2026.jpg",
+    "imageAlt": "PNSQC 2026 conference logo"
+  },
+  "header": {
+    "style": "plain",
+    "eyebrow": "PNSQC 2026 Archive",
+    "description": "Explore the workshops held on October 14, 2026, in Portland, Oregon."
+  },
+  "blocks": []
+}

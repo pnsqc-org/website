@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "94202913-ecac-4abc-8c16-7d4c3e786c0f",
+  "title": "Keynotes, Invited Speakers & Special Guests",
+  "path": "/archive/2026/keynotes/",
+  "status": "published",
+  "category": "Conference",
+  "seo": {
+    "title": "Keynotes, Invited Speakers & Special Guests - 2026 - Archive - PNSQC",
+    "description": "Explore the keynote talks, invited presentations, special guests and panels from PNSQC 2026.",
+    "image": "/images/brand/pnsqc-logo-2026.jpg",
+    "imageAlt": "PNSQC 2026 conference logo"
+  },
+  "header": {
+    "style": "plain",
+    "eyebrow": "PNSQC 2026 Archive",
+    "description": "Explore the keynote talks, invited presentations, special guests and panels from PNSQC 2026."
+  },
+  "blocks": []
+}

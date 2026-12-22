@@ -5,3 +5,5 @@
 /conference/:year/presentation /_program-detail/ 200
 /archive/:year/speaker /_program-detail/ 200
 /archive/:year/presentation /_program-detail/ 200
+
+/archive/2026/schedule/ /archive/2026/at-a-glance/ 301

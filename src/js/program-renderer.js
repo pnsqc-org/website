@@ -28,15 +28,43 @@
         ));
 
   function createRenderer({
+    archiveYear,
     fallbackAvatar = '/images/brand/pnsqc-logo.jpg',
     bioFallbackText = 'Bio coming soon.',
     presentationFallbackText = 'Abstract details are coming soon.',
   } = {}) {
+    if (archiveYear) {
+      bioFallbackText = 'No biography was archived.';
+      presentationFallbackText = 'No abstract was archived.';
+    }
     const createEl = (tag, className, text) => {
       const el = document.createElement(tag);
       if (className) el.className = className;
       if (typeof text === 'string') el.textContent = text;
       return el;
+    };
+
+    const archiveLinks = (wrapper, entries) => {
+      if (!archiveYear) return;
+      const nav = createEl('nav', 'flex flex-col items-start gap-3');
+      nav.setAttribute('aria-label', 'Archive details');
+      for (const [type, record] of entries) {
+        if (!record?.slug) continue;
+        const path = '/archive/' + archiveYear + '/' + type;
+        if (
+          window.location.pathname === path &&
+          new URLSearchParams(window.location.search).get('name') === record.slug
+        )
+          continue;
+        const link = createEl(
+          'a',
+          'inline-text-link',
+          type === 'speaker' ? 'Profile: ' + record.name : 'Presentation: ' + record.title,
+        );
+        link.href = path + '?name=' + encodeURIComponent(record.slug);
+        nav.appendChild(link);
+      }
+      if (nav.childElementCount) wrapper.appendChild(nav);
     };
 
     const sanitizeHtmlFragment = (value) => {
@@ -424,6 +452,10 @@
         className: 'rich-content rich-content--compact',
       });
       wrapper.appendChild(bioSection);
+      archiveLinks(wrapper, [
+        ['speaker', speaker],
+        ...eligiblePresentations.map((p) => ['presentation', p]),
+      ]);
 
       return wrapper;
     };
@@ -508,6 +540,21 @@
       });
       wrapper.appendChild(abstractSection);
 
+      if (archiveYear) {
+        const resources = createEl('div', 'flex flex-wrap gap-4');
+        for (const [field, label] of [
+          ['paperUrl', 'Published paper'],
+          ['slidesUrl', 'Slides'],
+          ['recordingUrl', 'Recording'],
+        ]) {
+          const href = presentation[field];
+          if (!href || !/^(?:https?:\/\/|\/docs\/)/i.test(href)) continue;
+          const a = createEl('a', 'inline-text-link', label);
+          a.href = href;
+          resources.appendChild(a);
+        }
+        if (resources.childElementCount) wrapper.appendChild(resources);
+      }
       const objectivesHtml = sanitizeHtmlFragment(getObjectivesHtml(presentation));
       if (objectivesHtml || isLoadingSubmissionDetail) {
         const objectivesSection = createEl('div', 'space-y-2');
@@ -546,7 +593,21 @@
             : createDetailsText(bioFallbackText),
         );
       }
-      wrapper.appendChild(bioSection);
+      if (archiveYear && presentation.submissionBiography && presentation.authors?.length > 1) {
+        const submitted = createEl('div', 'space-y-2');
+        appendSectionHeading(submitted, 'Biography supplied with the submission');
+        submitted.appendChild(
+          createHtmlContent(
+            sanitizeHtmlFragment(presentation.submissionBiography),
+            'rich-content rich-content--compact',
+          ),
+        );
+        wrapper.appendChild(submitted);
+      } else wrapper.appendChild(bioSection);
+      archiveLinks(wrapper, [
+        ['presentation', presentation],
+        ...asArray(presentation.speakers).map((s) => ['speaker', s]),
+      ]);
       return wrapper;
     };
 

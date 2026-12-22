@@ -6,12 +6,13 @@ const sections = {
   'paper-presenters': 'Paper presenters',
 };
 
-export function archiveSection(path) {
+export function archiveSection(path, routes) {
   const match = /^\/archive\/(\d{4})\/([a-z-]+)\/$/.exec(path);
   if (!match || !Object.hasOwn(sections, match[2])) return null;
   const [, year, section] = match;
   const schedule = section === 'at-a-glance';
   const links = Object.entries(sections)
+    .filter(([slug]) => !routes || Object.hasOwn(routes, '/archive/' + year + '/' + slug + '/'))
     .map(([slug, label]) =>
       slug === section
         ? `<span aria-current="page" class="font-semibold text-white">${label}</span>`
@@ -38,7 +39,7 @@ export function archiveSection(path) {
         <input type="search" class="mt-2 w-full rounded-lg border border-pnsqc-slate bg-pnsqc-navy px-4 py-3 text-base text-white" data-archive-search>
       </label>
       <p class="mt-3 text-center text-pnsqc-slate" role="status" data-program-status>Loading program...</p>
-      <div class="mt-10 space-y-16" data-program-sections></div>
+      <div class="mt-10 space-y-16 [overflow-wrap:anywhere] md:max-lg:[&_.grid]:grid-cols-1" data-program-sections></div>
       <div hidden data-program-templates></div>
     </div>`;
   return {

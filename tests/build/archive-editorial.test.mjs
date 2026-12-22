@@ -10,6 +10,15 @@ import data from '../../src/js/program-data.js';
 test('archive landing cards and editorial introduction use Website Pages', () => {
   const records = loadPages().filter((p) => p.path.startsWith('/archive/2026/'));
   const landing = records.find((p) => p.path === '/archive/2026/');
+  const workshops = records.find((p) => p.path.endsWith('/workshops/'));
+  workshops.status = 'unpublished';
+  expect(() => preparePages(records)).toThrow(/workshops/);
+  const draft = preparePages(records.filter((p) => p !== landing)).pages;
+  expect(draft.has('archive/2026/workshops/index.html')).toBe(false);
+  expect(draft.get('archive/2026/keynotes/index.html')).not.toContain(
+    'href="/archive/2026/workshops/"',
+  );
+  workshops.status = 'published';
   landing.header.description = 'Updated historical context.';
   const html = preparePages(records).pages.get('archive/2026/index.html');
   expect(html).toContain(landing.header.description);
@@ -110,6 +119,10 @@ test('historical CMS changes round-trip independently of active records', () => 
     save(extra, { ...workshop, slidesUrl: 'javascript:alert(1)' });
     expect(load).toThrow();
     save(extra, workshop);
+    delete edited.slidesUrl;
+    delete edited.recordingUrl;
+    save(file, edited);
+    expect(load().presentations.find((t) => t.slug === p.slug).slidesUrl).toBeFalsy();
     fs.unlinkSync(newPerson);
     expect(load).toThrow(/speaker relationship/);
     expect(fs.readFileSync('conference.config.json', 'utf8')).toBe(active);

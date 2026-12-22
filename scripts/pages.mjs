@@ -262,7 +262,7 @@ export function preparePages(records = loadPages(), options = {}) {
   return { pages, renderedPages };
 }
 export function renderPage(page, body, context = {}) {
-  const archive = archiveSection(page.path);
+  const archive = archiveSection(page.path, context.renderedPages);
   const scripts = [
     ...new Set([
       ...(archive?.scripts || []),

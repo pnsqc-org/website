@@ -236,16 +236,19 @@ export function normalizeCapture(e, submissions, year) {
   return { edition, presentations, speakers, notes };
 }
 
-export function importYear(year, root = process.cwd()) {
+export function importYear(year, root = process.cwd(), preview = false) {
   assert(/^20\d\d$/.test(year));
   const base = join(root, '.cache/meetinghand', year),
     content = join(root, 'content'),
     src = join(root, 'src');
   const dir = join(content, 'editions', year),
     talks = join(content, year);
-  for (const path of [dir, talks])
-    assert(!fs.existsSync(path), 'Existing archive protected: ' + path);
+  if (!preview)
+    for (const path of [dir, talks])
+      assert(!fs.existsSync(path), 'Existing archive protected: ' + path);
   const manifest = read(join(base, 'manifest.json'));
+  assert.equal(String(manifest.year), year);
+  assert.equal(manifest.slug, 'pnsqc-' + year);
   assert(!manifest.failedSubmissions.length && !manifest.failedAssets.length, 'Incomplete capture');
   function verified(path) {
     const bytes = fs.readFileSync(join(base, 'review', path));
@@ -288,6 +291,7 @@ export function importYear(year, root = process.cwd()) {
     });
   };
   validateEdition(archive, year, src, pending);
+  if (preview) return { archive, pending };
   for (const [path, bytes] of pending) write(path, bytes);
   for (const s of archive.speakers) write(join(dir, 'bios', s.slug + '.json'), s);
   for (const t of archive.presentations) write(join(talks, t.slug, 'about.json'), t);

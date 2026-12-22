@@ -137,6 +137,36 @@ try {
   await open('speaker?name=' + paper.presenterSpeakerSlugs[0]);
   assert((await content.innerText()).includes(paper.title));
   for (const s of program.speakers) if (s.avatar) assert(fs.existsSync('dist' + s.avatar));
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate((value) => localStorage.setItem('theme', value), theme);
+    for (const width of [320, 375, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 880 });
+      for (const slug of [
+        '',
+        'at-a-glance/',
+        'keynotes/',
+        'paper-presenters/',
+        'workshops/',
+        'speaker?name=' + paper.presenterSpeakerSlugs[0],
+        'presentation?name=' + paper.slug,
+      ]) {
+        await open(slug);
+        assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+        await page.evaluate(async () => {
+          for (const img of document.images) {
+            img.loading = 'eager';
+            await img.decode();
+          }
+          for (const a of document.querySelectorAll('main a[href^="#"]')) {
+            if (a.hash && !document.getElementById(decodeURIComponent(a.hash.slice(1))))
+              throw Error(a.href);
+          }
+        });
+        if (slug.includes('?')) await content.waitFor();
+      }
+      console.log(theme, width, 'passed');
+    }
+  }
   for (mode of ['empty', 'missing']) {
     await open('at-a-glance/');
     assert.match(

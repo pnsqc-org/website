@@ -294,6 +294,16 @@
               "external": false,
               "newTab": false,
               "style": "gold"
+            },
+            {
+              "id": "0750a5ee-63ab-4558-a4b7-733de91083ea",
+              "label": "2026",
+              "type": "link",
+              "href": "/archive/2026/paper-presenters/",
+              "visible": true,
+              "external": false,
+              "newTab": false,
+              "style": "gold"
             }
           ]
         },

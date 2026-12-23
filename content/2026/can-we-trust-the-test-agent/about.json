@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5729",
+  "slug": "can-we-trust-the-test-agent",
+  "title": "Can We Trust the Test Agent?",
+  "presentationType": "panel",
+  "categorySlug": "panels",
+  "categoryId": null,
+  "abstract": "<p>This virtual panel of brings together enterprise AI architecture, AI-enabled CI/CD and quality engineering, and security/governance perspectives. It examines how teams can evaluate AI-enabled testing and automation for reliability, safety, security, usefulness, and measurable value. Some of the topics we will cover are:</p>\n<ul>\n<li>&nbsp; &nbsp; What kinds of testing or release decisions can teams responsibly delegate to AI agents today?</li>\n<li>&nbsp; &nbsp; Which decisions should continue to require explicit human judgment and sign-off?</li>\n<li>&nbsp; &nbsp; What evidence makes an AI-generated test, defect analysis, or release recommendation trustworthy?</li>\n<li>&nbsp; &nbsp; How should teams distinguish a useful AI-generated test from one that simply appears plausible?</li>\n<li>&nbsp; &nbsp; What reliability, safety, security, and business-value measures should be used to evaluate a test agent?</li>\n</ul>\n<p><strong>Moderated by: Lakshmi Vidya Peri</strong></p>\n<p>Panelists: TBA</p>",
+  "speakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "presenterSpeakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "source": {
+    "presentationId": 5729,
+    "scheduleItemIds": [
+      11425
+    ]
+  }
+}

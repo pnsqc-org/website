@@ -13,7 +13,7 @@
     },
     {
       "id": "8cbf0000-0000-4000-8000-000000000002",
-      "label": "2026 Conference",
+      "label": "2027 Conference",
       "type": "dropdown",
       "visible": true,
       "external": false,
@@ -56,7 +56,7 @@
               "label": "Schedule",
               "type": "link",
               "href": "/conference/2026/at-a-glance/",
-              "visible": true,
+              "visible": false,
               "external": false,
               "newTab": false,
               "style": "gold"
@@ -66,7 +66,7 @@
               "label": "Keynotes & Invited Speakers",
               "type": "link",
               "href": "/conference/2026/keynotes-invited-speakers/",
-              "visible": true,
+              "visible": false,
               "external": false,
               "newTab": false,
               "style": "gold"
@@ -76,7 +76,7 @@
               "label": "Workshops",
               "type": "link",
               "href": "/conference/2026/workshops/",
-              "visible": true,
+              "visible": false,
               "external": false,
               "newTab": false,
               "style": "gold"
@@ -86,7 +86,7 @@
               "label": "Paper Presenters",
               "type": "link",
               "href": "/conference/2026/paper-presenters/",
-              "visible": true,
+              "visible": false,
               "external": false,
               "newTab": false,
               "style": "gold"
@@ -105,7 +105,7 @@
         },
         {
           "id": "8cbf0000-0000-4000-8000-000000000011",
-          "label": "Speakers",
+          "label": "Be a Speaker",
           "type": "dropdown",
           "visible": true,
           "external": false,
@@ -170,7 +170,7 @@
     },
     {
       "id": "8cbf0000-0000-4000-8000-000000000017",
-      "label": "Get Involved",
+      "label": "Check it out",
       "type": "dropdown",
       "visible": true,
       "external": false,

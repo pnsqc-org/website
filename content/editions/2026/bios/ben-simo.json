@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5617",
+  "slug": "ben-simo",
+  "name": "Ben Simo",
+  "profession": "Principal Product Researcher at Tricentis",
+  "avatar": "/images/archive/2026/speakers/530e55802b04868f6b832021d2d1efd9aa7abea3a3e380867005efbb55fb7166.png",
+  "linkedin": "https://www.linkedin.com/in/qualityfrog/",
+  "bio": "Ben Simo is a context-driven software quality leader with over 30 years of experience dedicated to making software better. He champions a people-centered approach, leveraging automation to accelerate and extend testers' capabilities. Ben applies his automation-empowered, human-focused philosophy to help teams deliver better software that betters people’s lives.\n\nHis extensive background spans diverse roles, including analyst, developer, tester, test manager, product manager, toolsmith, educator, and quality coach. He has applied these skills across multiple industries including healthcare, finance, defense, education, marketing, e-commerce, and cloud infrastructure services. This breadth of hands-on experience has taught Ben to adapt quickly, effectively connect with diverse teams, and solve complex quality challenges.\n\nBen gained recognition for identifying critical issues during the launch of Healthcare.gov, demonstrating his investigative skills and deep commitment to quality. Known for his engaging and approachable style, Ben frequently shares practical insights and real-world experiences to help software professionals deliver meaningful results.\n\n\nCurrently, Ben practices his craft as a Principal Product Researcher at Tricentis, exploring innovative approaches at the intersection of AI and testing. His work focuses on identifying effective strategies for testing AI-driven systems and leveraging AI to empower testers to more effectively and efficiently test their products.",
+  "source": {
+    "id": 5617,
+    "publish": true,
+    "order": 1,
+    "firstname": "Ben",
+    "lastname": "Simo"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 1
+}

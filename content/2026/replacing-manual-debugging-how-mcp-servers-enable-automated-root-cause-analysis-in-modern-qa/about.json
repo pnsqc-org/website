@@ -1,0 +1,39 @@
+{
+  "id": "submission-30321",
+  "slug": "replacing-manual-debugging-how-mcp-servers-enable-automated-root-cause-analysis-in-modern-qa",
+  "title": "Replacing Manual Debugging: How MCP Servers Enable Automated Root Cause Analysis in Modern QA",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Modern debugging workflows in QA still rely heavily on manual log analysis, intuition, and cross-team dependencies, making root cause analysis (RCA) slow and inconsistent—especially in distributed systems.</p>\n<p>This talk introduces a practical, engineering-driven approach to <strong>automated root cause analysis using Model Context Protocol (MCP) servers and CLI-based LLM agents</strong>.</p>\n<p>We will walk through a <strong>live, end-to-end demo</strong> where an MCP-enabled agent is invoked from the command line to investigate a failing test case. The agent interacts with multiple systems via MCP servers—pulling application logs, querying APIs, inspecting test results, and correlating telemetry data. Using this contextual access, the agent performs intelligent analysis to:</p>\n<ul>\n<li>Traverse and summarize large volumes of logs</li>\n<li>Identify anomaly patterns and failure points</li>\n<li>Pinpoint the <strong>most probable root cause</strong></li>\n<li>Highlight the <strong>impacted services/classes/modules</strong></li>\n<li>Suggest <strong>potential fixes or debugging directions</strong></li>\n</ul>\n<p>The session will showcase how MCP acts as a standardized bridge between LLMs and engineering systems, enabling agents to perform deep, contextual RCA without manual intervention.</p>\n<p>We will also compare this workflow against traditional debugging approaches, demonstrating measurable improvements in:</p>\n<ul>\n<li>Debugging time</li>\n<li>Signal-to-noise ratio in log analysis</li>\n<li>Cross-team dependency reduction</li>\n</ul>\n<p>Finally, attendees will gain hands-on insights into:</p>\n<ul>\n<li>Designing MCP server integrations for QA ecosystems</li>\n<li>Building CLI-driven LLM agents for defect triage</li>\n<li>Scaling AI-assisted RCA workflows across teams</li>\n</ul>\n<p>By the end of this session, participants will have a clear blueprint to move from reactive, manual debugging to <strong>proactive, agent-driven root cause analysis in modern QA environments</strong>.</p>",
+  "speakerSlugs": [
+    "sidhartha-shukla"
+  ],
+  "presenterSpeakerSlugs": [
+    "sidhartha-shukla"
+  ],
+  "source": {
+    "presentationId": 30321,
+    "local_id": 35,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9623
+    ]
+  },
+  "submissionId": "30321",
+  "trackId": 4849,
+  "objectives": "<ul>\n<li>Understand the limitations of traditional root cause analysis in modern distributed systems</li>\n<li>Learn how MCP servers enable seamless integration between AI models and QA tools</li>\n<li>Explore how AI agents can automate defect triage and root cause identification</li>\n<li>Identify practical steps to implement MCP-driven RCA in real-world QA workflows</li>\n<li>How to use CLI agents?</li>\n</ul>",
+  "submissionBiography": "<p>Sidharth Shukla is a globally recognized QA leader, speaker, and mentor in the field of software testing and automation. With deep expertise in modern test automation, AI-driven testing, and scalable quality engineering practices, he has been actively shaping how teams adopt next-generation testing approaches.</p>\n<p>Sidharth has built a strong professional presence with over <strong>87,000+ followers on LinkedIn</strong>, where he shares insights on automation, AI in testing, and career growth in QA. He is passionate about mentoring and has guided <strong>10,000+ aspiring and experienced QA professionals worldwide</strong>, helping them upskill and transition into advanced automation roles.</p>\n<p>In recognition of his contributions to the QA community, Sidharth was featured on a <strong>Times Square billboard</strong> for his impactful mentorship initiatives.</p>\n<p>He has also contributed to the research and academic community through <strong>IEEE paper submissions</strong>, focusing on innovation in software quality and testing practices.</p>\n<p>A frequent speaker at top industry conferences across the <strong>USA, Canada, and India</strong>, Sidharth is known for delivering practical, high-impact sessions that bridge the gap between theory and real-world implementation.</p>",
+  "authors": [
+    {
+      "id": 61115,
+      "slug": "sidhartha-shukla",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Mr"
+      ]
+    }
+  ]
+}

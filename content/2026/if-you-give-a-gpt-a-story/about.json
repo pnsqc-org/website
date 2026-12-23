@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5753",
+  "slug": "if-you-give-a-gpt-a-story",
+  "title": "If You Give a GPT a Story…",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "In this session sponsored by Tricentis, Ben Simo asks \"What happens when you give a GPT a user story and ask it to generate test cases?\"\n<p>&nbsp;</p>\n<p>Soon after the release of ChatGPT, Tricentis product researcher and longtime software tester Ben Simo began exploring that question through the eyes of a software tester: a professional skeptic. AI models could produce output that looked like good tests on the surface, plausible enough to invite confidence. But to a tester, appearance was not enough. The more important question was not whether the output resembled tests, but whether the tests were actually valuable.<br>Often, they were not. Many generated tests appeared to have been based on invented assumptions, unsupported details, or risks that did not meaningfully follow from the requirements provided to the AI. But those failures did not settle the question. Ben neither accepted plausible output as success nor rejected AI because it fell short. The more useful question became: what would it take to make AI generate test ideas that are relevant, grounded, and worth pursuing?<br>That shifted the work from \"Can AI generate tests?\" to \"How can we make AI useful for test ideation?\" Ben examined the information testers look for, the perspectives they adopt, and the patterns they use to decide which possibilities are worth investigating.<br>Those observations became the basis for more effective ways to guide AI: providing enough structure and context to focus its ideation without trying to specify every detail.<br>Ben will share what he learned from this research so software development and testing teams can more effectively use AI as part of test ideation.</p>",
+  "speakerSlugs": [
+    "ben-simo"
+  ],
+  "presenterSpeakerSlugs": [
+    "ben-simo"
+  ],
+  "source": {
+    "presentationId": 5753,
+    "scheduleItemIds": [
+      11616
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "submission-30345",
+  "slug": "notified-understood",
+  "title": "Notified ≠ Understood",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>At 30 engineers, you can walk over and explain why a dependency matters. At 300, you post the update in Slack, mention it at the all-hands, maybe add a Confluence page, and assume the message landed. Then a critical dependency gets missed and everyone asks: \"How did that happen? We told people.\"</p>\n<p>I've seen this play out repeatedly across my career in financial services and platform engineering. In one programme, we announced a platform change through every channel we had. Slack, email, town hall, docs. Two weeks later, a team was still building against the old approach. Not because they didn't care. Because each layer of the organisation heard a slightly different version of the message, and by the time it reached the people who needed to act, the context that mattered had been stripped out.</p>\n<p>That experience pushed me to research the problem more formally. For my MBA dissertation, I interviewed 20 directors, VPs, and C-suite leaders at large tech organisations about how communication fails during periods of sustained change. The pattern was consistent: the issue isn't that people are bad at communicating. It's that most organisations rely on broadcast where translation is actually needed.</p>\n<p>In this talk, I'll unpack how that breakdown shows up in practice. Sometimes it's a sensemaking gap, where the knowledge exists somewhere but never reaches the people who need it. Sometimes it's what I call the middle-management trap: the people who should be translating strategy for their teams are drowning in compliance work and have no bandwidth left to actually explain why something matters. And sometimes it's communication debt, where the Slack channel you set up as a temporary fix two years ago is now how the org runs, and nobody designed it that way.</p>\n<p>I'll walk through a simple map: who creates the message, who has to translate it, where the action changes, and where context drops out. Then I'll share practical ways to spot where meaning gets lost and make targeted changes to the paths that matter. Everything comes from real situations, from my experience leading large-scale engineering programmes and from interviews with senior leaders running orgs of 5,000+ people.</p>",
+  "speakerSlugs": [
+    "viktor-didenchuk"
+  ],
+  "presenterSpeakerSlugs": [
+    "viktor-didenchuk"
+  ],
+  "source": {
+    "presentationId": 30345,
+    "local_id": 39,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9868
+    ]
+  },
+  "submissionId": "30345",
+  "trackId": 4851,
+  "objectives": "<ul>\n<li>A clear way to explain why \"we told everyone\" still fails in larger engineering orgs, and why adding more channels makes it worse, not better.</li>\n<li>Three common patterns that cause important messages to lose context as they move between teams, with a quick checklist for spotting which ones are active in your organisation.</li>\n<li>A lightweight method for mapping the communication paths your org depends on most — which are load-bearing, which are redundant, and which are single points of failure.</li>\n<li>Practical changes you can make to help managers translate information into action, not just relay it.</li>\n</ul>",
+  "submissionBiography": "<p>Viktor Didenchuk is a Lead Technical Programme Manager at JPMorgan, with experience leading large-scale engineering programmes across hundreds of engineers. Before that, he founded Mindecs and grew it to 20 people solving problems for highly regulated teams, and worked on platform tooling at Scalr. He holds an MBA focused on systems thinking, with dissertation research on how senior tech leaders communicate through sustained disruption.</p>",
+  "authors": [
+    {
+      "id": 61192,
+      "slug": "viktor-didenchuk",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Lead Technical Program Manager, JPMorgan"
+      ]
+    }
+  ]
+}

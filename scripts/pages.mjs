@@ -1,3 +1,4 @@
+import { archiveSection } from './archive-pages.mjs';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -261,10 +262,12 @@ export function preparePages(records = loadPages(), options = {}) {
   return { pages, renderedPages };
 }
 export function renderPage(page, body, context = {}) {
+  const archive = archiveSection(page.path, context.renderedPages);
   const scripts = [
-    ...new Set(
-      page.blocks.filter((b) => b.visible).flatMap((b) => blockRegistry[b.type].scripts || []),
-    ),
+    ...new Set([
+      ...(archive?.scripts || []),
+      ...page.blocks.filter((b) => b.visible).flatMap((b) => blockRegistry[b.type].scripts || []),
+    ]),
   ]
     .map((name) => '<script src="/js/' + name + '.js" defer></script>')
     .join('');
@@ -289,7 +292,7 @@ export function renderPage(page, body, context = {}) {
 HEADER (from src/_partials/header.html)
 ============================================================ -->
 <header></header>
-<section class="page-section${page.presentation === 'sections-narrow' ? ' cms-joined-header' : ''} gold-readable-surface"><div class="${['document', 'standard-narrow', 'sections-narrow'].includes(page.presentation) ? 'page-shell--narrow' : 'page-shell'} cms-page">${breadcrumbs}${document ? '<article class="page-content">' : ''}${title}${page.presentation?.startsWith('sections') ? '' : body}${document ? '</article>' : ''}${returnLink}</div></section>${page.presentation?.startsWith('sections') ? body : ''}
+<section class="page-section${page.presentation === 'sections-narrow' ? ' cms-joined-header' : ''} gold-readable-surface"><div class="${['document', 'standard-narrow', 'sections-narrow'].includes(page.presentation) ? 'page-shell--narrow' : 'page-shell'} cms-page">${breadcrumbs}${document ? '<article class="page-content">' : ''}${title}${page.presentation?.startsWith('sections') ? '' : body}${document ? '</article>' : ''}${returnLink}</div></section>${page.presentation?.startsWith('sections') ? body : ''}${archive?.html || ''}
 <!-- ============================================================
 FOOTER (from src/_partials/footer.html)
 ============================================================ -->

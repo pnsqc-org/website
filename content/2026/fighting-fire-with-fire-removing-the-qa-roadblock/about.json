@@ -1,0 +1,39 @@
+{
+  "id": "submission-30338",
+  "slug": "fighting-fire-with-fire-removing-the-qa-roadblock",
+  "title": "Fighting Fire with Fire – Removing the QA Roadblock",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>AI-accelerated development is changing the game and leaving QA teams in the dust. As developer teams are pushing code out faster than ever, no-code testing is essentially dead. Learn how QA teams are “fighting fire with fire” by shifting away from vendor-locked platforms and adopting an agentic approach like MuukTest’s Amikoo. Learn how MCP agents can explore your product, map user flows, and repair broken tests quickly, all while identifying gaps you may not have realized.&nbsp;</p>",
+  "speakerSlugs": [
+    "ivan-vargas-barajas"
+  ],
+  "presenterSpeakerSlugs": [
+    "ivan-vargas-barajas"
+  ],
+  "source": {
+    "presentationId": 30338,
+    "local_id": 38,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9881
+    ]
+  },
+  "submissionId": "30338",
+  "trackId": 4857,
+  "objectives": "<ul>\n<li>How to match AI-powered development speed by using AI-powered QA\n<ul>\n<li>No-code tools are breaking under the weight of AI-assisted developers (like those using Claude). They will learn how adopting an \"agentic\" QA approach allows them to read, map, and resolve issues in real-time, completely eliminating the testing bottleneck.</li>\n</ul>\n</li>\n<li>How to cure AI hallucinations and reduce the maintenance tax in QA\n<ul>\n<li>The audience will learn how to stop wasting hours fixing broken tests. They will learn how an MCP (Model Context Protocol) connects AI to their existing tools like GitHub and Jira to give it the context needed to automatically suggest and implement fixes without human heavy lifting.</li>\n</ul>\n</li>\n<li>You can elevate your SDET by automating the grunt work that already exists in your current tech stack.\n<ul>\n<li>Amikoo integrates into tools already being used. It is not trying to replace human testers, rather it is attempting to help them in their existing tool stack. The goal is to let the AI handle the repetitive tasks, freeing up humans to maintain control of high level QA items.</li>\n</ul>\n</li>\n</ul>",
+  "submissionBiography": "<p>Ivan Vargas Barajas hasn't just witnessed the evolution of Software QA over the last 20 years… he has actively driven it. From SQA/ Test engineering to test architect, Ivan has built and scaled QA strategies for startups across the United States, Denmark, and Mexico.</p>\n<p>Frustrated by the crippling AI bottleneck QA faced and the challenges of traditional Software QA automation, Ivan saw the future early. Seven years ago, using his combined engineering expertise and his MBA from the University of North Carolina at Chapel Hill, he founded MuukTest. MuukTest is an AI-powered test automation platform that leverages AI agents to design and automate rapid, efficient tests, revolutionizing software testing and easing companies' burdens.</p>",
+  "authors": [
+    {
+      "id": 61171,
+      "slug": "ivan-vargas-barajas",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "CEO and Co-Founder of MuukTest"
+      ]
+    }
+  ]
+}

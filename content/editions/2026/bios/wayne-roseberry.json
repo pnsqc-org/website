@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5318",
+  "slug": "wayne-roseberry",
+  "name": "Wayne Roseberry",
+  "profession": "Test engineering, leadership, strategy.",
+  "avatar": "/images/archive/2026/speakers/68ee00bdaac6ed7bf3e0f6e36040ba1796caec21b8ea901dbaf4a49d3693bd2b.png",
+  "linkedin": "https://www.linkedin.com/in/wayneroseberry",
+  "bio": "Wayne is currently an SDET for Ford. In the past he was an engineer for Microsoft. He is also a notable author and speaker on software quality and communication.",
+  "source": {
+    "id": 5318,
+    "publish": true,
+    "order": 4,
+    "firstname": "Wayne",
+    "lastname": "Roseberry"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 4
+}

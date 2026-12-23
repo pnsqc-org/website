@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5746",
+  "slug": "cutting-through-the-noise-ai-tools-that-actually-moved-the-needle",
+  "title": "Cutting Through the Noise: AI Tools That Actually Moved the Needle",
+  "presentationType": "invited",
+  "categorySlug": "invited-speakers",
+  "categoryId": 104,
+  "abstract": "<p>Fireside Chat: Millan has tried the tools. He'll tell you which ones changed his team's work and which ones just changed the slide deck. &nbsp;In discussion with <strong>Keysight</strong>.</p>",
+  "speakerSlugs": [
+    "millan-kaul"
+  ],
+  "presenterSpeakerSlugs": [
+    "millan-kaul"
+  ],
+  "source": {
+    "presentationId": 5746,
+    "scheduleItemIds": [
+      11608
+    ]
+  }
+}

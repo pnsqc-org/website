@@ -1,0 +1,39 @@
+{
+  "id": "submission-30777",
+  "slug": "quality-is-not-a-phase-how-lean-driven-project-management-builds-it-in-from-the-start",
+  "title": "Quality Is Not a Phase: How Lean-Driven Project Management Builds It In From the Start",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Most teams treat quality as something you check at the end of a project — a final gate before delivery. But by the time you get there, the defects, rework, and missed requirements have already cost you time, money, and credibility.</p>\n<p>Lean thinking flips this model. Quality is not a phase. It is designed into every step of the work, from how you define scope to how you structure handoffs to how your team communicates progress. When Lean discipline and modern project management work together, quality stops being an afterthought and starts being an outcome.</p>\n<p>In this session, Jahzeel Ormeno draws on 15+ years of operational transformation experience across insurance, aerospace, and education to show how the principles that drive Lean improvement — eliminating waste, creating flow, defining value — are the same principles that produce higher-quality project outcomes. This is not theory. It is a practitioner's view of what happens when you stop inspecting quality in and start building it in.</p>",
+  "speakerSlugs": [
+    "jahzeel-ormeno"
+  ],
+  "presenterSpeakerSlugs": [
+    "jahzeel-ormeno"
+  ],
+  "source": {
+    "presentationId": 30777,
+    "local_id": 82,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9856
+    ]
+  },
+  "submissionId": "30777",
+  "trackId": 4851,
+  "objectives": "<p>Attendees will leave with:</p>\n<p>•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A clear framework for integrating quality thinking into project planning from day one — not as a process overlay, but as a natural part of how work gets scoped and sequenced</p>\n<p>•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The direct connection between Lean waste elimination and downstream defect reduction — including how the 8 wastes show up specifically in software development and QA workflows</p>\n<p>•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Practical tools for defining clear acceptance criteria, managing scope boundaries, and building quality checkpoints into sprint and project rhythms</p>\n<p>•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Real examples from cross-industry transformation work showing what shifts when quality is treated as a design principle rather than a verification step</p>\n<p>•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Concrete next steps they can apply to their current project or team immediately — no certification or transformation program required</p>",
+  "submissionBiography": "<p>Jahzeel Ormeno, MBA, PMP, PSPO, CPCU is the Founder and Principal Consultant of SimplexityPM, LLC; a COBID-certified fractional consulting firm based in Portland, Oregon, specializing in process improvement, Lean and Agile transformation, project management, and operational leadership.</p>\n<p>With 15+ years of experience leading transformation initiatives across insurance, aerospace, education, and civic organizations, Jahzeel brings a practitioner's perspective to every session. She has led engagements across global operations, including EMEA and LATAM regions.</p>\n<p>She currently serves as VP of Professional Development for the PMI Portland Chapter and is a frequent speaker on Lean-PM integration, operational excellence, and fractional leadership and is known for translating complex frameworks into actionable, immediately applicable practices.</p>",
+  "authors": [
+    {
+      "id": 62544,
+      "slug": "jahzeel-ormeno",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "SimplexityPM"
+      ]
+    }
+  ]
+}

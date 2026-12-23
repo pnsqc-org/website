@@ -1,0 +1,39 @@
+{
+  "id": "submission-31503",
+  "slug": "human-in-the-loop-or-human-in-the-way",
+  "title": "Human-in-the-Loop or Human-in-the-Way?",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Humans have a “moat” about them, with respect to human society, that no AI can cross.</p>\n<p>AI can <em>pretend</em>&nbsp;to be a part of society, it can&nbsp;<em>interact</em>&nbsp;with human society, but it cannot actually&nbsp;<em>be</em> a part of society. In the world of business, this matters.&nbsp; Before citizens turn 18, they can't enter into binding contracts. The same is true for AI tools. A human in the business (the parent, if you will) will be held responsible.</p>\n<p>Whatever services define a business, there is a necessary web of responsibilities required to make those services safe and reliable. Now that AI is widespread, we must be crystal clear about this.</p>\n<p>This paper defines your place in all of this as a human-in-the-loop for any systems that leverage AI.&nbsp; It outlines key tenets of \"Responsible Work\" and illustrates examples where <em>irresponsible </em>work using AI has led to legal, economic, and social consequences.&nbsp; &nbsp;</p>",
+  "speakerSlugs": [
+    "jon-bach"
+  ],
+  "presenterSpeakerSlugs": [
+    "jon-bach"
+  ],
+  "source": {
+    "presentationId": 31503,
+    "local_id": 101,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9885
+    ]
+  },
+  "submissionId": "31503",
+  "trackId": 4849,
+  "objectives": "<ul>\n<li><em>The 7 Tenets of Responsible Work</em></li>\n<li><em>Incidents and examples where humans should have stepped in</em></li>\n<li><em>Building and enhancing your reputation as a responsible worker</em></li>\n</ul>",
+  "submissionBiography": "<p>Jon Bach is an independent software testing and program management consultant.&nbsp; He's the younger brother of famous software testing luminary James Bach, author of the new book \"Taking Testing Seriously: The Rapid Software Testing Approach\".&nbsp; Jon is an award-winning speaker who has worked at enterprise companies like Microsoft, eBay, and Hewlett-Packard. He loves conferring with colleagues with interesting ideas (even half-baked ones), so find him in the hallways and introduce yourself.</p>",
+  "authors": [
+    {
+      "id": 65008,
+      "slug": "jon-bach",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "self"
+      ]
+    }
+  ]
+}

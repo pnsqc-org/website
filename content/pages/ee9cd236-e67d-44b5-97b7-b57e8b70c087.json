@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "ee9cd236-e67d-44b5-97b7-b57e8b70c087",
+  "title": "PNSQC 2026",
+  "path": "/archive/2026/",
+  "status": "published",
+  "category": "Conference",
+  "seo": {
+    "title": "PNSQC 2026 - Archive - PNSQC",
+    "description": "Explore the PNSQC 2026 program, held October 12-14 in Portland, Oregon.",
+    "image": "/images/brand/pnsqc-logo-2026.jpg",
+    "imageAlt": "PNSQC 2026 conference logo"
+  },
+  "header": {
+    "style": "plain",
+    "eyebrow": "Conference Archive",
+    "description": "Explore the PNSQC 2026 program, held October 12-14 in Portland, Oregon."
+  },
+  "blocks": [
+    {
+      "id": "9f1bda93-69ee-4e1e-8379-867da4c1b69c",
+      "type": "card-grid",
+      "layout": "links",
+      "visible": true,
+      "heading": "Conference program",
+      "cards": [
+        {
+          "id": "10b4a543-1fdb-42e2-aade-aef5b2860a15",
+          "visible": true,
+          "title": "Conference Schedule",
+          "description": "Browse sessions by day, time and room, including the October 14 workshops.",
+          "link": {
+            "id": "fa927768-831e-44ad-80dd-7949a6948837",
+            "visible": true,
+            "label": "Conference Schedule",
+            "url": "/archive/2026/at-a-glance/",
+            "style": "gold",
+            "icon": "none",
+            "newTab": false
+          }
+        },
+        {
+          "id": "0afacb17-64d0-496f-8314-56d402be79f8",
+          "visible": true,
+          "title": "Keynotes & Invited Speakers",
+          "description": "Explore keynote talks, invited speakers, special guests and panels.",
+          "link": {
+            "id": "7270bbd4-1059-47e0-86f6-9eb0e04a602f",
+            "visible": true,
+            "label": "Keynotes & Invited Speakers",
+            "url": "/archive/2026/keynotes/",
+            "style": "gold",
+            "icon": "none",
+            "newTab": false
+          }
+        },
+        {
+          "id": "a2b3ee7e-a05a-4d71-b95e-0b715ce915c8",
+          "visible": true,
+          "title": "Workshops",
+          "description": "Find workshop descriptions and meet the facilitators.",
+          "link": {
+            "id": "39ccf154-2605-4a6b-b6af-2e9eae09fc4c",
+            "visible": true,
+            "label": "Workshops",
+            "url": "/archive/2026/workshops/",
+            "style": "gold",
+            "icon": "none",
+            "newTab": false
+          }
+        },
+        {
+          "id": "fb42befd-3afb-489b-bf49-018046e31fd8",
+          "visible": true,
+          "title": "Paper Presenters",
+          "description": "Browse technical papers by track, with abstracts, learning objectives and author profiles.",
+          "link": {
+            "id": "8d5a805d-b1e5-434a-917f-c5c12730820c",
+            "visible": true,
+            "label": "Paper Presenters",
+            "url": "/archive/2026/paper-presenters/",
+            "style": "gold",
+            "icon": "none",
+            "newTab": false
+          }
+        }
+      ]
+    }
+  ]
+}

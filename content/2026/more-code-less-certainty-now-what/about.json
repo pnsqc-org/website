@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5354",
+  "slug": "more-code-less-certainty-now-what",
+  "title": "More Code. Less Certainty. Now What?",
+  "presentationType": "invited",
+  "categorySlug": "invited-speakers",
+  "categoryId": 104,
+  "abstract": "<p><em>Subtitle: From experimenting with AI to owning its total cost. What leaders often underestimate</em></p>\n<p>AI is accelerating software delivery at an unprecedented pace. Teams are generating more code, adopting models quickly, and integrating AI into everyday workflows. But as output increases, certainty often decreases.</p>\n<p>In this talk, Millan will share practical lessons from running LLMs locally, building MCP-based solutions to solve real organizational problems, and using publicly available models in production-like environments. What started as experimentation quickly exposed gaps in clarity, ownership, and cost.</p>\n<p>Millan's talk will focus on what happens after the excitement phase.<br>Leaders are not just adopting AI, they are responsible for its total cost of ownership (TCO) which includes infrastructure, maintenance, signal quality, and the impact on team decision-making.</p>\n<p>This talk is not a tooling discussion. It is a team and leadership conversation about how to scale AI responsibly while building trust, clarity, and sustainable systems, and you (the audience) will be a part of this.</p>",
+  "speakerSlugs": [
+    "millan-kaul"
+  ],
+  "presenterSpeakerSlugs": [
+    "millan-kaul"
+  ],
+  "source": {
+    "presentationId": 5354,
+    "scheduleItemIds": [
+      9111
+    ]
+  }
+}

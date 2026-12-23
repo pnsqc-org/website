@@ -1,0 +1,39 @@
+{
+  "id": "submission-30526",
+  "slug": "automating-aws-infrastructure-validation-a-python-and-pytest-report",
+  "title": "Automating AWS Infrastructure Validation: A Python and Pytest Report",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p><span>The rapid adoption of cloud computing and devops practices has significantly increased the frequency of infrastructure deployments, amplifying the risk of configuration errors and service instability. Conventional manual validation approaches are often time-intensive, prone to inconsistency, and difficult to integrate within continuous delivery workflows. This paper presents an industry-based case study detailing the design and implementation of an automated framework for validating cloud infrastructure in amazon web services (aws). The proposed solution leverages python, the pytest testing framework, and the boto3 sdk to perform systematic validation across key aws services, including s3, ec2, lambda, rds, and api gateway. The framework supports multiple validation layers, encompassing resource existence checks, configuration verification, service availability, and inter-service integration testing.</span></p>\n<p>The solution is integrated into a ci/cd pipeline, enabling automated validation following each infrastructure deployment. Empirical results from real-world implementation demonstrate a substantial reduction in validation time—from hours to minutes—alongside improved consistency and earlier detection of misconfigurations. Furthermore, the framework enhances deployment confidence by providing repeatable and scalable validation mechanisms. The findings emphasise the role of automated infrastructure validation as a critical enabler of reliability and quality assurance in modern cloud-based devops environments, with potential applicability across diverse large-scale systems.</p>\n<h1><em>&nbsp;</em></h1>",
+  "speakerSlugs": [
+    "ehsun-saeed"
+  ],
+  "presenterSpeakerSlugs": [
+    "ehsun-saeed"
+  ],
+  "source": {
+    "presentationId": 30526,
+    "local_id": 56,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11424
+    ]
+  },
+  "submissionId": "30526",
+  "trackId": 4857,
+  "objectives": "<ul>\n<li><span><strong>Drastic Efficiency:</strong>&nbsp;How we reduced validation time from hours to minutes.</span></li>\n<li><span><strong>Pipeline Integration:</strong>&nbsp;Strategies for embedding validation into CI/CD workflows for immediate feedback.</span></li>\n<li><span><strong>Improved Reliability:</strong>&nbsp;Lessons learned from detecting misconfigurations early in the deployment cycle.</span></li>\n</ul>",
+  "submissionBiography": "<p>Ehsun Saeed is an experienced software testing professional with over 20 years of experience in test automation, cloud systems, and large-scale enterprise platforms. He has worked on mission-critical systems across both public and private sectors, including government organisations. His expertise includes ETL testing, AWS-based systems, and test strategy design.</p>\n<p>He has delivered technical sessions at international conferences and focuses on bridging the gap between real-world testing challenges and practical, effective testing strategies.</p>",
+  "authors": [
+    {
+      "id": 61752,
+      "slug": "ehsun-saeed",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Independent Consultant"
+      ]
+    }
+  ]
+}

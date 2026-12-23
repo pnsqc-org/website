@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "c5fd75d0-a940-4844-beeb-a804bd9e56c3",
+  "title": "Conference At-A-Glance",
+  "path": "/archive/2026/at-a-glance/",
+  "status": "published",
+  "category": "Conference",
+  "seo": {
+    "title": "Conference At-A-Glance - 2026 - Archive - PNSQC",
+    "description": "Explore the October 12-14, 2026 program at University Place Hotel in Portland, Oregon. Select a day or switch between Pacific time and your local time.",
+    "image": "/images/brand/pnsqc-logo-2026.jpg",
+    "imageAlt": "PNSQC 2026 conference logo"
+  },
+  "header": {
+    "style": "plain",
+    "eyebrow": "PNSQC 2026 Archive",
+    "description": "Explore the October 12-14, 2026 program at University Place Hotel in Portland, Oregon. Select a day or switch between Pacific time and your local time."
+  },
+  "blocks": []
+}

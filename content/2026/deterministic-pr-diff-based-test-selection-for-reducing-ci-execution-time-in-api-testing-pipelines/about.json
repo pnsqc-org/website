@@ -1,0 +1,39 @@
+{
+  "id": "submission-30427",
+  "slug": "deterministic-pr-diff-based-test-selection-for-reducing-ci-execution-time-in-api-testing-pipelines",
+  "title": "Deterministic PR Diff–Based Test Selection for Reducing CI Execution Time in API Testing Pipelines",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Modern CI/CD pipelines for API-driven and microservice-based systems frequently execute full regression test suites for every pull request, resulting in increased build duration, higher compute utilization, and delayed feedback to developers. These inefficiencies scale significantly as both codebases and automated test suites grow.</p>\n<p>This paper presents a deterministic, rule-based framework for reducing CI execution time through pull request (PR) diff–based test selection. The approach analyzes code changes at the PR level and maps modified application components to relevant API test suites using an explicit and maintainable configuration model. This model establishes traceability between backend modules (such as controllers and service layers) and tagged automated tests within a Karate-based testing framework.</p>\n<p>Unlike heuristic or machine-learning–based test selection techniques, this approach prioritizes determinism, ensuring that test selection is transparent, repeatable, and auditable across CI executions. This makes the framework suitable for enterprise CI/CD environments where predictability and stability are critical requirements.</p>\n<p>The system is designed as a cross-repository CI/CD integration and can be adopted in standard orchestration platforms such as GitHub Actions and Jenkins without requiring modifications to application architecture or test framework design. Based on detected changes, only the impacted subset of regression tests is executed, while fallback mechanisms ensure baseline test coverage.</p>\n<p>A prototype implementation demonstrates a measurable reduction in executed test scope and overall CI runtime compared to full regression execution, while maintaining coverage of impacted functional areas. In addition, the system generates execution metrics that enable continuous refinement of mapping accuracy and test selection efficiency.</p>\n<p>This work introduces a generalizable and practical approach for improving CI efficiency through explicit change-to-test traceability, offering a scalable alternative to full regression execution in modern API testing pipelines.</p>",
+  "speakerSlugs": [
+    "raakesh-rajagopalan"
+  ],
+  "presenterSpeakerSlugs": [
+    "raakesh-rajagopalan"
+  ],
+  "source": {
+    "presentationId": 30427,
+    "local_id": 46,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9883
+    ]
+  },
+  "submissionId": "30427",
+  "trackId": 4857,
+  "objectives": "<p>After attending this presentation, participants will be able to:</p>\n<ul>\n<li>Explain the performance challenges of full regression execution in modern CI/CD pipelines for API-based systems</li>\n<li>Apply pull request (PR) diff analysis to identify impacted application components in a deterministic manner</li>\n<li>Design rule-based test selection strategies that map code changes to automated API test suites</li>\n<li>Integrate selective test execution mechanisms into existing CI/CD pipelines such as GitHub Actions and Jenkins without architectural changes</li>\n<li>Evaluate trade-offs between full regression execution and impact-based test selection approaches in scalable CI environments</li>\n<li>Identify key considerations for maintaining and evolving change-to-test mapping accuracy in production systems</li>\n</ul>",
+  "submissionBiography": "<p>Raakesh Rajagopalan is a Software Engineer (AVP) at U.S. Bank with over 16 years of experience in enterprise financial systems. Based in Cincinnati, Ohio, he specializes in designing and implementing test automation frameworks for large-scale, high-concurrency banking applications, with an emphasis on improving reliability, scalability, and CI/CD efficiency.</p>\n<p>His current work focuses on advancing quality engineering practices through optimized test automation strategies and continuous integration improvements for microservice-based systems. He has contributed to approaches for reducing regression test execution overhead through deterministic, rule-based test selection techniques within CI/CD pipelines.</p>\n<p>In addition, he is exploring practical applications of AI-assisted techniques to improve code-to-test traceability in automation workflows, while maintaining a strong focus on deterministic and production-safe engineering approaches in enterprise environments.</p>",
+  "authors": [
+    {
+      "id": 61436,
+      "slug": "raakesh-rajagopalan",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Software Engineer (AVP), US Bank"
+      ]
+    }
+  ]
+}

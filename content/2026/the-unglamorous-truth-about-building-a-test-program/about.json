@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5745",
+  "slug": "the-unglamorous-truth-about-building-a-test-program",
+  "title": "The Unglamorous Truth About Building a Test Program",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p>Fireside Chat: Nobody talks about what it actually costs to build a quality program that lasts. Kevin does. &nbsp;He talks with <strong>PractiTest </strong>about the impact.</p>",
+  "speakerSlugs": [
+    "kevin-pyles"
+  ],
+  "presenterSpeakerSlugs": [
+    "kevin-pyles"
+  ],
+  "source": {
+    "presentationId": 5745,
+    "scheduleItemIds": [
+      11603
+    ]
+  }
+}

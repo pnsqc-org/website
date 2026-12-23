@@ -1,0 +1,39 @@
+{
+  "id": "submission-30315",
+  "slug": "governing-autonomous-test-automation-a-practitioner-s-approach-to-impact-analysis-quality-scoring-and-confidence-based-delivery",
+  "title": "Governing Autonomous Test Automation: A Practitioner’s Approach to Impact Analysis, Quality Scoring, and Confidence-Based Delivery",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>As organizations integrate AI into their test automation pipelines, a critical question emerges: how do we govern autonomous testing systems so they remain aligned with business priorities and produce outcomes we can trust? This paper presents a practitioner’s framework developed over years of scaling AI-assisted test automation across web, mobile, and API platforms within a global technology organization.</p>\n<p>The framework addresses three problems that persist even in mature automation programs. First, test suites grow without regard to business impact - teams execute thousands of tests per release while critical user flows remain undertested. Second, the quality of QA artifacts (defect reports, test cases, and test scripts) is rarely measured, leaving teams without an objective basis for improvement. Third, when stakeholders ask whether a release is ready, QA teams default to pass/fail percentages that obscure the actual risk profile.</p>\n<p>We introduce three interdependent practices that reframe test automation as a governed, measurable quality system. Impact Analysis maps code changes to affected business flows and restricts test execution to what a given release actually touches, reducing regression cycle time while increasing relevance. Quality Scoring defines evaluation criteria for defect reports (clarity, reproducibility, actionability), test cases (boundary coverage, assertion depth, business logic validation), and test scripts (modularity, data isolation, resilience to change), with AI agents performing continuous assessment against these criteria. Confidence Reporting aggregates test execution results against a weighted map of business-critical flows, providing stakeholders with a context-aware readiness assessment rather than a raw completion metric.</p>\n<p>The paper also examines where AI contributes meaningfully and where it does not. AI accelerates log triage and root cause analysis during both pre-release testing and production incidents, and it assists in generating edge cases from specifications. However, test strategy, coverage design, and go/no-go decisions remain human responsibilities. This boundary - humans own the what, AI handles the how - is central to the framework’s governance model.</p>\n<p>The approach is grounded in the three pillars of sustainable automation (test data management, modular design, and environment stability) and has been validated across multiple product lines. Attendees will receive a repeatable methodology they can apply to their own automation programs regardless of tooling or scale.<br><br><strong>Proposed Paper Outline:</strong><br>If accepted, the full paper (8–10 pages) will be structured as follows:</p>\n<p>1. &nbsp; &nbsp;Introduction -The governance gap in AI-assisted test automation: why mature automation programs still struggle with relevance, measurement, and stakeholder confidence.<br>2. &nbsp; &nbsp;Background and Related Work - Prior work on risk-based testing, test suite optimization, and AI in quality engineering; positioning the framework relative to existing approaches.<br>3. &nbsp; &nbsp;The Framework - Detailed description of the three practices (Impact Analysis, Quality Scoring, Confidence Reporting), including decision criteria, implementation architecture, and the human-AI governance boundary.<br>4. &nbsp; &nbsp;Implementation - How the framework was deployed across multiple product lines, including tooling choices, team adoption challenges, and organizational changes required.<br>5. &nbsp; &nbsp;Results and Data - Quantitative outcomes: regression cycle time reduction, defect escape rate changes, artifact quality trends over time, and stakeholder feedback on confidence reporting.<br>6. &nbsp; &nbsp;Lessons Learned - What did not work, trade-offs encountered, and conditions required for the framework to succeed (the three pillars of sustainable automation as prerequisites).<br>7. &nbsp; &nbsp;Conclusion and Applicability - Summary of contributions, guidance for practitioners adopting the framework, and areas for future investigation.</p>",
+  "speakerSlugs": [
+    "nikhil-bhandari"
+  ],
+  "presenterSpeakerSlugs": [
+    "nikhil-bhandari"
+  ],
+  "source": {
+    "presentationId": 30315,
+    "local_id": 34,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9847
+    ]
+  },
+  "submissionId": "30315",
+  "trackId": 4850,
+  "objectives": "<p>1.&nbsp;&nbsp;&nbsp;&nbsp; Implement impact analysis to connect code changes to business-critical flows and reduce regression test execution to only the tests relevant to each release.</p>\n<p>2.&nbsp;&nbsp;&nbsp;&nbsp; Define and apply quality scoring criteria for defect reports, test cases, and test scripts, using AI-assisted evaluation to establish a measurable baseline for continuous improvement.</p>\n<p>3.&nbsp;&nbsp;&nbsp;&nbsp; Build a confidence reporting model that maps test execution status against weighted business flows, enabling QA to provide a data-informed readiness assessment instead of a pass/fail percentage.</p>\n<p>4.&nbsp;&nbsp;&nbsp;&nbsp; Establish clear governance boundaries for AI in the testing lifecycle: where AI adds value (log triage, edge case generation, artifact scoring, production root cause analysis) and where human judgment remains essential (test strategy, coverage decisions, release approval).</p>\n<p>5.&nbsp;&nbsp;&nbsp;&nbsp; Apply the three pillars of sustainable automation (test data management, modular design, environment stability) as the prerequisite foundation for any AI-augmented quality system.</p>",
+  "submissionBiography": "<p>Nikhil Bhandari is a seasoned Quality Engineering leader with nearly two decades of experience driving excellence in software testing and automation at scale. Throughout his career, he has led high-performing QA teams within major global technology organizations, focusing on building robust quality cultures and modernizing testing lifecycles. An expert in test automation strategy, Nikhil has a proven track record of architecting scalable frameworks for both desktop, web-based and mobile applications.</p>\n<p>As a recognized thought leader in the testing community, Nikhil spoke at prestigious international conferences. He is passionate about sharing his insights on automation architecture, code quality, and the evolution of Quality Engineering. Beyond his technical leadership, he is a dedicated mentor committed to coaching the next generation of testers and helping organizations bridge the gap between development and quality. He holds a degree in Engineering and remains committed to advancing the craft of software testing through innovation and community engagement.</p>",
+  "authors": [
+    {
+      "id": 61099,
+      "slug": "nikhil-bhandari",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "VP - Quality Engineering at Moniepoint Inc."
+      ]
+    }
+  ]
+}

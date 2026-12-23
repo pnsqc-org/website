@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5262",
+  "slug": "florian-rohde",
+  "name": "Florian Rohde",
+  "avatar": "/images/archive/2026/speakers/d1aec413bed4ac17572b43bfcaa06727ead39f0e535818e246ae760b6d857de7.png",
+  "linkedin": "https://www.linkedin.com/in/florian-rohde-iprocess/",
+  "homepage": "https://www.iprocess-consulting.com/",
+  "bio": "Florian is a Las Vegas based strategy consultant with over 16 years of industry experience.\n\nAfter working for Siemens and Continental he implemented a continuous validation concept at Tesla in his role as senior manager of the vehicle firmware validation team. He also served as director of smart component integration and validation at NIO before he joined iProcess in 2019 as Principal SDV Expert.",
+  "source": {
+    "id": 5262,
+    "publish": true,
+    "order": 3,
+    "firstname": "Florian",
+    "lastname": "Rohde"
+  },
+  "categoryId": 111,
+  "categorySlug": "keynote-speakers",
+  "sortOrder": 3
+}

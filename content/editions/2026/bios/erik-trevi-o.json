@@ -1,0 +1,15 @@
+{
+  "id": "author-61226",
+  "slug": "erik-trevi-o",
+  "name": "Erik Treviño",
+  "profession": "Senior Software Development Engineer in Test",
+  "organization": "SpyCloud",
+  "avatar": "/images/people/erik-trevi-o.png",
+  "linkedin": "https://www.linkedin.com/in/erik-trevino",
+  "homepage": "",
+  "bio": "<p>Erik Treviño is a Senior Software Development Engineer in Test at SpyCloud, where he builds end-to-end test infrastructure for a cloud-based cybersecurity platform that incorporates Amazon Bedrock AI. His work focuses on AI-native quality engineering, browser-layer validation of nondeterministic AI features, and scalable test architecture. He developed a Playwright-native behavioral contract testing framework to validate AI output using deterministic browser-layer assertions, combining declarative YAML contracts, DOM observation, and safety-focused automation.</p>\n<p>Erik brings more than 20 years of software engineering and quality experience across cybersecurity, fintech, entertainment, higher education, and government. Before SpyCloud, he built AI-supported investigation tooling and large-scale Playwright infrastructure at Live Nation, led distributed quality engineering efforts at Q2 supporting digital banking delivery, built the QA function at iFLY Indoor Skydiving, served as a Systems Administrator at the University of Arizona, and spent seven years in Pima County, Arizona government, where he worked on large-scale public-sector systems including a multi-year COBOL mainframe modernization effort supporting more than one million property records.</p>\n<p>He holds a B.S. in Mechanical Engineering from the University of Arizona and a B.S. in Business Administration with a concentration in IT Management from Western Governors University. He is based in Austin, Texas.</p>",
+  "source": {
+    "profileSlug": "erik-treviño"
+  },
+  "categorySlug": "paper-presenters"
+}

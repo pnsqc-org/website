@@ -1,0 +1,20 @@
+{
+  "id": "speaker-5624",
+  "slug": "sponsored-by-cambrionix-with-ryan-hiltz",
+  "name": "Sponsored by Cambrionix with Ryan Hiltz",
+  "profession": "Technical Sales Engineer",
+  "avatar": "/images/archive/2026/speakers/474e235b44af7847536d0bf4884372b0e3569fc328eb22764b755cef467957d6.png",
+  "linkedin": "https://www.linkedin.com/in/ryno12/",
+  "bio": "Ryan Hiltz has spent his career on both sides of the test bench. Before joining Cambrionix, he worked at Apple across hardware reliability, GPS and fitness integration, and hardware product development, building and executing test plans, running automated testing, and working alongside engineers on hardware validation. Much of that time was spent in lab environments where repeatability, consistency and the ability to test at scale determined whether results could be trusted.\nThat work shaped how he thinks about test infrastructure. Testing one device is straightforward; the difficulty is repeating the same workflow reliably across tens or hundreds of devices while controlling enough variables to tell a product failure apart from an environmental one. It was in those labs that Ryan first encountered Cambrionix as part of the test architecture.\nToday Ryan works with QA and engineering teams, helping them build the infrastructure behind large-scale real-device testing.",
+  "source": {
+    "id": 5624,
+    "publish": true,
+    "order": 1,
+    "title": "Sponsored by Cambrionix with",
+    "firstname": "Ryan",
+    "lastname": "Hiltz"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 1
+}

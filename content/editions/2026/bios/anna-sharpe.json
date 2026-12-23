@@ -1,0 +1,29 @@
+{
+  "id": "speaker-5264",
+  "slug": "anna-sharpe",
+  "name": "Anna Sharpe",
+  "profession": "Software Test Engineer",
+  "organization": "Agile principles",
+  "linkedin": "https://www.linkedin.com/in/anna-sharpe-13440970",
+  "homepage": "",
+  "bio": "Anna has a BS in computer science from Whitworth University and started her career as an intern test engineer in 2012. She is now full-time software test engineer with a part-time passion for writing websites for non-profits.\nAs a repeat attendee at PNSQC, this is her third time presenting at the conference. She has also presented a poster. She is thoroughly invested in continuing to add new tools to her testing toolbox and sharing experiences with teammates. She is currently employed remotely out of Sacramento, CA working with healthcare software.",
+  "avatar": "/images/archive/2026/speakers/5842c15fe14c6f911b6d85eb8d6f6a94e81f9669b0d5dad4c2681bf2847506fb.png",
+  "source": {
+    "profileSlug": "anna-sharpe",
+    "id": 5264,
+    "publish": true,
+    "order": 1,
+    "firstname": "Anna",
+    "lastname": "Sharpe",
+    "previousPresentations": [
+      {
+        "year": "2025",
+        "slug": "a-deep-dive-into-exploratory-testing"
+      }
+    ],
+    "profileBio": "I graduated with a BS in computer science from Whitworth University in 2014 and started my career as an intern test engineer in 2012. I am now a full time software test engineer with a part-time passion for writing websites for non-profits. This is my second paper for PNSQC and along with attending the conference six times over the years, I have also presented a poster for PNSQC. I am thoroughly invested in continuing to add new tools to my testing toolbox and sharing my experiences with my teammates. I am currently employed remotely out of Sacramento, Ca working with healthcare software."
+  },
+  "categoryId": 104,
+  "categorySlug": "invited-speakers",
+  "sortOrder": 1
+}

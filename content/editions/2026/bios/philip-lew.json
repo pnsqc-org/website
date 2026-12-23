@@ -1,0 +1,30 @@
+{
+  "id": "speaker-5320",
+  "slug": "philip-lew",
+  "name": "Philip Lew",
+  "profession": "PNSQC President",
+  "organization": "PNSQC",
+  "avatar": "/images/archive/2026/speakers/a4468795599b0dad219d828402df9d8a4ec51af67f634012a0a7114f590647af.png",
+  "linkedin": "https://www.linkedin.com/in/philiplew",
+  "homepage": "https://xbosoft.com/",
+  "bio": "After working in various management and technical positions in software development and product management, Philip Lew leads XBOSoft's (xbosoft.com) direction and strategy as CEO. His Ph.D. research in software quality and usability resulted in several IEEE and ACM journal publications and in various trade journals as well. A speaker at numerous trade and academic conferences, he has worked with hundreds of organizations to assess the quality of their software, examine software quality processes, and set forth measurement plans to improve software quality using systematic methods.",
+  "source": {
+    "profileSlug": "philip-lew",
+    "id": 5320,
+    "publish": true,
+    "order": 5,
+    "firstname": "Philip",
+    "lastname": "Lew",
+    "previousPresentations": [
+      {
+        "year": "2025",
+        "slug": "is-the-iron-triangle-dead-in-software-development"
+      }
+    ],
+    "profileAvatar": "/images/people/philip-lew.jpg",
+    "profileBio": "Philip Lew is CEO of XBOSoft, a software quality assurance and testing services company. With over 25 years of experience, he has advised organizations worldwide on improving software quality through better processes, metrics, and leadership. Philip is a frequent keynote speaker and workshop leader at PNSQC, SOFTEC, STAREAST, STARWEST, and the QA&Test Conference, as well as other international quality forums. His current focus is on integrating AI into testing practices and helping teams balance speed, cost, and quality without compromising customer trust."
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 5
+}

@@ -1,0 +1,39 @@
+{
+  "id": "submission-30547",
+  "slug": "when-safe-ai-isn-t-safe-enough-the-case-for-human-aware-guardrails",
+  "title": "When Safe AI Isn't Safe Enough: The Case for Human-Aware Guardrails",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>AI safety has made remarkable progress, but almost entirely in one direction. The field has focused on making models more accurate, less biased, and harder to manipulate. What it has not done is make AI <em>use</em> safer for the people least equipped to navigate its limits.</p>\n<p>Most users do not know what a language model cannot do. They cannot identify when it is wrong, overconfident, or operating outside its depth. Children encounter AI with no frame of reference for its risks. Adults with low technical literacy treat it as a knowledgeable, trustworthy authority. The model may be safe. The interaction is not.</p>\n<p>This paper argues that the next frontier of AI safety is not capability. It is human awareness. Guardrails are designed around what a system can or cannot do. They also need to account for who is using it, what they understand, how vulnerable they are, and what is at stake when they are misled.</p>\n<p>I propose a human-aware guardrail framework, one that treats user literacy, vulnerability, and consequence as first-class design inputs alongside technical risk. This is not a call for alarm. It is a call for a more complete definition of safe.</p>",
+  "speakerSlugs": [
+    "nishadhi-nikalandawatte"
+  ],
+  "presenterSpeakerSlugs": [
+    "nishadhi-nikalandawatte"
+  ],
+  "source": {
+    "presentationId": 30547,
+    "local_id": 67,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11637
+    ]
+  },
+  "submissionId": "30547",
+  "trackId": 4850,
+  "objectives": "<p><strong>By the end of this paper, readers should be able to:</strong></p>\n<p><strong>1. Articulate the gap</strong> — explain why current AI safety frameworks are incomplete, and why optimizing for model capability alone does not equal safe use in the real world.</p>\n<p><strong>2. Recognize who is most at risk</strong> — identify the user populations that existing guardrails fail: children, low-literacy adults, and anyone operating in high-stakes situations without the context to evaluate AI output critically.</p>\n<p><strong>3. Distinguish between model safety and interaction safety</strong> — understand these as two separate problems that require two separate design disciplines.</p>\n<p><strong>4. Apply the human-aware guardrail framework</strong> — use user literacy, vulnerability, and consequence as active design inputs when building, evaluating, or governing AI systems.</p>\n<p><strong>5. Make the case in their own context</strong> — whether they are a practitioner building products, a leader setting strategy, or a policymaker drafting standards, leave with enough grounding to advocate for this shift in their own organization or domain.</p>",
+  "submissionBiography": "<div>\n<div>\n<div>\n<div>&nbsp;</div>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<div><span>Technology strategist and trusted executive advisor with 22+ years of experience translating complex AI and technology shifts into business strategy, go-to-market action, and measurable transformation. As a Director at Slalom, I have built and scaled AI-driven practices, shaped strategic narratives for senior leaders, and guided clients across industries through the adoption of emerging technology platforms. I bring a distinctive combination of technical depth, strategic clarity, and executive presence enabling organizations to move from AI ambition to operational reality. I am driven by the intersection of product strategy, market positioning, and responsible AI adoption, and I excel at making complexity accessible to decision-makers at every level.</span></div>\n</div>\n</div>\n</div>",
+  "authors": [
+    {
+      "id": 61812,
+      "slug": "nishadhi-nikalandawatte",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Slalom"
+      ]
+    }
+  ]
+}

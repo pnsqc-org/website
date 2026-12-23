@@ -1,0 +1,39 @@
+{
+  "id": "submission-30195",
+  "slug": "four-habits-that-will-improve-your-software-release-predictability",
+  "title": "Four Habits That Will Improve Your Software Release Predictability",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Teams that want to release on-time, high-quality software products which meet customer needs cannot rely on heroics to do this repeatably. They need to develop these key quality habits: 1) Starting programs by clearly defining the quality metrics that will need to be met before release, 2) Managing towards those quality metrics throughout the product lifecycle, 3) Using the quality metric data to make strong, customer-focused release decisions, and 4) Continuously improving release efficiency by ensuring the only best and most necessary quality metrics are used.</p>\n<p>This paper will provide readers with clear approaches and best practices they can use to develop each of these four habits within their organizations. It will also share real-world examples that highlight how these habits improved software release predictability across a variety of scenarios. Readers will leave equipped with tools, methods, and decision-making approaches to more predictably release on-schedule software that meets their customers' quality bar.</p>",
+  "speakerSlugs": [
+    "julie-fleischer"
+  ],
+  "presenterSpeakerSlugs": [
+    "julie-fleischer"
+  ],
+  "source": {
+    "presentationId": 30195,
+    "local_id": 23,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9859
+    ]
+  },
+  "submissionId": "30195",
+  "trackId": 4851,
+  "objectives": "<p>This paper will enable readers to:</p>\n<ul>\n<li><strong>Identify </strong>the key metrics that have an impact on their product’s quality and their customers’ satisfaction.</li>\n<li><strong>Integrate </strong>these quality metrics into their planning and execution processes to ensure active management of quality throughout the product lifecycle.</li>\n<li><strong>Analyze </strong>quality data using a systems-thinking approach to make strong product release decisions.</li>\n<li><strong>Assess </strong>the effectiveness of quality metrics and practices to improve their efficiency and usefulness with each product release.</li>\n</ul>",
+  "submissionBiography": "<p>Julie Fleischer is a founder, educator, and former director at Intel who has led multiple software initiatives across the full software product lifecycle. She has focused her career on growing teams who have experienced initial successes and need just the right amount of structure and focus to enable them to scale. Julie helps teams improve their decision-making around product releases, customer feature requests, and product risks and issues by building effective working structures that help teams access the best available data and think systematically about the business, product, and customer implications of that data. She is currently an educator and community leader in multiple local communities in the Portland Metro area, including the startup, software engineering, and program management communities.</p>",
+  "authors": [
+    {
+      "id": 60733,
+      "slug": "julie-fleischer",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Pragmatic Tech Execution LLC"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5347",
+  "slug": "a-year-living-with-ai-lessons-learned",
+  "title": "A Year Living With AI - Lessons Learned",
+  "presentationType": "invited",
+  "categorySlug": "invited-speakers",
+  "categoryId": 104,
+  "abstract": "<p>The role of a software engineer in test will always revolve around ensuring high quality products are delivered to our customers. However, the world of AI is here and here to stay, so what does that mean for us testers? As of late 2025 I now am using various AI tools for the first time and it has drastically changed my day to day tasks.</p>\n<p>This talk shares my lessons learned, good and bad, so you can further your career faster. I will share some of the pitfalls I had early on when initially using Cursor and how you can avoid them. There are many of benefits of using AI, but where does the human factor come into play and how can we as testers still be valuable in this world of AI. In this paper I will discuss these topics in the hope you can learn from my first year living with AI.</p>",
+  "speakerSlugs": [
+    "anna-sharpe"
+  ],
+  "presenterSpeakerSlugs": [
+    "anna-sharpe"
+  ],
+  "source": {
+    "presentationId": 5347,
+    "scheduleItemIds": [
+      9064
+    ]
+  }
+}

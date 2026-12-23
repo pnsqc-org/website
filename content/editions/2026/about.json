@@ -1,0 +1,1849 @@
+{
+  "year": "2026",
+  "conference": {
+    "id": 4431,
+    "slug": "pnsqc-2026",
+    "short_name": "PNSQC 2026",
+    "long_name": "Pacific Northwest Software Quality Conference 2026",
+    "start_date": "2026-10-12T00:00:00.000000Z",
+    "end_date": "2026-10-14T00:00:00.000000Z",
+    "timezone": {
+      "id": 5,
+      "key": "America/Los_Angeles",
+      "value": "(GMT-08:00) Pacific Time (US & Canada)",
+      "offset": "-08:00"
+    },
+    "event_location": {
+      "title": "University Place Hotel & Conference Center",
+      "country_name": "United States",
+      "state": "Oregon",
+      "city": "Portland",
+      "zip": "97201",
+      "address": "310 SW Lincoln St, Portland, OR 97201, USA\n\n(and online!)",
+      "lat": "45.5074741000",
+      "lng": "-122.6808221000"
+    },
+    "date_format": "US",
+    "time_format": "h12",
+    "workshopDate": "2026-10-14",
+    "workshopSessionIds": [
+      13664,
+      13660,
+      13667,
+      13665,
+      13668,
+      13666,
+      14128,
+      13663
+    ]
+  },
+  "categories": [
+    {
+      "id": 111,
+      "slug": "keynote-speakers",
+      "name": "Keynote Speakers",
+      "order": 0
+    },
+    {
+      "id": 104,
+      "slug": "invited-speakers",
+      "name": "Invited Speakers",
+      "order": 1
+    },
+    {
+      "id": 133,
+      "slug": "special-guests",
+      "name": "Special Guests",
+      "order": 2
+    }
+  ],
+  "tracks": [
+    {
+      "id": 4850,
+      "name": "Quality Engineering & Systems Reliability"
+    },
+    {
+      "id": 4851,
+      "name": "Organizational Quality & Leadership"
+    },
+    {
+      "id": 4849,
+      "name": "Emerging Technologies & AI Systems"
+    },
+    {
+      "id": 4857,
+      "name": "Tools & Productivity"
+    }
+  ],
+  "schedule": [
+    {
+      "id": 21724,
+      "date": "2026-10-12",
+      "sessions": [
+        {
+          "id": 13551,
+          "event_program_day_id": 21724,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "07:00",
+          "end": "10:00",
+          "title": "Registration & Breakfast",
+          "location": "Willamette Falls Ballroom",
+          "color": "#887ACF",
+          "items": []
+        },
+        {
+          "id": 13943,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "08:00",
+          "end": "08:30",
+          "title": "Day 1 Welcome / Announcements",
+          "description": "<p>Welcome to PNSQC 2026!:</p>\n<blockquote>\n<p>We'll welcome everyone formally to this year's conference, share some information about what to look forward to, some changes new for this year, and other housekeeping announcements before things get going.</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#585BBA",
+          "items": [
+            {
+              "id": 9893,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5662,
+              "duration": 0,
+              "order": 1,
+              "presentationSlug": "welcome-to-pnsqc-2026",
+              "presentationId": 5662,
+              "speakerSlug": "philip-lew"
+            },
+            {
+              "id": 9890,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5357,
+              "duration": 0,
+              "order": 2,
+              "presentationSlug": "special-guest",
+              "presentationId": 5357,
+              "speakerSlug": "anne-louise-sterry"
+            }
+          ]
+        },
+        {
+          "id": 13531,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "08:30",
+          "end": "09:30",
+          "title": "Opening Keynote",
+          "description": "<p>The AI Assurance Imperative: Quality Engineering for the Agentic Era:</p>\n<blockquote>\n<p>We stand at an inflection point in software history. AI agents operate independently to generate code and run tests and make choices and develop their systems without requiring any human involvement.&nbsp;</p>\n<p>The uncomfortable truth? Traditional quality engineering is broken for Testing AI.&nbsp;</p>\n<p>In this provocative keynote, Jonathon Wright Chief AI Officer will be exclusively sharing the key lessons from the forthcoming publication \"AI Engineering Assurance\" reveals why we must fundamentally reimagine quality engineering for the agentic era. AI Assurance provides organizations with a method to verify trustworthiness and reliability and compliance standards which ensure their AI systems meet organizational safety requirements for enterprise-wide deployment.&nbsp;</p>\n<p>This is not a theoretical discussion, confronting the ethical paradox of utilizing AI to test AI (such as directive to non-deterministic testing). Sharing experience on the GATED.AI approach to build, test and release global autonomous testing market leading AI Agentic Testing platforms, with AI assurance quality engineering guardrails.&nbsp;</p>\n<p>Organizations need AI Assurance as their fundamental requirement because they must handle present regulatory threats and future AI governance standards which will appear in 2026.&nbsp;</p>\n<p>AI Assurance exists in the present moment. It's already here. The question is: Are you ready?</p>\n<p>Primary Takeaway: AI Assurance—the systematic validation of AI trustworthiness, reliability, and compliance—is the critical capability that separates organizations capturing AI value from those accumulating AI risk.</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#887ACF",
+          "items": [
+            {
+              "id": 9073,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5342,
+              "duration": 75,
+              "order": 1,
+              "presentationSlug": "the-ai-assurance-imperative-quality-engineering-for-the-agentic-era",
+              "presentationId": 5342,
+              "speakerSlug": "jonathon-wright"
+            }
+          ]
+        },
+        {
+          "id": 13945,
+          "event_program_day_id": 21724,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "09:30",
+          "end": "10:00",
+          "title": "Mid-Morning Break",
+          "location": "Willamette Falls Ballroom",
+          "color": "#B67C62",
+          "items": []
+        },
+        {
+          "id": 13525,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "10:00",
+          "end": "12:00",
+          "title": "Invited Speakers",
+          "description": "<p>A Year Living With AI - Lessons Learned:</p>\n<blockquote>\n<p>The role of a software engineer in test will always revolve around ensuring high quality products are delivered to our customers. However, the world of AI is here and here to stay, so what does that mean for us testers? As of late 2025 I now am using various AI tools for the first time and it has drastically changed my day to day tasks.</p>\n<p>This talk shares my lessons learned, good and bad, so you can further your career faster. I will share some of the pitfalls I had early on when initially using Cursor and how you can avoid them. There are many of benefits of using AI, but where does the human factor come into play and how can we as testers still be valuable in this world of AI. In this paper I will discuss these topics in the hope you can learn from my first year living with AI.</p>\n</blockquote>\n<p>The Quality Nervous System:</p>\n<blockquote>\n<p>The Quality Nervous System unites AI agents and human judgment into a fast, adaptive intelligence layer that senses change, filters signal from noise, and drives software quality at a pace humans alone can’t match.</p>\n<p>The Quality Nervous System is a biologically inspired network where AI agents and humans operate symbiotically in a single adaptive system. AI agents continuously explore, learn and execute in real time across software at machine speed, while humans provide the judgment, strategy and purpose to assure outcomes align with user and business goals.</p>\n<p>AI partnering fundamentally changes how software is built. Humans now collaborate with systems that generate code, tests, insights, and behavior at unprecedented speed and volume. Continuous real-time results flood teams faster than they can interpret them, overwhelming quality engineers in a cycle that simply doesn’t scale.<br>Fortunately, nature already solved this problem. Nervous systems handle massive sensory saturation through layered abstraction, specialization, and intelligent signal routing, all guided by intent. Software quality must adopt the same principles to stay effective in this new environment.</p>\n<p>This session explores how to design and orchestrate a Quality Nervous System in practice-applying abstraction to quality signals, directing AI agents by domain and risk, preserving human intent at key decision points, and building feedback loops that respond at modern software speed. Attendees will leave with a practical mental model for building adaptive quality systems that evolve as quickly as the products they protect.</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#B46352",
+          "items": [
+            {
+              "id": 9064,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5347,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "a-year-living-with-ai-lessons-learned",
+              "presentationId": 5347,
+              "speakerSlug": "anna-sharpe"
+            },
+            {
+              "id": 9895,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5521,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "the-quality-nervous-system",
+              "presentationId": 5521,
+              "speakerSlug": "kevin-pyles"
+            }
+          ]
+        },
+        {
+          "id": 13535,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "10:00",
+          "end": "12:00",
+          "title": "Organizational Quality & Leadership",
+          "location": "Crater Lake",
+          "color": "#67BFD2",
+          "items": [
+            {
+              "id": 9856,
+              "type": "submission",
+              "participant_submission_id": 30777,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "quality-is-not-a-phase-how-lean-driven-project-management-builds-it-in-from-the-start",
+              "presentationId": 30777
+            },
+            {
+              "id": 9857,
+              "type": "submission",
+              "participant_submission_id": 31504,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "the-quality-engineering-transformation-a-4-step-blueprint-for-scaling-change",
+              "presentationId": 31504
+            }
+          ]
+        },
+        {
+          "id": 13534,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "10:00",
+          "end": "12:00",
+          "title": "Quality Engineering & Systems Reliability",
+          "description": "<p>How AI Tests Software:</p>\n<blockquote>AI can do more than write test scripts. It can read requirements, examine code, explore an application, investigate failures, and fix what it finds. But asking AI to “test this” is only the beginning. How do we know it tested the right things—or that its conclusions deserve our confidence?\n<p>&nbsp;</p>\n<p>Drawing from his book How AI Tests Software, Jason Arbon walks through the progression from simple AI checks to dynamic testing and long-running quality workflows inside AI coding agents. Starting with everyday prompts, he shows how AI can discover important user journeys, generate boundary cases grounded in code, test accessibility and privacy, inject failures, and investigate bugs using logs, requirements, and previous results.</p>\n<p>&nbsp;</p>\n<p>The presentation explores why test intent matters more than scripted steps, how testing specialists can steer agents with business context, and where independent validation and human judgment remain essential. It also challenges a familiar assumption: a dashboard full of passing tests is not the same as evidence that software is ready to ship. Confidence must account for what was tested, what failed, and what evidence is still missing.</p>\n<p>&nbsp;</p>\n<p>Attendees will leave with practical ways to start using AI for testing today, bring existing tests into the workflow, and move from counting test results to building defensible release confidence.</p>\n</blockquote>",
+          "location": "Pacific Coast - Astoria",
+          "color": "#B079C3",
+          "items": [
+            {
+              "id": 9847,
+              "type": "submission",
+              "participant_submission_id": 30315,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "governing-autonomous-test-automation-a-practitioner-s-approach-to-impact-analysis-quality-scoring-and-confidence-based-delivery",
+              "presentationId": 30315
+            },
+            {
+              "id": 11629,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5758,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "how-ai-tests-software",
+              "presentationId": 5758,
+              "speakerSlug": "jason-arbon"
+            }
+          ]
+        },
+        {
+          "id": 13529,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "10:00",
+          "end": "12:00",
+          "title": "Emerging Technologies & AI Systems",
+          "location": "Pacific Coast - Coos Bay",
+          "color": "#B67C62",
+          "items": [
+            {
+              "id": 9615,
+              "type": "submission",
+              "participant_submission_id": 30083,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "when-ai-decides-who-tests",
+              "presentationId": 30083
+            },
+            {
+              "id": 9623,
+              "type": "submission",
+              "participant_submission_id": 30321,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "replacing-manual-debugging-how-mcp-servers-enable-automated-root-cause-analysis-in-modern-qa",
+              "presentationId": 30321
+            }
+          ]
+        },
+        {
+          "id": 13848,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "10:00",
+          "end": "12:00",
+          "title": "Virtual Presenters",
+          "location": "Pyramid Lake",
+          "color": "#526AA8",
+          "items": [
+            {
+              "id": 11595,
+              "type": "submission",
+              "participant_submission_id": 31490,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "not-all-vulnernabitiles-are-born-equal",
+              "presentationId": 31490
+            },
+            {
+              "id": 9851,
+              "type": "submission",
+              "participant_submission_id": 30572,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "from-api-contracts-to-ui-confidence-ai-driven-quality-in-ci-cd",
+              "presentationId": 30572
+            }
+          ]
+        },
+        {
+          "id": 13530,
+          "event_program_day_id": 21724,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "12:00",
+          "end": "13:00",
+          "title": "Lunch",
+          "location": "Restaurant",
+          "color": "#887ACF",
+          "items": []
+        },
+        {
+          "id": 13533,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:00",
+          "end": "17:00",
+          "title": "Invited Speakers",
+          "description": "<p>Signal Before the Storm: How Quality Intelligence Can Stop Harm Before it Becomes Irreversible:</p>\n<blockquote>\n<p>When my 86-year-old Aunt Cathy was scammed online and lost tens of thousands of dollars, every signal needed to prevent it was already there: the password reset that completed faster than she ever could have managed it, the navigation that moved with a confidence she'd never shown, the cash advance request that appeared out of nowhere. The failure wasn't the fraudster's ingenuity; it was the system's inability to recognize that the wrong person was in the room.&nbsp;</p>\n<p>This session discusses Quality Intelligence (QI) as a framework for connecting behavioral, biometric, and transactional signals before they converge into irreversible harm, creating a strategic framework for prevention. Attendees will learn why empathy is not a soft skill; it's the analytical foundation of prevention.</p>\n</blockquote>\n<p>&nbsp;</p>\n<p>&nbsp;More Code. Less Certainty. Now What?</p>\n<blockquote>\n<p><em>Subtitle: From experimenting with AI to owning its total cost. What leaders often underestimate</em></p>\n<p>AI is accelerating software delivery at an unprecedented pace. Teams are generating more code, adopting models quickly, and integrating AI into everyday workflows. But as output increases, certainty often decreases.</p>\n<p>In this talk, Millan will share practical lessons from running LLMs locally, building MCP-based solutions to solve real organizational problems, and using publicly available models in production-like environments. What started as experimentation quickly exposed gaps in clarity, ownership, and cost.</p>\n<p>Millan's talk will focus on what happens after the excitement phase.<br>Leaders are not just adopting AI, they are responsible for its total cost of ownership (TCO) which includes infrastructure, maintenance, signal quality, and the impact on team decision-making.</p>\n<p>This talk is not a tooling discussion. It is a team and leadership conversation about how to scale AI responsibly while building trust, clarity, and sustainable systems, and you (the audience) will be a part of this.</p>\n</blockquote>\n<p>AI in the Testing Room: Real Results, Real Limits:</p>\n<blockquote>\n<p>Everyone is talking about AI in software testing. Fewer people are being honest about it. This panel brings together toolmakers and practitioners to have the conversation that usually happens in the hallway. What's actually working, what's overhyped, and what QA engineers need to understand before betting their testing strategy on it. Expect candid discussion, real implementation stories, and some productive disagreement.</p>\n<p>&nbsp;</p>\n<p><strong>Moderated by: Jason Arbon</strong></p>\n<p><strong>Panel Guests:</strong></p>\n<ul>\n<li>Ben Simo, Tricentis</li>\n<li>Michel Guez, Smartesting</li>\n<li>Kalman Toth</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Some questions this panel will tackle:</strong></p>\n<p>• Where has AI in testing delivered genuine value, and where has it created new problems?<br>• What does an AI-augmented QA team actually look like day to day, and how is it different from the demos?<br>• What should a QA engineer or test manager be learning right now to stay relevant as these tools evolve?</p>\n<p><strong>Who should attend</strong>: QA engineers evaluating AI-powered testing tools, engineering managers building or restructuring their QA programs, and anyone who wants a grounded reality check on where the technology actually is.</p>\n</blockquote>\n<p>AI Cost &amp; Quality Governance:</p>\n<blockquote>\n<p>As generative AI moves from experimentation to production, organizations face a difficult balancing act: improving output quality while keeping inference costs predictable and sustainable. Treating quality and cost as separate concerns often leads to over-engineered solutions, unreliable user experiences, or rapidly growing spend.</p>\n<p>This talk presents a practical framework for governing AI quality and cost as a single optimization problem. We will explore how to define measurable quality standards, build representative evaluation suites, monitor production performance, and establish cost-aware policies for model selection, routing, caching, context management, and human review. We will also examine how teams can use quality–cost frontiers, service tiers, and clear ownership to make trade-offs transparent rather than accidental.</p>\n<p>Attendees will leave with an actionable governance model for choosing the right level of intelligence for each task, detecting regressions before they affect users, and scaling AI systems with greater accountability—without allowing either quality expectations or operating costs to spiral out of control.</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#585BBA",
+          "items": [
+            {
+              "id": 9075,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5346,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "signal-before-the-storm-how-quality-intelligence-can-stop-harm-before-it-becomes-irreversible",
+              "presentationId": 5346,
+              "speakerSlug": "kristine-o-connor"
+            },
+            {
+              "id": 9896,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5539,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "ai-in-the-testing-room-real-results-real-limits",
+              "presentationId": 5539,
+              "speakerSlug": "pnsqc-panel"
+            },
+            {
+              "id": 9111,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5354,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "more-code-less-certainty-now-what",
+              "presentationId": 5354,
+              "speakerSlug": "millan-kaul"
+            },
+            {
+              "id": 11602,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5740,
+              "duration": 60,
+              "order": 4,
+              "presentationSlug": "ai-cost-quality-governance",
+              "presentationId": 5740,
+              "speakerSlug": "gowtham-gundu"
+            }
+          ]
+        },
+        {
+          "id": 13814,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:00",
+          "end": "17:00",
+          "title": "Organizational Quality & Leadership",
+          "description": "<p><span>Testing one device is easy. What it takes to trust the results from a hundred</span>:</p>\n<blockquote>\n<p><span>Testing on a few devices is straightforward. A handful of phones, a few chargers, a bench. You know exactly what happens to those.&nbsp;</span></p>\n<p><span>Repeating that same workflow reliably across ten, thirty or several hundred devices is a different engineering problem. And it's where most physical test environments quietly stop being trustworthy.&nbsp;</span></p>\n<p><span>When the setup stops holding up, the reason is rarely obvious. The symptoms look like software problems: intermittent failures, results that don't reproduce, tests that pass on the second attempt.&nbsp;</span></p>\n<p><span>This session follows what actually changes as a lab scales. Why thermal behaviour, power delivery and battery condition start affecting results. Why devices that report as connected can stop responding to commands. Why the ability to identify, control and monitor devices programmatically becomes the difference between a room full of hardware and a test environment you can rely on.&nbsp;</span></p>\n<p><span>It draws on first-hand lab experience and on teams running continuous testing across thousands of physical devices, delivering 700,000+ tests per day.&nbsp;</span></p>\n<p><span>You'll leave with a clearer view of where your own lab sits on that curve, and what to engineer before it becomes the variable in your results.</span></p>\n</blockquote>\n<p>&nbsp;</p>",
+          "location": "Crater Lake",
+          "color": "#887ACF",
+          "items": [
+            {
+              "id": 9858,
+              "type": "submission",
+              "participant_submission_id": 30116,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "a-light-in-the-dark-finding-the-humanity-of-quality-in-an-age-of-autonomy",
+              "presentationId": 30116
+            },
+            {
+              "id": 9859,
+              "type": "submission",
+              "participant_submission_id": 30195,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "four-habits-that-will-improve-your-software-release-predictability",
+              "presentationId": 30195
+            },
+            {
+              "id": 9860,
+              "type": "submission",
+              "participant_submission_id": 30270,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "leading-testing-in-the-age-of-ai-a-practical-guide-for-test-managers",
+              "presentationId": 30270
+            },
+            {
+              "id": 11619,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5755,
+              "duration": 60,
+              "order": 4,
+              "presentationSlug": "testing-one-device-is-easy-what-it-takes-to-trust-the-results-from-a-hundred",
+              "presentationId": 5755,
+              "speakerSlug": "sponsored-by-cambrionix-with-ryan-hiltz"
+            }
+          ]
+        },
+        {
+          "id": 14129,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:00",
+          "end": "16:20",
+          "title": "Fireside Chats",
+          "description": "<p>From Pilot to Production: What It Actually Takes to Scale AI in Testing:</p>\n<blockquote>Fireside Chat: Most AI testing pilots look great in a demo. Jonathon has seen what happens next. With <strong>Tricentis</strong>, come find out what breaks, what survives, and what nobody puts in the case study.</blockquote>\n<p>The Unglamorous Truth About Building a Test Program:</p>\n<blockquote>\n<p>Fireside Chat: Nobody talks about what it actually costs to build a quality program that lasts. Kevin does. &nbsp;He talks with <strong>PractiTest </strong>about the impact.</p>\n</blockquote>\n<p>Cutting Through the Noise: AI Tools That Actually Moved the Needle:</p>\n<blockquote>\n<p>Fireside Chat: Millan has tried the tools. He'll tell you which ones changed his team's work and which ones just changed the slide deck. &nbsp;In discussion with <strong>Keysight</strong>.</p>\n</blockquote>\n<p>Fireside Chat with Pettit Staffing Service:</p>\n<blockquote>\n<p>A representative of Pettit Staffing Service will chat with Ying Ki Kwong (PNSQC Board Member) about what one may want to consider during career transitions. Topics include:</p>\n<ul>\n<li>How is AI affecting the tech job market and software QA jobs?&nbsp;</li>\n<li>What about a career change?</li>\n<li>Public sector jobs vs private sector&nbsp;</li>\n</ul>\n</blockquote>\n<p>Quality Signals: Catching Problems Before They Become Disasters:</p>\n<blockquote>\n<p>Join Kristine O'Connor as she chats with Gabe Kaplan from XRay / OMG about catching quality problems before they become irreversible.</p>\n<p>&nbsp;</p>\n</blockquote>",
+          "location": "Fireside Camp (Bar)",
+          "color": "#4DA1E3",
+          "items": [
+            {
+              "id": 11603,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5745,
+              "duration": 30,
+              "order": 1,
+              "presentationSlug": "the-unglamorous-truth-about-building-a-test-program",
+              "presentationId": 5745,
+              "speakerSlug": "kevin-pyles"
+            },
+            {
+              "id": 11604,
+              "type": "text",
+              "text": "Break",
+              "duration": 30,
+              "order": 2
+            },
+            {
+              "id": 11621,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5756,
+              "duration": 30,
+              "order": 3,
+              "presentationSlug": "quality-signals-catching-problems-before-they-become-disasters",
+              "presentationId": 5756,
+              "speakerSlug": "kristine-o-connor"
+            },
+            {
+              "id": 11622,
+              "type": "text",
+              "text": "Break",
+              "duration": 30,
+              "order": 4
+            },
+            {
+              "id": 11606,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5749,
+              "duration": 30,
+              "order": 5,
+              "presentationSlug": "from-pilot-to-production-what-it-actually-takes-to-scale-ai-in-testing",
+              "presentationId": 5749,
+              "speakerSlug": "jonathon-wright"
+            },
+            {
+              "id": 11607,
+              "type": "text",
+              "text": "Fireside Chat with Pettit Staffing Service",
+              "duration": 30,
+              "order": 6
+            },
+            {
+              "id": 11608,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5746,
+              "duration": 30,
+              "order": 7,
+              "presentationSlug": "cutting-through-the-noise-ai-tools-that-actually-moved-the-needle",
+              "presentationId": 5746,
+              "speakerSlug": "millan-kaul"
+            }
+          ]
+        },
+        {
+          "id": 13940,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:00",
+          "end": "17:00",
+          "title": "Quality Engineering & Systems Reliability",
+          "description": "<p>Testing for Short Iterations:</p>\n<blockquote>More and more development teams are shifting from sprint long release cycles with multiple weeks between new code deployment, to frequent deployment iterations of days or even hours. A sprint of 3 weeks that might have had only one code deployment at the end may now have 10, 20 or more much smaller deployments. Testing that worked to cover weeks of changes all at once in a single pass at the end does not fit on a short iteration model.&nbsp;<br>This session describes an effective way of organizing testing time and approach to more flexibly and responsibly cover short iteration cycles without compromising larger scale system and end-to-end testing that doesn't follow the \"get rid of the tester silos\" and \"testers only teach developers how to test now\" bandwagon.\n<blockquote>\n<p>&nbsp;</p>\n</blockquote>\n</blockquote>",
+          "location": "Pacific Coast - Astoria",
+          "color": "#526AA8",
+          "items": [
+            {
+              "id": 9848,
+              "type": "submission",
+              "participant_submission_id": 29925,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "from-autopilot-to-autonomous-how-agentic-testing-is-replacing-the-qa-playbook",
+              "presentationId": 29925
+            },
+            {
+              "id": 11635,
+              "type": "text",
+              "text": "TBA",
+              "duration": 60,
+              "order": 2
+            },
+            {
+              "id": 11601,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5739,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "testing-for-short-iterations",
+              "presentationId": 5739,
+              "speakerSlug": "wayne-roseberry"
+            },
+            {
+              "id": 11421,
+              "type": "submission",
+              "participant_submission_id": 30772,
+              "duration": 60,
+              "order": 4,
+              "presentationSlug": "building-effective-ai-qa-systems-using-failed-approaches",
+              "presentationId": 30772
+            }
+          ]
+        },
+        {
+          "id": 13813,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:00",
+          "end": "17:00",
+          "title": "Emerging Technologies & AI Systems",
+          "location": "Pacific Coast - Coos Bay",
+          "color": "#4DA1E3",
+          "items": [
+            {
+              "id": 9852,
+              "type": "submission",
+              "participant_submission_id": 30355,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "behavioral-contract-testing-for-ai-features-at-the-browser-layer",
+              "presentationId": 30355
+            },
+            {
+              "id": 9853,
+              "type": "submission",
+              "participant_submission_id": 30390,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "agentic-reliability-testing-application-of-software-reliability-engineering-metrics-to-ai-agent-performance-in-api-contract-validations",
+              "presentationId": 30390
+            },
+            {
+              "id": 11625,
+              "type": "submission",
+              "participant_submission_id": 31484,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "ml-test-intelligence-in-regulated-environments-what-fintech-taught-us-about-building-trustworthy-pipelines",
+              "presentationId": 31484
+            },
+            {
+              "id": 11624,
+              "type": "submission",
+              "participant_submission_id": 31520,
+              "duration": 60,
+              "order": 4,
+              "presentationSlug": "artificial-general-intelligence-systems-as-next-generation-instruments-unraveling-nature-s-architectures-and-dynamic-flows-in-terrestrial-and-cosmic-domains",
+              "presentationId": 31520
+            }
+          ]
+        },
+        {
+          "id": 13942,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:00",
+          "end": "17:00",
+          "title": "Virtual Presenters",
+          "description": "<p>Can We Trust the Test Agent?:</p>\n<blockquote>\n<p>This virtual panel of brings together enterprise AI architecture, AI-enabled CI/CD and quality engineering, and security/governance perspectives. It examines how teams can evaluate AI-enabled testing and automation for reliability, safety, security, usefulness, and measurable value. Some of the topics we will cover are:</p>\n<ul>\n<li>&nbsp; &nbsp; What kinds of testing or release decisions can teams responsibly delegate to AI agents today?</li>\n<li>&nbsp; &nbsp; Which decisions should continue to require explicit human judgment and sign-off?</li>\n<li>&nbsp; &nbsp; What evidence makes an AI-generated test, defect analysis, or release recommendation trustworthy?</li>\n<li>&nbsp; &nbsp; How should teams distinguish a useful AI-generated test from one that simply appears plausible?</li>\n<li>&nbsp; &nbsp; What reliability, safety, security, and business-value measures should be used to evaluate a test agent?</li>\n</ul>\n<p><strong>Moderated by: Lakshmi Vidya Peri</strong></p>\n<p>Panelists: TBA</p>\n</blockquote>",
+          "location": "Pyramid Lake",
+          "color": "#599350",
+          "items": [
+            {
+              "id": 11623,
+              "type": "submission",
+              "participant_submission_id": 30525,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "centaur-mode-a-qa-engineer-s-hands-on-ai-playbook",
+              "presentationId": 30525
+            },
+            {
+              "id": 9868,
+              "type": "submission",
+              "participant_submission_id": 30345,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "notified-understood",
+              "presentationId": 30345
+            },
+            {
+              "id": 11425,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5729,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "can-we-trust-the-test-agent",
+              "presentationId": 5729,
+              "speakerSlug": "pnsqc-panel"
+            },
+            {
+              "id": 11600,
+              "type": "submission",
+              "participant_submission_id": 30305,
+              "duration": 60,
+              "order": 4,
+              "presentationSlug": "closing-the-regulatory-interpretation-gap-in-enterprise-uat",
+              "presentationId": 30305
+            }
+          ]
+        },
+        {
+          "id": 13532,
+          "event_program_day_id": 21724,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "17:00",
+          "end": "18:00",
+          "title": "Closing Keynote",
+          "description": "<p>Better Together: Humans, AI, and the Next Quality Benchmark:</p>\n<blockquote>\n<p>Maaret Pyhäjärvi benchmarked testing results on a known-buggy ToDo app, comparing herself testing alone, herself with AI, AI guided by her prompts, AI alone, and 57 other human testers - finding that human-with-AI (73 issues, 100%) dramatically outperformed humans alone (average 18%) and AI alone (5%). The experiment showed that AI significantly boosts results when guided by a skilled tester, but performs poorly without thoughtful prompting and exploratory skill. Her conclusion: AI won’t replace testers, but testers who effectively use AI will outperform those who don’t - and raising the quality bar requires both human expertise and AI leverage.</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#E15A5A",
+          "items": [
+            {
+              "id": 9074,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5344,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "better-together-humans-ai-and-the-next-quality-benchmark",
+              "presentationId": 5344,
+              "speakerSlug": "maaret-pyh-j-rvi"
+            }
+          ]
+        },
+        {
+          "id": 13946,
+          "event_program_day_id": 21724,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "18:00",
+          "end": "19:00",
+          "title": "Happy Hour / Poster Paper Presentation",
+          "location": "Williamette Falls Ballroom",
+          "color": "#B67C62",
+          "items": []
+        },
+        {
+          "id": 13947,
+          "event_program_day_id": 21724,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "19:00",
+          "end": "21:00",
+          "title": "Dine Around Portland",
+          "location": "Downtown Portland",
+          "color": "#48A0BD",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 21725,
+      "date": "2026-10-13",
+      "sessions": [
+        {
+          "id": 13948,
+          "event_program_day_id": 21725,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "07:00",
+          "end": "10:00",
+          "title": "Registration & Breakfast",
+          "location": "Williamette Falls Ballroom",
+          "color": "#E58F10",
+          "items": []
+        },
+        {
+          "id": 13949,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "08:00",
+          "end": "08:15",
+          "title": "Day 2 Welcome / Announcements",
+          "location": "Columbia Falls Ballroom",
+          "color": "#B46352",
+          "items": []
+        },
+        {
+          "id": 13549,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "08:15",
+          "end": "09:15",
+          "title": "Opening Keynote",
+          "description": "<p>With Great Judgement Comes Great Responsibility:</p>\n<blockquote>\n<p>History has passed judgment on Pyrrhus of Epirus, cementing his legacy with a term based on his name, the definition of which casts Pyrrhus as irresponsible. With the passage of time and the value of hindsight, we can make our own judgments as to whether he was acting responsibly. We can make similar judgments on other figures from our history and our own careers.</p>\n<p>In software development, testing, and delivery, being responsible means exercising good judgment. Despite this, however, we often eschew good judgment and embark on quixotic quests for “complete, end-to-end automation”, “automate at all cost”, and \"AI will do all this for us\".</p>\n<p>These quests can distract us from providing value while we build unsustainable Rube Goldberg machines of automation and technology sadness. These are not responsible approaches. It is incumbent on us to undertake mechanized testing endeavors in a responsible, value-based way. This value can take many forms, but to capitalize on that value we must be aware of many factors that affect it.</p>\n<p><strong>Takeaways:</strong></p>\n<ul>\n<li>Don’t be Pyrrhus, beware of being Rube</li>\n<li>Focus on providing value and being appropriate, regardless of technology</li>\n<li>Treat automation as software, even “AI stuff”</li>\n<li>Judicious application of technology to help humans; focus on value</li>\n<li>AI can be valuable, be responsible!</li>\n</ul>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#599350",
+          "items": [
+            {
+              "id": 9118,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5343,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "with-great-judgement-comes-great-responsibility",
+              "presentationId": 5343,
+              "speakerSlug": "paul-grizzaffi"
+            }
+          ]
+        },
+        {
+          "id": 13950,
+          "event_program_day_id": 21725,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "09:15",
+          "end": "09:30",
+          "title": "Mid-Morning Break",
+          "color": "#48A0BD",
+          "items": []
+        },
+        {
+          "id": 13528,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "09:30",
+          "end": "12:30",
+          "title": "Invited Speakers",
+          "description": "<p>Communication Challenges in the Intersection of Diversity, Agility, and Leadership!:</p>\n<blockquote>\n<p>In today’s rapidly evolving workplace, communication is no longer just a soft skill, it is a strategic leadership capability. As organizations strive to become more agile while building inclusive and high-performing cultures, leaders must learn how to navigate communication challenges across differences, manage organizational change, and create environments where every voice contributes to innovation and quality outcomes. This interactive presentation will address three distinct and important questions as it relates to how diversity, agility, and leadership intersect through intentional communication practices. We will delve into three important questions: how does clear communication become the key to understanding quality needs and execution among diverse teams? What communication ‘Baggage’ are you bringing into your workplace and your leadership role? How can you ‘bridge the communication gap’ in your leadership and pass that wisdom along to those you are leading? Participants will leave this session with practical tools on how inclusive communication strengthens agile teams, improves stakeholder engagement, and elevates performance in both technical and human-centered environments.</p>\n</blockquote>\n<p>Quality Beyond the Screen: Testing Devices, Systems, and the Real World:</p>\n<blockquote>\n<p>Software rarely lives by itself anymore. It runs in vehicles, connected devices, communications systems, laboratories, homes, and infrastructure, places where a passing test suite does not necessarily mean the system will work in the real world. This panel brings together experts in hardware, software, connectivity, and complex-system validation to explore what changes when quality must extend beyond an application boundary. The discussion will examine device variability, environmental conditions, interoperability, security, regulation, and the uncomfortable gap between a system that works in the lab and one that can be trusted in the field.</p>\n<p><strong>Moderated by Stacy Kirk</strong></p>\n<p><strong>Panelists:</strong></p>\n<ul>\n<li>Jonathan Wright, Keysight</li>\n<li>Nicholas Metcalfe, Cambrionix</li>\n<li>Anna Sharpe</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Some questions this panel will tackle:</strong><br>• &nbsp;What failure modes appear only when software meets real devices, networks, users, and physical environments?<br>• How should teams test systems whose hardware, firmware, software, and third-party dependencies change at different speeds?<br>• When is simulation sufficient, and when must testing happen on physical systems?<br>• How do safety, security, interoperability, and regulation change the definition of \"good enough\"?<br>• What can conventional software teams learn from industries that have always had to test complex physical systems?</p>\n<p><strong>Who should attend:</strong> Quality engineers working with connected products, mobile devices, embedded systems, automotive software, communications, IoT, or other software-enabled physical products. Also valuable for software leaders whose systems increasingly depend on devices, networks, and real-world operating conditions.</p>\n</blockquote>\n<p>Testing Without Boundaries in the AI Era:</p>\n<blockquote>\n<p>A few years ago, generative AI stood before the software testing community like a defendant on trial. Would it replace testers, transform quality engineering, collapse the boundaries between human judgment and machine execution, or become another overhyped tool in software delivery? Today, the verdict is more nuanced. AI has not eliminated the need for testing but it has transformed what testing can become. It is dissolving boundaries between manual and automated testing, technical and non-technical contributors, requirements and executable checks, and quality as a late-stage activity versus a continuous intelligence layer. But not every prediction has aged well. Some organizations misjudged AI as a replacement for testers, while others confused faster output for real productivity improvements.<br>Join Tariq King as he brings a practical lens to what quality professionals need to understand about AI now. He will explore how AI is redrawing the boundaries of testing, where it can expand human capability, and where human judgment remains irreplaceable. He will examine how testing must evolve when systems are no longer just coded, but generated, adapted, recommended, and reasoned through. Tariq provides a grounded way to think about new risks introduced by AI-based applications and autonomous agents so that attendees can leave with a clear view of how to use AI responsibly and lead quality efforts as the boundaries continue to shift.</p>\n<blockquote>\n<p>&nbsp;</p>\n</blockquote>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#E15A5A",
+          "items": [
+            {
+              "id": 11427,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5585,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "communication-challenges-in-the-intersection-of-diversity-agility-and-leadership",
+              "presentationId": 5585,
+              "speakerSlug": "dr-gwendolyn-avington"
+            },
+            {
+              "id": 11587,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5659,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "quality-beyond-the-screen-testing-devices-systems-and-the-real-world",
+              "presentationId": 5659,
+              "speakerSlug": "pnsqc-panel"
+            },
+            {
+              "id": 11591,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5737,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "testing-without-boundaries-in-the-ai-era",
+              "presentationId": 5737,
+              "speakerSlug": "tariq-king"
+            },
+            {
+              "id": 11429,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5586,
+              "duration": 5,
+              "order": 4,
+              "presentationSlug": "communication-challenges-in-the-intersection-of-diversity-agility-and-leadership",
+              "presentationId": 5586,
+              "speakerSlug": "diana-larsen"
+            }
+          ]
+        },
+        {
+          "id": 13817,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "09:30",
+          "end": "12:30",
+          "title": "Organizational Quality & Leadership",
+          "description": "<p>Accessible AI: Can an AI be an a11y?:</p>\n<blockquote>\n<p>As accessibility regulations for web and software become commonplace and compliance mandatory, many organizations seek efficient and effective solutions to implement accessibility into their product. As AI has become integrated into web development, AI tools are often considered a quick and easy path to remediating accessibility gaps. But are these AI tools truly sufficient?</p>\n<p>Understanding the core principles of accessibility is key to understanding where AI and accessibility intersect. Companies that fail to understand these accessibility needs may rely on AI tools to test their product, only to later face litigation as their software continues to fail to comply with accessibility regulations.</p>\n<p>&nbsp;</p>\n<p>This raises the question: Can AI tools be used for accessibility testing without sacrificing the core humanitarian principles of accessibility? Understanding the benefits and limitations of accessibility within these tools will allow us to implement them responsibly and effectively into a test plan.</p>\n<p>&nbsp;</p>\n<p>In this presentation we'll dive into the impact AI has had on web accessibility and examine how AI can be used as an accessibility testing tool. We'll go over the strengths and weaknesses of AI and learn how it can be integrated into an accessibility test plan while still maintaining the core humanitarian principles of accessibility.</p>\n<p>&nbsp;</p>\n<p>Learning Objectives</p>\n<ul>\n<li>Examine the basic concepts of web accessibility to better understand where and how accessibility needs should be addressed.</li>\n<li>Identify the regulations around web accessibility and evaluate how a test plan can be used to comply with these requirements.</li>\n<li>Review the tools, applications, and uses that AI provides for accessibility testing.</li>\n<li>Utilize our knowledge of accessibility to understand the benefits and limitations of AI tools as we implement them into our test plans.</li>\n</ul>\n</blockquote>",
+          "location": "Crater Lake",
+          "color": "#E37B62",
+          "items": [
+            {
+              "id": 9880,
+              "type": "submission",
+              "participant_submission_id": 30587,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "together-apart-building-a-qa-community-of-practice-in-a-decentralized-organization",
+              "presentationId": 30587
+            },
+            {
+              "id": 11589,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5736,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "accessible-ai-can-an-ai-be-an-a11y",
+              "presentationId": 5736,
+              "speakerSlug": "sponsored-by-plus-qa-with-merlin-benneth"
+            },
+            {
+              "id": 11593,
+              "type": "submission",
+              "participant_submission_id": 30582,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "leading-qa-in-the-age-of-ai-from-internal-tools-vibe-coding-to-sustainable-quality",
+              "presentationId": 30582
+            }
+          ]
+        },
+        {
+          "id": 13815,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "09:30",
+          "end": "12:30",
+          "title": "Quality Engineering & Systems Reliability",
+          "location": "Pacific Coast - Astoria",
+          "color": "#B46352",
+          "items": [
+            {
+              "id": 9870,
+              "type": "submission",
+              "participant_submission_id": 30513,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "when-small-changes-cost-millions-assessing-software-maintainability-without-reading-the-code",
+              "presentationId": 30513
+            },
+            {
+              "id": 11636,
+              "type": "submission",
+              "participant_submission_id": 31476,
+              "duration": 30,
+              "order": 2,
+              "presentationSlug": "quantifying-quality-lessons-from-building-quality-metrics-at-okta",
+              "presentationId": 31476
+            },
+            {
+              "id": 11423,
+              "type": "submission",
+              "participant_submission_id": 30535,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "security-compliance-and-the-sdlc-how-regulations-are-expanding-the-scope-of-quality-engineering",
+              "presentationId": 30535
+            }
+          ]
+        },
+        {
+          "id": 13816,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "09:30",
+          "end": "12:30",
+          "title": "Emerging Technologies & AI Systems",
+          "location": "Pacific Coast - Coos Bay",
+          "color": "#5DAA97",
+          "items": [
+            {
+              "id": 9875,
+              "type": "submission",
+              "participant_submission_id": 30545,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "from-finite-state-machines-to-belief-space-optimization-improving-software-quality-in-autonomous-robots",
+              "presentationId": 30545
+            },
+            {
+              "id": 9876,
+              "type": "submission",
+              "participant_submission_id": 30557,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "testing-intelligence-from-unit-tests-to-multi-modal-evaluation-in-a-production-multi-agent-orchestrator",
+              "presentationId": 30557
+            },
+            {
+              "id": 9877,
+              "type": "submission",
+              "participant_submission_id": 31407,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "automated-quality-assurance-for-vibe-coding-developing-a-system-of-software-mapping-for-automating-test-creation-by-using-the-aurora-neuro-symbolic-engine",
+              "presentationId": 31407
+            }
+          ]
+        },
+        {
+          "id": 13845,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "09:30",
+          "end": "12:30",
+          "title": "Tools & Productivity",
+          "location": "Pyramid Lake",
+          "color": "#E15A5A",
+          "items": [
+            {
+              "id": 9881,
+              "type": "submission",
+              "participant_submission_id": 30338,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "fighting-fire-with-fire-removing-the-qa-roadblock",
+              "presentationId": 30338
+            },
+            {
+              "id": 9882,
+              "type": "submission",
+              "participant_submission_id": 29672,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "the-living-test-repository-automating-the-tedium-of-tooling",
+              "presentationId": 29672
+            },
+            {
+              "id": 9883,
+              "type": "submission",
+              "participant_submission_id": 30427,
+              "duration": 60,
+              "order": 3,
+              "presentationSlug": "deterministic-pr-diff-based-test-selection-for-reducing-ci-execution-time-in-api-testing-pipelines",
+              "presentationId": 30427
+            }
+          ]
+        },
+        {
+          "id": 14131,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "10:30",
+          "end": "12:30",
+          "title": "PNSQC: AI Test Lab",
+          "description": "<p><span>The AI Test Bench</span>:</p>\n<blockquote>\n<p><span>The AI coding agent tested the application. The checks passed. Would you ship it?</span></p>\n<br>\n<p><span>Bring your skepticism—and your testing experience. In this hands-on lab, you’ll explore an application before seeing an AI coding agent’s findings. Then we’ll compare: What did you find? What did the agent find? What did both overlook? What might AI never be able to catch?</span></p>\n<br>\n<p><span>Sessions run in 15–20-minute intervals with a maximum of eight participants at a time. The small-group format keeps the conversation human to human, with room to compare observations, question the results, and learn from each other. This is a focused, interactive lab where the group drives the conversation—not a lecture or a long boring tool demonstration.</span></p>\n<br>\n<p><span>Leave with practical prompts and a clearer sense of what to delegate to AI, what to challenge, and where your own judgment adds value. This isn’t a demonstration of why AI is amazing—or why it’s hopeless. It’s a lab for measuring where your expertise makes the difference.</span></p>\n<br>\n<p><em><span>Note: These are limited sessions. Signup is required and will be opened shortly before the conference. Limit 8 per session.</span></em></p>\n</blockquote>",
+          "location": "Newport Room",
+          "color": "#5DAA97",
+          "items": [
+            {
+              "id": 11612,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5752,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "the-ai-test-bench",
+              "presentationId": 5752,
+              "speakerSlug": "jason-arbon"
+            },
+            {
+              "id": 11613,
+              "type": "text",
+              "text": "The AI Test Bench - Session 2",
+              "duration": 60,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": 13546,
+          "event_program_day_id": 21725,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "12:30",
+          "end": "13:30",
+          "title": "Lunch",
+          "location": "Restaurant",
+          "color": "#67BFD2",
+          "items": []
+        },
+        {
+          "id": 14130,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:30",
+          "end": "17:00",
+          "title": "Fireside Chats",
+          "description": "<p><span>The Invisible Layer: When Software Meets the Real World</span>:</p>\n<blockquote>\n<p><span>Fireside Chat: Your tests pass. Your users find bugs. Tariq has spent years figuring out why. Pull up a chair as Tariq talks with Nicholas Metcalfe from <strong>Cambrionix</strong>.</span></p>\n</blockquote>\n<p>&nbsp;</p>\n<p><span>In Defense of the Tester: Why Humans Still Matter</span><span>:</span></p>\n<blockquote>\n<p><span>Fireside Chat: Everyone's talking about what AI can do. Maaret wants to talk about what it<em> can't</em>. In this conversation with <strong>PlusQA </strong>you'll find a small group, no slides, just honest conversation.</span></p>\n</blockquote>\n<p>&nbsp;</p>\n<p><span>Test Design Is Not Dead: It Just Looks Different Now:</span></p>\n<blockquote>\n<p><span>Fireside Chat: AI generates tests. But does it generate the right tests? Stacy has opinions. Bring your own as Stacy Kirk argues the topic with the <strong>Smartesting </strong>team.</span></p>\n</blockquote>\n<p>&nbsp;</p>",
+          "color": "#B67C62",
+          "items": [
+            {
+              "id": 11609,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5747,
+              "duration": 30,
+              "order": 1,
+              "presentationSlug": "the-invisible-layer-when-software-meets-the-real-world",
+              "presentationId": 5747,
+              "speakerSlug": "tariq-king"
+            },
+            {
+              "id": 11610,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5748,
+              "duration": 30,
+              "order": 2,
+              "presentationSlug": "in-defense-of-the-tester-why-humans-still-matter",
+              "presentationId": 5748,
+              "speakerSlug": "maaret-pyh-j-rvi"
+            },
+            {
+              "id": 11611,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5751,
+              "duration": 30,
+              "order": 3,
+              "presentationSlug": "test-design-is-not-dead-it-just-looks-different-now",
+              "presentationId": 5751,
+              "speakerSlug": "stacy-kirk"
+            },
+            {
+              "id": 11627,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5757,
+              "duration": 5,
+              "order": 4,
+              "presentationSlug": "the-invisible-layer-when-software-meets-the-real-world",
+              "presentationId": 5757,
+              "speakerSlug": "sponsored-by-cambrionix-with-nicholas-metcalfe"
+            }
+          ]
+        },
+        {
+          "id": 13548,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:30",
+          "end": "15:30",
+          "title": "Invited Speakers",
+          "description": "<p>Don’t Let your story hold you back:</p>\n<blockquote>\n<p>Rewire your brain to embrace and unlock your potential<br>Individuals have more power to shape their lives and workplaces than they realize. In this keynote concert, Anne-Louise uses storytelling, music, and psychology to help rewire thought patterns, inspiring lasting positive change, stronger relationships, and more confident, engaged, and collaborative teams.<br>Core themes include accountability, culture, engagement, personal development, motivation, and empowerment.<br>Outcomes: Dynamic Communication, Inspired Action</p>\n<p>Perfect For: Middle Managers, Women in Leadership, Technical Groups, Professional Development Events</p>\n</blockquote>\n<p>&nbsp;</p>\n<p>Quality at Scale: Building Test Programs That Actually Work:</p>\n<blockquote>Most QA conversations focus on tools and techniques. This one focuses on the harder problem. Tools are easy to buy. Getting a quality program to actually function across a large team, through organizational change, under pressure is definitely more difficult and nobody talks about enough. This panel brings together people who have built and broken real QA programs to talk about what actually moves the needle. Strategy, metrics, culture, and the decisions that are harder to automate than the tests themselves.\n<p>&nbsp;</p>\n<p><strong>Moderated by Diana Larsen</strong></p>\n<p><strong>Panelists</strong>:</p>\n<ul>\n<li>Ivan Filippov - Solution Architect, XRay</li>\n<li>Eleonora (Elly) Shein, Customer Success Manager, PractiTest</li>\n<li>Ryan Wilder, PlusQA</li>\n<li>Rebecca Long</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Some questions this panel will tackle:</strong></p>\n<p>• What separates a QA program that scales from one that just gets bigger?<br>• How do you measure quality in a way that actually influences engineering decisions rather than just producing reports?<br>• What's the hardest organizational challenge you've faced in building a quality culture, and what did you learn from it?</p>\n<p>&nbsp;</p>\n<p><strong>Who should attend:</strong> QA managers, directors, and anyone responsible for building or improving a quality program at scale. Also valuable for senior individual contributors who want to understand the organizational context their work lives in.</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#887ACF",
+          "items": [
+            {
+              "id": 11426,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5730,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "don-t-let-your-story-hold-you-back",
+              "presentationId": 5730,
+              "speakerSlug": "anne-louise-sterry"
+            },
+            {
+              "id": 11588,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5540,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "quality-at-scale-building-test-programs-that-actually-work",
+              "presentationId": 5540,
+              "speakerSlug": "pnsqc-panel"
+            }
+          ]
+        },
+        {
+          "id": 13818,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:30",
+          "end": "15:30",
+          "title": "Organizational Quality & Leadership",
+          "description": "<p>If You Give a GPT a Story…:</p>\n<blockquote>In this session sponsored by Tricentis, Ben Simo asks \"What happens when you give a GPT a user story and ask it to generate test cases?\"\n<p>&nbsp;</p>\n<p>Soon after the release of ChatGPT, Tricentis product researcher and longtime software tester Ben Simo began exploring that question through the eyes of a software tester: a professional skeptic. AI models could produce output that looked like good tests on the surface, plausible enough to invite confidence. But to a tester, appearance was not enough. The more important question was not whether the output resembled tests, but whether the tests were actually valuable.<br>Often, they were not. Many generated tests appeared to have been based on invented assumptions, unsupported details, or risks that did not meaningfully follow from the requirements provided to the AI. But those failures did not settle the question. Ben neither accepted plausible output as success nor rejected AI because it fell short. The more useful question became: what would it take to make AI generate test ideas that are relevant, grounded, and worth pursuing?<br>That shifted the work from \"Can AI generate tests?\" to \"How can we make AI useful for test ideation?\" Ben examined the information testers look for, the perspectives they adopt, and the patterns they use to decide which possibilities are worth investigating.<br>Those observations became the basis for more effective ways to guide AI: providing enough structure and context to focus its ideation without trying to specify every detail.<br>Ben will share what he learned from this research so software development and testing teams can more effectively use AI as part of test ideation.</p>\n</blockquote>",
+          "location": "Crater Lake",
+          "color": "#5C8792",
+          "items": [
+            {
+              "id": 11616,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5753,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "if-you-give-a-gpt-a-story",
+              "presentationId": 5753,
+              "speakerSlug": "ben-simo"
+            },
+            {
+              "id": 9887,
+              "type": "submission",
+              "participant_submission_id": 31526,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "autonomous-together-psychological-policy-design-for-creative-healthy-human-human-and-human-ai-teams",
+              "presentationId": 31526
+            }
+          ]
+        },
+        {
+          "id": 13819,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:30",
+          "end": "15:30",
+          "title": "Quality Engineering & Systems Reliability",
+          "location": "Pacific Coast - Astoria",
+          "color": "#48A0BD",
+          "items": [
+            {
+              "id": 9873,
+              "type": "submission",
+              "participant_submission_id": 31515,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "vector-space-anomaly-detection-protecting-enterprise-rag",
+              "presentationId": 31515
+            },
+            {
+              "id": 11637,
+              "type": "submission",
+              "participant_submission_id": 30547,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "when-safe-ai-isn-t-safe-enough-the-case-for-human-aware-guardrails",
+              "presentationId": 30547
+            }
+          ]
+        },
+        {
+          "id": 13820,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:30",
+          "end": "15:30",
+          "title": "Emerging Technologies & AI Systems",
+          "location": "Pacific Coast - Coos Bay",
+          "color": "#61A464",
+          "items": [
+            {
+              "id": 11626,
+              "type": "submission",
+              "participant_submission_id": 30682,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "giving-claude-code-superpowers-for-mobile-test-and-dev",
+              "presentationId": 30682
+            },
+            {
+              "id": 9885,
+              "type": "submission",
+              "participant_submission_id": 31503,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "human-in-the-loop-or-human-in-the-way",
+              "presentationId": 31503
+            }
+          ]
+        },
+        {
+          "id": 13846,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:30",
+          "end": "15:30",
+          "title": "Tools & Productivity",
+          "description": "<p>Local Models, Real Tests:</p>\n<blockquote>\n<p>Harold, from the Covert Coders collective, presents a method for turning user-story acceptance criteria into Gherkin test cases with a locally hosted LLM: no cloud, no API keys, no token bill.</p>\n</blockquote>",
+          "location": "Pyramid Lake",
+          "color": "#E15A5A",
+          "items": [
+            {
+              "id": 11424,
+              "type": "submission",
+              "participant_submission_id": 30526,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "automating-aws-infrastructure-validation-a-python-and-pytest-report",
+              "presentationId": 30526
+            },
+            {
+              "id": 11639,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5759,
+              "duration": 60,
+              "order": 2,
+              "presentationSlug": "local-models-real-tests",
+              "presentationId": 5759,
+              "speakerSlug": "harold-wilson"
+            }
+          ]
+        },
+        {
+          "id": 14144,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "15:00",
+          "end": "16:00",
+          "title": "Author Meet & Greet: Anne-Louise Sterry, Wayne Roseberry, Millan Kaul, Diana Larsen, Jason Arbon",
+          "description": "<blockquote>Meet and talk with our speakers who have books for sale. Anne-Louise Sterry: Joy Unleashed: 30 Days and 30 Ways to Audacious Joy Wayne Roseberry: Writing Test Plans Made Easy and Drawn to Testing Millan Kaul The AI Eval Mindset and The AI Eval Mindset Expanded Diana Larsen: Lead without Blame&nbsp; Jason Arbon</blockquote>",
+          "location": "Williamette Falls Ballroom",
+          "color": "#E37B62",
+          "items": []
+        },
+        {
+          "id": 13951,
+          "event_program_day_id": 21725,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "15:30",
+          "end": "16:00",
+          "title": "Afternoon Break & Networking",
+          "location": "Williamette Falls Ballroom",
+          "color": "#585BBA",
+          "items": []
+        },
+        {
+          "id": 13659,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "16:00",
+          "end": "17:00",
+          "title": "Closing Keynote",
+          "description": "<p>Inside Tesla: The Birth of the Software-Defined Vehicle and Quality in the Age of Autonomy:</p>\n<blockquote>\n<p>This keynote provides a first-hand view into how Tesla built and operated software for vehicles during the formative years of the Software-Defined Vehicle. It explains the processes, methods, tools, and mindset that enabled rapid iteration, continuous validation, and over-the-air deployment at vehicle level. Instead of treating quality as a final checkpoint, Tesla embedded validation into daily development, supported by automation, real-world data, and tight integration between teams. The session connects these practices to the broader shift toward autonomy, where software behavior, system integration, and feedback loops define product quality. Attendees will gain a clear understanding of how software, validation, and operations converge in modern vehicles and what this means for engineering organizations adapting to this paradigm.</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#526AA8",
+          "items": [
+            {
+              "id": 9338,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5345,
+              "duration": 60,
+              "order": 1,
+              "presentationSlug": "inside-tesla-the-birth-of-the-software-defined-vehicle-and-quality-in-the-age-of-autonomy",
+              "presentationId": 5345,
+              "speakerSlug": "florian-rohde"
+            }
+          ]
+        },
+        {
+          "id": 13944,
+          "event_program_day_id": 21725,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "17:00",
+          "end": "18:00",
+          "title": "Awards / Closing Reception",
+          "description": "<p>Closing Thoughts:</p>\n<blockquote>\n<p>We'll be wrapping up the conference with our award presentations, announcing various raffle winners, and posing for a group photo to commenorate this year's conference! We typically also go out for drinks/food one last time once things wrap up.</p>\n</blockquote>",
+          "location": "Columbia Falls Ballroom",
+          "color": "#F6B535",
+          "items": [
+            {
+              "id": 9894,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5663,
+              "duration": 30,
+              "order": 1,
+              "presentationSlug": "closing-thoughts",
+              "presentationId": 5663,
+              "speakerSlug": "philip-lew"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21726,
+      "date": "2026-10-14",
+      "sessions": [
+        {
+          "id": 13976,
+          "event_program_day_id": 21726,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "07:00",
+          "end": "08:15",
+          "title": "Registration & Breakfast",
+          "location": "Williamette Falls Ballroom",
+          "color": "#E37B62",
+          "items": []
+        },
+        {
+          "id": 13664,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "08:15",
+          "end": "12:15",
+          "title": "Agentic AI & Automation",
+          "description": "<p>Testing the Next Generation of AI-Based Software:</p>\n<blockquote>\n<p><em>Learn practical strategies to test software that is no longer deterministic, static, or confined to predictable behavior.</em></p>\n<p>Software systems built with AI are no longer static, deterministic, or confined to fixed interfaces. The next generation of AI-based software is increasingly personalized, adaptive, and open-ended—driven by dynamic user interfaces, evolving APIs, probabilistic algorithms, and generative experiences that change behavior at runtime. These systems often operate in open worlds, interact with humans in natural language, and, in emerging cases, extend into embodied systems such as humanoid robotics. Traditional testing approaches, designed for predictable inputs and repeatable outputs, are not sufficient to assure quality, safety, and trust in this new class of software.</p>\n<p>This half-day workshop explores how quality engineering must evolve to test AI-based software of the future. Participants will learn practical strategies for testing personalized AI behavior, dynamic interfaces, AI-driven APIs, and generative systems where “correctness” varies by context and user. The workshop will cover techniques for testing open-world generative experiences, detecting subtle failure modes where AI appears correct but is wrong, and validating systems that continuously learn or adapt over time. The session also examines how these testing challenges extend to physical and semi-autonomous systems, including humanoid and robotic interfaces, where software quality directly affects real-world outcomes.</p>\n<p>The workshop emphasizes hands-on, practical approaches grounded in real production experience, focusing on how to design test strategies, evaluation criteria, and feedback loops that scale with modern AI systems. Attendees will leave with a clearer understanding of how to evolve their testing practices to support the next wave of AI-driven software with confidence.</p>\n<p><strong>Preparation &amp; Requirements</strong></p>\n<p>Participants should bring:</p>\n<p>• A laptop<br>• Access to a paid, commercial frontier AI model (such as OpenAI, Anthropic Claude, or Google Gemini)</p>\n<p>No prior experience with AI testing frameworks is required, but familiarity with software testing concepts is recommended.</p>\n</blockquote>",
+          "location": "TBD",
+          "color": "#4DA1E3",
+          "items": [
+            {
+              "id": 9912,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5355,
+              "duration": 0,
+              "order": 1,
+              "presentationSlug": "testing-the-next-generation-of-ai-based-software",
+              "presentationId": 5355,
+              "speakerSlug": "jason-arbon"
+            }
+          ]
+        },
+        {
+          "id": 13660,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "08:15",
+          "end": "12:15",
+          "title": "AI Testing Deep Dive",
+          "description": "<p>A Quality Engineering Introduction to AI and Machine Learning:</p>\n<blockquote>\n<p><em>Build the cross-disciplinary knowledge you need to test the unpredictable, adaptive behavior of modern AI and ML systems.</em></p>\n<p>Although there are several controversies and misunderstandings surrounding AI and machine learning, one thing is apparent — people have quality concerns about the safety, reliability, and trustworthiness of these types of systems. Not only are ML-based systems shrouded in mystery due to their largely black-box nature, they also tend to be unpredictable since they can adapt, learn, and generate new things at runtime. Validating ML systems is challenging and requires a cross-section of knowledge, skills, and experience from areas such as mathematics, data science, software engineering, cyber-security, and operations. &nbsp;Join Tariq King as he gives you a quality engineering introduction to testing AI and machine learning. You’ll learn AI and ML fundamentals, including how intelligent agents are modeled, trained and developed. Tariq then dives into approaches for validating ML models offline, prior to release, and online, continuously post-deployment. Engage with other participants to develop and execute test plans for ML-based systems, and experience the practical issues around building and testing AI-infused and AI native applications first-hand.</p>\n</blockquote>",
+          "location": "TBD",
+          "color": "#585BBA",
+          "items": [
+            {
+              "id": 9340,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5356,
+              "duration": 90,
+              "order": 1,
+              "presentationSlug": "a-quality-engineering-introduction-to-ai-and-machine-learning",
+              "presentationId": 5356,
+              "speakerSlug": "tariq-king"
+            }
+          ]
+        },
+        {
+          "id": 13667,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "08:15",
+          "end": "12:15",
+          "title": "People & Leadership",
+          "description": "<p>Social Software Testing Approaches:</p>\n<blockquote>\n<p><em>Discover how pair testing, ensemble testing, and bug bashes unlock insights and skills you simply can't get working alone.</em></p>\n<p>Cross-functional teams have team members with specialized in-depth skills. Collaboration between team members has a significant impact on the team's ability to deliver value efficiently. Software teams are well aware of the need for their developers, testers, product owners, and other team members to collaborate.</p>\n<p>Product backlog refinement, 3-amigos sessions and daily meetings create space for sharing planning of the work, but for much of the rest of the time, people are hunched over their own keyboards and screens, working on their own tasks. Even if developers work with each other during pair programming and code review sessions, testers often work on their own.</p>\n<p>In this tutorial, we learn approaches involving a more social aspect that teams can adopt in order to work together and improve their testing, as well as work better with developers. We experience and learn about: Traditional and Strong-style pair testing-Ensemble testing and Ensemble Programming-Bug bash. Why does the social way of doing the work make sense?</p>\n<p>Software development is not about getting the most out of us, but the best out of us -avoiding the ping pong, creating ideas we would not generate alone, and sharpening our skills. We don't know what we don't know but can recognize it in the context of doing it.</p>\n<p>In software development, those who learn the fastest do best. In addition to learning within the team, we can extend from learning within the team to the community: testing tours applying these approaches give you hands-on experiences working with others even in other companies.</p>\n<p>This is a hands-on course, where we experience combinations of four social software testing approaches with three testing tasks: one we pair on, one we ensemble on, and one we do a bug bash on. You learn to successfully set up each of the activities, and recognize how to prepare, facilitate and summarize sessions for a good collaboration experience.</p>\n<p><strong>PLEASE NOTE</strong>: Attendees will be working in pairs, and there will be some group work. Attendees will require 1 laptop between two people. No software downloads required.</p>\n</blockquote>",
+          "location": "TBD",
+          "color": "#E37B62",
+          "items": [
+            {
+              "id": 9346,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5405,
+              "duration": 0,
+              "order": 1,
+              "presentationSlug": "social-software-testing-approaches",
+              "presentationId": 5405,
+              "speakerSlug": "maaret-pyh-j-rvi"
+            }
+          ]
+        },
+        {
+          "id": 13665,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "08:15",
+          "end": "12:15",
+          "title": "Planning & Tooling",
+          "description": "<p>Using Models to Define Test Plans:</p>\n<blockquote>\n<p><em>Develop effective, lightweight test plans faster using modeling techniques that surface risks and align your whole team.</em></p>\n<p>Learn how to take an application, define it using models, and from there build your test ideas. This will be a hands-on workshop. You will learn some of the basic ideas of how to use models to represent lots of ideas with very little effort, how to re-use those models across different test problems, and how to change the type of model based on the kind of problem you want to cover.</p>\n<p>We will also discuss using modeling to separate systems into different behaviors and components, and how to integrate the model into the larger system. &nbsp;We will also address how model-based test plans can be used with AI.</p>\n<p>The emphasis is on collaboration: each stage includes structured review points with developers and other testers to uncover gaps, ambiguities, and hidden risks early.</p>\n<p><strong>Key topics include:</strong></p>\n<ul>\n<li>Rapidly outlining features and sub-features</li>\n<li>Identifying and reviewing common testing concerns (security, performance, accessibility, integration, etc.)</li>\n<li>Writing and prioritizing product requirements without over-specifying</li>\n<li>Turning requirements into meaningful test ideas</li>\n<li>Using test planning as a tool for discovery, communication, and risk identification—not just documentation</li>\n<li>Knowing when to stop planning and when deeper test case design is actually worth the effort</li>\n</ul>\n<p>By the end of the workshop, attendees will have a “good enough” test plan skeleton they can take straight into conversations with stakeholders—and a repeatable technique they can apply immediately on real projects.</p>\n<p><strong>Who it’s for</strong>: Testers, QA engineers, software engineers, and quality leaders who want faster, more effective test planning without bureaucracy.</p>\n<p><strong>Takeaway</strong>: A practical, collaborative method for test planning that improves understanding, surfaces risks early, and keeps testing aligned with what actually matters.</p>\n</blockquote>",
+          "location": "TBD",
+          "color": "#F6B535",
+          "items": [
+            {
+              "id": 9344,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5403,
+              "duration": 0,
+              "order": 1,
+              "presentationSlug": "using-models-to-define-test-plans",
+              "presentationId": 5403,
+              "speakerSlug": "wayne-roseberry"
+            }
+          ]
+        },
+        {
+          "id": 13662,
+          "event_program_day_id": 21726,
+          "is_break": true,
+          "is_timeless_items": false,
+          "start": "12:15",
+          "end": "13:15",
+          "title": "Lunch",
+          "location": "Restaurant",
+          "color": "#43598B",
+          "items": []
+        },
+        {
+          "id": 13668,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "13:15",
+          "end": "17:15",
+          "title": "People & Leadership",
+          "description": "<p>Managers' Forum: Quality Leadership in the Age of Autonomy:</p>\n<blockquote>\n<p>Managing quality in 2026 looks very different than it did a decade ago. AI-assisted development, autonomous systems, distributed teams, faster delivery cycles, shifting accountability models, rising risk exposure. All at once. Most managers are navigating this without a settled playbook, because one doesn't exist yet.</p>\n<p>This workshop uses a facilitated, peer-driven format: managers bring real challenges, share what's working and what isn't, and collectively work toward practical answers. No pre-packaged best practices. No theory disconnected from the work.</p>\n<p>What makes this session different is who's in the front of the room. Tariq King is CEO of Test IO and VP of AI-Driven Quality Engineering at EPAM, with a PhD in Computer Science and over 40 peer-reviewed publications. He's been building AI-native testing practices and tools at scale. Kevin Pyles has lived the transformation from inside organizations, most recently cutting a 20-day testing cycle to under 2 hours at O.C. Tanner before moving into AI/ML architecture. Philip Lew has spent years working with hundreds of organizations as CEO of XBOSoft, assessing quality processes from the outside, and leads PNSQC as its president. Researcher. Practitioner. External strategist. Three different vantage points on the same hard problems. They don't always reach the same conclusions.</p>\n<p>Participants will surface the issues keeping them up at night, cluster shared themes, and engage in structured small-group problem-solving to exchange practical insights. The emphasis is on real-world experience over theory, peer learning over lectures, and honest sense-making over easy answers.</p>\n<p>Takeaways include:</p>\n<ul>\n<li>Managing quality and accountability when AI systems influence outcomes</li>\n<li>Measuring quality without slowing teams down</li>\n<li>Balancing speed, autonomy, governance, and risk</li>\n<li>Making decisions when outcomes are uncertain or non-deterministic</li>\n<li>Aligning executives, product leaders, and engineering around quality strategy</li>\n<li>Preventing burnout while maintaining quality and delivery expectations</li>\n<li>Defining what “good enough” means in modern software and intelligent systems</li>\n</ul>\n</blockquote>",
+          "location": "Crater Lake",
+          "color": "#5C8792",
+          "items": [
+            {
+              "id": 9347,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5406,
+              "duration": 0,
+              "order": 1,
+              "presentationSlug": "managers-forum-quality-leadership-in-the-age-of-autonomy",
+              "presentationId": 5406,
+              "speakerSlug": "philip-lew"
+            },
+            {
+              "id": 9568,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5519,
+              "duration": 0,
+              "order": 2,
+              "presentationSlug": "managers-forum-quality-leadership-in-the-age-of-autonomy",
+              "presentationId": 5519,
+              "speakerSlug": "tariq-king"
+            },
+            {
+              "id": 9569,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5520,
+              "duration": 0,
+              "order": 3,
+              "presentationSlug": "managers-forum-quality-leadership-in-the-age-of-autonomy",
+              "presentationId": 5520,
+              "speakerSlug": "kevin-pyles"
+            }
+          ]
+        },
+        {
+          "id": 13666,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "13:15",
+          "end": "17:15",
+          "title": "AI Testing Deep Dive",
+          "description": "<p>Integrate The Model Context Protocol (MCP) into your workflow:</p>\n<blockquote>\n<p><em>Harness the power of MCP to connect AI systems with your tools and dramatically expand your test coverage.</em></p>\n<p>The Model Context Protocol (MCP) defines a standardized framework for integrating AI systems with external data sources and tools. &nbsp;MCP enables developers to expose their data via MCP servers or to develop AI applications—referred to as MCP clients—that connect to these servers.</p>\n<p>In this workshop Joe presents an overview of using this AI-driven methodology to accelerate the testing process and enhance test coverage by identifying and addressing edge cases that manual testing might overlook.</p>\n</blockquote>",
+          "location": "Pacific Coast - Astoria",
+          "color": "#599350",
+          "items": [
+            {
+              "id": 9345,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5404,
+              "duration": 0,
+              "order": 1,
+              "presentationSlug": "integrate-the-model-context-protocol-mcp-into-your-workflow",
+              "presentationId": 5404,
+              "speakerSlug": "joe-petsche"
+            }
+          ]
+        },
+        {
+          "id": 14128,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": false,
+          "start": "13:15",
+          "end": "17:15",
+          "title": "Planning & Tooling",
+          "description": "<p>Collaborative Test Ideation: You, Your Team, and AI</p>\n<blockquote>Testing is an evaluation activity. We design tests that help us interact with software, observe what happens, and learn about its behavior, quality, risks, and fitness for purpose so that we can make informed decisions.<br>What we learn depends heavily on the ideas that guide our testing: what we might want to learn about, what we choose to examine, what questions we ask, what conditions we vary, what relationships we investigate, and what possibilities we consider.<br>This makes test ideation an essential testing skill.<br>In this workshop, we will practice methods for deliberately generating and expanding test ideas rather than stopping with the first ideas that come to mind.<br>We will use structured framing methods to focus attention and provoke ideas. We will begin by drawing on the different perspectives and experiences of other participants, then bring generative AI into the process to help uncover additional ideas, challenge what we have already considered, and expand the ways we frame our thinking.<br>Along the way, we will also explore how context impacts which ideas matter most.<br>You will leave with practical approaches to broaden your test ideation, collaborate more effectively with teammates and AI, and to focus on the ideas that are most likely to produce valuable learning.&nbsp;<br>We will collaborate in groups throughout the session, meaning an individual laptop is not strictly required for each person. That said, to gain the most value, we encourage attendees to bring a device capable of interacting with a generative AI model. Should you not have one available, you can readily partner with a teammate during the practical exercises.</blockquote>\n<p>&nbsp;</p>",
+          "location": "Pacific Coast - Coos Bay",
+          "color": "#F6B535",
+          "items": [
+            {
+              "id": 11598,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5738,
+              "duration": 90,
+              "order": 1,
+              "presentationSlug": "collaborative-test-ideation-you-your-team-and-ai",
+              "presentationId": 5738,
+              "speakerSlug": "ben-simo"
+            }
+          ]
+        },
+        {
+          "id": 13663,
+          "event_program_day_id": 21726,
+          "is_break": false,
+          "is_timeless_items": true,
+          "start": "13:15",
+          "end": "17:15",
+          "title": "Agentic AI & Automation",
+          "description": "<p>AI Agentic Testing: AI Augmented Testing:</p>\n<blockquote>\n<p><em>Move beyond AI-assisted testing and learn to deploy autonomous agents that can verify and validate AI systems independently.</em></p>\n<p>The fast spread of autonomous agentic AI systems has created an unprecedented crisis of trust because traditional testing methods fail to solve the software quality problems which result from this transformation. Organizations need to address their 20-30% value gap between AI system capabilities and their current organizational readiness because 8 out of 10 businesses will need AI governance solutions during the next four years.&nbsp;</p>\n<p>The workshop provides QA professionals and testers and developers and quality engineers with functional methods to achieve AI Assurance which involves verifying the trustworthiness and reliability and compliance of systems that use artificial intelligence. The program will teach participants to transition from AI-assisted testing methods which use AI tools with human involvement to AI-based testing which uses autonomous agents to maintain quality independently.&nbsp;</p>\n<p>The program includes practical activities and live presentations and actual examples from Fortune 500 organizations which demonstrate how to apply new concepts. The program includes Computer Use Agents (CUA) and Large Vision Models (LLaVA) and Large Action Models (LAM) and Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication and necessary governance frameworks for ISO 42001 compliance.&nbsp;</p>\n<p><strong>What You’ll Learn</strong></p>\n<p>By the end of the workshop, participants will be able to:</p>\n<ul>\n<li>Master AI Assurance Principles: Understand the fundamental shift from traditional QA to AI assurance, including the core trust attributes that define trustworthy AI systems.</li>\n<li>Implement AI Governance Frameworks: Apply practical governance frameworks aligned with ISO 42001, NIST AI RMF (inc. GCR 26-69), and EU AI Act requirements for compliant AI testing programs.</li>\n<li>Execute Vibe Testing Techniques: Leverage prompt engineering and AI-augmented approaches to dramatically accelerate test design and execution while maintaining quality standards.</li>\n<li>Deploy AI-Agentic Testing: Configure and utilize autonomous testing agents including Computer Use Agents, Large Action Models, and multi-agent orchestration frameworks.</li>\n<li>Evaluate AI Systems by Modality: Apply appropriate testing frameworks for generative AI, RAG systems, and agentic AI based on their unique failure modes and quality attributes.&nbsp;</li>\n<li>Establish Continuous AI Quality: Implement production monitoring, drift detection, and observability practices for ongoing AI system validation.&nbsp;</li>\n</ul>\n<p><strong>Who Should Attend</strong></p>\n<ul>\n<li>Software testers and SDETs</li>\n<li>Quality engineers and test leads</li>\n<li>Developers working with AI-assisted tools</li>\n<li>Engineering managers and technical product leaders</li>\n<li>Anyone concerned about the future of testing in AI-augmented teams</li>\n</ul>\n</blockquote>",
+          "location": "Willamette Falls Ballroom",
+          "color": "#F6B535",
+          "items": [
+            {
+              "id": 9342,
+              "type": "speaker_presentation",
+              "event_speaker_presentation_id": 5401,
+              "duration": 0,
+              "order": 1,
+              "presentationSlug": "ai-agentic-testing-ai-augmented-testing",
+              "presentationId": 5401,
+              "speakerSlug": "jonathon-wright"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "id": 1205,
+      "name": "Platinum",
+      "size": "L",
+      "order": 0,
+      "sponsors": [
+        {
+          "id": 2576,
+          "event_sponsor_category_id": 1205,
+          "title": "PLUS QA",
+          "description": "PLUS QA is a Portland-based software testing company that has been delivering 100% onshore QA services since 2008. With a team of more than 70 U.S.-based analysts and an in-house device library of 600+ real smartphones, tablets, and desktops, PLUS QA covers everything from functionality and compatibility testing to accessibility, automation, and e-commerce. They work with startups, digital agencies, and enterprise clients as an extension of the engineering team, built to scale up or down as projects demand.",
+          "logo": "/images/archive/2026/sponsors/22622e6ee7eb63323dea55e96f0151c06d0fd180bef66f92293d18bd74e44a56.png",
+          "website": "https://plusqa.com/",
+          "linkedin": "https://www.linkedin.com/company/plus-qa",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2638,
+          "event_sponsor_category_id": 1205,
+          "title": "Cambrionix",
+          "description": "Cambrionix builds high-density hardware with integrated intelligent software, helping software quality assurance teams run real-device testing at scale. Our ThunderSync USB hub solutions support up to 16 devices simultaneously, powering parallel test workflows, remote device fleet management, and intelligent power delivery. Built to perform reliably under the continuous, high-load conditions QA labs demand, Cambrionix solutions eliminate device dropouts, help automate tests via API, and complete validation cycles up to 7× faster.",
+          "logo": "/images/archive/2026/sponsors/be32ac2fa5b14118331e0d24443d9cd755f8632ff35ab275d915e4aacd68e4a2.png",
+          "website": "https://us.cambrionix.com/pages/nothing-happened",
+          "linkedin": "https://www.linkedin.com/company/cambrionix",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2639,
+          "event_sponsor_category_id": 1205,
+          "title": "Tricentis",
+          "description": "Tricentis is a global leader in agentic quality engineering.\n\nThe Tricentis Agentic Quality Engineering Platform leverages the power of AI and decades of Tricentis technology and expertise to provide a new and fundamentally different way to ensure software quality across large and complex enterprise application environments. An approach that’s totally automated, fully codeless, and intelligently driven by AI. It addresses both agile development and complex enterprise apps, enabling enterprises to accelerate their digital transformation by dramatically increasing software release speed, reducing costs, and improving software quality. \n\nWidely credited for reinventing software testing for DevOps, cloud, and enterprise applications, Tricentis has been recognized as a leader by all major industry analysts, including Forrester, Gartner, and IDC. Tricentis has more than 3,000 customers, including some of the globe’s most respected brands such as Experian, T-Mobile, Jaguar Land Rover, Allianz, Telstra, Dolby, and VodafoneZiggo.",
+          "logo": "/images/archive/2026/sponsors/864d6e084c200539752da2a8d5be3ab737762d08f369ff688b6f0cf14b7f95a2.png",
+          "website": "https://www.tricentis.com/",
+          "publish": true,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 1206,
+      "name": "Gold",
+      "size": "L",
+      "order": 0,
+      "sponsors": [
+        {
+          "id": 2577,
+          "event_sponsor_category_id": 1206,
+          "title": "Keysight Technologies",
+          "description": "Keysight Eggplant provides AI-driven software test automation, performance testing, and monitoring to help enterprise teams validate real user journeys, improve quality, and release faster with greater confidence.",
+          "logo": "/images/archive/2026/sponsors/75318ecc5464d1df1d8d4bc1ee2929ba7d12a8b54305ca55b0cdf8563b097310.png",
+          "website": "https://www.keysight.com/us/en/products/software/software-testing/eggplant-test.html",
+          "linkedin": "https://be.linkedin.com/company/keysight-technologies",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2601,
+          "event_sponsor_category_id": 1206,
+          "title": "PractiTest",
+          "description": "PractiTest is an AI-powered Test Management and QA Intelligence Platform that goes beyond execution, to actual business answers. While tests run, defects get logged, and dashboards fill up, the hardest questions still go unanswered: Are we ready to release? Are we covered where it matters? What's the real risk? PractiTest closes that gap. By turning QA data into clear indicators, insights, and suggested actions, release stakeholders get real-time clarity on risk, coverage, and release readiness. Built on a flexible data structure, agnostic integrations, SmartFox AI, and QA Intelligence, you always know where you stand, and can release with confidence.",
+          "logo": "/images/archive/2026/sponsors/fed9c664f71b1cf04b77e979ef12ad8b73fee5e537d8d7bc109e8f0a930a5711.png",
+          "website": "https://www.practitest.com/",
+          "linkedin": "https://www.linkedin.com/company/practitest",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2603,
+          "event_sponsor_category_id": 1206,
+          "title": "Xray + OMG Tech Partners",
+          "description": "Xray completes your DevOps workflow, enabling teams to test smarter, release faster, and deliver high-quality software at scale. OMG Tech Partners, an Atlassian Gold Solution Partner, helps organizations in highly regulated industries turn complexity to clarity with compliance-ready solutions. Together, we help organizations make sense of complex environments, modernize how they operate, and build Atlassian solutions that hold up under scrutiny.",
+          "logo": "/images/archive/2026/sponsors/3f029e9fe14f7a5c45fd596f9ec420a1ce021dff8cc0c2823ec11deefa250ec9.png",
+          "website": "https://www.getxray.app/",
+          "linkedin": "https://www.linkedin.com/company/xrayapp",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2667,
+          "event_sponsor_category_id": 1206,
+          "title": "Trimble",
+          "description": "Trimble is a global technology company that connects the physical and digital worlds, transforming the ways work gets done. With relentless innovation in precise positioning, modeling and data analytics, Trimble enables essential industries including construction, geospatial and transportation. Whether it's helping customers build and maintain infrastructure, design and construct buildings, optimize global supply chains or map the world, Trimble is at the forefront, driving productivity and progress.",
+          "logo": "/images/archive/2026/sponsors/b5fd262d46488a49606c8e8263298bc443e86786a18204efd791f02e44a558f1.png",
+          "website": "https://trimble.com/",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2686,
+          "event_sponsor_category_id": 1206,
+          "title": "Lynqa (Smartesting)",
+          "description": "Lynqa is a powerful agentic test execution solution developed by Smartesting. Its specialized AI agent executes manual and Gherkin test cases directly on web applications, without requiring scripts, code, no-code, or a separate automated test suite.\n\nLynqa precisely follows test instructions, validates expected results, and generates detailed, step-by-step reports with clear execution evidence. By taking over repetitive test execution, it enables QA teams to accelerate testing cycles, scale execution capacity, and focus their expertise on higher-value quality activities.\n\nLynqa is natively integrated with Xray in Jira and can also be used with XQual, Squash, or as a standalone solution without a specific test management tool.",
+          "logo": "/images/archive/2026/sponsors/b91eb2547ab441b7b95a177f5c77ca27a99785296eb03cb87dec7c209f3a6ec9.png",
+          "website": "https://www.smartesting.com/lynqa/",
+          "publish": true,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 1207,
+      "name": "Silver",
+      "size": "M",
+      "order": 0,
+      "sponsors": [
+        {
+          "id": 2597,
+          "event_sponsor_category_id": 1207,
+          "title": "Covert Coders LLC",
+          "description": "Covert Coders LLC, is a Colorado company that specializes in responsible application of Artificial Intelligence to software testing. We offer agentic solutions and AI integrations along with human review of AI generated content. If you are looking to safely and securely leverage the power of Artificial Intelligence to your software testing teams, we can help.",
+          "logo": "/images/archive/2026/sponsors/c2c073c17743ffab6cc4af2513a8514ccddbbc8a446c8786e4a861cb9ec66730.png",
+          "website": "https://covertcoders.dev/",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2633,
+          "event_sponsor_category_id": 1207,
+          "title": "ASTQB",
+          "description": "Protect Your Career in Software Testing. ASTQB is the U.S. board for ISTQB, the #1 software testing certification requested by employers. Only ASTQB and AT*SQA provide free, exclusive career benefits with every certification, helping you prove your skills and protect your career. Visit astqb.org to learn about our new AI Assurance Pro designation, the Soft Skills for Testers certification, and all of our free extras.",
+          "logo": "/images/archive/2026/sponsors/0e331fc13cdf86e7d7034d847416e6f6343fec318092801a11a7c31cca35fe7b.png",
+          "website": "https://astqb.org/",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2727,
+          "event_sponsor_category_id": 1207,
+          "title": "TestDino",
+          "description": "TestDino is the cloud companion for open-source Playwright. It records every test run from your CI and gives you one place to debug, orchestrate, catch flakes, and see analytics.\n\nAI is writing more tests than ever. TestDino helps you scale them: cut CI time, catch flaky tests, and triage failures fast, with every trace, video, and log ready for your AI agent to fix. It spots flakes across runs, groups recurring errors, posts status checks on every PR, re-run only failing tests, and tracks test health across branches and projects.\n\nNative integrations with GitHub, GitLab, Azure DevOps, Jira, Linear and Slack, plus an MCP server so you can query failures and fix flaky tests from Claude Code, Cursor or Co-pilot.",
+          "logo": "/images/archive/2026/sponsors/e2dd1ce25032110438bf2c28ad11291344f8d6e7eaf4b8616305e2772aa2e84d.png",
+          "website": "https://testdino.com/",
+          "publish": true,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 1208,
+      "name": "Virtual",
+      "size": "S",
+      "order": 0,
+      "sponsors": [
+        {
+          "id": 2641,
+          "event_sponsor_category_id": 1208,
+          "title": "Browserstack",
+          "description": "Our vision is to be the testing platform for the internet. BrowserStack powers today’s digital economy to build quality and bug-free software at speed—the same software that’s changing the world.",
+          "logo": "/images/archive/2026/sponsors/3e39197e2b16371cab16717a022d35d484916b2932c8ae8eb2da622e089b047f.png",
+          "website": "https://browserstack.com/",
+          "publish": true,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 1212,
+      "name": "Community",
+      "size": "S",
+      "order": 0,
+      "sponsors": [
+        {
+          "id": 2591,
+          "event_sponsor_category_id": 1212,
+          "title": "DevITJobs",
+          "description": "DevITJobs is a job portal built by engineers for engineers.\n\nWhat sets us apart?\n\nSalary details in every job posting.\n\nA clear, user-friendly format and filters that allow candidates to find a job in just two clicks. That’s why candidates love us and prefer us over other job portals.\n\nWe also guarantee that we will promote your job posting until you have found enough suitable candidates.\n\nOur effectiveness is confirmed by our customers, who rate us 4.5/5 on Trustpilot.\n\nDevITJobs is the first job board built with Software Engineers in mind. The main goal of the company is to bring more transparency, openness and diversity to the US IT market.\nDevITJobs is not only for Developers but for everyone working in the IT industry: Engineers, SAP and System Admins, Product Managers, QAs and UX/UI Designers!",
+          "logo": "/images/archive/2026/sponsors/239bdcfd35738ca2bb67c117e411a4409e51e100677ed466103514b59baf6e74.png",
+          "website": "https://devitjobs.com/",
+          "linkedin": "https://www.linkedin.com/company/devitjobs",
+          "facebook": "https://www.facebook.com/DevITjobs",
+          "twitter": "https://twitter.com/DevITjobs",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2726,
+          "event_sponsor_category_id": 1212,
+          "title": "Atlanta Quality Assurance Association",
+          "description": "The Atlanta Quality Assurance Association was founded in 1984 with the belief that no one company or individual can learn everything that is needed to assure a Quality Environment. AQAA is a non-profit organization which is organized to share state-of-the-art Quality Assurance methods, tools and techniques among its members. Our membership is comprised of professionals working primarily in the information systems industry. AQAA is the Atlanta Chapter of the Quality Assurance Institute (QAI).",
+          "logo": "/images/archive/2026/sponsors/503b055976cffe5781498cf6db53daf1fd7efc52f834fea7b213f2c85b3e002c.png",
+          "website": "https://www.qaatl.com/about-us",
+          "publish": true,
+          "order": 0
+        },
+        {
+          "id": 2742,
+          "event_sponsor_category_id": 1212,
+          "title": "Chicago Quality Assurance Association (CQAA)",
+          "description": "CQAA is a nonprofit professional organization that was established in 1984 to promote quality principles and practices within Chicago-area companies. CQAA provides a forum for information technology professionals of all disciplines - product managers and owners, business analysts, scrum masters, and software designers, developers, and testers - to present and discuss methods to implement and enhance software quality.",
+          "logo": "/images/archive/2026/sponsors/40e3422754df9fccdc0af60bfe647d08d9c59e5a51604ff0823f8e1d4166a0a1.png",
+          "website": "https://cqaa.wildapricot.org/",
+          "publish": true,
+          "order": 0
+        }
+      ]
+    }
+  ],
+  "media": {
+    "/images/people/austin-peck.png": "b278bdf086dbd36b80bcdf4c4fda34a4ad657507b5ff2e605955850fa00c03b3",
+    "/images/people/bharath-karnati.png": "eeed11af72e9d2e917a37d666b181916cb855371b55faad68d3251316d097a03",
+    "/images/people/brittany-stewart.png": "d738f495750d17bdb0c8a748e21a02ef7ab5085013c27f5d702223b5e110a8d5",
+    "/images/people/darshan-shah.png": "9f0c72d0e3c648024f5d0e01c58032d1579780f4fdd8306855fbc12656b83af9",
+    "/images/people/ehsun-saeed.png": "b752a06a8450735014e600750cda67acf856aed291c88dccce01840a3c9c4742",
+    "/images/people/elizabeth-rubino.png": "df3b5c445ec3c1f37ba8f9b90cc9c403d3ca35f8dfb678f05b1ec3f1668897e4",
+    "/images/people/erik-trevi-o.png": "496db2f69d8f23684ad196fc900af427a08cadbf3afc0b225a1b6455fafa67cd",
+    "/images/people/gabrielle-josephson.png": "b405b45e18bb2a4d1ff5e286378e70d3e3c6d8e6ebcc15ad7bf75532b29fad56",
+    "/images/people/gwendolyn-avington.png": "03d6c9d43eec911738e07559ea74d83fe6310b8e1128ccda86a651b23aaf6e4a",
+    "/images/people/harish-kotha.png": "5f71eccc5b2e73a4792691ad57dc0764723246501f704d63482fbc07dbdaa380",
+    "/images/people/harold-wilson.png": "6829799660fccb19c7d4c32e05daf478f3990e5cd0dcba05fe173de1ccaaa40a",
+    "/images/people/havish-sripada.png": "b8a48336c031f871786682c2389f8f174c44a216daa951d6ee83cdc3dfd19a5d",
+    "/images/people/ivan-vargas-barajas.png": "a422b38f322ea85192d4ac552feba443a119bb2df138229f4a101e039e95d1bb",
+    "/images/people/jahzeel-ormeno.png": "4440fbb6fabf1e6b1ac667cbbfa1475c07096b37bf4341c896f331d03f31f755",
+    "/images/people/jerimiah-ham.png": "2b72e222c966d7fb86d2060b23d03026952ff7cc3e4a03d42e24625d8f5b8102",
+    "/images/people/jon-bach.png": "bbd9cff73b2cdbf29ee03cb88590179430c892dea0ea9aa77b79de0c9445c4e3",
+    "/images/people/julie-fleischer.png": "e7b88f5eec1c6098fdd3edb30084d0093b2e28aa7d9f4be241b180480c628983",
+    "/images/people/kulas-angeles.png": "e069fa9a884c41b50cb082631243105c73e8909d320507893a543de78e4a33ed",
+    "/images/people/marcus-lucero.png": "62b42b33b1d2c5ab04d17de636d4886bbd42a5d72fc1b6981a914afdbba649ba",
+    "/images/people/mitch-white.png": "4012c318a8f19b947d9cf82737fef1195cd46ef6f3131d0cb5b153b9eb968a4f",
+    "/images/people/mohini-agarwal.png": "28c67bcb655fe87168b91efa3a0dc9987e85455e09e3272e7623ffa988fd1233",
+    "/images/people/nick-bonnichsen.png": "5b227548df0279a193afc30ed1405604f0d7d4d6755997e348bf3d87021f592d",
+    "/images/people/nikhil-bhandari.png": "ebfc5cf3fd74c5b64cd9f97a5c11540672336defcfd5499ee565b86d64598259",
+    "/images/people/nishadhi-nikalandawatte.png": "cf7d00213ba2f57ff10b8af83336df99271f36a41a424b57833a5c75221e0e67",
+    "/images/people/philip-lew.jpg": "4aafe79786441380e4bb277ec92362b35dcb8ba6622f5f06e89e9fccbf05b759",
+    "/images/people/raakesh-rajagopalan.png": "4e6f7404c9f51c89d194664bc41791011be0e9b06ff2904ee596bb06273e54e5",
+    "/images/people/rahul-ravel.png": "1b0d76afb1488aec4af477ab1f3fedc608b599c28efbf8e4960824989625217d",
+    "/images/people/rebecca-long.png": "3d6df51b9a8096c052e6f1b0a1ea28958bae2cb817b4185e941f3c07a773a27d",
+    "/images/people/sidhartha-shukla.png": "6478da45b48bdf1d73c2e492c7798db81dc6a9e8c8638dd95aaf226790bd780c",
+    "/images/people/sophia-mckeever.png": "eb7de052b77ac0a69d746ce5a46e08449d14d4406da46fd1d8b447b938c15139",
+    "/images/people/sreedhar-ailu.png": "4fb3ac5fcffe6c2e6e102735d180ca8773c36600193e37fedadf2616afd52d6f",
+    "/images/people/swati-seela.png": "7278914720b1a8e10ded12b57681ced269b76c815a5daf8737596d3100333f00",
+    "/images/people/tanvi-mittal.png": "91f592401d796cd9016442021adc586c40514e046fde0cc4fac81835803bad05",
+    "/images/people/viktor-didenchuk.png": "f45f7f38988dd6b50f38c298d7434fe09f99fdd528fe8254a2d36a69d38054b0",
+    "/images/people/vittalkumar-mirajkar.png": "4af3493757574c041a4641a58ce973689c51dbe8b5d715dc46f215a9542bed0e",
+    "/images/people/vivek-mathur.png": "17ef9581fba696b254efe45fdfc7b97b4307d0121eb379185992a790756a9cb1",
+    "/images/people/yevheniia-sakovets.png": "d518150ae34a7fcedb6bfb9c1f61a97d4e1b2360a244df8b99de7bbd3d0d6cb6",
+    "/images/people/yunhao-jiao.png": "53b2902e9b5e2ee167b9e38b0153e574f81e717f0700114eed236c9fae688192",
+    "/images/archive/2026/speakers/31833bcd5d1070a48f94b4d090ca6cc0fe62e1fc456bf97c23802307f51d4c46.png": "31833bcd5d1070a48f94b4d090ca6cc0fe62e1fc456bf97c23802307f51d4c46",
+    "/images/archive/2026/speakers/323842844b092398f94f8e9978e943c733e990e854bea39ae0188334a70e606f.png": "323842844b092398f94f8e9978e943c733e990e854bea39ae0188334a70e606f",
+    "/images/archive/2026/speakers/8ee832453f28b6c8811e50011122e0ef0ce8a7876dc4d7e5e741fa3caab07e63.png": "8ee832453f28b6c8811e50011122e0ef0ce8a7876dc4d7e5e741fa3caab07e63",
+    "/images/archive/2026/speakers/52ecda0503a3c64e6550a1869db5546f5c76801520d1f82d7150a3a4f84b08ce.png": "52ecda0503a3c64e6550a1869db5546f5c76801520d1f82d7150a3a4f84b08ce",
+    "/images/archive/2026/speakers/a86166d433703bdba9a9f7454e4057ad8f03888dd76390c71b51d83ad2c7a2fc.png": "a86166d433703bdba9a9f7454e4057ad8f03888dd76390c71b51d83ad2c7a2fc",
+    "/images/archive/2026/speakers/f30744e3b9e251b2ef0ea56544fca3df5765bc65d52ac3b0149032a33f4185c6.png": "f30744e3b9e251b2ef0ea56544fca3df5765bc65d52ac3b0149032a33f4185c6",
+    "/images/archive/2026/speakers/530e55802b04868f6b832021d2d1efd9aa7abea3a3e380867005efbb55fb7166.png": "530e55802b04868f6b832021d2d1efd9aa7abea3a3e380867005efbb55fb7166",
+    "/images/archive/2026/speakers/e62ddfa6688224e6936ad2e184b45fafcdbce0b470cf10e2f857bed1599c3867.png": "e62ddfa6688224e6936ad2e184b45fafcdbce0b470cf10e2f857bed1599c3867",
+    "/images/archive/2026/speakers/2e10518960b69d6642d799636f3a48ec40cd0df8bddce5410c1f63f752d1efb8.png": "2e10518960b69d6642d799636f3a48ec40cd0df8bddce5410c1f63f752d1efb8",
+    "/images/archive/2026/speakers/e8d64b275a7e1a1bbcaebdf582849cee8831d6ab22dd2e475bda8b6ee873b466.png": "e8d64b275a7e1a1bbcaebdf582849cee8831d6ab22dd2e475bda8b6ee873b466",
+    "/images/archive/2026/speakers/920d6b5d1d32465f98b8d7dcfe17358f0bb7151ca73ff2b0b0395ea3e576e92c.png": "920d6b5d1d32465f98b8d7dcfe17358f0bb7151ca73ff2b0b0395ea3e576e92c",
+    "/images/archive/2026/speakers/7600dd9b4e1a3554fb3eac1e91ad2d0f85c3d284841ee976cbef9503ef9c2f3f.png": "7600dd9b4e1a3554fb3eac1e91ad2d0f85c3d284841ee976cbef9503ef9c2f3f",
+    "/images/archive/2026/speakers/fdaa476f6b03be3b66d31d3c3c0275ac5019e03f333a376ea94eef48f4e40106.png": "fdaa476f6b03be3b66d31d3c3c0275ac5019e03f333a376ea94eef48f4e40106",
+    "/images/archive/2026/speakers/3d38edc1fdce5bb76c1817ecb8a693f4485d8cd255eb5533c3dae3899fa2c233.png": "3d38edc1fdce5bb76c1817ecb8a693f4485d8cd255eb5533c3dae3899fa2c233",
+    "/images/archive/2026/speakers/9993302c729b2d86ad4ca472cd73fabaed1ddc9ec92c5c97d2bdcb4564db85f3.png": "9993302c729b2d86ad4ca472cd73fabaed1ddc9ec92c5c97d2bdcb4564db85f3",
+    "/images/archive/2026/speakers/5842c15fe14c6f911b6d85eb8d6f6a94e81f9669b0d5dad4c2681bf2847506fb.png": "5842c15fe14c6f911b6d85eb8d6f6a94e81f9669b0d5dad4c2681bf2847506fb",
+    "/images/archive/2026/speakers/474e235b44af7847536d0bf4884372b0e3569fc328eb22764b755cef467957d6.png": "474e235b44af7847536d0bf4884372b0e3569fc328eb22764b755cef467957d6",
+    "/images/archive/2026/speakers/90dd20e151024e4f89470692d85324ad458c8bee026f8abfa7fe467559d7655d.png": "90dd20e151024e4f89470692d85324ad458c8bee026f8abfa7fe467559d7655d",
+    "/images/archive/2026/speakers/a4468795599b0dad219d828402df9d8a4ec51af67f634012a0a7114f590647af.png": "a4468795599b0dad219d828402df9d8a4ec51af67f634012a0a7114f590647af",
+    "/images/archive/2026/speakers/68ee00bdaac6ed7bf3e0f6e36040ba1796caec21b8ea901dbaf4a49d3693bd2b.png": "68ee00bdaac6ed7bf3e0f6e36040ba1796caec21b8ea901dbaf4a49d3693bd2b",
+    "/images/archive/2026/speakers/c9cc2d32345ba3f6f9161ad204087c4f262770372e695ae85e41f678daa9bea3.png": "c9cc2d32345ba3f6f9161ad204087c4f262770372e695ae85e41f678daa9bea3",
+    "/images/archive/2026/speakers/6cf9d2cb6fae68a78ce602f0d4ccbb6a1afe6e10ba4dfe3838f66a9d60d88ff0.png": "6cf9d2cb6fae68a78ce602f0d4ccbb6a1afe6e10ba4dfe3838f66a9d60d88ff0",
+    "/images/archive/2026/speakers/d1aec413bed4ac17572b43bfcaa06727ead39f0e535818e246ae760b6d857de7.png": "d1aec413bed4ac17572b43bfcaa06727ead39f0e535818e246ae760b6d857de7",
+    "/images/archive/2026/sponsors/0e331fc13cdf86e7d7034d847416e6f6343fec318092801a11a7c31cca35fe7b.png": "0e331fc13cdf86e7d7034d847416e6f6343fec318092801a11a7c31cca35fe7b",
+    "/images/archive/2026/sponsors/fed9c664f71b1cf04b77e979ef12ad8b73fee5e537d8d7bc109e8f0a930a5711.png": "fed9c664f71b1cf04b77e979ef12ad8b73fee5e537d8d7bc109e8f0a930a5711",
+    "/images/archive/2026/sponsors/40e3422754df9fccdc0af60bfe647d08d9c59e5a51604ff0823f8e1d4166a0a1.png": "40e3422754df9fccdc0af60bfe647d08d9c59e5a51604ff0823f8e1d4166a0a1",
+    "/images/archive/2026/sponsors/75318ecc5464d1df1d8d4bc1ee2929ba7d12a8b54305ca55b0cdf8563b097310.png": "75318ecc5464d1df1d8d4bc1ee2929ba7d12a8b54305ca55b0cdf8563b097310",
+    "/images/archive/2026/sponsors/239bdcfd35738ca2bb67c117e411a4409e51e100677ed466103514b59baf6e74.png": "239bdcfd35738ca2bb67c117e411a4409e51e100677ed466103514b59baf6e74",
+    "/images/archive/2026/sponsors/b91eb2547ab441b7b95a177f5c77ca27a99785296eb03cb87dec7c209f3a6ec9.png": "b91eb2547ab441b7b95a177f5c77ca27a99785296eb03cb87dec7c209f3a6ec9",
+    "/images/archive/2026/sponsors/c2c073c17743ffab6cc4af2513a8514ccddbbc8a446c8786e4a861cb9ec66730.png": "c2c073c17743ffab6cc4af2513a8514ccddbbc8a446c8786e4a861cb9ec66730",
+    "/images/archive/2026/sponsors/b5fd262d46488a49606c8e8263298bc443e86786a18204efd791f02e44a558f1.png": "b5fd262d46488a49606c8e8263298bc443e86786a18204efd791f02e44a558f1",
+    "/images/archive/2026/sponsors/864d6e084c200539752da2a8d5be3ab737762d08f369ff688b6f0cf14b7f95a2.png": "864d6e084c200539752da2a8d5be3ab737762d08f369ff688b6f0cf14b7f95a2",
+    "/images/archive/2026/sponsors/503b055976cffe5781498cf6db53daf1fd7efc52f834fea7b213f2c85b3e002c.png": "503b055976cffe5781498cf6db53daf1fd7efc52f834fea7b213f2c85b3e002c",
+    "/images/archive/2026/sponsors/3e39197e2b16371cab16717a022d35d484916b2932c8ae8eb2da622e089b047f.png": "3e39197e2b16371cab16717a022d35d484916b2932c8ae8eb2da622e089b047f",
+    "/images/archive/2026/sponsors/be32ac2fa5b14118331e0d24443d9cd755f8632ff35ab275d915e4aacd68e4a2.png": "be32ac2fa5b14118331e0d24443d9cd755f8632ff35ab275d915e4aacd68e4a2",
+    "/images/archive/2026/sponsors/22622e6ee7eb63323dea55e96f0151c06d0fd180bef66f92293d18bd74e44a56.png": "22622e6ee7eb63323dea55e96f0151c06d0fd180bef66f92293d18bd74e44a56",
+    "/images/archive/2026/sponsors/3f029e9fe14f7a5c45fd596f9ec420a1ce021dff8cc0c2823ec11deefa250ec9.png": "3f029e9fe14f7a5c45fd596f9ec420a1ce021dff8cc0c2823ec11deefa250ec9",
+    "/images/archive/2026/sponsors/e2dd1ce25032110438bf2c28ad11291344f8d6e7eaf4b8616305e2772aa2e84d.png": "e2dd1ce25032110438bf2c28ad11291344f8d6e7eaf4b8616305e2772aa2e84d"
+  }
+}

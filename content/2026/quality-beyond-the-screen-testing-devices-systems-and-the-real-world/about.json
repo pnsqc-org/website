@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5659",
+  "slug": "quality-beyond-the-screen-testing-devices-systems-and-the-real-world",
+  "title": "Quality Beyond the Screen: Testing Devices, Systems, and the Real World",
+  "presentationType": "panel",
+  "categorySlug": "panels",
+  "categoryId": null,
+  "abstract": "<p>Software rarely lives by itself anymore. It runs in vehicles, connected devices, communications systems, laboratories, homes, and infrastructure, places where a passing test suite does not necessarily mean the system will work in the real world. This panel brings together experts in hardware, software, connectivity, and complex-system validation to explore what changes when quality must extend beyond an application boundary. The discussion will examine device variability, environmental conditions, interoperability, security, regulation, and the uncomfortable gap between a system that works in the lab and one that can be trusted in the field.</p>\n<p><strong>Moderated by Stacy Kirk</strong></p>\n<p><strong>Panelists:</strong></p>\n<ul>\n<li>Jonathan Wright, Keysight</li>\n<li>Nicholas Metcalfe, Cambrionix</li>\n<li>Anna Sharpe</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Some questions this panel will tackle:</strong><br>• &nbsp;What failure modes appear only when software meets real devices, networks, users, and physical environments?<br>• How should teams test systems whose hardware, firmware, software, and third-party dependencies change at different speeds?<br>• When is simulation sufficient, and when must testing happen on physical systems?<br>• How do safety, security, interoperability, and regulation change the definition of \"good enough\"?<br>• What can conventional software teams learn from industries that have always had to test complex physical systems?</p>\n<p><strong>Who should attend:</strong> Quality engineers working with connected products, mobile devices, embedded systems, automotive software, communications, IoT, or other software-enabled physical products. Also valuable for software leaders whose systems increasingly depend on devices, networks, and real-world operating conditions.</p>",
+  "speakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "presenterSpeakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "source": {
+    "presentationId": 5659,
+    "scheduleItemIds": [
+      11587
+    ]
+  }
+}

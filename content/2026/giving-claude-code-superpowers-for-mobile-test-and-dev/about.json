@@ -1,0 +1,39 @@
+{
+  "id": "submission-30682",
+  "slug": "giving-claude-code-superpowers-for-mobile-test-and-dev",
+  "title": "Giving Claude Code Superpowers for Mobile Test and Dev",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>AI coding agents have become genuinely useful collaborators for server-side development and test. They can read logs, inspect network traffic, query state, and iterate in tight feedback loops. Mobile development tells a different story. When an agent works on a mobile app, it’s effectively blind: it can’t read device logs, can’t inspect network traffic, can’t query the live UI, and has no model of what the app does or how it’s supposed to behave. &nbsp;The tools exist, but they’re scattered, manual, and built for humans — not agents.</p>\n<p>Frustrated by this gap while developing a Mastodon iOS client, I built Quern: a local API server that unifies device logs, network traffic inspection, and UI automation under a single interface, exposed as an MCP server any AI agent can use. I built it to solve a concrete problem, not to prove a theory.</p>\n<p>After it started coming together, something unexpected happened. I gave the agent a testing task on a complex feature, walked away for lunch, and came back to find it had autonomously explored the feature, performed test scenarios from real content it discovered at runtime, and validated behavior — without a test script ever being written. It hadn’t followed instructions. It had reasoned.</p>\n<p>That moment forced a reframing. What I had built wasn’t a test tool. It was a domain harness — infrastructure that gives a model the observability, control, and environmental context it needs to reason about a running app the way a senior engineer would. And once I saw it that way, I realized the use cases were far broader than testing: the same infrastructure that enables exploratory testing also enables feature development, bug reproduction, test case authoring, and traditional automation — because all of those tasks need the same thing. An agent that can see and interact with a live device. Quern doesn’t prescribe what the agent does. It just makes the device legible.</p>\n<p>This paper tells that story: the problem, the build, and the insights that arrived at the end.</p>\n<p>(I open-sourced the tool and it is available at <a href=\"https://quern.dev/\">https://quern.dev</a>)</p>",
+  "speakerSlugs": [
+    "jerimiah-ham"
+  ],
+  "presenterSpeakerSlugs": [
+    "jerimiah-ham"
+  ],
+  "source": {
+    "presentationId": 30682,
+    "local_id": 78,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11626
+    ]
+  },
+  "submissionId": "30682",
+  "trackId": 4857,
+  "objectives": "<p>1. Why AI agents excel at server-side development but struggle with mobile — and what specific observability gaps are responsible</p>\n<p>2. How composing device logs, network inspection, and UI control into a unified interface changes what an agent can do, illustrated with real examples from Quern’s development and use</p>\n<p>3. The “domain harness” framing — what it means, why it matters for the future of QA, and what it suggests about where agentic testing is heading</p>",
+  "submissionBiography": "<p>Jerimiah Ham has been working in QA since joining Apple Computer in 1997. After practicing manual testing for many years, he finally put his early coding experience with Pascal and C to use, learning modern languages like Ruby, Python, Javascript, C#, Java, and whatever else was necessary to start doing automated testing in 2012. Since then, he has acted as a Lead, a Manager, and even a mentor for a few folks along the way, and currently heads the QA effort over at Groundspeak, Inc. - the company behind the global treasure hunt game known as Geocaching.&nbsp;</p>",
+  "authors": [
+    {
+      "id": 62252,
+      "slug": "jerimiah-ham",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Quern.dev, Groundspeak Inc."
+      ]
+    }
+  ]
+}

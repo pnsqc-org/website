@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5357",
+  "slug": "special-guest",
+  "title": "Special Guest",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "",
+  "speakerSlugs": [
+    "anne-louise-sterry"
+  ],
+  "presenterSpeakerSlugs": [
+    "anne-louise-sterry"
+  ],
+  "source": {
+    "presentationId": 5357,
+    "scheduleItemIds": [
+      9890
+    ]
+  }
+}

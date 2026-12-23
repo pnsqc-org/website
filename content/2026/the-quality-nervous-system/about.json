@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5521",
+  "slug": "the-quality-nervous-system",
+  "title": "The Quality Nervous System",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p>The Quality Nervous System unites AI agents and human judgment into a fast, adaptive intelligence layer that senses change, filters signal from noise, and drives software quality at a pace humans alone can’t match.</p>\n<p>The Quality Nervous System is a biologically inspired network where AI agents and humans operate symbiotically in a single adaptive system. AI agents continuously explore, learn and execute in real time across software at machine speed, while humans provide the judgment, strategy and purpose to assure outcomes align with user and business goals.</p>\n<p>AI partnering fundamentally changes how software is built. Humans now collaborate with systems that generate code, tests, insights, and behavior at unprecedented speed and volume. Continuous real-time results flood teams faster than they can interpret them, overwhelming quality engineers in a cycle that simply doesn’t scale.<br>Fortunately, nature already solved this problem. Nervous systems handle massive sensory saturation through layered abstraction, specialization, and intelligent signal routing, all guided by intent. Software quality must adopt the same principles to stay effective in this new environment.</p>\n<p>This session explores how to design and orchestrate a Quality Nervous System in practice-applying abstraction to quality signals, directing AI agents by domain and risk, preserving human intent at key decision points, and building feedback loops that respond at modern software speed. Attendees will leave with a practical mental model for building adaptive quality systems that evolve as quickly as the products they protect.</p>",
+  "speakerSlugs": [
+    "kevin-pyles"
+  ],
+  "presenterSpeakerSlugs": [
+    "kevin-pyles"
+  ],
+  "source": {
+    "presentationId": 5521,
+    "scheduleItemIds": [
+      9895
+    ]
+  }
+}

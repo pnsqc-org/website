@@ -1,0 +1,15 @@
+{
+  "id": "author-62252",
+  "slug": "jerimiah-ham",
+  "name": "Jerimiah Ham",
+  "profession": "Lead QA Engineer / SDET",
+  "organization": "Geocaching HQ",
+  "avatar": "/images/people/jerimiah-ham.png",
+  "linkedin": "https://www.linkedin.com/in/jerimiahham",
+  "homepage": "",
+  "bio": "<p>Jerimiah Ham has been working in QA since joining Apple Computer in 1997. After practicing manual testing for many years, he finally put his early coding experience with Pascal and C to use, learning modern languages like Ruby, Python, Javascript, C#, Java, and whatever else was necessary to start doing automated testing in 2012. Since then, he has acted as a Lead, a Manager, and even a mentor for a few folks along the way, and currently heads the QA effort over at Groundspeak, Inc. - the company behind the global treasure hunt game known as Geocaching.&nbsp;</p>",
+  "source": {
+    "profileSlug": "jerimiah-ham"
+  },
+  "categorySlug": "paper-presenters"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5263",
+  "slug": "kristine-o-connor",
+  "name": "Kristine O'Connor",
+  "profession": "Sr. Agile Transformation Consultant, Agile Rising",
+  "avatar": "/images/archive/2026/speakers/2e10518960b69d6642d799636f3a48ec40cd0df8bddce5410c1f63f752d1efb8.png",
+  "linkedin": "https://www.linkedin.com/in/kristine-oconnor-az",
+  "bio": "Kristine O'Connor is a transformation practitioner, published researcher, and returning invited speaker at PNSQC — where her 2025 presentation earned a Top Presenter Award and introduced the Quality Intelligence (QI) framework to the software quality community.\n\nKristine's career spans 25+ years at the intersection of quality, systems thinking, and organizational change. After serving in the United States Navy, she entered the software industry at the help desk of a hotel technology company and spent nearly two decades in software quality roles — from manual testing to Sr. QA Project Manager — before leading Agile and DevOps transformation at Fortune 4 scale. Her work at CVS Health and Aetna generated over $2 million in documented savings through value stream mapping and delivery automation.\n\nToday, Kristine serves as a Sr. Agile Transformation Consultant with Agile Rising, holding certifications as a SAFe Practice Consultant (SPC), ICP-ACC, and PMI-ACP. She has supported organizations including NASA, Bank of America, Northrop Grumman, IBM, and PetSmart.\n\nHer research and speaking are driven by a single conviction: that quality is not a phase in the process. It is the intelligence that prevents irreversible harm before it begins.",
+  "source": {
+    "id": 5263,
+    "publish": true,
+    "order": 0,
+    "firstname": "Kristine",
+    "lastname": "O'Connor"
+  },
+  "categoryId": 104,
+  "categorySlug": "invited-speakers",
+  "sortOrder": 0
+}

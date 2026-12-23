@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5758",
+  "slug": "how-ai-tests-software",
+  "title": "How AI Tests Software",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "AI can do more than write test scripts. It can read requirements, examine code, explore an application, investigate failures, and fix what it finds. But asking AI to “test this” is only the beginning. How do we know it tested the right things—or that its conclusions deserve our confidence?\n<p>&nbsp;</p>\n<p>Drawing from his book How AI Tests Software, Jason Arbon walks through the progression from simple AI checks to dynamic testing and long-running quality workflows inside AI coding agents. Starting with everyday prompts, he shows how AI can discover important user journeys, generate boundary cases grounded in code, test accessibility and privacy, inject failures, and investigate bugs using logs, requirements, and previous results.</p>\n<p>&nbsp;</p>\n<p>The presentation explores why test intent matters more than scripted steps, how testing specialists can steer agents with business context, and where independent validation and human judgment remain essential. It also challenges a familiar assumption: a dashboard full of passing tests is not the same as evidence that software is ready to ship. Confidence must account for what was tested, what failed, and what evidence is still missing.</p>\n<p>&nbsp;</p>\n<p>Attendees will leave with practical ways to start using AI for testing today, bring existing tests into the workflow, and move from counting test results to building defensible release confidence.</p>",
+  "speakerSlugs": [
+    "jason-arbon"
+  ],
+  "presenterSpeakerSlugs": [
+    "jason-arbon"
+  ],
+  "source": {
+    "presentationId": 5758,
+    "scheduleItemIds": [
+      11629
+    ]
+  }
+}

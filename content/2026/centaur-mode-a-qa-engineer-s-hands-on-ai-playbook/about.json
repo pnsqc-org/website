@@ -1,0 +1,39 @@
+{
+  "id": "submission-30525",
+  "slug": "centaur-mode-a-qa-engineer-s-hands-on-ai-playbook",
+  "title": "Centaur Mode: A QA Engineer's Hands-On AI Playbook",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>When my organization rolled out an AI-first engineering mandate, I had two problems. I needed to show my team how QA would actually use these tools. And I needed to revisit a question I had answered for myself back in 2024, because the tools, the expectations, and the pace had all changed: what does AI-augmented QA actually look like in daily practice now?</p>\n<p>I had already been experimenting with AI in testing, including an earlier project building an AI Test Squad of specialized agents. The mandate forced a sharper question, because I needed a working answer, not a prototype. Since then, I have been working that answer out through the work itself on a large enterprise automation project: building Cypress and BDD test automation, generating scenarios and step definitions with AI assistance, healing broken tests, and scoring the quality of AI-generated artifacts before trusting them in the suite. I built a practice I call Centaur Mode: a human-led, AI-augmented way of working shaped by daily use rather than by theory.</p>\n<p>This paper walks through what I learned. The workflows that earned a permanent place in my practice. The experiments that failed loudly. The tradeoffs that came with every tool I adopted. And the human judgment that quietly became the most valuable part of the process, including test literacy and the ability to spot when an AI-generated artifact looks right but is subtly wrong.</p>\n<p>My goal is to give other QA practitioners practical techniques and honest language to build their own version of this practice. Not a framework to adopt, but a set of patterns, tradeoffs, and cautions from someone doing the work in public, with real consequences, on a real project.</p>",
+  "speakerSlugs": [
+    "brittany-stewart"
+  ],
+  "presenterSpeakerSlugs": [
+    "brittany-stewart"
+  ],
+  "source": {
+    "presentationId": 30525,
+    "local_id": 55,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11623
+    ]
+  },
+  "submissionId": "30525",
+  "trackId": 4849,
+  "objectives": "<p>By the end of this session, attendees will be able to:</p>\n<ol>\n<li>\n<p>Describe concrete AI-augmented QA workflows, including BDD scenario generation, test healing, and quality scoring of AI-generated artifacts, and decide where each one belongs in their own practice.</p>\n</li>\n<li>\n<p>Evaluate the quality of AI-generated test automation artifacts using practical review criteria they define, rather than trusting output at face value.</p>\n</li>\n<li>\n<p>Identify the human QA skills that become more valuable, not less, in an AI-augmented practice, including test literacy, judgment under ambiguity, and prompt design as a quality discipline, and invest in those skills as deliberately as they invest in tools.</p>\n</li>\n<li>\n<p>Recognize common failure modes of AI-assisted QA work, including toolchain fragility, over-trust in generated output, and workflow drift, and take deliberate action to map the practice, hold the lines, and track the shifts over time.</p>\n</li>\n<li>\n<p>Adapt the patterns shared in this paper to their own team context, and take ownership of where human judgment shows up in their workflow, whether they are just beginning AI adoption or refining a practice already underway.</p>\n</li>\n</ol>",
+  "submissionBiography": "<p>Brittany Stewart is a Senior QA Specialist and Quality Engineer at QualityWorks Consulting Group with over eight years of experience across fintech, eCommerce, entertainment, EdTech, and public sector clients. Her work focuses on how QA engineers can collaborate with AI tools without losing the judgment that makes them effective. She specializes in Cypress and BDD test automation and has been developing a practice she calls Centaur Mode, a human-led approach to AI-augmented quality work.</p>\n<p>She is a recurring international conference speaker at venues including Agile Testing Days Germany, TestBash, SauceCon, and InnovateQA. She was named one of Agile Testing Days' Top 100 Women in Tech and recognized by BrowserStack as an Icon of Quality in 2025.</p>\n<p>Brittany writes at brittanystewart.tech and shares the honest version of her AI-augmented QA practice on LinkedIn. She works from Kingston, Jamaica.</p>",
+  "authors": [
+    {
+      "id": 61751,
+      "slug": "brittany-stewart",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "QualityWorks Consulting Group"
+      ]
+    }
+  ]
+}

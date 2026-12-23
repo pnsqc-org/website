@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5662",
+  "slug": "welcome-to-pnsqc-2026",
+  "title": "Welcome to PNSQC 2026!",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p>We'll welcome everyone formally to this year's conference, share some information about what to look forward to, some changes new for this year, and other housekeeping announcements before things get going.</p>",
+  "speakerSlugs": [
+    "philip-lew"
+  ],
+  "presenterSpeakerSlugs": [
+    "philip-lew"
+  ],
+  "source": {
+    "presentationId": 5662,
+    "scheduleItemIds": [
+      9893
+    ]
+  }
+}

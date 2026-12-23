@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5342",
+  "slug": "the-ai-assurance-imperative-quality-engineering-for-the-agentic-era",
+  "title": "The AI Assurance Imperative: Quality Engineering for the Agentic Era",
+  "presentationType": "keynote",
+  "categorySlug": "keynote-speakers",
+  "categoryId": 111,
+  "abstract": "<p>We stand at an inflection point in software history. AI agents operate independently to generate code and run tests and make choices and develop their systems without requiring any human involvement.&nbsp;</p>\n<p>The uncomfortable truth? Traditional quality engineering is broken for Testing AI.&nbsp;</p>\n<p>In this provocative keynote, Jonathon Wright Chief AI Officer will be exclusively sharing the key lessons from the forthcoming publication \"AI Engineering Assurance\" reveals why we must fundamentally reimagine quality engineering for the agentic era. AI Assurance provides organizations with a method to verify trustworthiness and reliability and compliance standards which ensure their AI systems meet organizational safety requirements for enterprise-wide deployment.&nbsp;</p>\n<p>This is not a theoretical discussion, confronting the ethical paradox of utilizing AI to test AI (such as directive to non-deterministic testing). Sharing experience on the GATED.AI approach to build, test and release global autonomous testing market leading AI Agentic Testing platforms, with AI assurance quality engineering guardrails.&nbsp;</p>\n<p>Organizations need AI Assurance as their fundamental requirement because they must handle present regulatory threats and future AI governance standards which will appear in 2026.&nbsp;</p>\n<p>AI Assurance exists in the present moment. It's already here. The question is: Are you ready?</p>\n<p>Primary Takeaway: AI Assurance—the systematic validation of AI trustworthiness, reliability, and compliance—is the critical capability that separates organizations capturing AI value from those accumulating AI risk.</p>",
+  "speakerSlugs": [
+    "jonathon-wright"
+  ],
+  "presenterSpeakerSlugs": [
+    "jonathon-wright"
+  ],
+  "source": {
+    "presentationId": 5342,
+    "scheduleItemIds": [
+      9073
+    ]
+  }
+}

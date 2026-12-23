@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "60f90858-7918-4ed5-93c0-a5aeca7a552a",
+  "title": "Paper Presenters",
+  "path": "/archive/2026/paper-presenters/",
+  "status": "published",
+  "category": "Conference",
+  "seo": {
+    "title": "Paper Presenters - 2026 - Archive - PNSQC",
+    "description": "Browse the 2026 paper presenters by track. Select a presenter to read the paper abstract, learning objectives and author details.",
+    "image": "/images/brand/pnsqc-logo-2026.jpg",
+    "imageAlt": "PNSQC 2026 conference logo"
+  },
+  "header": {
+    "style": "plain",
+    "eyebrow": "PNSQC 2026 Archive",
+    "description": "Browse the 2026 paper presenters by track. Select a presenter to read the paper abstract, learning objectives and author details."
+  },
+  "blocks": []
+}

@@ -258,6 +258,10 @@
     };
   }
 
+  function isEditionRoute(route) {
+    return route.source === 'archive' && Number(route.year) >= 2026;
+  }
+
   function parseProgramListRoute(pathname) {
     const match = String(pathname || '').match(/^\/(conference|archive)\/(\d{4})\/([^/?#]+)\/?$/);
     if (!match) return null;
@@ -266,7 +270,20 @@
       year: match[2],
       category: match[3],
     };
-    const config = getProgramCategoryConfig(route.category, route.year);
+    const edition = isEditionRoute(route);
+    const category =
+      edition && route.category === 'keynotes' ? 'keynotes-invited-speakers' : route.category;
+    const config = getProgramCategoryConfig(category, route.year);
+    if (edition && config) {
+      if (category === 'workshops') config.filters = { includePresentationTypes: ['workshop'] };
+      if (category === 'keynotes-invited-speakers') {
+        config.filters.anyOf = [...config.filters.anyOf, { includeCategorySlugs: ['panels'] }];
+        delete config.sections.find((section) => section.key === 'panels').scheduleSessionTitles;
+      }
+      config.emptyText = 'No matching archived entries.';
+      config.errorText = 'The archived program could not be loaded. Please try again later.';
+      return { ...route, config };
+    }
     if (!config || !config.sourceKinds.includes(route.source)) return null;
     return { ...route, config };
   }
@@ -374,9 +391,9 @@
       .sort(compareMeetingHandPresentations);
   }
 
-  function extractAbstractMapWithDom(html) {
-    if (typeof DOMParser === 'undefined') return null;
-    const parser = new DOMParser();
+  function extractAbstractMapWithDom(html, Parser = globalThis.DOMParser) {
+    if (!Parser) return null;
+    const parser = new Parser();
     const doc = parser.parseFromString(String(html || ''), 'text/html');
     const children = Array.from(doc.body.children);
     const map = new Map();
@@ -416,8 +433,8 @@
     return map;
   }
 
-  function extractAbstractMap(html) {
-    return extractAbstractMapWithDom(html) || extractAbstractMapWithRegex(html);
+  function extractAbstractMap(html, Parser) {
+    return extractAbstractMapWithDom(html, Parser) || extractAbstractMapWithRegex(html);
   }
 
   function extractMeetingHandAbstractHtml(presentation) {
@@ -767,7 +784,10 @@
         const sessionLocation = normalizeSpace(session?.location || '');
         const sessionTitle = normalizeSpace(session?.title || '');
         const isPanelSession = titleMatches(sessionTitle, [PANELS_SESSION_TITLE]);
-        const sessionAbstractMap = extractAbstractMap(session?.description || '');
+        const sessionAbstractMap = extractAbstractMap(
+          session?.description || '',
+          options.DOMParser,
+        );
 
         asArray(session?.items).forEach((item) => {
           const rawPresentation = item?.presentation;
@@ -939,7 +959,9 @@
       name: normalizeSpace(speaker?.name || '') || 'Presenter',
       profession: normalizeSpace(speaker?.profession || ''),
       organization: normalizeSpace(speaker?.organization || ''),
-      avatar: normalizeSpace(speaker?.avatar || '') || fallbackAvatar,
+      avatar:
+        normalizeSpace(speaker?.avatar || '') ||
+        (options.preserveMissingAvatar ? '' : fallbackAvatar),
       linkedin: normalizeSpace(speaker?.linkedin || ''),
       homepage: normalizeSpace(speaker?.homepage || ''),
       email: normalizeSpace(speaker?.email || ''),
@@ -948,6 +970,7 @@
       categoryId: toNullableNumber(speaker?.categoryId),
       categorySlug: normalizeSpace(speaker?.categorySlug || ''),
       sortOrder: toNullableNumber(speaker?.sortOrder),
+      displayOrder: speaker?.displayOrder,
       presentationRefs: asArray(speaker?.presentationRefs).map((ref) => ({
         slug: normalizeSpace(ref?.slug || ref?.id || ''),
         year: normalizeSpace(String(ref?.year ?? options.year ?? '')),
@@ -955,6 +978,45 @@
       presentations: [],
       source: speaker?.source && typeof speaker.source === 'object' ? speaker.source : {},
     };
+  }
+
+  // Edition snapshots retain ordered authors independently of display sorting.
+  function editionPresentation(value) {
+    if (!value?.source?.scheduleItemIds) return {};
+    const {
+      paperUrl,
+      slidesUrl,
+      recordingUrl,
+      displayOrder,
+      authors,
+      objectives,
+      objectivesHtml,
+      submissionBiography,
+      trackId,
+      scheduleSessionTitle,
+      presenterSpeakerSlugs,
+      additionalAuthors,
+    } = value;
+    return {
+      paperUrl,
+      slidesUrl,
+      recordingUrl,
+      displayOrder,
+      authors,
+      objectives,
+      objectivesHtml,
+      submissionBiography,
+      trackId,
+      scheduleSessionTitle,
+      presenterSpeakerSlugs,
+      additionalAuthors,
+    };
+  }
+
+  function editionResources(value) {
+    if (!value?.conference) return {};
+    const { conference, schedule, sponsors, tracks } = value;
+    return { conference, schedule, sponsors, tracks };
   }
 
   function normalizeArchivePresentation(presentation, index, options = {}) {
@@ -965,6 +1027,7 @@
     return {
       id: normalizeSpace(String(presentation?.id ?? slug)),
       slug,
+      ...editionPresentation(presentation),
       title: normalizeSpace(presentation?.title || '') || 'Presentation TBA',
       topic: normalizeSpace(presentation?.topic || ''),
       abstract: normalizeSpace(abstract),
@@ -1017,6 +1080,7 @@
     );
 
     const program = {
+      ...editionResources(payload),
       source: 'archive',
       year,
       categories,
@@ -1053,6 +1117,7 @@
       asArray(presentation.presenterSpeakers).map(toSpeakerSummary),
     );
     const summary = compactRecord({
+      ...editionPresentation(presentation),
       id: presentation.id,
       slug: presentation.slug,
       title: presentation.title,
@@ -1166,6 +1231,7 @@
       asArray(presentation?.presenterSpeakers).map(serializeSpeakerSummary),
     );
     const serialized = compactRecord({
+      ...editionPresentation(presentation),
       id: presentation?.id,
       slug: presentation?.slug,
       title: presentation?.title,
@@ -1192,8 +1258,12 @@
     return serialized;
   }
 
-  function serializeSpeaker(speaker) {
+  function serializeSpeaker(speaker, edition) {
     const serialized = serializeSpeakerSummary(speaker);
+    if (edition) {
+      const { source, categoryId, categorySlug, sortOrder, displayOrder } = speaker;
+      Object.assign(serialized, { source, categoryId, categorySlug, sortOrder, displayOrder });
+    }
     serialized.presentationRefs = asArray(speaker?.presentationRefs)
       .map((ref) =>
         compactRecord({
@@ -1223,10 +1293,13 @@
 
   function serializeProgram(program) {
     return {
+      ...editionResources(program),
       year: normalizeSpace(String(program?.year ?? '')),
       source: normalizeSpace(program?.source || ''),
       categories: asArray(program?.categories).map(serializeCategory),
-      speakers: asArray(program?.speakers).map(serializeSpeaker),
+      speakers: asArray(program?.speakers).map((speaker) =>
+        serializeSpeaker(speaker, program.conference),
+      ),
       presentations: asArray(program?.presentations).map(serializePresentation),
     };
   }
@@ -1289,7 +1362,13 @@
       normalizeSpace(presentation.scheduleSessionTitle || '') ||
       normalizeSpace(presentation.source?.scheduleSessionTitle || '');
 
-    if (idsExcluded(presentation.id, filters.excludePresentationIds)) return false;
+    if (
+      idsExcluded(
+        presentation.source?.presentationId ?? presentation.id,
+        filters.excludePresentationIds,
+      )
+    )
+      return false;
     if (!idsMatch(presentation.categoryId, filters.includeCategoryIds)) return false;
     if (idsExcluded(presentation.categoryId, filters.excludeCategoryIds)) return false;
     if (!slugsMatch(presentation.categorySlug, filters.includeCategorySlugs)) return false;
@@ -1336,9 +1415,19 @@
   function selectSpeakers(program, config) {
     return asArray(program.speakers)
       .map((speaker) => {
-        const presentations = asArray(speaker.presentations).filter((presentation) =>
-          presentationMatchesFilters(presentation, config.filters, program.year),
+        const presentations = asArray(speaker.presentations).filter(
+          (presentation) =>
+            presentationMatchesFilters(presentation, config.filters, program.year) &&
+            (!program.conference ||
+              config.slug !== 'paper-presenters' ||
+              presentation.presenterSpeakerSlugs?.includes(speaker.slug)),
         );
+        if (
+          program.conference &&
+          speaker.displayOrder == null &&
+          presentations[0]?.displayOrder != null
+        )
+          return { ...speaker, presentations, displayOrder: presentations[0].displayOrder };
         return { ...speaker, presentations };
       })
       .filter((speaker) => speaker.presentations.length > 0)
@@ -1346,9 +1435,13 @@
   }
 
   function selectProgramItems(program, config) {
-    return config.cardType === 'speaker'
-      ? selectSpeakers(program, config)
-      : selectPresentations(program, config);
+    const results =
+      config.cardType === 'speaker'
+        ? selectSpeakers(program, config)
+        : selectPresentations(program, config);
+    if (program.conference)
+      results.sort((a, b) => (a.displayOrder ?? Infinity) - (b.displayOrder ?? Infinity));
+    return results;
   }
 
   function sectionMatchesPresentation(section, presentation) {
@@ -1765,6 +1858,7 @@
     normalizeSpace,
     parseProgramDetailRoute,
     parseProgramListRoute,
+    isEditionRoute,
     presentationMatchesFilters,
     serializeProgram,
     selectProgramItems,

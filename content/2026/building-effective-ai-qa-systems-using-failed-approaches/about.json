@@ -1,0 +1,39 @@
+{
+  "id": "submission-30772",
+  "slug": "building-effective-ai-qa-systems-using-failed-approaches",
+  "title": "Building Effective AI QA Systems Using Failed Approaches",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>Generative AI has accelerated test creation, yet many teams struggle to translate this into meaningful improvements in software quality. Based on real-world experimentation integrating AI into QA workflows, this paper examines common failure patterns such as over-generation, lack of contextual awareness, and missing feedback loops. It then presents a system-level approach to AI QA, where AI operates continuously across development and production workflows rather than as a one-time test generator. This model provides a practical framework for building more effective, scalable QA systems and offers guidance for teams seeking to move from experimentation to reliable outcomes.</p>",
+  "speakerSlugs": [
+    "elizabeth-rubino"
+  ],
+  "presenterSpeakerSlugs": [
+    "elizabeth-rubino"
+  ],
+  "source": {
+    "presentationId": 30772,
+    "local_id": 81,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      11421
+    ]
+  },
+  "submissionId": "30772",
+  "trackId": 4857,
+  "objectives": "<ul>\n<li>Identify common failure patterns in AI-driven QA initiatives, including over-generation, lack of context, and missing feedback loops.</li>\n<li>Evaluate the limitations of test generation–focused approaches and understand why they often fail to improve real software quality.</li>\n<li>Explain the principles of AI-native QA systems, including continuous operation, system integration, and feedback-driven improvement.</li>\n<li>Apply a practical framework for designing effective AI QA systems, incorporating development workflows, production data, and iterative validation.</li>\n<li>Redefine the role of QA in an AI-enabled environment, shifting from test execution to orchestration of AI-driven quality processes.</li>\n</ul>",
+  "submissionBiography": "<p>Dr. Elizabeth Rubino is a technology executive specializing in quality engineering, large-scale software delivery, and more recently AI-driven systems. She currently leads quality at Polycam, where she is building agent-based testing systems and integrating AI into end-to-end QA workflows. Previously, she held senior leadership roles at SiriusXM, Disney Streaming, and Major League Baseball where she led global quality engineering organizations supporting platforms with tens to hundreds of millions of users.</p>\n<p>Dr. Rubino’s recent work focuses on applying generative AI to automate testing, integrate development and production systems, and surface quality insights from telemetry data. Across her career, she has built and scaled global teams, established quality standards for high-impact product launches, and driven the evolution of QA from manual processes to automation and now AI-native systems. She holds a Doctorate of Business Administration and brings a systems-oriented perspective to how organizations adopt and operationalize emerging technologies.</p>",
+  "authors": [
+    {
+      "id": 62528,
+      "slug": "elizabeth-rubino",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Head of Quality Polycam, Adjunct Business Professor- Bellevue University, Doctorate of Business Administration - Saint Leo University"
+      ]
+    }
+  ]
+}

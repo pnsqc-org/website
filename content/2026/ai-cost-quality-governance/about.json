@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5740",
+  "slug": "ai-cost-quality-governance",
+  "title": "AI Cost & Quality Governance",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p>As generative AI moves from experimentation to production, organizations face a difficult balancing act: improving output quality while keeping inference costs predictable and sustainable. Treating quality and cost as separate concerns often leads to over-engineered solutions, unreliable user experiences, or rapidly growing spend.</p>\n<p>This talk presents a practical framework for governing AI quality and cost as a single optimization problem. We will explore how to define measurable quality standards, build representative evaluation suites, monitor production performance, and establish cost-aware policies for model selection, routing, caching, context management, and human review. We will also examine how teams can use quality–cost frontiers, service tiers, and clear ownership to make trade-offs transparent rather than accidental.</p>\n<p>Attendees will leave with an actionable governance model for choosing the right level of intelligence for each task, detecting regressions before they affect users, and scaling AI systems with greater accountability—without allowing either quality expectations or operating costs to spiral out of control.</p>",
+  "speakerSlugs": [
+    "gowtham-gundu"
+  ],
+  "presenterSpeakerSlugs": [
+    "gowtham-gundu"
+  ],
+  "source": {
+    "presentationId": 5740,
+    "scheduleItemIds": [
+      11602
+    ]
+  }
+}

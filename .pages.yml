@@ -1534,6 +1534,189 @@ content:
           multiple: true
           min: 1
 
+  - name: archive-2026-presentations
+    label: Archive - 2026 presentations and workshops
+    type: collection
+    path: content/2026
+    format: json
+    subfolders: true
+    filename: '{fields.slug}.json'
+    operations: { create: true, delete: false, rename: false }
+    view:
+      primary: title
+      fields: [title, presentationType, visible]
+      search: [title, slug]
+    fields:
+      - name: slug
+        label: Permanent URL identifier
+        type: string
+        required: true
+        description: Enter a unique lowercase slug for a new record. Existing slugs must match their filename or folder.
+        pattern: { regex: '^[a-z0-9]+(-[a-z0-9]+)*$', message: Use lowercase letters, numbers and hyphens. }
+      - { name: visible, label: Show in archive, type: boolean, default: true }
+      - { name: displayOrder, type: number, label: Directory order (lower first) }
+      - { name: title, type: string, required: true }
+      - name: presentationType
+        type: select
+        required: true
+        options:
+          values: [paper, workshop, keynote, invited, panel, session]
+      - { name: trackId, type: number, label: Archive track ID }
+      - name: sessionId
+        type: number
+        label: Session ID for a new presentation
+        description: Leave blank for a directory-only addition. Imported talks keep their original schedule links.
+      - { name: abstract, type: text, label: Abstract or workshop description (HTML) }
+      - { name: objectives, type: text, label: Learning objectives (HTML) }
+      - { name: submissionBiography, type: text, label: Original submission biography (HTML) }
+      - name: speakerSlugs
+        label: All authors and speakers in credit order
+        type: reference
+        options:
+          collection: archive-2026-people
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: name,slug
+          multiple: true
+      - name: presenterSpeakerSlugs
+        label: Presenters from the list above
+        type: reference
+        options:
+          collection: archive-2026-people
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: name,slug
+          multiple: true
+      - { name: paperUrl, label: Published paper URL, type: string }
+      - { name: slidesUrl, label: Slides URL, type: string }
+      - { name: recordingUrl, label: Recording URL, type: string }
+
+  - name: archive-2026-people
+    label: Archive - 2026 speakers and authors
+    type: collection
+    path: content/editions/2026/bios
+    format: json
+    subfolders: false
+    filename: '{fields.slug}.json'
+    operations: { create: true, delete: false, rename: false }
+    view:
+      primary: name
+      fields: [name, organization, visible]
+      search: [name, slug]
+    fields:
+      - name: slug
+        label: Permanent URL identifier
+        type: string
+        required: true
+        description: Enter a unique lowercase slug for a new record. Existing slugs must match their filename or folder.
+        pattern: { regex: '^[a-z0-9]+(-[a-z0-9]+)*$', message: Use lowercase letters, numbers and hyphens. }
+      - { name: visible, label: Show in archive, type: boolean, default: true }
+      - { name: displayOrder, type: number, label: Directory order (lower first) }
+      - { name: name, type: string, required: true }
+      - { name: profession, type: string, label: Historical professional title }
+      - { name: organization, type: string, label: Historical affiliation }
+      - { name: bio, label: Historical biography (text or HTML), type: text }
+      - name: avatar
+        label: Historical photograph
+        type: image
+        options: { media: images }
+        description: Choose a local image. Use a new filename when replacing a historical photograph.
+      - { name: linkedin, type: string }
+      - { name: homepage, type: string }
+
+  - name: archive-2026-edition
+    label: Archive - 2026 conference and schedule
+    type: file
+    path: content/editions/2026/about.json
+    format: json
+    fields:
+      - name: conference
+        type: object
+        fields:
+          - { name: short_name, type: string }
+          - { name: long_name, type: string }
+          - { name: start_date, type: string }
+          - { name: end_date, type: string }
+          - { name: workshopDate, type: string }
+          - name: timezone
+            type: object
+            fields:
+              - { name: key, label: IANA time zone, type: string }
+          - name: event_location
+            type: object
+            fields:
+              - { name: title, type: string }
+              - { name: address, type: text }
+              - { name: city, type: string }
+              - { name: state, type: string }
+              - { name: zip, type: string }
+      - name: tracks
+        type: object
+        list: true
+        fields:
+          - { name: id, type: number, readonly: true }
+          - { name: name, type: string }
+      - name: schedule
+        type: object
+        list: true
+        fields:
+          - { name: id, type: number, readonly: true }
+          - { name: date, type: string }
+          - name: sessions
+            type: object
+            list: true
+            fields:
+              - { name: id, type: number, readonly: true }
+              - { name: visible, type: boolean, default: true }
+              - { name: title, type: string }
+              - { name: start, type: string }
+              - { name: end, type: string }
+              - { name: location, type: string }
+              - { name: description, type: text, label: Session description (HTML) }
+              - { name: event_program_day_id, type: number, readonly: true }
+              - { name: is_break, type: boolean, readonly: true }
+              - { name: is_timeless_items, type: boolean, readonly: true }
+              - { name: color, type: string, readonly: true }
+              - name: items
+                type: object
+                list: true
+                fields:
+                  - { name: id, type: number, readonly: true }
+                  - { name: type, type: string, readonly: true }
+                  - { name: text, type: text }
+                  - { name: duration, type: number }
+                  - { name: order, type: number }
+                  - { name: presentationSlug, type: string, readonly: true }
+                  - { name: speakerSlug, type: string, readonly: true }
+                  - { name: presentationId, type: number, readonly: true }
+                  - { name: participant_submission_id, type: number, readonly: true }
+                  - { name: event_speaker_presentation_id, type: number, readonly: true }
+      - name: sponsors
+        label: Sponsor categories
+        type: object
+        list: true
+        fields:
+          - { name: id, type: number, readonly: true }
+          - { name: name, type: string }
+          - { name: order, type: number }
+          - { name: size, type: string, readonly: true }
+          - name: sponsors
+            type: object
+            list: true
+            fields:
+              - { name: id, type: number, readonly: true }
+              - { name: title, type: string }
+              - { name: description, type: text }
+              - { name: website, type: string }
+              - { name: logo, type: string, label: Local logo path }
+              - { name: event_sponsor_category_id, type: number, readonly: true }
+              - { name: publish, type: boolean, readonly: true }
+              - { name: order, type: number }
+              - { name: linkedin, type: string }
+              - { name: facebook, type: string }
+              - { name: twitter, type: string }
+              - { name: youtube, type: string }
+
 components:
 
   document-list-block:

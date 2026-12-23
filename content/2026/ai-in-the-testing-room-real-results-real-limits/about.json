@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5539",
+  "slug": "ai-in-the-testing-room-real-results-real-limits",
+  "title": "AI in the Testing Room: Real Results, Real Limits",
+  "presentationType": "panel",
+  "categorySlug": "panels",
+  "categoryId": null,
+  "abstract": "<p>Everyone is talking about AI in software testing. Fewer people are being honest about it. This panel brings together toolmakers and practitioners to have the conversation that usually happens in the hallway. What's actually working, what's overhyped, and what QA engineers need to understand before betting their testing strategy on it. Expect candid discussion, real implementation stories, and some productive disagreement.</p>\n<p>&nbsp;</p>\n<p><strong>Moderated by: Jason Arbon</strong></p>\n<p><strong>Panel Guests:</strong></p>\n<ul>\n<li>Ben Simo, Tricentis</li>\n<li>Michel Guez, Smartesting</li>\n<li>Kalman Toth</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Some questions this panel will tackle:</strong></p>\n<p>• Where has AI in testing delivered genuine value, and where has it created new problems?<br>• What does an AI-augmented QA team actually look like day to day, and how is it different from the demos?<br>• What should a QA engineer or test manager be learning right now to stay relevant as these tools evolve?</p>\n<p><strong>Who should attend</strong>: QA engineers evaluating AI-powered testing tools, engineering managers building or restructuring their QA programs, and anyone who wants a grounded reality check on where the technology actually is.</p>",
+  "speakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "presenterSpeakerSlugs": [
+    "pnsqc-panel"
+  ],
+  "source": {
+    "presentationId": 5539,
+    "scheduleItemIds": [
+      9896
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5621",
+  "slug": "gowtham-gundu",
+  "name": "Gowtham Gundu",
+  "profession": "Chief AI Officer",
+  "avatar": "/images/archive/2026/speakers/e62ddfa6688224e6936ad2e184b45fafcdbce0b470cf10e2f857bed1599c3867.png",
+  "linkedin": "https://www.linkedin.com/in/gowtham-gundu/",
+  "bio": "Gowtham is passionate about ML and building large scale ML systems to solve real-world problems. He considers himself fortunate to be in the space of content understanding ML for the last 14+ years, including LLMs from early days.\n\nAt Google, he helped build ML systems to understand content (web, apps) and ads (text, image, videos) to protect users (including kids), publishers and advertisers, across the Google Ads ecosystem. Gowtham also helped build the GenAI Safety efforts for Ads, reimagining Safety for the new class of LLM business use cases.",
+  "source": {
+    "id": 5621,
+    "publish": true,
+    "order": 1,
+    "firstname": "Gowtham",
+    "lastname": "Gundu"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 1
+}

@@ -1,0 +1,19 @@
+{
+  "id": "speaker-5259",
+  "slug": "jonathon-wright",
+  "name": "Jonathon Wright",
+  "avatar": "/images/archive/2026/speakers/9993302c729b2d86ad4ca472cd73fabaed1ddc9ec92c5c97d2bdcb4564db85f3.png",
+  "linkedin": "https://www.linkedin.com/in/automation",
+  "homepage": "https://jonathon.ai/",
+  "bio": "Jonathon Wright is a globally recognized authority on AI quality engineering with 30+ years of experience transforming how organizations build and validate software. As Chief AI Officer at Keysight Technologies, he leads the development of agentic AI platforms that are redefining automated testing for the enterprise.\n\nWright is the author of \"AI Assurance: Building Trustworthy Future AI Platforms\" (BCS Publishing, 2026) and co-author of the foundational \"AI in Software Testing\" (BCS, 2024). His work has influenced AI testing practices at Fortune 500 companies including implementations at Google, Microsoft, Disney, and major financial institutions.\n\nA pioneer in AI-augmented and AI-agentic testing methodologies, Wright has delivered keynotes and tutorials at leading conferences worldwide. He holds advisory positions with standards bodies and contributes to ISTQB AI testing certification development.",
+  "source": {
+    "id": 5259,
+    "publish": true,
+    "order": 0,
+    "firstname": "Jonathon",
+    "lastname": "Wright"
+  },
+  "categoryId": 111,
+  "categorySlug": "keynote-speakers",
+  "sortOrder": 0
+}

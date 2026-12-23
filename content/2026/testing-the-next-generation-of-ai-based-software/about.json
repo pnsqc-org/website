@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5355",
+  "slug": "testing-the-next-generation-of-ai-based-software",
+  "title": "Testing the Next Generation of AI-Based Software",
+  "presentationType": "workshop",
+  "categorySlug": "workshops",
+  "categoryId": 133,
+  "abstract": "<p><em>Learn practical strategies to test software that is no longer deterministic, static, or confined to predictable behavior.</em></p>\n<p>Software systems built with AI are no longer static, deterministic, or confined to fixed interfaces. The next generation of AI-based software is increasingly personalized, adaptive, and open-ended—driven by dynamic user interfaces, evolving APIs, probabilistic algorithms, and generative experiences that change behavior at runtime. These systems often operate in open worlds, interact with humans in natural language, and, in emerging cases, extend into embodied systems such as humanoid robotics. Traditional testing approaches, designed for predictable inputs and repeatable outputs, are not sufficient to assure quality, safety, and trust in this new class of software.</p>\n<p>This half-day workshop explores how quality engineering must evolve to test AI-based software of the future. Participants will learn practical strategies for testing personalized AI behavior, dynamic interfaces, AI-driven APIs, and generative systems where “correctness” varies by context and user. The workshop will cover techniques for testing open-world generative experiences, detecting subtle failure modes where AI appears correct but is wrong, and validating systems that continuously learn or adapt over time. The session also examines how these testing challenges extend to physical and semi-autonomous systems, including humanoid and robotic interfaces, where software quality directly affects real-world outcomes.</p>\n<p>The workshop emphasizes hands-on, practical approaches grounded in real production experience, focusing on how to design test strategies, evaluation criteria, and feedback loops that scale with modern AI systems. Attendees will leave with a clearer understanding of how to evolve their testing practices to support the next wave of AI-driven software with confidence.</p>\n<p><strong>Preparation &amp; Requirements</strong></p>\n<p>Participants should bring:</p>\n<p>• A laptop<br>• Access to a paid, commercial frontier AI model (such as OpenAI, Anthropic Claude, or Google Gemini)</p>\n<p>No prior experience with AI testing frameworks is required, but familiarity with software testing concepts is recommended.</p>",
+  "speakerSlugs": [
+    "jason-arbon"
+  ],
+  "presenterSpeakerSlugs": [
+    "jason-arbon"
+  ],
+  "source": {
+    "presentationId": 5355,
+    "scheduleItemIds": [
+      9912
+    ]
+  }
+}

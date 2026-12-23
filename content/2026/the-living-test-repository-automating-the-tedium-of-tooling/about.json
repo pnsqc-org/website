@@ -1,0 +1,37 @@
+{
+  "id": "submission-29672",
+  "slug": "the-living-test-repository-automating-the-tedium-of-tooling",
+  "title": "The Living Test Repository: Automating the Tedium of Tooling",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>As features are iteratively developed, requirements and testing scopes expand. Test repositories start out organized and manageable but quickly spiral out of control and become an untenable administrative burden. This paper introduces the concept of the \"Living Test Repository\", a dynamic, workflow-driven architecture that replaces manual data entry with intent-based tooling. By leveraging webhooks and workflows in tandem on top of existing systems QA teams can eliminate duplicated efforts, build a consistent testing core, launch tests and acquire feedback instantly.</p>",
+  "speakerSlugs": [
+    "austin-peck"
+  ],
+  "presenterSpeakerSlugs": [
+    "austin-peck"
+  ],
+  "source": {
+    "presentationId": 29672,
+    "local_id": 10,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9882
+    ]
+  },
+  "submissionId": "29672",
+  "trackId": 4857,
+  "objectives": "<ul>\n<li>Outline different pieces of \"The Living Test Repository\"- an architecture that can be used to unify tooling, reducing the amount of tasks and overhead on QA engineers.</li>\n<li>Understand connecting pieces using webhooks to provide context to workflows and automate tasks in a modular fashion.</li>\n<li>Walk through architecture pieces working together in a couple practical case examples including API testing and AI prompt validation.</li>\n</ul>",
+  "submissionBiography": "<p>Senior Software Quality Assurance Engineer at Curtiss-Wright</p>",
+  "authors": [
+    {
+      "id": 59317,
+      "slug": "austin-peck",
+      "order": 1,
+      "presenter": true,
+      "institutions": []
+    }
+  ]
+}

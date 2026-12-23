@@ -1,0 +1,20 @@
+{
+  "id": "speaker-5618",
+  "slug": "sponsored-by-plus-qa-with-merlin-benneth",
+  "name": "Sponsored by Plus QA with Merlin Benneth",
+  "profession": "Project Manager at Plus QA",
+  "avatar": "/images/archive/2026/speakers/a86166d433703bdba9a9f7454e4057ad8f03888dd76390c71b51d83ad2c7a2fc.png",
+  "linkedin": "https://www.linkedin.com/in/merlin-benneth-93392532/",
+  "bio": "Merlin has been testing accessibility with PLUS QA since 2017 and is certified in Accessibility. He is well-versed in accessibility tools and terminology through field experience and education.\nMerlin has managed accessibility testing audits for dozens of products including e-commerce websites, management software, and mobile applications. As a strong advocate in digital  accessibility Merlin believes that a more accessible web means a better web for everyone.",
+  "source": {
+    "id": 5618,
+    "publish": true,
+    "order": 1,
+    "title": "Sponsored by Plus QA with",
+    "firstname": "Merlin",
+    "lastname": "Benneth"
+  },
+  "categoryId": 133,
+  "categorySlug": "special-guests",
+  "sortOrder": 1
+}

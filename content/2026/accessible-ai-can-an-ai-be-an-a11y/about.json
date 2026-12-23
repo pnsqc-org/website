@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5736",
+  "slug": "accessible-ai-can-an-ai-be-an-a11y",
+  "title": "Accessible AI: Can an AI be an a11y?",
+  "presentationType": "session",
+  "categorySlug": "special-guests",
+  "categoryId": 133,
+  "abstract": "<p>As accessibility regulations for web and software become commonplace and compliance mandatory, many organizations seek efficient and effective solutions to implement accessibility into their product. As AI has become integrated into web development, AI tools are often considered a quick and easy path to remediating accessibility gaps. But are these AI tools truly sufficient?</p>\n<p>Understanding the core principles of accessibility is key to understanding where AI and accessibility intersect. Companies that fail to understand these accessibility needs may rely on AI tools to test their product, only to later face litigation as their software continues to fail to comply with accessibility regulations.</p>\n<p>&nbsp;</p>\n<p>This raises the question: Can AI tools be used for accessibility testing without sacrificing the core humanitarian principles of accessibility? Understanding the benefits and limitations of accessibility within these tools will allow us to implement them responsibly and effectively into a test plan.</p>\n<p>&nbsp;</p>\n<p>In this presentation we'll dive into the impact AI has had on web accessibility and examine how AI can be used as an accessibility testing tool. We'll go over the strengths and weaknesses of AI and learn how it can be integrated into an accessibility test plan while still maintaining the core humanitarian principles of accessibility.</p>\n<p>&nbsp;</p>\n<p>Learning Objectives</p>\n<ul>\n<li>Examine the basic concepts of web accessibility to better understand where and how accessibility needs should be addressed.</li>\n<li>Identify the regulations around web accessibility and evaluate how a test plan can be used to comply with these requirements.</li>\n<li>Review the tools, applications, and uses that AI provides for accessibility testing.</li>\n<li>Utilize our knowledge of accessibility to understand the benefits and limitations of AI tools as we implement them into our test plans.</li>\n</ul>",
+  "speakerSlugs": [
+    "sponsored-by-plus-qa-with-merlin-benneth"
+  ],
+  "presenterSpeakerSlugs": [
+    "sponsored-by-plus-qa-with-merlin-benneth"
+  ],
+  "source": {
+    "presentationId": 5736,
+    "scheduleItemIds": [
+      11589
+    ]
+  }
+}

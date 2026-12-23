@@ -1,0 +1,28 @@
+{
+  "id": "speaker-5630",
+  "slug": "harold-wilson",
+  "name": "Harold Wilson",
+  "profession": "Software Quality Assurance Manager",
+  "organization": "EverDriven",
+  "avatar": "/images/people/harold-wilson.png",
+  "linkedin": "https://www.linkedin.com/in/madvax",
+  "homepage": "",
+  "bio": "Harold Wilson is a software quality engineering leader with over 30 years of experience in Software Reliability Engineering (SRE), test automation, cybersecurity, and AI-driven quality systems. He co-authored foundational SRE work with Dr. William W. Everett and has applied reliability engineering principles across defense, security, finance, telecommunications, and entertainment, including work for the NSA and U.S. Space Force.\n\nHarold served as Publications Chair for the 16th IEEE International Symposium on Software Reliability Engineering. His recent work explores AI-driven testing, including his 2025 PNSQC paper on Model Context Protocol-based API test generation.\n\nHe is the Software QA Engineering Manager at EverDriven Technologies and owner of Covert Coders LLC. He holds a BS in Computer Science and is a recognized cybersecurity subject matter expert with CSIAC.",
+  "source": {
+    "profileSlug": "harold-wilson",
+    "id": 5630,
+    "publish": true,
+    "order": 1,
+    "firstname": "Harold",
+    "lastname": "Wilson",
+    "previousPresentations": [
+      {
+        "year": "2025",
+        "slug": "data-driven-api-test-case-generation-using-ai-and"
+      }
+    ],
+    "profileBio": "Harold Wilson is a distinguished software quality assurance professional with extensive experience leading QA teams. His career highlights include serving as a Test and Reliability Consultant for the United States Space Force and as Director of Quality Assurance at Entercom Digital (radio.com). Harold has expertise in software testing, reliability, and security including compliance with PCI and HIPAA standards, Harold has consistently developed robust QA processes from the ground up. He began his career as an Electronics Technician in the United States Navy and is a decorated Gulf War veteran. Harold holds a Bachelor of Science in Computer Science from the College of Santa Fe."
+  },
+  "categorySlug": "paper-presenters",
+  "sortOrder": 1
+}

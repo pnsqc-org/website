@@ -1,0 +1,21 @@
+{
+  "id": "author-61115",
+  "slug": "sidhartha-shukla",
+  "name": "Sidhartha Shukla",
+  "profession": "AI-Driven Software Reliability Architect - SDET",
+  "organization": "Amazon",
+  "avatar": "/images/people/sidhartha-shukla.png",
+  "linkedin": "https://www.linkedin.com/in/sidharth-s-77b53145",
+  "homepage": "",
+  "bio": "<p>Sidharth Shukla is a globally recognized QA leader, speaker, and mentor in the field of software testing and automation. With deep expertise in modern test automation, AI-driven testing, and scalable quality engineering practices, he has been actively shaping how teams adopt next-generation testing approaches.</p>\n<p>Sidharth has built a strong professional presence with over <strong>87,000+ followers on LinkedIn</strong>, where he shares insights on automation, AI in testing, and career growth in QA. He is passionate about mentoring and has guided <strong>10,000+ aspiring and experienced QA professionals worldwide</strong>, helping them upskill and transition into advanced automation roles.</p>\n<p>In recognition of his contributions to the QA community, Sidharth was featured on a <strong>Times Square billboard</strong> for his impactful mentorship initiatives.</p>\n<p>He has also contributed to the research and academic community through <strong>IEEE paper submissions</strong>, focusing on innovation in software quality and testing practices.</p>\n<p>A frequent speaker at top industry conferences across the <strong>USA, Canada, and India</strong>, Sidharth is known for delivering practical, high-impact sessions that bridge the gap between theory and real-world implementation.</p>",
+  "source": {
+    "profileSlug": "sidhartha-shukla",
+    "previousPresentations": [
+      {
+        "year": "2025",
+        "slug": "context-driven-test-data-generation-with-llms"
+      }
+    ]
+  },
+  "categorySlug": "paper-presenters"
+}

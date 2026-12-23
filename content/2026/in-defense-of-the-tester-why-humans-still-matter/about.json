@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5748",
+  "slug": "in-defense-of-the-tester-why-humans-still-matter",
+  "title": "In Defense of the Tester: Why Humans Still Matter",
+  "presentationType": "keynote",
+  "categorySlug": "keynote-speakers",
+  "categoryId": 111,
+  "abstract": "<p><span>Fireside Chat: Everyone's talking about what AI can do. Maaret wants to talk about what it<em> can't</em>. In this conversation with <strong>PlusQA </strong>you'll find a small group, no slides, just honest conversation.</span></p>",
+  "speakerSlugs": [
+    "maaret-pyh-j-rvi"
+  ],
+  "presenterSpeakerSlugs": [
+    "maaret-pyh-j-rvi"
+  ],
+  "source": {
+    "presentationId": 5748,
+    "scheduleItemIds": [
+      11610
+    ]
+  }
+}

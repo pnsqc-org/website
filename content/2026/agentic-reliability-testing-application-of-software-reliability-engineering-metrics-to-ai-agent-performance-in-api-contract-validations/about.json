@@ -1,0 +1,49 @@
+{
+  "id": "submission-30390",
+  "slug": "agentic-reliability-testing-application-of-software-reliability-engineering-metrics-to-ai-agent-performance-in-api-contract-validations",
+  "title": "Agentic Reliability Testing: Application of Software Reliability Engineering Metrics to AI Agent Performance in API Contract Validations",
+  "presentationType": "paper",
+  "categorySlug": "paper-presenters",
+  "abstract": "<p>As AI Agents take on more responsibility in software quality pipelines, a pressing question emerges for quality engineering teams: how do I know if my agents are actually performing as prompted and designed? The indeterministic behavior of AI Agents implies that an agent’s output can vary across executions even when inputs remain constant. This causes the pass/fail evaluation methods that worked in traditional test automation to break down entirely when applied to agent-based testing systems. Without a rigorous measurement framework, teams are left relying on intuition, spot checks, and anecdotal data to assess their agent reliability.</p>\n<p>This paper demonstrates a solution rooted in a proven discipline: Software Reliability Engineering (SRE). We adapted SRE's quantitative measurement processes and metrics to create a practical framework for evaluating and improving AI Agent performance specifically in API contract validations. The resulting Agentic Reliability Framework (ARF) gives quality engineering teams concrete tools and processes they can define and apply as well as metrics they can track across the agent's operational lifetime. &nbsp;Additionally, ARF’s objective criteria provides mechanisms to determine when an agent has demonstrated sufficient reliability to reduce or even eliminate human oversight. For teams deploying AI Agents in quality-critical workflows, ARF provides a critical missing piece via a well-defined engineering discipline for managing and measuring agent reliability.</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>",
+  "speakerSlugs": [
+    "harold-wilson",
+    "monika-spielman"
+  ],
+  "presenterSpeakerSlugs": [
+    "harold-wilson"
+  ],
+  "source": {
+    "presentationId": 30390,
+    "local_id": 42,
+    "status": "accepted",
+    "event_submission_presentation_type_id": 1625,
+    "presentation_type": "Paper",
+    "scheduleItemIds": [
+      9853
+    ]
+  },
+  "submissionId": "30390",
+  "trackId": 4849,
+  "objectives": "<p>1. Understand why AI Agents present unique and fundamental challenges for API contract testing</p>\n<p>Attendees will be able to articulate why the indeterministic nature of AI Agents renders conventional pass/fail test evaluation insufficient and why this is not a defect to be fixed but an inherent property requiring a different measurement discipline entirely.</p>\n<p>2. Explain the core principles of Software Reliability Engineering (SRE)</p>\n<p>Attendees will be able to describe the foundational SRE constructs: operational profiles, failure intensity functions, and reliability growth models, and explain how each was originally applied to measure and improve the reliability of complex software systems.</p>\n<p>3. Apply the Operational Profile concept to define an AI Agent's contract validation workload</p>\n<p>Attendees will be able to construct an operational profile for an AI Agent performing API contract validation, defining which contract types, endpoint categories, and violation scenarios the agent encounters and with what frequency establishing the measurement baseline that the Agentic Reliability Framework (ARF) requires.</p>\n<p>4. Map established SRE metrics to observable AI Agent behaviors in API contract testing pipelines</p>\n<p>Attendees will be able to translate SRE's core metrics to concrete, instrumentable signals from an AI Agent's contract validation activity, including contract miss rate, mean time to failure.</p>\n<p>5. Implement the Agentic Reliability Framework (AARF) to set reliability targets, track agent performance over time, and make evidence-based decisions about agent trustworthiness</p>\n<p>Attendees will be able to apply ARF to define agent Service level Objectives (SLOs), interpret reliability growth curves, and determine objectively when an agent has demonstrated sufficient reliability to reduce human oversight in a production API contract validation pipeline.</p>",
+  "submissionBiography": "<p>Harold Wilson is a software quality engineering leader and reliability practitioner with over three decades of experience spanning Software Reliability Engineering (SRE), test automation, and AI-driven quality systems. He co-authored and presented foundational SRE work alongside Dr. William W. Everett. Harold’s background in SRE includes work delivered at the National Security Agency and the United Sates Space Force. Harold served as Chair of Publications for the 16th Annual IEEE International Symposium on Software Reliability Engineering and has applied SRE principles across high integrity systems in defense, security, entertainment, finance, and telecommunications domains. His more recent work bridges that foundational discipline with emerging AI technologies, including his 2025 PNSQC paper on AI and Model Context Protocol-driven API test case generation. Harold currently owns his own consulting business, Covert Coders LLC and is the Software QA Engineering Manager at Everdriven Technologies in Denver Colorado. Harold holds a Bachelors or Science in Computer Science and is an acknowledged &nbsp;subject matter expert in cybersecurity with Cybersecurity &amp; Information Systems Information Analysis Center (CSIAC).</p>",
+  "authors": [
+    {
+      "id": 61327,
+      "slug": "harold-wilson",
+      "order": 1,
+      "presenter": true,
+      "institutions": [
+        "Owner and Principal Consultant at Covert Coders LLC, Software Quality Engineering Manager at Everdriven Technologies"
+      ]
+    },
+    {
+      "id": 61328,
+      "slug": "monika-spielman",
+      "order": 2,
+      "presenter": false,
+      "institutions": [
+        "Owner at MS-WIT LLC, AI/QA Consultant at Covert Coders LLC"
+      ]
+    }
+  ]
+}

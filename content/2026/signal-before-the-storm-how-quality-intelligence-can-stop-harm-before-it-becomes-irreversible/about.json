@@ -1,0 +1,21 @@
+{
+  "id": "presentation-5346",
+  "slug": "signal-before-the-storm-how-quality-intelligence-can-stop-harm-before-it-becomes-irreversible",
+  "title": "Signal Before the Storm: How Quality Intelligence Can Stop Harm Before it Becomes Irreversible",
+  "presentationType": "invited",
+  "categorySlug": "invited-speakers",
+  "categoryId": 104,
+  "abstract": "<p>When my 86-year-old Aunt Cathy was scammed online and lost tens of thousands of dollars, every signal needed to prevent it was already there: the password reset that completed faster than she ever could have managed it, the navigation that moved with a confidence she'd never shown, the cash advance request that appeared out of nowhere. The failure wasn't the fraudster's ingenuity; it was the system's inability to recognize that the wrong person was in the room.&nbsp;</p>\n<p>This session discusses Quality Intelligence (QI) as a framework for connecting behavioral, biometric, and transactional signals before they converge into irreversible harm, creating a strategic framework for prevention. Attendees will learn why empathy is not a soft skill; it's the analytical foundation of prevention.</p>",
+  "speakerSlugs": [
+    "kristine-o-connor"
+  ],
+  "presenterSpeakerSlugs": [
+    "kristine-o-connor"
+  ],
+  "source": {
+    "presentationId": 5346,
+    "scheduleItemIds": [
+      9075
+    ]
+  }
+}

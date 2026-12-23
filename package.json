@@ -4,6 +4,7 @@
   "description": "Official website of the Pacific Northwest Software Quality Conference.",
   "main": "index.js",
   "scripts": {
+    "archive:conference": "node scripts/archive-conference.mjs",
     "build": "npm run build:dist && npm run build:css",
     "build:dist": "node build.mjs",
     "build:css": "tailwindcss -i src/css/input.css -o dist/css/site.css --minify",

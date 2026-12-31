@@ -14,7 +14,10 @@
   "category": "Conference",
   "conferenceYear": 2026,
   "breadcrumbs": [],
-  "returnLink": {},
+  "returnLink": {
+    "label": "See the Quality Jam speakers and workshops",
+    "url": "/quality-jam/"
+  },
   "header": {
     "style": "plain",
     "image": {},

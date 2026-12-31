@@ -2,24 +2,13 @@
   "schemaVersion": 1,
   "sections": [
     {
-      "id": "56d81823-571f-4c8f-b8be-0cbf8b2ddc25",
-      "visible": true,
-      "heading": "Recent PNSQC Events",
-      "fallbackImage": "/images/events/conference/2025/social.jpg",
-      "fallbackAlt": "PNSQC 2025 conference gathering",
-      "contactText": "If your company wants to co-host meetups, please contact:",
-      "contactLabel": "program@pnsqc.org",
-      "contactUrl": "mailto:program@pnsqc.org",
-      "type": "recent-events"
-    },
-    {
       "id": "2418e328-b264-4fd0-9378-d56d633c9ffc",
-      "visible": false,
-      "heading": "Phil's special thing",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "visible": true,
+      "heading": "PNSQC 2027: Empowerment in the Age of AI",
+      "description": "**October 11-13, 2027. Portland, Oregon.**\n\nThe 45th annual Pacific Northwest Software Quality Conference. The Call for Abstracts kicks off at our free Quality Jam on Thursday, January 28, followed by a free Workshop Day on Friday, January 29.\n\n**[Register for the Quality Jam and Workshops](https://meetinghand.com/e/pnsqc27-quality-jam/registration)**",
       "image": {
-        "src": "/images/Jetsons.gif",
-        "alt": "george jetson"
+        "src": "/images/events/conference/2025/group_photo.jpg",
+        "alt": "PNSQC attendees gathered together at the 2025 conference"
       },
       "placement": "left",
       "buttons": [],
@@ -30,8 +19,19 @@
       "type": "image-and-text"
     },
     {
-      "id": "a1a5c33d-6643-4ca6-942c-8c8d0ac9d87c",
+      "id": "56d81823-571f-4c8f-b8be-0cbf8b2ddc25",
       "visible": true,
+      "heading": "PNSQC Events",
+      "fallbackImage": "/images/events/conference/2025/social.jpg",
+      "fallbackAlt": "PNSQC 2025 conference gathering",
+      "contactText": "If your company wants to co-host meetups, please contact:",
+      "contactLabel": "program@pnsqc.org",
+      "contactUrl": "mailto:program@pnsqc.org",
+      "type": "recent-events"
+    },
+    {
+      "id": "a1a5c33d-6643-4ca6-942c-8c8d0ac9d87c",
+      "visible": false,
       "intro": "Announcing",
       "description": "The Pacific Northwest's premier software quality conference brings together practitioners, researchers, and leaders to share real-world knowledge and build a stronger quality community.",
       "image": "/images/events/conference/2025/group_photo.jpg",
@@ -60,7 +60,7 @@
     },
     {
       "id": "d5b458d3-e091-4f51-a95c-7ed726c1e80b",
-      "visible": true,
+      "visible": false,
       "eyebrow": "PNSQC {conference.year}",
       "heading": "Explore the {conference.year} Conference",
       "description": "Keynotes, invited speakers, workshops, venue details, and author resources in one place.",
@@ -110,7 +110,7 @@
     },
     {
       "id": "05ff97e1-07cf-430f-b0cc-fee113542454",
-      "visible": true,
+      "visible": false,
       "image": "/images/poster-papers/poster-papers-2.jpg",
       "imageAlt": "A sample PNSQC poster paper displayed on an easel",
       "eyebrow": "Call for Poster Papers — PNSQC {conference.year}",
@@ -156,11 +156,11 @@
     {
       "id": "4193371d-ce8b-4eeb-b088-10bd90065699",
       "visible": true,
-      "eyebrow": "PNSQC {conference.year}",
+      "eyebrow": "Thank you",
       "presentation": "featured",
       "sourceYear": 2026,
       "tiers": [],
-      "heading": "Our Platinum Sponsors for PNSQC {conference.year}",
+      "heading": "Our 2026 Platinum Sponsors",
       "description": "We gratefully recognize our top organizations supporting PNSQC {conference.year}, helping the software quality community learn, connect, and grow.",
       "helpText": "Select a sponsor to learn more and visit their website.",
       "buttons": [
